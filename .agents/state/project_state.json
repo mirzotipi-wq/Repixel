@@ -65,10 +65,93 @@
       "sequence": 8,
       "task_id": "A003",
       "timestamp": "2026-12-01T20:03:06.480790+00:00"
+    },
+    {
+      "action": "scope_extension",
+      "actor": "coordinator",
+      "path": ".agents/reports/benchmarks/environment-a006.json",
+      "reason": "Worker requested this exact path for measured native build environment evidence.",
+      "sequence": 9,
+      "task_id": "A006",
+      "timestamp": "2026-12-01T20:11:48.057842+00:00"
+    },
+    {
+      "action": "scope_extension",
+      "actor": "coordinator",
+      "paths": [
+        ".agents/orchestration/state_store.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/orchestration/scheduler.py",
+        "scripts/validate_repository.py"
+      ],
+      "reason": "Permit targeted corrections for independently reproduced input/review/size gate defects.",
+      "sequence": 10,
+      "task_id": "A005",
+      "timestamp": "2026-12-01T20:13:29.714045+00:00"
+    },
+    {
+      "action": "assignment_refined",
+      "actor": "coordinator",
+      "reason": "Observed K001/K002 limits/budget gaps and lowercase reviewer alias defect require implementation before final audit; nonconflicting scope permits parallel work with A005.",
+      "sequence": 11,
+      "task_id": "A009",
+      "timestamp": "2026-12-01T20:20:33.798673+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": true,
+      "report_status": "completed",
+      "sequence": 12,
+      "sha256": "0a8ef288c17854cd98e8b3cec2a10ba30826d3ab396d2968c217c1e9d4b1b59b",
+      "task_id": "A004",
+      "timestamp": "2026-12-01T20:20:33.940004+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "coordinator",
+      "sequence": 13,
+      "task_id": "A004",
+      "timestamp": "2026-12-01T20:20:33.941581+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": true,
+      "report_status": "completed",
+      "sequence": 14,
+      "sha256": "bc969897da70a065608b2075b0f3a3da630cf3ede5c917ebbd6debfa64bb3246",
+      "task_id": "A006",
+      "timestamp": "2026-12-01T20:20:34.049856+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "coordinator",
+      "sequence": 15,
+      "task_id": "A006",
+      "timestamp": "2026-12-01T20:20:34.051101+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": true,
+      "report_status": "completed",
+      "sequence": 16,
+      "sha256": "9898e2bffe0721d6d3cc1dc7a9568c93c7aa5ac5fbc20221f135f23b9cfa6347",
+      "task_id": "A007",
+      "timestamp": "2026-12-01T20:20:34.173031+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "coordinator",
+      "sequence": 17,
+      "task_id": "A007",
+      "timestamp": "2026-12-01T20:20:34.174977+00:00"
     }
   ],
+  "registry_current_sha256": "f646e44a094bb0b605e6b3fe81b3c15733c81a18e475d739906f3e4ab67a0013",
   "registry_sha256": "f4cea2626ea9d855408e84771e483535b6dc8b27dc32a9781cb48c45b4fc8c9d",
-  "revision": 4,
+  "revision": 10,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -1616,16 +1699,581 @@
         "Policy activation requires passing tests, independent review and preserved rollback data."
       ],
       "agent_id": "004",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": null,
+          "execution_evidence": "human_report",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "finished_at": "2026-12-01T20:20:33.939629+00:00",
+          "imported_at": "2026-12-01T20:20:33.939605+00:00",
+          "number": 1,
+          "reports": [
+            "0a8ef288c17854cd98e8b3cec2a10ba30826d3ab396d2968c217c1e9d4b1b59b"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Independent review of four proposal-only modules, bounded history and protected policy hashes.",
+                "29 focused worker tests passed; actual deterministic saved proposal and idempotent second save verified.",
+                "No activation/provider calls; unknown timing/cost remain null."
+              ],
+              "recorded_at": "2026-12-01T20:20:33.941553+00:00",
+              "report_sha256": "0a8ef288c17854cd98e8b3cec2a10ba30826d3ab396d2968c217c1e9d4b1b59b",
+              "reviewed_at": "2026-12-01T20:20:33.776191+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
+          "started_at": null,
+          "status": "accepted"
+        }
+      ],
       "dependencies": [
         "A001",
         "A003"
       ],
       "id": "A004",
       "objective": "Evaluate actual reports and propose reversible improvements from measured failures and successes.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "004",
+        "alternatives_considered": [
+          "Automatic policy adoption was rejected because proposal evidence cannot independently establish authenticity, approval or passing activation tests.",
+          "Inferring resource cost from test-suite timings or treating absent measurements as zero was rejected.",
+          "Parsing free-text test summaries as current verified pass/fail was rejected; those entries are counted as unknown and historical observations remain quoted.",
+          "Timestamp-based revisions and append-only partial history writes were replaced with deterministic content IDs and atomic history replacement."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          {
+            "command": "git worktree add /workspace/scratch/6f1f22639403/worktrees/a004 -b work/a004 3d534f256031f365aa4cae520c73baefc994ae42",
+            "exit_code": 0,
+            "result": "Created assigned isolated worktree."
+          },
+          {
+            "command": "cat AGENTS.md docs/CAMPAIGN_REQUIREMENTS.md .agents/config/agent_registry.yaml .agents/config/quality_gates.yaml",
+            "exit_code": 0,
+            "result": "Read project contract and campaign scope; registry/state details additionally inspected with focused JSON reads."
+          },
+          {
+            "command": "cat .agents/state/project_state.json .agents/reports/agents/001.json .agents/reports/agents/002.json .agents/reports/agents/003.json .agents/reports/audits/workspace_recovery.md",
+            "exit_code": 0,
+            "result": "Read recovered evidence; repeated targeted reads avoided large-output truncation."
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+            "exit_code": 0,
+            "result": "Initial focused run: 26 tests passed in 0.047 seconds."
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+            "exit_code": 0,
+            "result": "After added failure-count, stale-source and output-symlink coverage: 29 tests passed in 0.059 seconds."
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+            "exit_code": 0,
+            "result": "All checks passed on both observed runs."
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py inspect --audit .agents/reports/audits/workspace_recovery.md > .agents/intelligence/foundation_assessment.json",
+            "exit_code": 0,
+            "result": "Saved actual three-report foundation assessment."
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py propose --base-commit 3d534f256031f365aa4cae520c73baefc994ae42 --audit .agents/reports/audits/workspace_recovery.md --save",
+            "exit_code": 0,
+            "result": "Saved actual proposal; new_history_entry true."
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py propose --base-commit 3d534f256031f365aa4cae520c73baefc994ae42 --audit .agents/reports/audits/workspace_recovery.md --save",
+            "exit_code": 0,
+            "result": "Repeat saved identical proposal ID; new_history_entry false."
+          },
+          {
+            "command": "git diff --check",
+            "exit_code": 0,
+            "result": "Initial tracked diff had no whitespace errors; final staged validation is recorded separately."
+          },
+          {
+            "command": "python3 scripts/report_assignment.py .agents/reports/agents/004.json",
+            "exit_code": 0,
+            "result": "Canonical renderer produced the required Markdown counterpart."
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+            "exit_code": 0,
+            "result": "Integrated assigned-base orchestration suite: 108 passed, 95 subtests passed, one third-party deprecation warning, 1.36 seconds."
+          },
+          {
+            "command": "git diff --cached --check",
+            "exit_code": 0,
+            "result": "Final 13-file staged change has no whitespace errors."
+          }
+        ],
+        "commit_references": [
+          "local_base:3d534f256031f365aa4cae520c73baefc994ae42",
+          "durable_codebase_reference:d7b4db05e50e1ae74a69937fa7d366c29afe849b (coordinator-reported work/repixel-campaign API checkpoint; not the local worktree base)",
+          "The coordinator records the scoped worker/integration/publication SHA mapping separately to avoid self-reference."
+        ],
+        "completion_evidence": [
+          "Four real standard-library improvement modules, a focused behavioral test module, manual-review documentation and preserved knowledge/proposal/history artifacts were created in the assigned scope.",
+          "Observed focused unittest run: 29 passed, no failures/errors/skips; scoped Ruff passed.",
+          "Actual CLI evaluated the recovered 001-003 reports and workspace audit; saved proposal f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2 twice with one history entry.",
+          "Captured evidence reports three claimed executions/completions and three reports with failed-approach observations; all assignment-level resource metric subtotals and independent acceptance remain null.",
+          "Tests verify preserved protected policy/template bytes, rejected stale fingerprints, fail-closed benchmark data and recoverable idempotent persistence.",
+          "Integrated assigned-base orchestration suite passed all 108 tests and 95 subtests; explicit validation confirmed all 30 report fields, required evidence lists, four unchanged protected originals and one proposed history entry."
+        ],
+        "context_received": [
+          "Read AGENTS.md, docs/CAMPAIGN_REQUIREMENTS.md, A004 registry scope/objectives, system/quality/resource configuration, authoritative state, all recovered 001-003 reports, and workspace_recovery.md.",
+          "PROJECT_STATUS.md, HANDOFF.md and reports/handoffs were absent in the assigned base; no prior handoff was invented.",
+          "Coordinator requested only scoped stdlib modules, meaningful tests, knowledge/proposal/history artifacts and this report; no nested workers or worker branch push.",
+          "Coordinator clarified that command dispatch and budget library availability are not activated campaign-wide persistent resource enforcement; A009 separately owns that integration."
+        ],
+        "decisions": [
+          "Implement proposal-only tooling; no activation subcommand, approved policy output, campaign mutation, spawning, external spending or model-weight modification.",
+          "Keep reported completion distinct from independent acceptance; report-only independent acceptance remains null.",
+          "Only explicit execution_metrics fields contribute to known resource subtotals; missing values remain null and explicit zeros stay zero.",
+          "Preserve source hashes/quotes, full original template and protected configuration contents in a deterministic version-1 proposal.",
+          "Protect quality gates, resource limits, system settings and original prompt; reject stale source or protected fingerprints on save.",
+          "Use bounded nonblocking file locking, atomic individual writes and content-addressed deduplication; retain a repairable proposal-first/history-second ordering.",
+          "Require exact protocol/unit/direction/tolerance compatibility for numeric comparisons; reject nonfinite values and block missing data.",
+          "Leave adoption to a separate independently reviewed and tested Git change with preserved rollback data."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [],
+        "files_created": [
+          ".agents/improvement/.gitignore",
+          ".agents/improvement/README.md",
+          ".agents/improvement/performance_evaluator.py",
+          ".agents/improvement/prompt_refiner.py",
+          ".agents/improvement/regression_detector.py",
+          ".agents/improvement/strategy_optimizer.py",
+          ".agents/improvement/improvement_history.jsonl",
+          ".agents/improvement/proposals/v1-f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2.json",
+          ".agents/intelligence/foundation_assessment.json",
+          ".agents/intelligence/lessons_learned.md",
+          ".agents/tests/test_improvement.py",
+          ".agents/reports/agents/004.json",
+          ".agents/reports/agents/004.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Integrate only the 13 files listed in files_created from work/a004; .proposal.lock and Python caches are ignored.",
+          "Run python3 -m unittest discover -s .agents/tests -p test_improvement.py -v and the scoped Ruff command from the repository root.",
+          "Use python3 .agents/improvement/strategy_optimizer.py inspect for read-only assessment; propose needs the full actual base SHA; add --save only for advisory artifacts.",
+          "Read .agents/improvement/README.md for evidence semantics, file bounds, numeric case schema, manual adoption requirements and rollback.",
+          "Treat the proposal, knowledge snapshot and history as preserved source-bound evidence, not approved policy or actual independent-acceptance state.",
+          "Publish through the coordinator-authorized GitHub API review branch; worker performs no push. Record local-to-published commit mapping separately."
+        ],
+        "implementation_details": [
+          "performance_evaluator.py reads bounded regular report/audit files, rejects duplicate/nonfinite JSON, counts reported execution/completion and failed-approach observations, distinguishes structured test outcomes, and preserves unknown metrics.",
+          "strategy_optimizer.py exposes inspect/propose CLI operations, matches three focused evidence patterns, fingerprints protected inputs, constructs versioned proposals and saves bounded deduplicated history.",
+          "prompt_refiner.py preserves the original prompt verbatim and adds only proposed evidence-derived instructions; no source prompt write is implemented.",
+          "regression_detector.py handles both metric directions with explicit absolute/relative tolerances and exact protocol compatibility, missing-data blocking, and nonfinite rejection.",
+          "Saved actual proposal f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2 with status proposed; repeat save returned new_history_entry false and retained one history entry.",
+          "Protected quality-gate SHA256: a7cbe9d39bdaffd2a57e5d9d9ae60a1313c88d93e2de1a8636ba5d62a6dc6726.",
+          "Captured foundation assessment and lessons under .agents/intelligence before adding this A004 report; later report additions intentionally produce new proposal identities."
+        ],
+        "initial_repository_state": {
+          "available_evidence": "Recovered A001-A003 implementations/reports, workspace_recovery audit, 100-assignment registry and initialized authoritative state. Improvement modules did not yet exist.",
+          "branch": "work/a004",
+          "durable_codebase_reference": "d7b4db05e50e1ae74a69937fa7d366c29afe849b on work/repixel-campaign, reported by coordinator; API publication uses a different commit identity",
+          "local_base_commit": "3d534f256031f365aa4cae520c73baefc994ae42",
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a004"
+        },
+        "limitations": [
+          "Keyword matches require semantic independent review and may include historical or negated context; they are proposals, not automatically accepted facts or adopted policy.",
+          "Report identities, execution claims, source authenticity, independent review and caller-supplied Git base cannot be authenticated by this tool.",
+          "The captured report-only assessment keeps independently verified completion null even where authoritative campaign state may contain separate approved reviews.",
+          "Assignment wall time, API cost and token usage remain unmeasured for all three source reports; recovered test runtimes are not campaign costs.",
+          "Protocol identity equality cannot prove experiments used comparable data/hardware/methods; reviewers must verify benchmark provenance.",
+          "File/path checks reject ordinary traversal, symlinks and nonregular inputs but are not a hostile-process sandbox or protection against all concurrent directory replacement races.",
+          "Proposal/history replacement is individually atomic, not one cross-file transaction. An interruption can leave an unindexed proposal, repaired by an identical retry. Physical power/storage failure was not simulated.",
+          "No dispatcher, persistent cross-process campaign budget enforcement, automatic agents, provider billing, GPU work or neural quality evaluation is implemented or activated here.",
+          "Independent acceptance and final integration/publication mapping remain coordinator responsibilities; this completion claim is not policy activation."
+        ],
+        "next_acceptance_criteria": [
+          "Distinct review verifies all source evidence, unchanged quality gates/resource limits/templates, scoped modifications and passing tests.",
+          "The saved demonstration remains proposed, has one history entry for repeat saves, and retains null unknown execution metrics.",
+          "Missing/incompatible/nonfinite benchmark evidence cannot yield a passing result, and tolerances/inputs remain unchanged.",
+          "No new policy is activated without separate review, exact-change tests, Git commit evidence and preserved rollback data."
+        ],
+        "next_tasks": [
+          "Independently review this scoped implementation and report, rerun focused and integrated tests, then record acceptance in authoritative state.",
+          "Keep this proposal unactivated until a separate scoped instruction change has a distinct reviewer, passing tests and a Git commit with rollback evidence.",
+          "A009 should independently validate real persistent execution/budget integration; do not infer that capability from the proposal workflow.",
+          "When new execution reports or benchmarks exist, regenerate proposals with the actual base SHA and verify protocol/resource provenance."
+        ],
+        "objective": "Evaluate actual recovered assignment evidence and implement bounded, reversible, versioned improvement proposals with protected gates, preserved original prompts, and fail-closed numeric regression comparisons.",
+        "problems_encountered": [
+          "Existing reports use heterogeneous test-result formats. Structured entries can be counted conservatively, while seven unstructured entries in the captured foundation snapshot remain unknown.",
+          "The report directory evolves as assignments complete. The preserved actual demonstration intentionally uses the three recovered reports present before A004 report creation; adding reports creates a new deterministic proposal.",
+          "Self-review identified conflicting pass-code/failure-count ambiguity and representable numeric-boundary behavior; implementation and focused tests address them without weakening tolerances."
+        ],
+        "problems_investigated": [
+          "Recovered report evidence mixes final structured results, unstructured summaries, historical failures and incomplete assignment-level resource measurements.",
+          "Workspace recovery and timeout-startup failures support narrow workflow proposals but do not establish loss cause, recovery cost or model performance.",
+          "Proposal reproducibility, stale protected/source fingerprints, bounded idempotent persistence and interrupted history writes.",
+          "Missing/incompatible benchmark cases, direction-specific deterioration, explicit tolerance preservation, and nonfinite numeric evidence."
+        ],
+        "reasoning": [
+          "Historical defects are useful evidence for focused regression checks and prompt context, but cannot authenticate completion or authorize policy changes.",
+          "Source-bound deterministic proposals allow reviewers to compare precisely which observations and protected policies produced each suggestion.",
+          "Separate known/unknown resource counts prevent a zero observed subtotal from being misread as zero actual campaign cost.",
+          "Numeric comparisons require compatible definitions and explicit tolerances so improvements cannot be manufactured by swapping protocols or relaxing candidate thresholds.",
+          "A missing history entry can be repaired from an intact proposal after interruption without changing protected files or counting duplicate proposals."
+        ],
+        "research_conducted": [
+          "Analyzed local report, audit, configuration and prompt evidence. No external research, downloads, hosted APIs, GPU work or model training."
+        ],
+        "specialization": "Engineering methodology researcher",
+        "status": "completed",
+        "technical_debt": [
+          "Rule coverage is intentionally limited to three observed patterns; new patterns need cited evidence, explicit design and tests.",
+          "A future measurement producer may populate execution_metrics after actual measurement; current artifacts must retain nulls until then.",
+          "History archival after the fixed cap requires a separate reviewed action; no automatic eviction is provided."
+        ],
+        "test_results": [
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+            "elapsed_seconds": 0.059,
+            "errors": 0,
+            "exit_code": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests_run": 29
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+            "exit_code": 0,
+            "result": "All checks passed."
+          },
+          "Behavioral coverage includes unknown/zero distinction; quoted failure evidence; actual recovered-report patterns; both benchmark directions; exact tolerance/protocol compatibility; missing data; NaN/Infinity/bool/overflow rejection; preserved inputs; stable IDs; duplicate saves; history limits; interrupted history recovery; stale gates/source evidence; path bounds; and output symlink rejection.",
+          "Actual inspect/propose CLI commands succeeded; duplicate actual save retained one history entry. No model/hardware performance claim is inferred from these software tests.",
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+            "elapsed_seconds": 1.36,
+            "exit_code": 0,
+            "subtests_passed": 95,
+            "tests_run": 108,
+            "warning": "Installed anyio pytest plugin uses the CallSpec2 alias deprecated for pytest 10.",
+            "warnings": 1
+          },
+          {
+            "command": "git diff --cached --check",
+            "exit_code": 0,
+            "result": "No whitespace errors in staged deliverables."
+          }
+        ],
+        "tests_executed": [
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+            "exit_code": 0,
+            "phase": "final focused implementation check",
+            "tests_run": 29
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+            "exit_code": 0
+          },
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+            "exit_code": 0,
+            "subtests_passed": 95,
+            "tests_run": 108
+          }
+        ],
+        "tools_used": [
+          "functions.exec / exec_command / apply_patch",
+          "Python 3 standard library",
+          "unittest",
+          "Ruff through the shared project virtual environment",
+          "Git isolated worktree and scoped local commit",
+          "scripts/report_assignment.py"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T20:20:33.939629+00:00",
+          "report": {
+            "agent_id": "004",
+            "alternatives_considered": [
+              "Automatic policy adoption was rejected because proposal evidence cannot independently establish authenticity, approval or passing activation tests.",
+              "Inferring resource cost from test-suite timings or treating absent measurements as zero was rejected.",
+              "Parsing free-text test summaries as current verified pass/fail was rejected; those entries are counted as unknown and historical observations remain quoted.",
+              "Timestamp-based revisions and append-only partial history writes were replaced with deterministic content IDs and atomic history replacement."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              {
+                "command": "git worktree add /workspace/scratch/6f1f22639403/worktrees/a004 -b work/a004 3d534f256031f365aa4cae520c73baefc994ae42",
+                "exit_code": 0,
+                "result": "Created assigned isolated worktree."
+              },
+              {
+                "command": "cat AGENTS.md docs/CAMPAIGN_REQUIREMENTS.md .agents/config/agent_registry.yaml .agents/config/quality_gates.yaml",
+                "exit_code": 0,
+                "result": "Read project contract and campaign scope; registry/state details additionally inspected with focused JSON reads."
+              },
+              {
+                "command": "cat .agents/state/project_state.json .agents/reports/agents/001.json .agents/reports/agents/002.json .agents/reports/agents/003.json .agents/reports/audits/workspace_recovery.md",
+                "exit_code": 0,
+                "result": "Read recovered evidence; repeated targeted reads avoided large-output truncation."
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+                "exit_code": 0,
+                "result": "Initial focused run: 26 tests passed in 0.047 seconds."
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+                "exit_code": 0,
+                "result": "After added failure-count, stale-source and output-symlink coverage: 29 tests passed in 0.059 seconds."
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+                "exit_code": 0,
+                "result": "All checks passed on both observed runs."
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py inspect --audit .agents/reports/audits/workspace_recovery.md > .agents/intelligence/foundation_assessment.json",
+                "exit_code": 0,
+                "result": "Saved actual three-report foundation assessment."
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py propose --base-commit 3d534f256031f365aa4cae520c73baefc994ae42 --audit .agents/reports/audits/workspace_recovery.md --save",
+                "exit_code": 0,
+                "result": "Saved actual proposal; new_history_entry true."
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py propose --base-commit 3d534f256031f365aa4cae520c73baefc994ae42 --audit .agents/reports/audits/workspace_recovery.md --save",
+                "exit_code": 0,
+                "result": "Repeat saved identical proposal ID; new_history_entry false."
+              },
+              {
+                "command": "git diff --check",
+                "exit_code": 0,
+                "result": "Initial tracked diff had no whitespace errors; final staged validation is recorded separately."
+              },
+              {
+                "command": "python3 scripts/report_assignment.py .agents/reports/agents/004.json",
+                "exit_code": 0,
+                "result": "Canonical renderer produced the required Markdown counterpart."
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+                "exit_code": 0,
+                "result": "Integrated assigned-base orchestration suite: 108 passed, 95 subtests passed, one third-party deprecation warning, 1.36 seconds."
+              },
+              {
+                "command": "git diff --cached --check",
+                "exit_code": 0,
+                "result": "Final 13-file staged change has no whitespace errors."
+              }
+            ],
+            "commit_references": [
+              "local_base:3d534f256031f365aa4cae520c73baefc994ae42",
+              "durable_codebase_reference:d7b4db05e50e1ae74a69937fa7d366c29afe849b (coordinator-reported work/repixel-campaign API checkpoint; not the local worktree base)",
+              "The coordinator records the scoped worker/integration/publication SHA mapping separately to avoid self-reference."
+            ],
+            "completion_evidence": [
+              "Four real standard-library improvement modules, a focused behavioral test module, manual-review documentation and preserved knowledge/proposal/history artifacts were created in the assigned scope.",
+              "Observed focused unittest run: 29 passed, no failures/errors/skips; scoped Ruff passed.",
+              "Actual CLI evaluated the recovered 001-003 reports and workspace audit; saved proposal f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2 twice with one history entry.",
+              "Captured evidence reports three claimed executions/completions and three reports with failed-approach observations; all assignment-level resource metric subtotals and independent acceptance remain null.",
+              "Tests verify preserved protected policy/template bytes, rejected stale fingerprints, fail-closed benchmark data and recoverable idempotent persistence.",
+              "Integrated assigned-base orchestration suite passed all 108 tests and 95 subtests; explicit validation confirmed all 30 report fields, required evidence lists, four unchanged protected originals and one proposed history entry."
+            ],
+            "context_received": [
+              "Read AGENTS.md, docs/CAMPAIGN_REQUIREMENTS.md, A004 registry scope/objectives, system/quality/resource configuration, authoritative state, all recovered 001-003 reports, and workspace_recovery.md.",
+              "PROJECT_STATUS.md, HANDOFF.md and reports/handoffs were absent in the assigned base; no prior handoff was invented.",
+              "Coordinator requested only scoped stdlib modules, meaningful tests, knowledge/proposal/history artifacts and this report; no nested workers or worker branch push.",
+              "Coordinator clarified that command dispatch and budget library availability are not activated campaign-wide persistent resource enforcement; A009 separately owns that integration."
+            ],
+            "decisions": [
+              "Implement proposal-only tooling; no activation subcommand, approved policy output, campaign mutation, spawning, external spending or model-weight modification.",
+              "Keep reported completion distinct from independent acceptance; report-only independent acceptance remains null.",
+              "Only explicit execution_metrics fields contribute to known resource subtotals; missing values remain null and explicit zeros stay zero.",
+              "Preserve source hashes/quotes, full original template and protected configuration contents in a deterministic version-1 proposal.",
+              "Protect quality gates, resource limits, system settings and original prompt; reject stale source or protected fingerprints on save.",
+              "Use bounded nonblocking file locking, atomic individual writes and content-addressed deduplication; retain a repairable proposal-first/history-second ordering.",
+              "Require exact protocol/unit/direction/tolerance compatibility for numeric comparisons; reject nonfinite values and block missing data.",
+              "Leave adoption to a separate independently reviewed and tested Git change with preserved rollback data."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [],
+            "files_created": [
+              ".agents/improvement/.gitignore",
+              ".agents/improvement/README.md",
+              ".agents/improvement/performance_evaluator.py",
+              ".agents/improvement/prompt_refiner.py",
+              ".agents/improvement/regression_detector.py",
+              ".agents/improvement/strategy_optimizer.py",
+              ".agents/improvement/improvement_history.jsonl",
+              ".agents/improvement/proposals/v1-f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2.json",
+              ".agents/intelligence/foundation_assessment.json",
+              ".agents/intelligence/lessons_learned.md",
+              ".agents/tests/test_improvement.py",
+              ".agents/reports/agents/004.json",
+              ".agents/reports/agents/004.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Integrate only the 13 files listed in files_created from work/a004; .proposal.lock and Python caches are ignored.",
+              "Run python3 -m unittest discover -s .agents/tests -p test_improvement.py -v and the scoped Ruff command from the repository root.",
+              "Use python3 .agents/improvement/strategy_optimizer.py inspect for read-only assessment; propose needs the full actual base SHA; add --save only for advisory artifacts.",
+              "Read .agents/improvement/README.md for evidence semantics, file bounds, numeric case schema, manual adoption requirements and rollback.",
+              "Treat the proposal, knowledge snapshot and history as preserved source-bound evidence, not approved policy or actual independent-acceptance state.",
+              "Publish through the coordinator-authorized GitHub API review branch; worker performs no push. Record local-to-published commit mapping separately."
+            ],
+            "implementation_details": [
+              "performance_evaluator.py reads bounded regular report/audit files, rejects duplicate/nonfinite JSON, counts reported execution/completion and failed-approach observations, distinguishes structured test outcomes, and preserves unknown metrics.",
+              "strategy_optimizer.py exposes inspect/propose CLI operations, matches three focused evidence patterns, fingerprints protected inputs, constructs versioned proposals and saves bounded deduplicated history.",
+              "prompt_refiner.py preserves the original prompt verbatim and adds only proposed evidence-derived instructions; no source prompt write is implemented.",
+              "regression_detector.py handles both metric directions with explicit absolute/relative tolerances and exact protocol compatibility, missing-data blocking, and nonfinite rejection.",
+              "Saved actual proposal f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2 with status proposed; repeat save returned new_history_entry false and retained one history entry.",
+              "Protected quality-gate SHA256: a7cbe9d39bdaffd2a57e5d9d9ae60a1313c88d93e2de1a8636ba5d62a6dc6726.",
+              "Captured foundation assessment and lessons under .agents/intelligence before adding this A004 report; later report additions intentionally produce new proposal identities."
+            ],
+            "initial_repository_state": {
+              "available_evidence": "Recovered A001-A003 implementations/reports, workspace_recovery audit, 100-assignment registry and initialized authoritative state. Improvement modules did not yet exist.",
+              "branch": "work/a004",
+              "durable_codebase_reference": "d7b4db05e50e1ae74a69937fa7d366c29afe849b on work/repixel-campaign, reported by coordinator; API publication uses a different commit identity",
+              "local_base_commit": "3d534f256031f365aa4cae520c73baefc994ae42",
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a004"
+            },
+            "limitations": [
+              "Keyword matches require semantic independent review and may include historical or negated context; they are proposals, not automatically accepted facts or adopted policy.",
+              "Report identities, execution claims, source authenticity, independent review and caller-supplied Git base cannot be authenticated by this tool.",
+              "The captured report-only assessment keeps independently verified completion null even where authoritative campaign state may contain separate approved reviews.",
+              "Assignment wall time, API cost and token usage remain unmeasured for all three source reports; recovered test runtimes are not campaign costs.",
+              "Protocol identity equality cannot prove experiments used comparable data/hardware/methods; reviewers must verify benchmark provenance.",
+              "File/path checks reject ordinary traversal, symlinks and nonregular inputs but are not a hostile-process sandbox or protection against all concurrent directory replacement races.",
+              "Proposal/history replacement is individually atomic, not one cross-file transaction. An interruption can leave an unindexed proposal, repaired by an identical retry. Physical power/storage failure was not simulated.",
+              "No dispatcher, persistent cross-process campaign budget enforcement, automatic agents, provider billing, GPU work or neural quality evaluation is implemented or activated here.",
+              "Independent acceptance and final integration/publication mapping remain coordinator responsibilities; this completion claim is not policy activation."
+            ],
+            "next_acceptance_criteria": [
+              "Distinct review verifies all source evidence, unchanged quality gates/resource limits/templates, scoped modifications and passing tests.",
+              "The saved demonstration remains proposed, has one history entry for repeat saves, and retains null unknown execution metrics.",
+              "Missing/incompatible/nonfinite benchmark evidence cannot yield a passing result, and tolerances/inputs remain unchanged.",
+              "No new policy is activated without separate review, exact-change tests, Git commit evidence and preserved rollback data."
+            ],
+            "next_tasks": [
+              "Independently review this scoped implementation and report, rerun focused and integrated tests, then record acceptance in authoritative state.",
+              "Keep this proposal unactivated until a separate scoped instruction change has a distinct reviewer, passing tests and a Git commit with rollback evidence.",
+              "A009 should independently validate real persistent execution/budget integration; do not infer that capability from the proposal workflow.",
+              "When new execution reports or benchmarks exist, regenerate proposals with the actual base SHA and verify protocol/resource provenance."
+            ],
+            "objective": "Evaluate actual recovered assignment evidence and implement bounded, reversible, versioned improvement proposals with protected gates, preserved original prompts, and fail-closed numeric regression comparisons.",
+            "problems_encountered": [
+              "Existing reports use heterogeneous test-result formats. Structured entries can be counted conservatively, while seven unstructured entries in the captured foundation snapshot remain unknown.",
+              "The report directory evolves as assignments complete. The preserved actual demonstration intentionally uses the three recovered reports present before A004 report creation; adding reports creates a new deterministic proposal.",
+              "Self-review identified conflicting pass-code/failure-count ambiguity and representable numeric-boundary behavior; implementation and focused tests address them without weakening tolerances."
+            ],
+            "problems_investigated": [
+              "Recovered report evidence mixes final structured results, unstructured summaries, historical failures and incomplete assignment-level resource measurements.",
+              "Workspace recovery and timeout-startup failures support narrow workflow proposals but do not establish loss cause, recovery cost or model performance.",
+              "Proposal reproducibility, stale protected/source fingerprints, bounded idempotent persistence and interrupted history writes.",
+              "Missing/incompatible benchmark cases, direction-specific deterioration, explicit tolerance preservation, and nonfinite numeric evidence."
+            ],
+            "reasoning": [
+              "Historical defects are useful evidence for focused regression checks and prompt context, but cannot authenticate completion or authorize policy changes.",
+              "Source-bound deterministic proposals allow reviewers to compare precisely which observations and protected policies produced each suggestion.",
+              "Separate known/unknown resource counts prevent a zero observed subtotal from being misread as zero actual campaign cost.",
+              "Numeric comparisons require compatible definitions and explicit tolerances so improvements cannot be manufactured by swapping protocols or relaxing candidate thresholds.",
+              "A missing history entry can be repaired from an intact proposal after interruption without changing protected files or counting duplicate proposals."
+            ],
+            "research_conducted": [
+              "Analyzed local report, audit, configuration and prompt evidence. No external research, downloads, hosted APIs, GPU work or model training."
+            ],
+            "specialization": "Engineering methodology researcher",
+            "status": "completed",
+            "technical_debt": [
+              "Rule coverage is intentionally limited to three observed patterns; new patterns need cited evidence, explicit design and tests.",
+              "A future measurement producer may populate execution_metrics after actual measurement; current artifacts must retain nulls until then.",
+              "History archival after the fixed cap requires a separate reviewed action; no automatic eviction is provided."
+            ],
+            "test_results": [
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+                "elapsed_seconds": 0.059,
+                "errors": 0,
+                "exit_code": 0,
+                "failures": 0,
+                "skipped": 0,
+                "tests_run": 29
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+                "exit_code": 0,
+                "result": "All checks passed."
+              },
+              "Behavioral coverage includes unknown/zero distinction; quoted failure evidence; actual recovered-report patterns; both benchmark directions; exact tolerance/protocol compatibility; missing data; NaN/Infinity/bool/overflow rejection; preserved inputs; stable IDs; duplicate saves; history limits; interrupted history recovery; stale gates/source evidence; path bounds; and output symlink rejection.",
+              "Actual inspect/propose CLI commands succeeded; duplicate actual save retained one history entry. No model/hardware performance claim is inferred from these software tests.",
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+                "elapsed_seconds": 1.36,
+                "exit_code": 0,
+                "subtests_passed": 95,
+                "tests_run": 108,
+                "warning": "Installed anyio pytest plugin uses the CallSpec2 alias deprecated for pytest 10.",
+                "warnings": 1
+              },
+              {
+                "command": "git diff --cached --check",
+                "exit_code": 0,
+                "result": "No whitespace errors in staged deliverables."
+              }
+            ],
+            "tests_executed": [
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+                "exit_code": 0,
+                "phase": "final focused implementation check",
+                "tests_run": 29
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+                "exit_code": 0
+              },
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+                "exit_code": 0,
+                "subtests_passed": 95,
+                "tests_run": 108
+              }
+            ],
+            "tools_used": [
+              "functions.exec / exec_command / apply_patch",
+              "Python 3 standard library",
+              "unittest",
+              "Ruff through the shared project virtual environment",
+              "Git isolated worktree and scoped local commit",
+              "scripts/report_assignment.py"
+            ]
+          },
+          "sha256": "0a8ef288c17854cd98e8b3cec2a10ba30826d3ab396d2968c217c1e9d4b1b59b"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Independent review of four proposal-only modules, bounded history and protected policy hashes.",
+          "29 focused worker tests passed; actual deterministic saved proposal and idempotent second save verified.",
+          "No activation/provider calls; unknown timing/cost remain null."
+        ],
+        "recorded_at": "2026-12-01T20:20:33.941553+00:00",
+        "report_sha256": "0a8ef288c17854cd98e8b3cec2a10ba30826d3ab396d2968c217c1e9d4b1b59b",
+        "reviewed_at": "2026-12-01T20:20:33.776191+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         ".agents/improvement",
         ".agents/intelligence",
@@ -1633,7 +2281,7 @@
         ".agents/reports/agents/004.json",
         ".agents/reports/agents/004.md"
       ],
-      "status": "pending",
+      "status": "completed",
       "title": "Evidence-based improvement proposals",
       "wave": 1
     },
@@ -1658,7 +2306,11 @@
         ".agents/tests/test_adversarial.py",
         ".agents/reports/audits/orchestration_adversarial.md",
         ".agents/reports/agents/005.json",
-        ".agents/reports/agents/005.md"
+        ".agents/reports/agents/005.md",
+        ".agents/orchestration/state_store.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/orchestration/scheduler.py",
+        "scripts/validate_repository.py"
       ],
       "status": "pending",
       "title": "Orchestration failure and recovery tests",
@@ -1670,13 +2322,446 @@
         "CPU tests and package builds run; expensive GPU work requires explicit authorization."
       ],
       "agent_id": "006",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": null,
+          "execution_evidence": "human_report",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "finished_at": "2026-12-01T20:20:34.049683+00:00",
+          "imported_at": "2026-12-01T20:20:34.049666+00:00",
+          "number": 1,
+          "reports": [
+            "bc969897da70a065608b2075b0f3a3da630cf3ede5c917ebbd6debfa64bb3246"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Independent review of C/C++ overflow/stride/capacity validation and explicit zero neural/Vulkan capability flags.",
+                "Integrated88pytest tests and64subtests passed; native CMakeRelease build andCTest2/2passed.",
+                "Four Ubuntu24.04-only workflows passed static policy checks; hosted run pending; LSan limitation retained."
+              ],
+              "recorded_at": "2026-12-01T20:20:34.051078+00:00",
+              "report_sha256": "bc969897da70a065608b2075b0f3a3da630cf3ede5c917ebbd6debfa64bb3246",
+              "reviewed_at": "2026-12-01T20:20:33.776465+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
+          "started_at": null,
+          "status": "accepted"
+        }
+      ],
       "dependencies": [],
       "id": "A006",
       "objective": "Provide bounded Ubuntu 24.04 checks, dependency management and release packaging.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "A006",
+        "alternatives_considered": [
+          "Rejected empty native scaffolding and unsupported inference/Vulkan claims.",
+          "Rejected unconditional/default-index Torch installation and mutable action tags.",
+          "Rejected a second repository validator and premature Python native extension; package SDK separately."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake --build build/native --parallel 2 (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/ctest --test-dir build/native --output-on-failure (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake --install build/native --prefix build/install (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake -S build/consumer -B build/consumer-build -DCMAKE_PREFIX_PATH=/workspace/scratch/6f1f22639403/worktrees/a006/build/install (exit 0; temporary C consumer links installed RePixel::runtime).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake --build build/consumer-build --parallel 2 (exit 0).",
+          "./build/consumer-build/consumer (exit 0).",
+          "g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Isdk/include '-DREPIXEL_VERSION=\"0.1.0\"' runtime/src/image_buffer.cpp tests/native/test_image_buffer.cpp -o build/native/repixel_sanitized (exit 0).",
+          "./build/native/repixel_sanitized (exit 1: LeakSanitizer ptrace incompatibility).",
+          "ASAN_OPTIONS=detect_leaks=0 ./build/native/repixel_sanitized (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S -m unittest discover -s .agents/tests -v (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest -q tests/test_packaging.py (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check src tests scripts .agents (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff format --check src tests scripts .agents (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest -q (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m build --no-isolation --outdir dist (exit 0).",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S /workspace/scratch/6f1f22639403/Repixel/scripts/validate_repository.py workflows --root /workspace/scratch/6f1f22639403/worktrees/a006 (exit 0).",
+          "git diff --cached --check (exit 0)."
+        ],
+        "commit_references": [
+          "base:0de0b256e0f370854f8afbebbc3b8b91c46dc11d",
+          "original lost base:5697670ac48c59cc1ee109a178c4471b607423dd",
+          "coordinator validator:3d534f2",
+          "coordinator records final integration SHA separately"
+        ],
+        "completion_evidence": [
+          "Native SDK/CMake export, four bounded workflows, version-pinned profiles and packaging tests implemented.",
+          "Post-recovery 51 stdlib / 56 pytest tests, CTest 2/2 and 41 sanitizer contract checks passed with disclosed leak-detector limitation.",
+          "Wheel install/import and installed CMake-export consumer passed; existing workflow validator passed.",
+          "Actual environment/provenance records retained. Coordinator independent review accepted scoped foundation and checksum correction was applied."
+        ],
+        "context_received": [
+          "Read original and restored AGENTS.md, original docs/CAMPAIGN_REQUIREMENTS.md and registry assignment A006. Status/handoff files were absent at the assigned bases.",
+          "Own workflows, requirements, pyproject.toml, CMake, runtime/sdk, native/packaging tests and assignment report. Coordinator authorized .agents/reports/benchmarks/environment-a006.json as additional environment evidence.",
+          "Use the existing repository validator, do not duplicate it. No worker pushes, nested agents, global installs, recursive CI, automatic GPU jobs or fabricated claims."
+        ],
+        "decisions": [
+          "Use an experimental C ABI v1 static C++17 library, installable header and RePixel::runtime CMake export.",
+          "Capabilities state CPU buffer validation available and neural/Vulkan unavailable; they describe implementation, not hardware detection.",
+          "Require positive dimensions, 1–4 channels, UINT8/FLOAT32, packed or component-aligned stride, aligned Float32 data; leave output unchanged on error.",
+          "All jobs: literal ubuntu-24.04, contents:read, no persisted checkout credentials, official full SHA pins, concurrency cancellation and 5–15 minute timeouts. Automatic workflows have path filters.",
+          "Run orchestration using python -S, existing repository validation, pytest, Ruff lint and formatting. AST-detect real Torch implementation imports before optional CPU installation/tests.",
+          "Compile/validate existing GLSL files conditionally. Release and audit workflows are manual artifact-producing jobs without publishing or repository write permissions.",
+          "Checksum generation selects wheel/tar files explicitly so reruns never hash SHA256SUMS itself."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Three exec attempts during infrastructure loss returned No such file or directory; no success claimed.",
+          "Default LeakSanitizer run exited1on ptrace restriction; address/undefined checks passed with only leak detection disabled.",
+          "Tagged pip-audit web source returned DisabledError; official indexed source/documentation supplied the lookup evidence."
+        ],
+        "files_created": [
+          ".github/workflows/README.md",
+          ".github/workflows/python.yml",
+          ".github/workflows/native.yml",
+          ".github/workflows/release.yml",
+          ".github/workflows/dependency-audit.yml",
+          "CMakeLists.txt",
+          "requirements/README.md",
+          "requirements/base.txt",
+          "requirements/build.txt",
+          "requirements/dev.txt",
+          "requirements/torch-support.txt",
+          "requirements/torch-cpu.txt",
+          "requirements/audit.txt",
+          "runtime/src/image_buffer.cpp",
+          "runtime/cmake/RePixelConfig.cmake.in",
+          "sdk/include/repixel/repixel.h",
+          "sdk/README.md",
+          "tests/native/test_image_buffer.cpp",
+          "tests/native/test_c_api.c",
+          "tests/test_packaging.py",
+          ".agents/reports/agents/006.json",
+          ".agents/reports/agents/006.md",
+          ".agents/reports/benchmarks/environment-a006.json"
+        ],
+        "files_modified": [
+          "pyproject.toml"
+        ],
+        "handoff_instructions": [
+          "Integrate work/a006; do not copy ignored build/dist/recovery artifacts or publish worker branches.",
+          "Use cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release; cmake --build build/native --parallel 2; ctest --test-dir build/native --output-on-failure; cmake --install build/native --prefix build/install.",
+          "Install requirements/dev.txt; CPU neural setup adds torch-support.txt then pip install --no-deps -r requirements/torch-cpu.txt and pip check.",
+          "Optional Torch tests must skip cleanly in lightweight jobs. Extend AST-detection source roots deliberately when implementation moves.",
+          "Integrate coordinator-restored scripts/validate_repository.py, registry, reports and docs before interpreting hosted governance results. Independent scoped review passed; integrated checks remain pending."
+        ],
+        "implementation_details": [
+          "Native code computes row requirements without dereferencing image data; unknown component integers are rejected through a uint32_t field. Required capacity excludes trailing padding on the final row.",
+          "CMake builds librepixel_runtime.a with warnings as errors, explicit Release-safe C/C++ tests, header/export installation and a Linux-only configuration gate.",
+          "Packaging tests build wheel/sdist, check metadata/licenses and optional Torch boundary, install without network/dependency resolution and import from the installation target.",
+          "Version profiles include normal Python 3.12/Linux transitive development dependencies. CPU wheel uses its official index and --no-deps after support dependencies.",
+          "Audit generates and retains a mapping from the +cpu pin to its upstream advisory version. Environment JSON records actual restored Debian 13/Python 3.12.16 package observations."
+        ],
+        "initial_repository_state": [
+          "Original base 5697670ac48c59cc1ee109a178c4471b607423dd had metadata, registry and report/validation scripts but no native library or CI workflows.",
+          "After the execution environment lost the repository/worktrees, the coordinator restored work/a006 at 0de0b256e0f370854f8afbebbc3b8b91c46dc11d with A001/A002 orchestration and 51 tests. Preserved native source was copied back."
+        ],
+        "limitations": [
+          "Only CPU buffer validation exists natively; no resampling, inference, Vulkan dispatch, hardware detection or quality claims.",
+          "No hosted workflow, online security-clean result or publication is claimed.",
+          "Torch 2.15.0+cpu was observed before loss and verified in its official index, but is absent after recovery and was not rerun.",
+          "Version profiles lack artifact hashes; Ubuntu archives and audit-tool transitive dependencies are not fully locked.",
+          "Native ABI is process-local and experimental. Pure-Python wheel and native archive are separate; full governance tests require a checkout.",
+          "Local native evidence covers GNU 14.2 on Debian 13. Integrated Ubuntu tests and other architectures need their own execution evidence."
+        ],
+        "next_acceptance_criteria": [
+          "Integrated Ubuntu core/Python/native checks pass under bounded read-only policies.",
+          "Optional neural/shader jobs report actual execution or honest skips.",
+          "No automatic GPU/API/agent loops or publication permissions introduced.",
+          "Preserve native overflow/capacity/alignment rejection and C compatibility or explicitly increment ABI.",
+          "Quality/performance claims require real licensed data and measurements, not contract or CPU smoke tests."
+        ],
+        "next_tasks": [
+          "Coordinator integrates and reruns full restored validator/tests before promotion.",
+          "Run Ubuntu workflows and retain real run IDs/results.",
+          "Run exact CPU profile and architecture/inference/training tests when neural implementation exists.",
+          "Run manual dependency audit and triage actual findings without silent suppression.",
+          "Wave 7 extends native runtime only with explicit ownership/capability/buffer/execution contracts."
+        ],
+        "objective": "Implement bounded Ubuntu 24.04 CI, exact CPU/development dependency profiles, manual packaging/audit workflows, and useful tested C++17 buffer validation with a C ABI.",
+        "problems_encountered": [
+          "Environment failure removed original repository/worktrees and virtual environment; preserved source copied into restored worktree and all claimed successful behavior checks rerun afterward.",
+          "Local host is Debian 13, not configured Ubuntu 24.04; hosted evidence remains pending.",
+          "LeakSanitizer rejects ptrace. Existing restored validator was used read-only from coordinator checkout; registry/docs recovery remains separately owned."
+        ],
+        "problems_investigated": [
+          "Overflow, invalid dimensions/channels/component values, stride and capacity checks, float alignment, C consumer compatibility.",
+          "Minimizing standard-library/CPU CI dependencies and avoiding automatic GPU wheel resolution.",
+          "Bounded triggers/privileges/runtime, reproducible package profiles, artifact installation and optional neural/shader checks.",
+          "PyPI advisory lookups need Torch's public release version instead of its CPU-index +cpu build identifier."
+        ],
+        "reasoning": [
+          "Checked multiplication requires left <= SIZE_MAX/right for nonzero right. Final addition requires preceding_rows <= SIZE_MAX-row_bytes, yielding (height-1)*stride+row_bytes.",
+          "A validation result cannot prove pointer lifetime or truthful allocation size; caller owns valid storage. Pixel ranges, NaNs, colour space and exposure are not inspected.",
+          "An exact +cpu pin on a separate official index prevents implicit GPU package selection. Local tests cannot establish hosted workflow or online audit outcomes."
+        ],
+        "research_conducted": [
+          "Official checkout v7.0.1 commit verified from release page: https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1.",
+          "Official setup-python v7.1.0 commit: https://github.com/actions/setup-python/commit/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0.",
+          "Official upload-artifact v7.0.2 commit: https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9.",
+          "Verified torch-2.15.0+cpu CPython 3.12 manylinux_2_28 x86_64 wheel at https://download.pytorch.org/whl/cpu/torch/ and CPU installation guidance at https://pytorch.org/get-started/previous-versions/.",
+          "Verified pip-audit 2.10.1/CLI at https://pypi.org/project/pip-audit/ and https://github.com/pypa/pip-audit; indexed official pip_audit/_service/pypi.py shows exact-version PyPI JSON lookup."
+        ],
+        "specialization": "Linux CI and native SDK foundation engineer",
+        "status": "completed",
+        "technical_debt": [
+          "Add reviewed distribution hashes/lock format for dependency refreshes.",
+          "Lock audit-tool transitive dependencies if its environment becomes a reproducibility gate.",
+          "Define shader include/version/target contracts when shaders land.",
+          "Version or size-negotiate future C ABI extensions.",
+          "Include complete optional development metadata if future release acceptance requires full tests from an sdist."
+        ],
+        "test_results": [
+          "PASS: 51/51 standard-library tests; full pytest 56/56 and 31 subtests; packaging 5/5 and 6 subtests. One unrelated preinstalled anyio pytest-plugin deprecation warning.",
+          "PASS: Ruff lint/format,15 Python files formatted.",
+          "PASS: Release CMake build, CTest 2/2,41 explicit native contract checks with zero failures.",
+          "PASS: CMake installation and separate installed-export C consumer configure/build/execution.",
+          "PASS: AddressSanitizer/UndefinedBehaviorSanitizer 41 checks with leak detection disabled. Initial LeakSanitizer exit 1 was an environment ptrace rejection; no successful leak test claimed.",
+          "PASS: wheel and sdist built; wheel installs/imports from its temporary target.",
+          "PASS: existing workflows validator returned passed:true/errors:[]; four YAML workflow structures and 15 shell blocks checked.",
+          "REVIEW: coordinator independently accepted native/header/CMake and all four workflows, including checked arithmetic, failure-output behavior, capability honesty, Ubuntu/timeouts/permissions/pins and absence of GPU/agent loops. Requested checksum fix applied.",
+          "NOT RUN: hosted GitHub workflows, online audit, restored Torch installation/neural tests, shader compilation, GPU execution or benchmarks. Full docs/report gate is coordinator integration work."
+        ],
+        "tests_executed": [
+          "51 orchestration tests with python -S.",
+          "Five profile/packaging tests; complete pytest suite: 56 tests and 31 subtests.",
+          "Release CTest native_buffer_contract/native_c_api and separate installed-package C consumer.",
+          "Address/undefined sanitizer contract tests, with leak detection disabled after environment failure.",
+          "Existing repository workflows validator; local YAML trigger/path/permission/pin inspection and bash -n on all 15 run blocks."
+        ],
+        "tools_used": [
+          "Git isolated worktree",
+          "Python 3.12 standard library/unittest",
+          "pytest 9.2.0",
+          "Ruff 0.17.6",
+          "setuptools 84.2.1 / wheel 0.48.0 / build 1.6.1",
+          "CMake 4.5.1/CTest",
+          "GNU g++ 14.2.0",
+          "AddressSanitizer/UndefinedBehaviorSanitizer",
+          "Existing PyYAML for local inspection only",
+          "Official upstream web releases/indices"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T20:20:34.049683+00:00",
+          "report": {
+            "agent_id": "A006",
+            "alternatives_considered": [
+              "Rejected empty native scaffolding and unsupported inference/Vulkan claims.",
+              "Rejected unconditional/default-index Torch installation and mutable action tags.",
+              "Rejected a second repository validator and premature Python native extension; package SDK separately."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake --build build/native --parallel 2 (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/ctest --test-dir build/native --output-on-failure (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake --install build/native --prefix build/install (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake -S build/consumer -B build/consumer-build -DCMAKE_PREFIX_PATH=/workspace/scratch/6f1f22639403/worktrees/a006/build/install (exit 0; temporary C consumer links installed RePixel::runtime).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake --build build/consumer-build --parallel 2 (exit 0).",
+              "./build/consumer-build/consumer (exit 0).",
+              "g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Isdk/include '-DREPIXEL_VERSION=\"0.1.0\"' runtime/src/image_buffer.cpp tests/native/test_image_buffer.cpp -o build/native/repixel_sanitized (exit 0).",
+              "./build/native/repixel_sanitized (exit 1: LeakSanitizer ptrace incompatibility).",
+              "ASAN_OPTIONS=detect_leaks=0 ./build/native/repixel_sanitized (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S -m unittest discover -s .agents/tests -v (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest -q tests/test_packaging.py (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check src tests scripts .agents (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff format --check src tests scripts .agents (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest -q (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m build --no-isolation --outdir dist (exit 0).",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S /workspace/scratch/6f1f22639403/Repixel/scripts/validate_repository.py workflows --root /workspace/scratch/6f1f22639403/worktrees/a006 (exit 0).",
+              "git diff --cached --check (exit 0)."
+            ],
+            "commit_references": [
+              "base:0de0b256e0f370854f8afbebbc3b8b91c46dc11d",
+              "original lost base:5697670ac48c59cc1ee109a178c4471b607423dd",
+              "coordinator validator:3d534f2",
+              "coordinator records final integration SHA separately"
+            ],
+            "completion_evidence": [
+              "Native SDK/CMake export, four bounded workflows, version-pinned profiles and packaging tests implemented.",
+              "Post-recovery 51 stdlib / 56 pytest tests, CTest 2/2 and 41 sanitizer contract checks passed with disclosed leak-detector limitation.",
+              "Wheel install/import and installed CMake-export consumer passed; existing workflow validator passed.",
+              "Actual environment/provenance records retained. Coordinator independent review accepted scoped foundation and checksum correction was applied."
+            ],
+            "context_received": [
+              "Read original and restored AGENTS.md, original docs/CAMPAIGN_REQUIREMENTS.md and registry assignment A006. Status/handoff files were absent at the assigned bases.",
+              "Own workflows, requirements, pyproject.toml, CMake, runtime/sdk, native/packaging tests and assignment report. Coordinator authorized .agents/reports/benchmarks/environment-a006.json as additional environment evidence.",
+              "Use the existing repository validator, do not duplicate it. No worker pushes, nested agents, global installs, recursive CI, automatic GPU jobs or fabricated claims."
+            ],
+            "decisions": [
+              "Use an experimental C ABI v1 static C++17 library, installable header and RePixel::runtime CMake export.",
+              "Capabilities state CPU buffer validation available and neural/Vulkan unavailable; they describe implementation, not hardware detection.",
+              "Require positive dimensions, 1–4 channels, UINT8/FLOAT32, packed or component-aligned stride, aligned Float32 data; leave output unchanged on error.",
+              "All jobs: literal ubuntu-24.04, contents:read, no persisted checkout credentials, official full SHA pins, concurrency cancellation and 5–15 minute timeouts. Automatic workflows have path filters.",
+              "Run orchestration using python -S, existing repository validation, pytest, Ruff lint and formatting. AST-detect real Torch implementation imports before optional CPU installation/tests.",
+              "Compile/validate existing GLSL files conditionally. Release and audit workflows are manual artifact-producing jobs without publishing or repository write permissions.",
+              "Checksum generation selects wheel/tar files explicitly so reruns never hash SHA256SUMS itself."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Three exec attempts during infrastructure loss returned No such file or directory; no success claimed.",
+              "Default LeakSanitizer run exited1on ptrace restriction; address/undefined checks passed with only leak detection disabled.",
+              "Tagged pip-audit web source returned DisabledError; official indexed source/documentation supplied the lookup evidence."
+            ],
+            "files_created": [
+              ".github/workflows/README.md",
+              ".github/workflows/python.yml",
+              ".github/workflows/native.yml",
+              ".github/workflows/release.yml",
+              ".github/workflows/dependency-audit.yml",
+              "CMakeLists.txt",
+              "requirements/README.md",
+              "requirements/base.txt",
+              "requirements/build.txt",
+              "requirements/dev.txt",
+              "requirements/torch-support.txt",
+              "requirements/torch-cpu.txt",
+              "requirements/audit.txt",
+              "runtime/src/image_buffer.cpp",
+              "runtime/cmake/RePixelConfig.cmake.in",
+              "sdk/include/repixel/repixel.h",
+              "sdk/README.md",
+              "tests/native/test_image_buffer.cpp",
+              "tests/native/test_c_api.c",
+              "tests/test_packaging.py",
+              ".agents/reports/agents/006.json",
+              ".agents/reports/agents/006.md",
+              ".agents/reports/benchmarks/environment-a006.json"
+            ],
+            "files_modified": [
+              "pyproject.toml"
+            ],
+            "handoff_instructions": [
+              "Integrate work/a006; do not copy ignored build/dist/recovery artifacts or publish worker branches.",
+              "Use cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release; cmake --build build/native --parallel 2; ctest --test-dir build/native --output-on-failure; cmake --install build/native --prefix build/install.",
+              "Install requirements/dev.txt; CPU neural setup adds torch-support.txt then pip install --no-deps -r requirements/torch-cpu.txt and pip check.",
+              "Optional Torch tests must skip cleanly in lightweight jobs. Extend AST-detection source roots deliberately when implementation moves.",
+              "Integrate coordinator-restored scripts/validate_repository.py, registry, reports and docs before interpreting hosted governance results. Independent scoped review passed; integrated checks remain pending."
+            ],
+            "implementation_details": [
+              "Native code computes row requirements without dereferencing image data; unknown component integers are rejected through a uint32_t field. Required capacity excludes trailing padding on the final row.",
+              "CMake builds librepixel_runtime.a with warnings as errors, explicit Release-safe C/C++ tests, header/export installation and a Linux-only configuration gate.",
+              "Packaging tests build wheel/sdist, check metadata/licenses and optional Torch boundary, install without network/dependency resolution and import from the installation target.",
+              "Version profiles include normal Python 3.12/Linux transitive development dependencies. CPU wheel uses its official index and --no-deps after support dependencies.",
+              "Audit generates and retains a mapping from the +cpu pin to its upstream advisory version. Environment JSON records actual restored Debian 13/Python 3.12.16 package observations."
+            ],
+            "initial_repository_state": [
+              "Original base 5697670ac48c59cc1ee109a178c4471b607423dd had metadata, registry and report/validation scripts but no native library or CI workflows.",
+              "After the execution environment lost the repository/worktrees, the coordinator restored work/a006 at 0de0b256e0f370854f8afbebbc3b8b91c46dc11d with A001/A002 orchestration and 51 tests. Preserved native source was copied back."
+            ],
+            "limitations": [
+              "Only CPU buffer validation exists natively; no resampling, inference, Vulkan dispatch, hardware detection or quality claims.",
+              "No hosted workflow, online security-clean result or publication is claimed.",
+              "Torch 2.15.0+cpu was observed before loss and verified in its official index, but is absent after recovery and was not rerun.",
+              "Version profiles lack artifact hashes; Ubuntu archives and audit-tool transitive dependencies are not fully locked.",
+              "Native ABI is process-local and experimental. Pure-Python wheel and native archive are separate; full governance tests require a checkout.",
+              "Local native evidence covers GNU 14.2 on Debian 13. Integrated Ubuntu tests and other architectures need their own execution evidence."
+            ],
+            "next_acceptance_criteria": [
+              "Integrated Ubuntu core/Python/native checks pass under bounded read-only policies.",
+              "Optional neural/shader jobs report actual execution or honest skips.",
+              "No automatic GPU/API/agent loops or publication permissions introduced.",
+              "Preserve native overflow/capacity/alignment rejection and C compatibility or explicitly increment ABI.",
+              "Quality/performance claims require real licensed data and measurements, not contract or CPU smoke tests."
+            ],
+            "next_tasks": [
+              "Coordinator integrates and reruns full restored validator/tests before promotion.",
+              "Run Ubuntu workflows and retain real run IDs/results.",
+              "Run exact CPU profile and architecture/inference/training tests when neural implementation exists.",
+              "Run manual dependency audit and triage actual findings without silent suppression.",
+              "Wave 7 extends native runtime only with explicit ownership/capability/buffer/execution contracts."
+            ],
+            "objective": "Implement bounded Ubuntu 24.04 CI, exact CPU/development dependency profiles, manual packaging/audit workflows, and useful tested C++17 buffer validation with a C ABI.",
+            "problems_encountered": [
+              "Environment failure removed original repository/worktrees and virtual environment; preserved source copied into restored worktree and all claimed successful behavior checks rerun afterward.",
+              "Local host is Debian 13, not configured Ubuntu 24.04; hosted evidence remains pending.",
+              "LeakSanitizer rejects ptrace. Existing restored validator was used read-only from coordinator checkout; registry/docs recovery remains separately owned."
+            ],
+            "problems_investigated": [
+              "Overflow, invalid dimensions/channels/component values, stride and capacity checks, float alignment, C consumer compatibility.",
+              "Minimizing standard-library/CPU CI dependencies and avoiding automatic GPU wheel resolution.",
+              "Bounded triggers/privileges/runtime, reproducible package profiles, artifact installation and optional neural/shader checks.",
+              "PyPI advisory lookups need Torch's public release version instead of its CPU-index +cpu build identifier."
+            ],
+            "reasoning": [
+              "Checked multiplication requires left <= SIZE_MAX/right for nonzero right. Final addition requires preceding_rows <= SIZE_MAX-row_bytes, yielding (height-1)*stride+row_bytes.",
+              "A validation result cannot prove pointer lifetime or truthful allocation size; caller owns valid storage. Pixel ranges, NaNs, colour space and exposure are not inspected.",
+              "An exact +cpu pin on a separate official index prevents implicit GPU package selection. Local tests cannot establish hosted workflow or online audit outcomes."
+            ],
+            "research_conducted": [
+              "Official checkout v7.0.1 commit verified from release page: https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1.",
+              "Official setup-python v7.1.0 commit: https://github.com/actions/setup-python/commit/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0.",
+              "Official upload-artifact v7.0.2 commit: https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9.",
+              "Verified torch-2.15.0+cpu CPython 3.12 manylinux_2_28 x86_64 wheel at https://download.pytorch.org/whl/cpu/torch/ and CPU installation guidance at https://pytorch.org/get-started/previous-versions/.",
+              "Verified pip-audit 2.10.1/CLI at https://pypi.org/project/pip-audit/ and https://github.com/pypa/pip-audit; indexed official pip_audit/_service/pypi.py shows exact-version PyPI JSON lookup."
+            ],
+            "specialization": "Linux CI and native SDK foundation engineer",
+            "status": "completed",
+            "technical_debt": [
+              "Add reviewed distribution hashes/lock format for dependency refreshes.",
+              "Lock audit-tool transitive dependencies if its environment becomes a reproducibility gate.",
+              "Define shader include/version/target contracts when shaders land.",
+              "Version or size-negotiate future C ABI extensions.",
+              "Include complete optional development metadata if future release acceptance requires full tests from an sdist."
+            ],
+            "test_results": [
+              "PASS: 51/51 standard-library tests; full pytest 56/56 and 31 subtests; packaging 5/5 and 6 subtests. One unrelated preinstalled anyio pytest-plugin deprecation warning.",
+              "PASS: Ruff lint/format,15 Python files formatted.",
+              "PASS: Release CMake build, CTest 2/2,41 explicit native contract checks with zero failures.",
+              "PASS: CMake installation and separate installed-export C consumer configure/build/execution.",
+              "PASS: AddressSanitizer/UndefinedBehaviorSanitizer 41 checks with leak detection disabled. Initial LeakSanitizer exit 1 was an environment ptrace rejection; no successful leak test claimed.",
+              "PASS: wheel and sdist built; wheel installs/imports from its temporary target.",
+              "PASS: existing workflows validator returned passed:true/errors:[]; four YAML workflow structures and 15 shell blocks checked.",
+              "REVIEW: coordinator independently accepted native/header/CMake and all four workflows, including checked arithmetic, failure-output behavior, capability honesty, Ubuntu/timeouts/permissions/pins and absence of GPU/agent loops. Requested checksum fix applied.",
+              "NOT RUN: hosted GitHub workflows, online audit, restored Torch installation/neural tests, shader compilation, GPU execution or benchmarks. Full docs/report gate is coordinator integration work."
+            ],
+            "tests_executed": [
+              "51 orchestration tests with python -S.",
+              "Five profile/packaging tests; complete pytest suite: 56 tests and 31 subtests.",
+              "Release CTest native_buffer_contract/native_c_api and separate installed-package C consumer.",
+              "Address/undefined sanitizer contract tests, with leak detection disabled after environment failure.",
+              "Existing repository workflows validator; local YAML trigger/path/permission/pin inspection and bash -n on all 15 run blocks."
+            ],
+            "tools_used": [
+              "Git isolated worktree",
+              "Python 3.12 standard library/unittest",
+              "pytest 9.2.0",
+              "Ruff 0.17.6",
+              "setuptools 84.2.1 / wheel 0.48.0 / build 1.6.1",
+              "CMake 4.5.1/CTest",
+              "GNU g++ 14.2.0",
+              "AddressSanitizer/UndefinedBehaviorSanitizer",
+              "Existing PyYAML for local inspection only",
+              "Official upstream web releases/indices"
+            ]
+          },
+          "sha256": "bc969897da70a065608b2075b0f3a3da630cf3ede5c917ebbd6debfa64bb3246"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Independent review of C/C++ overflow/stride/capacity validation and explicit zero neural/Vulkan capability flags.",
+          "Integrated88pytest tests and64subtests passed; native CMakeRelease build andCTest2/2passed.",
+          "Four Ubuntu24.04-only workflows passed static policy checks; hosted run pending; LSan limitation retained."
+        ],
+        "recorded_at": "2026-12-01T20:20:34.051078+00:00",
+        "report_sha256": "bc969897da70a065608b2075b0f3a3da630cf3ede5c917ebbd6debfa64bb3246",
+        "reviewed_at": "2026-12-01T20:20:33.776465+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         ".github/workflows",
         "pyproject.toml",
@@ -1690,9 +2775,10 @@
         "sdk",
         "tests/native",
         "tests/test_repository_validation.py",
-        "scripts/validate_repository.py"
+        "scripts/validate_repository.py",
+        ".agents/reports/benchmarks/environment-a006.json"
       ],
-      "status": "pending",
+      "status": "completed",
       "title": "Ubuntu CI, dependencies and packaging",
       "wave": 1
     },
@@ -1702,13 +2788,772 @@
         "Unimplemented neural, temporal and GPU features are distinguished from verified functionality."
       ],
       "agent_id": "007",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": null,
+          "execution_evidence": "human_report",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "finished_at": "2026-12-01T20:20:34.172549+00:00",
+          "imported_at": "2026-12-01T20:20:34.172524+00:00",
+          "number": 1,
+          "reports": [
+            "9898e2bffe0721d6d3cc1dc7a9568c93c7aa5ac5fbc20221f135f23b9cfa6347"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Independent inspection of architecture/status/development/continuation documents against integrated source.",
+                "Worker verified51stdlib tests,10CLIhelp and11isolated lifecycle calls,93local links and13shell blocks.",
+                "Documentation distinguishes planned capabilities, reported execution and review branch frommain; finalstatus update remains coordinator-owned."
+              ],
+              "recorded_at": "2026-12-01T20:20:34.174950+00:00",
+              "report_sha256": "9898e2bffe0721d6d3cc1dc7a9568c93c7aa5ac5fbc20221f135f23b9cfa6347",
+              "reviewed_at": "2026-12-01T20:20:33.776633+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
+          "started_at": null,
+          "status": "accepted"
+        }
+      ],
       "dependencies": [],
       "id": "A007",
       "objective": "Document implemented boundaries, reproducible Linux commands and evidence-based maturity.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "007",
+        "alternatives_considered": [
+          "A marketing README was rejected because it would imply unimplemented capabilities.",
+          "Copying the entire requested directory plan as implemented architecture was rejected because it would turn planned structure into false evidence.",
+          "Maintaining repeated static live execution counts was rejected because they become stale and conflict with canonical state.",
+          "Invented train, export, Vulkan, or benchmark commands were rejected because no implementation exists at this foundation baseline."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          {
+            "command": "git worktree add -b work/a007 /workspace/scratch/6f1f22639403/worktrees/a007 198f9a0",
+            "result": "Succeeded before workspace loss; the initial worktree was subsequently lost. Parent recreated the recovered worktree at 0de0b25."
+          },
+          {
+            "command": "python3 --version",
+            "exit_code": 0,
+            "result": "Python 3.12.16 in recovered environment."
+          },
+          {
+            "command": "python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+            "exit_code": 0,
+            "result": "51 tests passed in 0.957 seconds; terminal process exit verified."
+          },
+          {
+            "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys,tempfile\nroot=Path.cwd()\ncli=root/'.agents/orchestration/orchestrator.py'\nregistry=Path('/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml')\nrecords=[]\nfor subcommand in ['', 'init','status','start','pause','resume','terminate','next','record-report','audit']:\n    argv=[sys.executable,str(cli),*([subcommand] if subcommand else []),'--help']\n    result=subprocess.run(argv,text=True,capture_output=True,timeout=10)\n    assert result.returncode==0,(argv,result.stderr)\nwith tempfile.TemporaryDirectory(prefix='repixel-a007-doc-cli-') as temp:\n    def run(*args):\n        argv=[sys.executable,str(cli),*args,'--state-dir',temp]\n        result=subprocess.run(argv,text=True,capture_output=True,timeout=10)\n        assert result.returncode==0,(args,result.stderr,result.stdout)\n        data=json.loads(result.stdout)\n        records.append({'operation':list(args),'exit_code':result.returncode})\n        return data\n    first=run('init','--registry',str(registry),'--campaign-id','repixel-demo')\n    assert first['registered_assignments']==100\n    assert first['reported_executions']==0 and first['accepted_assignments']==0\n    assert run('start')['status']=='running'\n    assert run('status')['reported_executions']==0\n    choices=run('next','--max-parallel','3','--max-attempts','2')\n    assert choices['claimed'] is False and choices['executed_agents']==0\n    claim=run('next','--claim','--task-id','A007','--max-parallel','3','--max-attempts','2')\n    assert claim['claimed'] is True and claim['executed_agents']==0\n    assert claim['assignments'][0]['execution_started'] is False\n    assert run('pause','--reason','Inspecting demonstration state')['status']=='paused'\n    assert run('resume')['status']=='running'\n    assert run('audit')['ok'] is True\n    current=run('status')\n    assert current['reported_executions']==0 and current['accepted_assignments']==0\n    assert run('terminate','--reason','Documentation smoke complete')['status']=='terminated'\n    assert run('audit')['ok'] is True\nprint(json.dumps({'help_checks':10,'lifecycle_commands':len(records),'registered_assignments':100,'reported_executions':0,'accepted_assignments':0,'audit_ok':True,'registry':str(registry),'registry_sha256':__import__('hashlib').sha256(registry.read_bytes()).hexdigest(),'checks':records},indent=2))\nPY",
+            "exit_code": 0,
+            "result": {
+              "accepted_assignments": 0,
+              "audit_ok": true,
+              "checks": [
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "init",
+                    "--registry",
+                    "/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml",
+                    "--campaign-id",
+                    "repixel-demo"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "start"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "status"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "next",
+                    "--max-parallel",
+                    "3",
+                    "--max-attempts",
+                    "2"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "next",
+                    "--claim",
+                    "--task-id",
+                    "A007",
+                    "--max-parallel",
+                    "3",
+                    "--max-attempts",
+                    "2"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "pause",
+                    "--reason",
+                    "Inspecting demonstration state"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "resume"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "audit"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "status"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "terminate",
+                    "--reason",
+                    "Documentation smoke complete"
+                  ]
+                },
+                {
+                  "exit_code": 0,
+                  "operation": [
+                    "audit"
+                  ]
+                }
+              ],
+              "help_checks": 10,
+              "lifecycle_commands": 11,
+              "registered_assignments": 100,
+              "registry": "/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml",
+              "registry_sha256": "d7a52f2c4af7ff437369a63746a5c80e7658b54dbc5311104feb02fa9043c7e7",
+              "reported_executions": 0
+            }
+          },
+          {
+            "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,re,subprocess\nroot=Path.cwd()\nintegration=Path('/workspace/scratch/6f1f22639403/Repixel')\nnames='README.md ARCHITECTURE.md DEVELOPMENT.md ROADMAP.md CONTRIBUTING.md PROJECT_STATUS.md CHANGELOG.md RESEARCH.md BENCHMARKS.md TRAINING.md KNOWN_ISSUES.md TECHNICAL_DEBT.md LESSONS_LEARNED.md NEXT_WAVE.md HANDOFF.md docs/adr/README.md'.split()\nerrors=[]\nlinks=0\nshell_blocks=0\nintegration_targets=set()\nfor name in names:\n    path=root/name\n    content=path.read_text()\n    if not content.strip(): errors.append(f'{name}: empty')\n    if len(re.findall(r'^```',content,re.M))%2: errors.append(f'{name}: unbalanced fence')\n    for code in re.findall(r'^```bash\\n(.*?)^```',content,re.M|re.S):\n        shell_blocks+=1\n        result=subprocess.run(['bash','-n'],input=code,text=True,capture_output=True,timeout=10)\n        if result.returncode: errors.append(f'{name}: shell syntax {result.stderr}')\n    for target in re.findall(r'\\[[^\\]]+\\]\\(([^)]+)\\)',content):\n        if re.match(r'^[a-z]+://',target) or target.startswith('#'): continue\n        target=target.split('#',1)[0]\n        links+=1\n        resolved=(path.parent/target).resolve()\n        relative=resolved.relative_to(root)\n        if resolved.exists(): continue\n        if (integration/relative).exists(): integration_targets.add(str(relative))\n        else: errors.append(f'{name}: missing link {target}')\nprint(json.dumps({'documents':len(names),'local_links':links,'shell_blocks_parsed':shell_blocks,'integration_only_targets':sorted(integration_targets),'errors':errors},indent=2))\nraise SystemExit(bool(errors))\nPY",
+            "exit_code": 0,
+            "result": {
+              "documents": 16,
+              "errors": [],
+              "integration_only_targets": [
+                ".agents/intelligence/architectural_decisions/0001-linux-reference-first.md",
+                ".agents/orchestration/context_builder.py",
+                ".agents/orchestration/wave_manager.py",
+                ".agents/reports/benchmarks/environment-bootstrap.json",
+                ".agents/reports/benchmarks/environment-recovered.json"
+              ],
+              "local_links": 93,
+              "shell_blocks_parsed": 13
+            }
+          },
+          {
+            "command": "git diff --check",
+            "exit_code": 0,
+            "result": "No whitespace errors in tracked change; final staged check follows report rendering."
+          },
+          {
+            "command": "python3 scripts/report_assignment.py .agents/reports/agents/007.json",
+            "purpose": "Render Markdown from the populated JSON report."
+          },
+          {
+            "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys\nsys.path.insert(0,'scripts')\nfrom report_assignment import FIELDS,render,validate\npath=Path('.agents/reports/agents/007.json')\nreport=validate(json.loads(path.read_text()))\nassert len(FIELDS)==30\nassert set(FIELDS).issubset(report)\nfor key in ('commands_executed','tests_executed','test_results','completion_evidence'):\n    assert isinstance(report[key],list),key\nassert path.with_suffix('.md').read_text().strip()==render(report).strip()\nexpected=set(report['files_created']+report['files_modified'])\nstatus=subprocess.run(['git','status','--porcelain','--untracked-files=all'],text=True,capture_output=True,check=True)\nchanged={line[3:] for line in status.stdout.splitlines()}\nassert changed==expected,{'unexpected':sorted(changed-expected),'missing':sorted(expected-changed)}\nassert all((Path.cwd()/name).is_file() for name in expected)\nprint(json.dumps({'required_fields':len(FIELDS),'paired_render_matches':True,'changed_files':len(changed),'scope_matches_report':True},indent=2))\nPY",
+            "exit_code": 0,
+            "result": {
+              "changed_files": 18,
+              "paired_render_matches": true,
+              "required_fields": 30,
+              "scope_matches_report": true
+            }
+          }
+        ],
+        "commit_references": [
+          "Recovered base: 0de0b256e0f370854f8afbebbc3b8b91c46dc11d",
+          "Inspected registry/context integration: d7b4db0",
+          "Historical pre-recovery base: 198f9a0 (lost unpublished history; not asserted retrievable)",
+          "Coordinator records final A007 integration commit separately."
+        ],
+        "completion_evidence": [
+          "Sixteen substantive documentation files created or replaced in assigned scope.",
+          "51 recovered core tests passed with exit 0.",
+          "10 parser-help checks and 11 actual temporary-state CLI operations passed with exit 0, retaining zero reported executions despite registration and claim.",
+          "93 local links, 13 shell code blocks and all code-fence pairs verified with zero errors against A007 plus actual integration artifacts.",
+          "Registry-specific next-wave mapping and native capability naming checked against source/owner communication.",
+          "No source-policy, shared state, external provider, GPU, dataset or model work is claimed.",
+          "All 30 report fields validated; Markdown equals renderer output; 18 changed files match the declared A007 scope exactly."
+        ],
+        "context_received": [
+          "AGENTS.md and docs/CAMPAIGN_REQUIREMENTS.md; actual registry A007 scope and acceptance criteria.",
+          "Parent assignment: own fifteen root documentation files plus docs/adr and paired A007 report; no source-policy changes, nested agents, or pushes.",
+          "Inspected state/CLI, scheduling, dependency, conflict, dispatcher and budget code; report renderer; pyproject; actual tests; ADR0001.",
+          "A006 supplied the native C ABI buffer-validation scope and exact CMake commands; native compilation and hosted CI were outside A007's checks.",
+          "Recovery instruction: retain A007 identity, distinguish historical and post-recovery evidence, preserve review-branch versus main status, and do not assume the workspace-loss cause."
+        ],
+        "decisions": [
+          "Replace aspirational product claims with the actual engineering-foundation description.",
+          "Treat canonical state/report/review records as the source of changing execution counts; avoid fixed live agent counts in stable docs.",
+          "Document CLI claims as allocations and actual worker launch as a separate coordinator action.",
+          "Describe context/handoff helpers from inspected A003 source without inventing standalone CLI commands.",
+          "Mark native commands conditional on integrated source and distinguish their attribution from A007's executed checks.",
+          "Define maturity independently for each subsystem and conservatively classify the whole foundation pending integration/security review.",
+          "Use research questions, future recipe requirements, raw-result protocols and acceptance criteria instead of empty placeholder headings.",
+          "Preserve historical failures and the unknown incident cause; do not claim the main branch was updated."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial unrestricted reads of the entire registry produced truncated tool output; subsequent inspection selected the assigned task and next-wave definitions explicitly.",
+          "The first prepared research table had generic A018/A019 topics; inspection of the restored registry identified and corrected them before publication.",
+          "Before recovery, exec calls using the missing worktree could not launch; work resumed only after parent restored a reviewed checkpoint."
+        ],
+        "files_created": [
+          "ARCHITECTURE.md",
+          "DEVELOPMENT.md",
+          "ROADMAP.md",
+          "CONTRIBUTING.md",
+          "PROJECT_STATUS.md",
+          "CHANGELOG.md",
+          "RESEARCH.md",
+          "BENCHMARKS.md",
+          "TRAINING.md",
+          "KNOWN_ISSUES.md",
+          "TECHNICAL_DEBT.md",
+          "LESSONS_LEARNED.md",
+          "NEXT_WAVE.md",
+          "HANDOFF.md",
+          "docs/adr/README.md",
+          ".agents/reports/agents/007.json",
+          ".agents/reports/agents/007.md"
+        ],
+        "files_modified": [
+          "README.md"
+        ],
+        "handoff_instructions": [
+          "Cherry-pick A007's local commit only after independent review; parent records the final integration SHA separately.",
+          "Keep .agents/intelligence/architectural_decisions/0001-linux-reference-first.md, context_builder.py, wave_manager.py, environment-bootstrap.json and environment-recovered.json in the integrated tree for the documented links.",
+          "Refresh PROJECT_STATUS.md and HANDOFF.md with actual latest commit, branch, state revision, results and blockers; current content explicitly labels its recovered baseline.",
+          "Preserve historical evidence and the incident's unknown cause. Treat work/repixel-campaign as a review checkpoint, not proof that main was updated.",
+          "Do not infer execution from registration, claims, report filenames, or the static roadmap. Use actual state, reports and independent-review evidence."
+        ],
+        "implementation_details": [
+          "Sixteen substantive documentation files cover actual source boundaries, Linux setup, CLI lifecycle, report/review promotion, worktree coordination, licensing, source provenance, maturity, recovery, and next assignments.",
+          "README explicitly states that no trained model, validated quality result, real-time Vulkan runtime, or commercial-upscaler comparison exists.",
+          "ARCHITECTURE explains state persistence, cooperative locks, review digests, process-control limits, local budget limitations, bounded context, and wave-handoff semantics.",
+          "DEVELOPMENT uses actual public CLI flags and explicit max-parallel 3 / max-attempts 2 at the inspected baseline; CMake commands are conditional and attributed to A006.",
+          "RESEARCH/TRAINING/BENCHMARKS describe open questions and future evidence contracts without fabricated results.",
+          "NEXT_WAVE maps A011-A020 to the recovered registry and requires foundation acceptance before later-wave execution.",
+          "Restored ADR and environment artifacts are linked through the coordinator's integration tree; they are not duplicated or modified by A007."
+        ],
+        "initial_repository_state": "Started at historical 198f9a0 in an isolated worktree before workspace loss; no documentation mutations had been made when that worktree disappeared. Resumed the same independent assignment at recovered base 0de0b256e0f370854f8afbebbc3b8b91c46dc11d on branch work/a007. Source inspection also covered the coordinator's recovered A003 integration d7b4db0 and restored environment/ADR evidence. The initial upstream README was an aspirational two-line description.",
+        "limitations": [
+          "Completion is limited to A007 documentation and its verification; it does not complete the campaign or any graphics subsystem.",
+          "No external LLM provider, automatic recurring execution, dataset, trained model, visual-quality result, or GPU/runtime benchmark was created.",
+          "A007 did not run CMake/C++ builds, hosted CI, package installation/build, external literature review, or a security audit.",
+          "Whole-foundation acceptance and final status/handoff facts require coordinator integration and independent review.",
+          "K001/K002 policy and persistent-budget gaps remain open at the inspected core baseline and must be updated when accepted fixes land.",
+          "Five link targets come from actual coordinator integration artifacts newer than isolated A007 base; final integration must retain them."
+        ],
+        "next_acceptance_criteria": [
+          "All applicable repository gates pass on the actual integration commit, with out-of-scope omissions either resolved or explicitly retained.",
+          "Independent reviewer confirms CLI examples, source links, licensing boundaries, unavailable graphics capabilities and research-task mapping.",
+          "Final documentation no longer presents closed K001/K002 gaps as open after accepted fixes, and does not claim unexecuted CI, hardware or training evidence."
+        ],
+        "next_tasks": [
+          "Independently review and integrate A007 with A003 and restored ADR/environment artifacts.",
+          "Update status/handoff/native wording from actual accepted A006/A009 results and final integration evidence.",
+          "Resolve documented K001/K002 through a reviewed persistent execution boundary; update all affected documentation with the accepting evidence.",
+          "Complete security/adversarial/foundation integration review before the research wave.",
+          "Run the complete repository documentation/report/workflow gate after out-of-scope SECURITY.md and CI integration are present."
+        ],
+        "objective": "Document implemented foundation boundaries, Linux development commands, evidence-based maturity, and precise continuation guidance without claiming completed neural or GPU capabilities.",
+        "problems_encountered": [
+          "The original task repository and worktree disappeared during a command-server failure. Commands failed before process launch, and inspection from / confirmed absence. Cause unknown; no A007 documentation changes were lost.",
+          "Recovered A007 base predates registry/context and environment/ADR restoration, so final links and registry-dependent examples were verified against actual coordinator integration files without editing their scopes.",
+          "Full required-document/CI gate is not claimed by this scoped report; SECURITY.md, native source, workflows, and final campaign closeout belong to other assignments/coordinator."
+        ],
+        "problems_investigated": [
+          "Original README implied neural, temporal, and real-time features unsupported by source.",
+          "Required project memory documents were absent.",
+          "Registry size, task allocation, actual execution reports, and independent acceptance could be confused.",
+          "Policy CLI retry default 3 differs from configured 2; resource configuration and in-process budgeting are not integrated durable execution enforcement at the inspected baseline.",
+          "Native target naming could imply neural inference although its scope is CPU image-buffer validation.",
+          "Historical host evidence and lost unpublished hashes could be mistaken for current evidence after recovery."
+        ],
+        "reasoning": [
+          "Separate code existence, correctness, useful quality, performance, and product maturity so each promotion has matching evidence.",
+          "Documented examples should be executable against the actual parser, and examples should not create fake execution records.",
+          "Use a disposable campaign to verify state behavior while preserving the coordinator's real state.",
+          "Verify cross-document links against the intended integrated tree because A007's isolated base precedes restored A003 and environment artifacts."
+        ],
+        "research_conducted": [
+          "Repository and requirements analysis only: inspected implementation, tests, registry, reports, recovered ADR and environment artifacts.",
+          "Checked next research assignment instructions against recovered A003 registry; corrected preliminary A018/A019 mappings before final verification.",
+          "No external literature research, dataset acquisition, model download, or hardware benchmark was performed."
+        ],
+        "specialization": "Principal software architect and documentation engineer",
+        "status": "completed",
+        "technical_debt": [
+          "Documented existing policy wiring, durable budget integration, duplicate validation, attested provenance, schema migration, documentation synchronization and recovery-checkpoint debt.",
+          "No source, dependency, configuration, native ABI, or campaign-state mutation was introduced by A007."
+        ],
+        "test_results": [
+          {
+            "exit_code": 0,
+            "name": "Recovered core standard-library suite",
+            "status": "passed",
+            "summary": "All state, CLI, scheduler, dependency, scope, local-dispatch and budget tests passed.",
+            "tests": 51
+          },
+          {
+            "exit_code": 0,
+            "help_checks": 10,
+            "lifecycle_commands": 11,
+            "name": "Documented CLI lifecycle and parser checks",
+            "status": "passed",
+            "summary": "100 assignments registered; a claim recorded no execution; reported_executions and accepted_assignments remained zero; pause/resume/terminate/audit succeeded."
+          },
+          {
+            "documents": 16,
+            "errors": [],
+            "exit_code": 0,
+            "integration_only_targets": [
+              ".agents/intelligence/architectural_decisions/0001-linux-reference-first.md",
+              ".agents/orchestration/context_builder.py",
+              ".agents/orchestration/wave_manager.py",
+              ".agents/reports/benchmarks/environment-bootstrap.json",
+              ".agents/reports/benchmarks/environment-recovered.json"
+            ],
+            "local_links": 93,
+            "name": "Documentation links, fences and shell syntax",
+            "shell_blocks_parsed": 13,
+            "status": "passed"
+          },
+          {
+            "exit_code": 0,
+            "name": "Next-wave mapping review",
+            "status": "passed",
+            "summary": "A011-A020 instructions checked against recovered A003 registry; A018 license review and A019 experiment integration are aligned."
+          },
+          {
+            "changed_files": 18,
+            "exit_code": 0,
+            "name": "Report contract and change scope",
+            "paired_render_matches": true,
+            "required_fields": 30,
+            "scope_matches_report": true,
+            "status": "passed"
+          }
+        ],
+        "tests_executed": [
+          "python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+          "Actual orchestrator --help for the root parser and all nine subcommands, followed by eleven subprocess CLI lifecycle operations in a TemporaryDirectory.",
+          "All sixteen documentation files checked for content, balanced code fences, 93 resolving local links in the intended integrated tree, and bash -n parsing of thirteen shell code blocks.",
+          "Manual source/registry/API cross-check of documented claims and future-feature boundaries.",
+          "Paired report validation: all 30 required fields, required list types, deterministic Markdown rendering, and exact scoped changed-file inventory."
+        ],
+        "tools_used": [
+          "functions.exec with exec_command/write_stdin",
+          "Python 3.12.16 standard library",
+          "Git worktree inspection",
+          "unittest",
+          "bash -n",
+          "rg",
+          "collaboration messages"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T20:20:34.172549+00:00",
+          "report": {
+            "agent_id": "007",
+            "alternatives_considered": [
+              "A marketing README was rejected because it would imply unimplemented capabilities.",
+              "Copying the entire requested directory plan as implemented architecture was rejected because it would turn planned structure into false evidence.",
+              "Maintaining repeated static live execution counts was rejected because they become stale and conflict with canonical state.",
+              "Invented train, export, Vulkan, or benchmark commands were rejected because no implementation exists at this foundation baseline."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              {
+                "command": "git worktree add -b work/a007 /workspace/scratch/6f1f22639403/worktrees/a007 198f9a0",
+                "result": "Succeeded before workspace loss; the initial worktree was subsequently lost. Parent recreated the recovered worktree at 0de0b25."
+              },
+              {
+                "command": "python3 --version",
+                "exit_code": 0,
+                "result": "Python 3.12.16 in recovered environment."
+              },
+              {
+                "command": "python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+                "exit_code": 0,
+                "result": "51 tests passed in 0.957 seconds; terminal process exit verified."
+              },
+              {
+                "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys,tempfile\nroot=Path.cwd()\ncli=root/'.agents/orchestration/orchestrator.py'\nregistry=Path('/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml')\nrecords=[]\nfor subcommand in ['', 'init','status','start','pause','resume','terminate','next','record-report','audit']:\n    argv=[sys.executable,str(cli),*([subcommand] if subcommand else []),'--help']\n    result=subprocess.run(argv,text=True,capture_output=True,timeout=10)\n    assert result.returncode==0,(argv,result.stderr)\nwith tempfile.TemporaryDirectory(prefix='repixel-a007-doc-cli-') as temp:\n    def run(*args):\n        argv=[sys.executable,str(cli),*args,'--state-dir',temp]\n        result=subprocess.run(argv,text=True,capture_output=True,timeout=10)\n        assert result.returncode==0,(args,result.stderr,result.stdout)\n        data=json.loads(result.stdout)\n        records.append({'operation':list(args),'exit_code':result.returncode})\n        return data\n    first=run('init','--registry',str(registry),'--campaign-id','repixel-demo')\n    assert first['registered_assignments']==100\n    assert first['reported_executions']==0 and first['accepted_assignments']==0\n    assert run('start')['status']=='running'\n    assert run('status')['reported_executions']==0\n    choices=run('next','--max-parallel','3','--max-attempts','2')\n    assert choices['claimed'] is False and choices['executed_agents']==0\n    claim=run('next','--claim','--task-id','A007','--max-parallel','3','--max-attempts','2')\n    assert claim['claimed'] is True and claim['executed_agents']==0\n    assert claim['assignments'][0]['execution_started'] is False\n    assert run('pause','--reason','Inspecting demonstration state')['status']=='paused'\n    assert run('resume')['status']=='running'\n    assert run('audit')['ok'] is True\n    current=run('status')\n    assert current['reported_executions']==0 and current['accepted_assignments']==0\n    assert run('terminate','--reason','Documentation smoke complete')['status']=='terminated'\n    assert run('audit')['ok'] is True\nprint(json.dumps({'help_checks':10,'lifecycle_commands':len(records),'registered_assignments':100,'reported_executions':0,'accepted_assignments':0,'audit_ok':True,'registry':str(registry),'registry_sha256':__import__('hashlib').sha256(registry.read_bytes()).hexdigest(),'checks':records},indent=2))\nPY",
+                "exit_code": 0,
+                "result": {
+                  "accepted_assignments": 0,
+                  "audit_ok": true,
+                  "checks": [
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "init",
+                        "--registry",
+                        "/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml",
+                        "--campaign-id",
+                        "repixel-demo"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "start"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "status"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "next",
+                        "--max-parallel",
+                        "3",
+                        "--max-attempts",
+                        "2"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "next",
+                        "--claim",
+                        "--task-id",
+                        "A007",
+                        "--max-parallel",
+                        "3",
+                        "--max-attempts",
+                        "2"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "pause",
+                        "--reason",
+                        "Inspecting demonstration state"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "resume"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "audit"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "status"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "terminate",
+                        "--reason",
+                        "Documentation smoke complete"
+                      ]
+                    },
+                    {
+                      "exit_code": 0,
+                      "operation": [
+                        "audit"
+                      ]
+                    }
+                  ],
+                  "help_checks": 10,
+                  "lifecycle_commands": 11,
+                  "registered_assignments": 100,
+                  "registry": "/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml",
+                  "registry_sha256": "d7a52f2c4af7ff437369a63746a5c80e7658b54dbc5311104feb02fa9043c7e7",
+                  "reported_executions": 0
+                }
+              },
+              {
+                "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,re,subprocess\nroot=Path.cwd()\nintegration=Path('/workspace/scratch/6f1f22639403/Repixel')\nnames='README.md ARCHITECTURE.md DEVELOPMENT.md ROADMAP.md CONTRIBUTING.md PROJECT_STATUS.md CHANGELOG.md RESEARCH.md BENCHMARKS.md TRAINING.md KNOWN_ISSUES.md TECHNICAL_DEBT.md LESSONS_LEARNED.md NEXT_WAVE.md HANDOFF.md docs/adr/README.md'.split()\nerrors=[]\nlinks=0\nshell_blocks=0\nintegration_targets=set()\nfor name in names:\n    path=root/name\n    content=path.read_text()\n    if not content.strip(): errors.append(f'{name}: empty')\n    if len(re.findall(r'^```',content,re.M))%2: errors.append(f'{name}: unbalanced fence')\n    for code in re.findall(r'^```bash\\n(.*?)^```',content,re.M|re.S):\n        shell_blocks+=1\n        result=subprocess.run(['bash','-n'],input=code,text=True,capture_output=True,timeout=10)\n        if result.returncode: errors.append(f'{name}: shell syntax {result.stderr}')\n    for target in re.findall(r'\\[[^\\]]+\\]\\(([^)]+)\\)',content):\n        if re.match(r'^[a-z]+://',target) or target.startswith('#'): continue\n        target=target.split('#',1)[0]\n        links+=1\n        resolved=(path.parent/target).resolve()\n        relative=resolved.relative_to(root)\n        if resolved.exists(): continue\n        if (integration/relative).exists(): integration_targets.add(str(relative))\n        else: errors.append(f'{name}: missing link {target}')\nprint(json.dumps({'documents':len(names),'local_links':links,'shell_blocks_parsed':shell_blocks,'integration_only_targets':sorted(integration_targets),'errors':errors},indent=2))\nraise SystemExit(bool(errors))\nPY",
+                "exit_code": 0,
+                "result": {
+                  "documents": 16,
+                  "errors": [],
+                  "integration_only_targets": [
+                    ".agents/intelligence/architectural_decisions/0001-linux-reference-first.md",
+                    ".agents/orchestration/context_builder.py",
+                    ".agents/orchestration/wave_manager.py",
+                    ".agents/reports/benchmarks/environment-bootstrap.json",
+                    ".agents/reports/benchmarks/environment-recovered.json"
+                  ],
+                  "local_links": 93,
+                  "shell_blocks_parsed": 13
+                }
+              },
+              {
+                "command": "git diff --check",
+                "exit_code": 0,
+                "result": "No whitespace errors in tracked change; final staged check follows report rendering."
+              },
+              {
+                "command": "python3 scripts/report_assignment.py .agents/reports/agents/007.json",
+                "purpose": "Render Markdown from the populated JSON report."
+              },
+              {
+                "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys\nsys.path.insert(0,'scripts')\nfrom report_assignment import FIELDS,render,validate\npath=Path('.agents/reports/agents/007.json')\nreport=validate(json.loads(path.read_text()))\nassert len(FIELDS)==30\nassert set(FIELDS).issubset(report)\nfor key in ('commands_executed','tests_executed','test_results','completion_evidence'):\n    assert isinstance(report[key],list),key\nassert path.with_suffix('.md').read_text().strip()==render(report).strip()\nexpected=set(report['files_created']+report['files_modified'])\nstatus=subprocess.run(['git','status','--porcelain','--untracked-files=all'],text=True,capture_output=True,check=True)\nchanged={line[3:] for line in status.stdout.splitlines()}\nassert changed==expected,{'unexpected':sorted(changed-expected),'missing':sorted(expected-changed)}\nassert all((Path.cwd()/name).is_file() for name in expected)\nprint(json.dumps({'required_fields':len(FIELDS),'paired_render_matches':True,'changed_files':len(changed),'scope_matches_report':True},indent=2))\nPY",
+                "exit_code": 0,
+                "result": {
+                  "changed_files": 18,
+                  "paired_render_matches": true,
+                  "required_fields": 30,
+                  "scope_matches_report": true
+                }
+              }
+            ],
+            "commit_references": [
+              "Recovered base: 0de0b256e0f370854f8afbebbc3b8b91c46dc11d",
+              "Inspected registry/context integration: d7b4db0",
+              "Historical pre-recovery base: 198f9a0 (lost unpublished history; not asserted retrievable)",
+              "Coordinator records final A007 integration commit separately."
+            ],
+            "completion_evidence": [
+              "Sixteen substantive documentation files created or replaced in assigned scope.",
+              "51 recovered core tests passed with exit 0.",
+              "10 parser-help checks and 11 actual temporary-state CLI operations passed with exit 0, retaining zero reported executions despite registration and claim.",
+              "93 local links, 13 shell code blocks and all code-fence pairs verified with zero errors against A007 plus actual integration artifacts.",
+              "Registry-specific next-wave mapping and native capability naming checked against source/owner communication.",
+              "No source-policy, shared state, external provider, GPU, dataset or model work is claimed.",
+              "All 30 report fields validated; Markdown equals renderer output; 18 changed files match the declared A007 scope exactly."
+            ],
+            "context_received": [
+              "AGENTS.md and docs/CAMPAIGN_REQUIREMENTS.md; actual registry A007 scope and acceptance criteria.",
+              "Parent assignment: own fifteen root documentation files plus docs/adr and paired A007 report; no source-policy changes, nested agents, or pushes.",
+              "Inspected state/CLI, scheduling, dependency, conflict, dispatcher and budget code; report renderer; pyproject; actual tests; ADR0001.",
+              "A006 supplied the native C ABI buffer-validation scope and exact CMake commands; native compilation and hosted CI were outside A007's checks.",
+              "Recovery instruction: retain A007 identity, distinguish historical and post-recovery evidence, preserve review-branch versus main status, and do not assume the workspace-loss cause."
+            ],
+            "decisions": [
+              "Replace aspirational product claims with the actual engineering-foundation description.",
+              "Treat canonical state/report/review records as the source of changing execution counts; avoid fixed live agent counts in stable docs.",
+              "Document CLI claims as allocations and actual worker launch as a separate coordinator action.",
+              "Describe context/handoff helpers from inspected A003 source without inventing standalone CLI commands.",
+              "Mark native commands conditional on integrated source and distinguish their attribution from A007's executed checks.",
+              "Define maturity independently for each subsystem and conservatively classify the whole foundation pending integration/security review.",
+              "Use research questions, future recipe requirements, raw-result protocols and acceptance criteria instead of empty placeholder headings.",
+              "Preserve historical failures and the unknown incident cause; do not claim the main branch was updated."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial unrestricted reads of the entire registry produced truncated tool output; subsequent inspection selected the assigned task and next-wave definitions explicitly.",
+              "The first prepared research table had generic A018/A019 topics; inspection of the restored registry identified and corrected them before publication.",
+              "Before recovery, exec calls using the missing worktree could not launch; work resumed only after parent restored a reviewed checkpoint."
+            ],
+            "files_created": [
+              "ARCHITECTURE.md",
+              "DEVELOPMENT.md",
+              "ROADMAP.md",
+              "CONTRIBUTING.md",
+              "PROJECT_STATUS.md",
+              "CHANGELOG.md",
+              "RESEARCH.md",
+              "BENCHMARKS.md",
+              "TRAINING.md",
+              "KNOWN_ISSUES.md",
+              "TECHNICAL_DEBT.md",
+              "LESSONS_LEARNED.md",
+              "NEXT_WAVE.md",
+              "HANDOFF.md",
+              "docs/adr/README.md",
+              ".agents/reports/agents/007.json",
+              ".agents/reports/agents/007.md"
+            ],
+            "files_modified": [
+              "README.md"
+            ],
+            "handoff_instructions": [
+              "Cherry-pick A007's local commit only after independent review; parent records the final integration SHA separately.",
+              "Keep .agents/intelligence/architectural_decisions/0001-linux-reference-first.md, context_builder.py, wave_manager.py, environment-bootstrap.json and environment-recovered.json in the integrated tree for the documented links.",
+              "Refresh PROJECT_STATUS.md and HANDOFF.md with actual latest commit, branch, state revision, results and blockers; current content explicitly labels its recovered baseline.",
+              "Preserve historical evidence and the incident's unknown cause. Treat work/repixel-campaign as a review checkpoint, not proof that main was updated.",
+              "Do not infer execution from registration, claims, report filenames, or the static roadmap. Use actual state, reports and independent-review evidence."
+            ],
+            "implementation_details": [
+              "Sixteen substantive documentation files cover actual source boundaries, Linux setup, CLI lifecycle, report/review promotion, worktree coordination, licensing, source provenance, maturity, recovery, and next assignments.",
+              "README explicitly states that no trained model, validated quality result, real-time Vulkan runtime, or commercial-upscaler comparison exists.",
+              "ARCHITECTURE explains state persistence, cooperative locks, review digests, process-control limits, local budget limitations, bounded context, and wave-handoff semantics.",
+              "DEVELOPMENT uses actual public CLI flags and explicit max-parallel 3 / max-attempts 2 at the inspected baseline; CMake commands are conditional and attributed to A006.",
+              "RESEARCH/TRAINING/BENCHMARKS describe open questions and future evidence contracts without fabricated results.",
+              "NEXT_WAVE maps A011-A020 to the recovered registry and requires foundation acceptance before later-wave execution.",
+              "Restored ADR and environment artifacts are linked through the coordinator's integration tree; they are not duplicated or modified by A007."
+            ],
+            "initial_repository_state": "Started at historical 198f9a0 in an isolated worktree before workspace loss; no documentation mutations had been made when that worktree disappeared. Resumed the same independent assignment at recovered base 0de0b256e0f370854f8afbebbc3b8b91c46dc11d on branch work/a007. Source inspection also covered the coordinator's recovered A003 integration d7b4db0 and restored environment/ADR evidence. The initial upstream README was an aspirational two-line description.",
+            "limitations": [
+              "Completion is limited to A007 documentation and its verification; it does not complete the campaign or any graphics subsystem.",
+              "No external LLM provider, automatic recurring execution, dataset, trained model, visual-quality result, or GPU/runtime benchmark was created.",
+              "A007 did not run CMake/C++ builds, hosted CI, package installation/build, external literature review, or a security audit.",
+              "Whole-foundation acceptance and final status/handoff facts require coordinator integration and independent review.",
+              "K001/K002 policy and persistent-budget gaps remain open at the inspected core baseline and must be updated when accepted fixes land.",
+              "Five link targets come from actual coordinator integration artifacts newer than isolated A007 base; final integration must retain them."
+            ],
+            "next_acceptance_criteria": [
+              "All applicable repository gates pass on the actual integration commit, with out-of-scope omissions either resolved or explicitly retained.",
+              "Independent reviewer confirms CLI examples, source links, licensing boundaries, unavailable graphics capabilities and research-task mapping.",
+              "Final documentation no longer presents closed K001/K002 gaps as open after accepted fixes, and does not claim unexecuted CI, hardware or training evidence."
+            ],
+            "next_tasks": [
+              "Independently review and integrate A007 with A003 and restored ADR/environment artifacts.",
+              "Update status/handoff/native wording from actual accepted A006/A009 results and final integration evidence.",
+              "Resolve documented K001/K002 through a reviewed persistent execution boundary; update all affected documentation with the accepting evidence.",
+              "Complete security/adversarial/foundation integration review before the research wave.",
+              "Run the complete repository documentation/report/workflow gate after out-of-scope SECURITY.md and CI integration are present."
+            ],
+            "objective": "Document implemented foundation boundaries, Linux development commands, evidence-based maturity, and precise continuation guidance without claiming completed neural or GPU capabilities.",
+            "problems_encountered": [
+              "The original task repository and worktree disappeared during a command-server failure. Commands failed before process launch, and inspection from / confirmed absence. Cause unknown; no A007 documentation changes were lost.",
+              "Recovered A007 base predates registry/context and environment/ADR restoration, so final links and registry-dependent examples were verified against actual coordinator integration files without editing their scopes.",
+              "Full required-document/CI gate is not claimed by this scoped report; SECURITY.md, native source, workflows, and final campaign closeout belong to other assignments/coordinator."
+            ],
+            "problems_investigated": [
+              "Original README implied neural, temporal, and real-time features unsupported by source.",
+              "Required project memory documents were absent.",
+              "Registry size, task allocation, actual execution reports, and independent acceptance could be confused.",
+              "Policy CLI retry default 3 differs from configured 2; resource configuration and in-process budgeting are not integrated durable execution enforcement at the inspected baseline.",
+              "Native target naming could imply neural inference although its scope is CPU image-buffer validation.",
+              "Historical host evidence and lost unpublished hashes could be mistaken for current evidence after recovery."
+            ],
+            "reasoning": [
+              "Separate code existence, correctness, useful quality, performance, and product maturity so each promotion has matching evidence.",
+              "Documented examples should be executable against the actual parser, and examples should not create fake execution records.",
+              "Use a disposable campaign to verify state behavior while preserving the coordinator's real state.",
+              "Verify cross-document links against the intended integrated tree because A007's isolated base precedes restored A003 and environment artifacts."
+            ],
+            "research_conducted": [
+              "Repository and requirements analysis only: inspected implementation, tests, registry, reports, recovered ADR and environment artifacts.",
+              "Checked next research assignment instructions against recovered A003 registry; corrected preliminary A018/A019 mappings before final verification.",
+              "No external literature research, dataset acquisition, model download, or hardware benchmark was performed."
+            ],
+            "specialization": "Principal software architect and documentation engineer",
+            "status": "completed",
+            "technical_debt": [
+              "Documented existing policy wiring, durable budget integration, duplicate validation, attested provenance, schema migration, documentation synchronization and recovery-checkpoint debt.",
+              "No source, dependency, configuration, native ABI, or campaign-state mutation was introduced by A007."
+            ],
+            "test_results": [
+              {
+                "exit_code": 0,
+                "name": "Recovered core standard-library suite",
+                "status": "passed",
+                "summary": "All state, CLI, scheduler, dependency, scope, local-dispatch and budget tests passed.",
+                "tests": 51
+              },
+              {
+                "exit_code": 0,
+                "help_checks": 10,
+                "lifecycle_commands": 11,
+                "name": "Documented CLI lifecycle and parser checks",
+                "status": "passed",
+                "summary": "100 assignments registered; a claim recorded no execution; reported_executions and accepted_assignments remained zero; pause/resume/terminate/audit succeeded."
+              },
+              {
+                "documents": 16,
+                "errors": [],
+                "exit_code": 0,
+                "integration_only_targets": [
+                  ".agents/intelligence/architectural_decisions/0001-linux-reference-first.md",
+                  ".agents/orchestration/context_builder.py",
+                  ".agents/orchestration/wave_manager.py",
+                  ".agents/reports/benchmarks/environment-bootstrap.json",
+                  ".agents/reports/benchmarks/environment-recovered.json"
+                ],
+                "local_links": 93,
+                "name": "Documentation links, fences and shell syntax",
+                "shell_blocks_parsed": 13,
+                "status": "passed"
+              },
+              {
+                "exit_code": 0,
+                "name": "Next-wave mapping review",
+                "status": "passed",
+                "summary": "A011-A020 instructions checked against recovered A003 registry; A018 license review and A019 experiment integration are aligned."
+              },
+              {
+                "changed_files": 18,
+                "exit_code": 0,
+                "name": "Report contract and change scope",
+                "paired_render_matches": true,
+                "required_fields": 30,
+                "scope_matches_report": true,
+                "status": "passed"
+              }
+            ],
+            "tests_executed": [
+              "python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+              "Actual orchestrator --help for the root parser and all nine subcommands, followed by eleven subprocess CLI lifecycle operations in a TemporaryDirectory.",
+              "All sixteen documentation files checked for content, balanced code fences, 93 resolving local links in the intended integrated tree, and bash -n parsing of thirteen shell code blocks.",
+              "Manual source/registry/API cross-check of documented claims and future-feature boundaries.",
+              "Paired report validation: all 30 required fields, required list types, deterministic Markdown rendering, and exact scoped changed-file inventory."
+            ],
+            "tools_used": [
+              "functions.exec with exec_command/write_stdin",
+              "Python 3.12.16 standard library",
+              "Git worktree inspection",
+              "unittest",
+              "bash -n",
+              "rg",
+              "collaboration messages"
+            ]
+          },
+          "sha256": "9898e2bffe0721d6d3cc1dc7a9568c93c7aa5ac5fbc20221f135f23b9cfa6347"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Independent inspection of architecture/status/development/continuation documents against integrated source.",
+          "Worker verified51stdlib tests,10CLIhelp and11isolated lifecycle calls,93local links and13shell blocks.",
+          "Documentation distinguishes planned capabilities, reported execution and review branch frommain; finalstatus update remains coordinator-owned."
+        ],
+        "recorded_at": "2026-12-01T20:20:34.174950+00:00",
+        "report_sha256": "9898e2bffe0721d6d3cc1dc7a9568c93c7aa5ac5fbc20221f135f23b9cfa6347",
+        "reviewed_at": "2026-12-01T20:20:33.776633+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "ARCHITECTURE.md",
         "DEVELOPMENT.md",
@@ -1729,7 +3574,7 @@
         "NEXT_WAVE.md",
         "HANDOFF.md"
       ],
-      "status": "pending",
+      "status": "completed",
       "title": "Architecture, objectives and project memory",
       "wave": 1
     },
@@ -1768,8 +3613,10 @@
     },
     "A009": {
       "acceptance_criteria": [
-        "A temporary repository runs the supported lifecycle with durable evidence.",
-        "The report records exact commands and outcomes and flags every failed quality gate."
+        "Configured concurrency, attempts, timeout and local compute budgets cannot be silently bypassed by CLI defaults; reservations and usage survive restart.",
+        "An explicit local command runs with bounded output/time and preserves actual exit/interrupt evidence without auto-approving an engineering assignment.",
+        "Independent review identities normalize consistently and task suggestions reject corrupt completed evidence; schema-valid derived state exports are reproducible.",
+        "Integration tests verify failure, pause/termination, crash-recovery policy and all existing core workflows; limitations of local commands and external billing stay explicit."
       ],
       "agent_id": "009",
       "attempts": [],
@@ -1778,13 +3625,11 @@
         "A002",
         "A003",
         "A004",
-        "A005",
         "A006",
-        "A007",
-        "A008"
+        "A007"
       ],
       "id": "A009",
-      "objective": "Exercise initialization, execution, failure recovery and review against the merged foundation.",
+      "objective": "Close observed configuration and durable execution gaps before final foundation audit.",
       "report": null,
       "reports": [],
       "review": null,
@@ -1792,10 +3637,20 @@
         "tests/test_foundation_integration.py",
         ".agents/reports/audits/foundation_integration.md",
         ".agents/reports/agents/009.json",
-        ".agents/reports/agents/009.md"
+        ".agents/reports/agents/009.md",
+        ".agents/orchestration/orchestrator.py",
+        ".agents/orchestration/execution_adapter.py",
+        ".agents/orchestration/state_views.py",
+        ".agents/orchestration/dispatcher.py",
+        ".agents/orchestration/budget_manager.py",
+        ".agents/tests/test_execution_adapter.py",
+        ".agents/tests/test_state_cli.py",
+        "DEVELOPMENT.md",
+        "ARCHITECTURE.md",
+        "KNOWN_ISSUES.md"
       ],
       "status": "pending",
-      "title": "Integrated foundation acceptance",
+      "title": "Integrated policy enforcement and bounded local execution",
       "wave": 1
     },
     "A010": {
@@ -5113,5 +6968,5 @@
       "wave": 10
     }
   },
-  "updated_at": "2026-12-01T20:03:06.480790+00:00"
+  "updated_at": "2026-12-01T20:20:34.174977+00:00"
 }

@@ -1,0 +1,131 @@
+name: Linux Python and governance
+
+on:
+  push:
+    branches: [main, work/repixel-campaign]
+    paths:
+      - '.agents/**'
+      - '.github/workflows/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'models/**'
+      - 'training/**'
+      - 'inference/**'
+      - 'requirements/**'
+      - 'pyproject.toml'
+      - '**.md'
+  pull_request:
+    paths:
+      - '.agents/**'
+      - '.github/workflows/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'models/**'
+      - 'training/**'
+      - 'inference/**'
+      - 'requirements/**'
+      - 'pyproject.toml'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONHASHSEED: '0'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  governance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Standard-library orchestration and evidence gates
+        run: |
+          python -S -m unittest discover -s .agents/tests -v
+          python -S scripts/validate_repository.py all
+
+  reference-and-lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - name: Install lightweight development profile
+        run: |
+          python -m pip install -r requirements/dev.txt
+          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip check
+      - name: Unit, integration and packaging tests
+        run: python -m pytest -q
+      - name: Static analysis and formatting
+        run: |
+          python -m ruff check src tests scripts .agents
+          python -m ruff format --check src tests scripts .agents
+
+  optional-neural-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - name: Detect implemented PyTorch code
+        id: neural
+        run: |
+          python - <<'PY'
+          import ast
+          import os
+          from pathlib import Path
+          present = False
+          for directory in ('src', 'models', 'training', 'inference'):
+              for path in Path(directory).rglob('*.py'):
+                  for node in ast.walk(ast.parse(path.read_text(), filename=str(path))):
+                      modules = []
+                      if isinstance(node, ast.Import):
+                          modules = [alias.name for alias in node.names]
+                      elif isinstance(node, ast.ImportFrom):
+                          modules = [node.module or '']
+                      present |= any(name.split('.')[0] == 'torch' for name in modules)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'present={str(present).lower()}\n')
+          print(f'Implemented PyTorch imports present: {present}')
+          PY
+      - name: Install pinned CPU-only PyTorch profile
+        if: steps.neural.outputs.present == 'true'
+        run: |
+          python -m pip install -r requirements/dev.txt -r requirements/torch-support.txt
+          python -m pip install --no-deps -r requirements/torch-cpu.txt
+          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip check
+          python -c "import torch; assert torch.version.cuda is None; print(torch.__version__)"
+      - name: Model, CPU inference, deterministic training and regression tests
+        if: steps.neural.outputs.present == 'true'
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+        run: python -m pytest -q

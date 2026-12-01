@@ -95,7 +95,11 @@
         ".agents/tests/test_adversarial.py",
         ".agents/reports/audits/orchestration_adversarial.md",
         ".agents/reports/agents/005.json",
-        ".agents/reports/agents/005.md"
+        ".agents/reports/agents/005.md",
+        ".agents/orchestration/state_store.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/orchestration/scheduler.py",
+        "scripts/validate_repository.py"
       ],
       "measurable_objectives": [
         "Tests reproduce unauthorized completion, budget bypass and stale-lock edge cases.",
@@ -122,7 +126,8 @@
         "sdk",
         "tests/native",
         "tests/test_repository_validation.py",
-        "scripts/validate_repository.py"
+        "scripts/validate_repository.py",
+        ".agents/reports/benchmarks/environment-a006.json"
       ],
       "measurable_objectives": [
         "All CI runners are Ubuntu with timeouts, concurrency controls and relevant path filters.",
@@ -186,17 +191,29 @@
       "id": "009",
       "specialization": "Integration validation engineer",
       "responsibilities": [
-        "Exercise initialization, execution, failure recovery and review against the merged foundation."
+        "Close observed configuration and durable execution gaps before final foundation audit."
       ],
       "permitted_scope": [
         "tests/test_foundation_integration.py",
         ".agents/reports/audits/foundation_integration.md",
         ".agents/reports/agents/009.json",
-        ".agents/reports/agents/009.md"
+        ".agents/reports/agents/009.md",
+        ".agents/orchestration/orchestrator.py",
+        ".agents/orchestration/execution_adapter.py",
+        ".agents/orchestration/state_views.py",
+        ".agents/orchestration/dispatcher.py",
+        ".agents/orchestration/budget_manager.py",
+        ".agents/tests/test_execution_adapter.py",
+        ".agents/tests/test_state_cli.py",
+        "DEVELOPMENT.md",
+        "ARCHITECTURE.md",
+        "KNOWN_ISSUES.md"
       ],
       "measurable_objectives": [
-        "A temporary repository runs the supported lifecycle with durable evidence.",
-        "The report records exact commands and outcomes and flags every failed quality gate."
+        "Configured concurrency, attempts, timeout and local compute budgets cannot be silently bypassed by CLI defaults; reservations and usage survive restart.",
+        "An explicit local command runs with bounded output/time and preserves actual exit/interrupt evidence without auto-approving an engineering assignment.",
+        "Independent review identities normalize consistently and task suggestions reject corrupt completed evidence; schema-valid derived state exports are reproducible.",
+        "Integration tests verify failure, pause/termination, crash-recovery policy and all existing core workflows; limitations of local commands and external billing stay explicit."
       ],
       "task_id": "A009"
     },
@@ -2017,7 +2034,11 @@
         ".agents/tests/test_adversarial.py",
         ".agents/reports/audits/orchestration_adversarial.md",
         ".agents/reports/agents/005.json",
-        ".agents/reports/agents/005.md"
+        ".agents/reports/agents/005.md",
+        ".agents/orchestration/state_store.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/orchestration/scheduler.py",
+        "scripts/validate_repository.py"
       ],
       "acceptance_criteria": [
         "Tests reproduce unauthorized completion, budget bypass and stale-lock edge cases.",
@@ -2046,7 +2067,8 @@
         "sdk",
         "tests/native",
         "tests/test_repository_validation.py",
-        "scripts/validate_repository.py"
+        "scripts/validate_repository.py",
+        ".agents/reports/benchmarks/environment-a006.json"
       ],
       "acceptance_criteria": [
         "All CI runners are Ubuntu with timeouts, concurrency controls and relevant path filters.",
@@ -2123,27 +2145,37 @@
       "id": "A009",
       "agent_id": "009",
       "wave": 1,
-      "title": "Integrated foundation acceptance",
-      "objective": "Exercise initialization, execution, failure recovery and review against the merged foundation.",
+      "title": "Integrated policy enforcement and bounded local execution",
+      "objective": "Close observed configuration and durable execution gaps before final foundation audit.",
       "dependencies": [
         "A001",
         "A002",
         "A003",
         "A004",
-        "A005",
         "A006",
-        "A007",
-        "A008"
+        "A007"
       ],
       "scope": [
         "tests/test_foundation_integration.py",
         ".agents/reports/audits/foundation_integration.md",
         ".agents/reports/agents/009.json",
-        ".agents/reports/agents/009.md"
+        ".agents/reports/agents/009.md",
+        ".agents/orchestration/orchestrator.py",
+        ".agents/orchestration/execution_adapter.py",
+        ".agents/orchestration/state_views.py",
+        ".agents/orchestration/dispatcher.py",
+        ".agents/orchestration/budget_manager.py",
+        ".agents/tests/test_execution_adapter.py",
+        ".agents/tests/test_state_cli.py",
+        "DEVELOPMENT.md",
+        "ARCHITECTURE.md",
+        "KNOWN_ISSUES.md"
       ],
       "acceptance_criteria": [
-        "A temporary repository runs the supported lifecycle with durable evidence.",
-        "The report records exact commands and outcomes and flags every failed quality gate."
+        "Configured concurrency, attempts, timeout and local compute budgets cannot be silently bypassed by CLI defaults; reservations and usage survive restart.",
+        "An explicit local command runs with bounded output/time and preserves actual exit/interrupt evidence without auto-approving an engineering assignment.",
+        "Independent review identities normalize consistently and task suggestions reject corrupt completed evidence; schema-valid derived state exports are reproducible.",
+        "Integration tests verify failure, pause/termination, crash-recovery policy and all existing core workflows; limitations of local commands and external billing stay explicit."
       ],
       "status": "pending",
       "attempts": 0

@@ -1,0 +1,356 @@
+{
+  "agent_id": "007",
+  "specialization": "Principal software architect and documentation engineer",
+  "objective": "Document implemented foundation boundaries, Linux development commands, evidence-based maturity, and precise continuation guidance without claiming completed neural or GPU capabilities.",
+  "initial_repository_state": "Started at historical 198f9a0 in an isolated worktree before workspace loss; no documentation mutations had been made when that worktree disappeared. Resumed the same independent assignment at recovered base 0de0b256e0f370854f8afbebbc3b8b91c46dc11d on branch work/a007. Source inspection also covered the coordinator's recovered A003 integration d7b4db0 and restored environment/ADR evidence. The initial upstream README was an aspirational two-line description.",
+  "context_received": [
+    "AGENTS.md and docs/CAMPAIGN_REQUIREMENTS.md; actual registry A007 scope and acceptance criteria.",
+    "Parent assignment: own fifteen root documentation files plus docs/adr and paired A007 report; no source-policy changes, nested agents, or pushes.",
+    "Inspected state/CLI, scheduling, dependency, conflict, dispatcher and budget code; report renderer; pyproject; actual tests; ADR0001.",
+    "A006 supplied the native C ABI buffer-validation scope and exact CMake commands; native compilation and hosted CI were outside A007's checks.",
+    "Recovery instruction: retain A007 identity, distinguish historical and post-recovery evidence, preserve review-branch versus main status, and do not assume the workspace-loss cause."
+  ],
+  "problems_investigated": [
+    "Original README implied neural, temporal, and real-time features unsupported by source.",
+    "Required project memory documents were absent.",
+    "Registry size, task allocation, actual execution reports, and independent acceptance could be confused.",
+    "Policy CLI retry default 3 differs from configured 2; resource configuration and in-process budgeting are not integrated durable execution enforcement at the inspected baseline.",
+    "Native target naming could imply neural inference although its scope is CPU image-buffer validation.",
+    "Historical host evidence and lost unpublished hashes could be mistaken for current evidence after recovery."
+  ],
+  "research_conducted": [
+    "Repository and requirements analysis only: inspected implementation, tests, registry, reports, recovered ADR and environment artifacts.",
+    "Checked next research assignment instructions against recovered A003 registry; corrected preliminary A018/A019 mappings before final verification.",
+    "No external literature research, dataset acquisition, model download, or hardware benchmark was performed."
+  ],
+  "decisions": [
+    "Replace aspirational product claims with the actual engineering-foundation description.",
+    "Treat canonical state/report/review records as the source of changing execution counts; avoid fixed live agent counts in stable docs.",
+    "Document CLI claims as allocations and actual worker launch as a separate coordinator action.",
+    "Describe context/handoff helpers from inspected A003 source without inventing standalone CLI commands.",
+    "Mark native commands conditional on integrated source and distinguish their attribution from A007's executed checks.",
+    "Define maturity independently for each subsystem and conservatively classify the whole foundation pending integration/security review.",
+    "Use research questions, future recipe requirements, raw-result protocols and acceptance criteria instead of empty placeholder headings.",
+    "Preserve historical failures and the unknown incident cause; do not claim the main branch was updated."
+  ],
+  "alternatives_considered": [
+    "A marketing README was rejected because it would imply unimplemented capabilities.",
+    "Copying the entire requested directory plan as implemented architecture was rejected because it would turn planned structure into false evidence.",
+    "Maintaining repeated static live execution counts was rejected because they become stale and conflict with canonical state.",
+    "Invented train, export, Vulkan, or benchmark commands were rejected because no implementation exists at this foundation baseline."
+  ],
+  "tools_used": [
+    "functions.exec with exec_command/write_stdin",
+    "Python 3.12.16 standard library",
+    "Git worktree inspection",
+    "unittest",
+    "bash -n",
+    "rg",
+    "collaboration messages"
+  ],
+  "files_created": [
+    "ARCHITECTURE.md",
+    "DEVELOPMENT.md",
+    "ROADMAP.md",
+    "CONTRIBUTING.md",
+    "PROJECT_STATUS.md",
+    "CHANGELOG.md",
+    "RESEARCH.md",
+    "BENCHMARKS.md",
+    "TRAINING.md",
+    "KNOWN_ISSUES.md",
+    "TECHNICAL_DEBT.md",
+    "LESSONS_LEARNED.md",
+    "NEXT_WAVE.md",
+    "HANDOFF.md",
+    "docs/adr/README.md",
+    ".agents/reports/agents/007.json",
+    ".agents/reports/agents/007.md"
+  ],
+  "files_modified": [
+    "README.md"
+  ],
+  "implementation_details": [
+    "Sixteen substantive documentation files cover actual source boundaries, Linux setup, CLI lifecycle, report/review promotion, worktree coordination, licensing, source provenance, maturity, recovery, and next assignments.",
+    "README explicitly states that no trained model, validated quality result, real-time Vulkan runtime, or commercial-upscaler comparison exists.",
+    "ARCHITECTURE explains state persistence, cooperative locks, review digests, process-control limits, local budget limitations, bounded context, and wave-handoff semantics.",
+    "DEVELOPMENT uses actual public CLI flags and explicit max-parallel 3 / max-attempts 2 at the inspected baseline; CMake commands are conditional and attributed to A006.",
+    "RESEARCH/TRAINING/BENCHMARKS describe open questions and future evidence contracts without fabricated results.",
+    "NEXT_WAVE maps A011-A020 to the recovered registry and requires foundation acceptance before later-wave execution.",
+    "Restored ADR and environment artifacts are linked through the coordinator's integration tree; they are not duplicated or modified by A007."
+  ],
+  "reasoning": [
+    "Separate code existence, correctness, useful quality, performance, and product maturity so each promotion has matching evidence.",
+    "Documented examples should be executable against the actual parser, and examples should not create fake execution records.",
+    "Use a disposable campaign to verify state behavior while preserving the coordinator's real state.",
+    "Verify cross-document links against the intended integrated tree because A007's isolated base precedes restored A003 and environment artifacts."
+  ],
+  "commands_executed": [
+    {
+      "command": "git worktree add -b work/a007 /workspace/scratch/6f1f22639403/worktrees/a007 198f9a0",
+      "result": "Succeeded before workspace loss; the initial worktree was subsequently lost. Parent recreated the recovered worktree at 0de0b25."
+    },
+    {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "result": "Python 3.12.16 in recovered environment."
+    },
+    {
+      "command": "python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+      "exit_code": 0,
+      "result": "51 tests passed in 0.957 seconds; terminal process exit verified."
+    },
+    {
+      "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys,tempfile\nroot=Path.cwd()\ncli=root/'.agents/orchestration/orchestrator.py'\nregistry=Path('/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml')\nrecords=[]\nfor subcommand in ['', 'init','status','start','pause','resume','terminate','next','record-report','audit']:\n    argv=[sys.executable,str(cli),*([subcommand] if subcommand else []),'--help']\n    result=subprocess.run(argv,text=True,capture_output=True,timeout=10)\n    assert result.returncode==0,(argv,result.stderr)\nwith tempfile.TemporaryDirectory(prefix='repixel-a007-doc-cli-') as temp:\n    def run(*args):\n        argv=[sys.executable,str(cli),*args,'--state-dir',temp]\n        result=subprocess.run(argv,text=True,capture_output=True,timeout=10)\n        assert result.returncode==0,(args,result.stderr,result.stdout)\n        data=json.loads(result.stdout)\n        records.append({'operation':list(args),'exit_code':result.returncode})\n        return data\n    first=run('init','--registry',str(registry),'--campaign-id','repixel-demo')\n    assert first['registered_assignments']==100\n    assert first['reported_executions']==0 and first['accepted_assignments']==0\n    assert run('start')['status']=='running'\n    assert run('status')['reported_executions']==0\n    choices=run('next','--max-parallel','3','--max-attempts','2')\n    assert choices['claimed'] is False and choices['executed_agents']==0\n    claim=run('next','--claim','--task-id','A007','--max-parallel','3','--max-attempts','2')\n    assert claim['claimed'] is True and claim['executed_agents']==0\n    assert claim['assignments'][0]['execution_started'] is False\n    assert run('pause','--reason','Inspecting demonstration state')['status']=='paused'\n    assert run('resume')['status']=='running'\n    assert run('audit')['ok'] is True\n    current=run('status')\n    assert current['reported_executions']==0 and current['accepted_assignments']==0\n    assert run('terminate','--reason','Documentation smoke complete')['status']=='terminated'\n    assert run('audit')['ok'] is True\nprint(json.dumps({'help_checks':10,'lifecycle_commands':len(records),'registered_assignments':100,'reported_executions':0,'accepted_assignments':0,'audit_ok':True,'registry':str(registry),'registry_sha256':__import__('hashlib').sha256(registry.read_bytes()).hexdigest(),'checks':records},indent=2))\nPY",
+      "exit_code": 0,
+      "result": {
+        "help_checks": 10,
+        "lifecycle_commands": 11,
+        "registered_assignments": 100,
+        "reported_executions": 0,
+        "accepted_assignments": 0,
+        "audit_ok": true,
+        "registry": "/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml",
+        "registry_sha256": "d7a52f2c4af7ff437369a63746a5c80e7658b54dbc5311104feb02fa9043c7e7",
+        "checks": [
+          {
+            "operation": [
+              "init",
+              "--registry",
+              "/workspace/scratch/6f1f22639403/Repixel/.agents/config/agent_registry.yaml",
+              "--campaign-id",
+              "repixel-demo"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "start"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "status"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "next",
+              "--max-parallel",
+              "3",
+              "--max-attempts",
+              "2"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "next",
+              "--claim",
+              "--task-id",
+              "A007",
+              "--max-parallel",
+              "3",
+              "--max-attempts",
+              "2"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "pause",
+              "--reason",
+              "Inspecting demonstration state"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "resume"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "audit"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "status"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "terminate",
+              "--reason",
+              "Documentation smoke complete"
+            ],
+            "exit_code": 0
+          },
+          {
+            "operation": [
+              "audit"
+            ],
+            "exit_code": 0
+          }
+        ]
+      }
+    },
+    {
+      "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,re,subprocess\nroot=Path.cwd()\nintegration=Path('/workspace/scratch/6f1f22639403/Repixel')\nnames='README.md ARCHITECTURE.md DEVELOPMENT.md ROADMAP.md CONTRIBUTING.md PROJECT_STATUS.md CHANGELOG.md RESEARCH.md BENCHMARKS.md TRAINING.md KNOWN_ISSUES.md TECHNICAL_DEBT.md LESSONS_LEARNED.md NEXT_WAVE.md HANDOFF.md docs/adr/README.md'.split()\nerrors=[]\nlinks=0\nshell_blocks=0\nintegration_targets=set()\nfor name in names:\n    path=root/name\n    content=path.read_text()\n    if not content.strip(): errors.append(f'{name}: empty')\n    if len(re.findall(r'^```',content,re.M))%2: errors.append(f'{name}: unbalanced fence')\n    for code in re.findall(r'^```bash\\n(.*?)^```',content,re.M|re.S):\n        shell_blocks+=1\n        result=subprocess.run(['bash','-n'],input=code,text=True,capture_output=True,timeout=10)\n        if result.returncode: errors.append(f'{name}: shell syntax {result.stderr}')\n    for target in re.findall(r'\\[[^\\]]+\\]\\(([^)]+)\\)',content):\n        if re.match(r'^[a-z]+://',target) or target.startswith('#'): continue\n        target=target.split('#',1)[0]\n        links+=1\n        resolved=(path.parent/target).resolve()\n        relative=resolved.relative_to(root)\n        if resolved.exists(): continue\n        if (integration/relative).exists(): integration_targets.add(str(relative))\n        else: errors.append(f'{name}: missing link {target}')\nprint(json.dumps({'documents':len(names),'local_links':links,'shell_blocks_parsed':shell_blocks,'integration_only_targets':sorted(integration_targets),'errors':errors},indent=2))\nraise SystemExit(bool(errors))\nPY",
+      "exit_code": 0,
+      "result": {
+        "documents": 16,
+        "local_links": 93,
+        "shell_blocks_parsed": 13,
+        "integration_only_targets": [
+          ".agents/intelligence/architectural_decisions/0001-linux-reference-first.md",
+          ".agents/orchestration/context_builder.py",
+          ".agents/orchestration/wave_manager.py",
+          ".agents/reports/benchmarks/environment-bootstrap.json",
+          ".agents/reports/benchmarks/environment-recovered.json"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "No whitespace errors in tracked change; final staged check follows report rendering."
+    },
+    {
+      "command": "python3 scripts/report_assignment.py .agents/reports/agents/007.json",
+      "purpose": "Render Markdown from the populated JSON report."
+    },
+    {
+      "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys\nsys.path.insert(0,'scripts')\nfrom report_assignment import FIELDS,render,validate\npath=Path('.agents/reports/agents/007.json')\nreport=validate(json.loads(path.read_text()))\nassert len(FIELDS)==30\nassert set(FIELDS).issubset(report)\nfor key in ('commands_executed','tests_executed','test_results','completion_evidence'):\n    assert isinstance(report[key],list),key\nassert path.with_suffix('.md').read_text().strip()==render(report).strip()\nexpected=set(report['files_created']+report['files_modified'])\nstatus=subprocess.run(['git','status','--porcelain','--untracked-files=all'],text=True,capture_output=True,check=True)\nchanged={line[3:] for line in status.stdout.splitlines()}\nassert changed==expected,{'unexpected':sorted(changed-expected),'missing':sorted(expected-changed)}\nassert all((Path.cwd()/name).is_file() for name in expected)\nprint(json.dumps({'required_fields':len(FIELDS),'paired_render_matches':True,'changed_files':len(changed),'scope_matches_report':True},indent=2))\nPY",
+      "exit_code": 0,
+      "result": {
+        "required_fields": 30,
+        "paired_render_matches": true,
+        "changed_files": 18,
+        "scope_matches_report": true
+      }
+    }
+  ],
+  "tests_executed": [
+    "python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+    "Actual orchestrator --help for the root parser and all nine subcommands, followed by eleven subprocess CLI lifecycle operations in a TemporaryDirectory.",
+    "All sixteen documentation files checked for content, balanced code fences, 93 resolving local links in the intended integrated tree, and bash -n parsing of thirteen shell code blocks.",
+    "Manual source/registry/API cross-check of documented claims and future-feature boundaries.",
+    "Paired report validation: all 30 required fields, required list types, deterministic Markdown rendering, and exact scoped changed-file inventory."
+  ],
+  "test_results": [
+    {
+      "name": "Recovered core standard-library suite",
+      "status": "passed",
+      "exit_code": 0,
+      "tests": 51,
+      "summary": "All state, CLI, scheduler, dependency, scope, local-dispatch and budget tests passed."
+    },
+    {
+      "name": "Documented CLI lifecycle and parser checks",
+      "status": "passed",
+      "exit_code": 0,
+      "help_checks": 10,
+      "lifecycle_commands": 11,
+      "summary": "100 assignments registered; a claim recorded no execution; reported_executions and accepted_assignments remained zero; pause/resume/terminate/audit succeeded."
+    },
+    {
+      "name": "Documentation links, fences and shell syntax",
+      "status": "passed",
+      "exit_code": 0,
+      "documents": 16,
+      "local_links": 93,
+      "shell_blocks_parsed": 13,
+      "integration_only_targets": [
+        ".agents/intelligence/architectural_decisions/0001-linux-reference-first.md",
+        ".agents/orchestration/context_builder.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/reports/benchmarks/environment-bootstrap.json",
+        ".agents/reports/benchmarks/environment-recovered.json"
+      ],
+      "errors": []
+    },
+    {
+      "name": "Next-wave mapping review",
+      "status": "passed",
+      "exit_code": 0,
+      "summary": "A011-A020 instructions checked against recovered A003 registry; A018 license review and A019 experiment integration are aligned."
+    },
+    {
+      "name": "Report contract and change scope",
+      "status": "passed",
+      "exit_code": 0,
+      "required_fields": 30,
+      "paired_render_matches": true,
+      "changed_files": 18,
+      "scope_matches_report": true
+    }
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "The original task repository and worktree disappeared during a command-server failure. Commands failed before process launch, and inspection from / confirmed absence. Cause unknown; no A007 documentation changes were lost.",
+    "Recovered A007 base predates registry/context and environment/ADR restoration, so final links and registry-dependent examples were verified against actual coordinator integration files without editing their scopes.",
+    "Full required-document/CI gate is not claimed by this scoped report; SECURITY.md, native source, workflows, and final campaign closeout belong to other assignments/coordinator."
+  ],
+  "failed_approaches": [
+    "Initial unrestricted reads of the entire registry produced truncated tool output; subsequent inspection selected the assigned task and next-wave definitions explicitly.",
+    "The first prepared research table had generic A018/A019 topics; inspection of the restored registry identified and corrected them before publication.",
+    "Before recovery, exec calls using the missing worktree could not launch; work resumed only after parent restored a reviewed checkpoint."
+  ],
+  "limitations": [
+    "Completion is limited to A007 documentation and its verification; it does not complete the campaign or any graphics subsystem.",
+    "No external LLM provider, automatic recurring execution, dataset, trained model, visual-quality result, or GPU/runtime benchmark was created.",
+    "A007 did not run CMake/C++ builds, hosted CI, package installation/build, external literature review, or a security audit.",
+    "Whole-foundation acceptance and final status/handoff facts require coordinator integration and independent review.",
+    "K001/K002 policy and persistent-budget gaps remain open at the inspected core baseline and must be updated when accepted fixes land.",
+    "Five link targets come from actual coordinator integration artifacts newer than isolated A007 base; final integration must retain them."
+  ],
+  "technical_debt": [
+    "Documented existing policy wiring, durable budget integration, duplicate validation, attested provenance, schema migration, documentation synchronization and recovery-checkpoint debt.",
+    "No source, dependency, configuration, native ABI, or campaign-state mutation was introduced by A007."
+  ],
+  "next_tasks": [
+    "Independently review and integrate A007 with A003 and restored ADR/environment artifacts.",
+    "Update status/handoff/native wording from actual accepted A006/A009 results and final integration evidence.",
+    "Resolve documented K001/K002 through a reviewed persistent execution boundary; update all affected documentation with the accepting evidence.",
+    "Complete security/adversarial/foundation integration review before the research wave.",
+    "Run the complete repository documentation/report/workflow gate after out-of-scope SECURITY.md and CI integration are present."
+  ],
+  "handoff_instructions": [
+    "Cherry-pick A007's local commit only after independent review; parent records the final integration SHA separately.",
+    "Keep .agents/intelligence/architectural_decisions/0001-linux-reference-first.md, context_builder.py, wave_manager.py, environment-bootstrap.json and environment-recovered.json in the integrated tree for the documented links.",
+    "Refresh PROJECT_STATUS.md and HANDOFF.md with actual latest commit, branch, state revision, results and blockers; current content explicitly labels its recovered baseline.",
+    "Preserve historical evidence and the incident's unknown cause. Treat work/repixel-campaign as a review checkpoint, not proof that main was updated.",
+    "Do not infer execution from registration, claims, report filenames, or the static roadmap. Use actual state, reports and independent-review evidence."
+  ],
+  "next_acceptance_criteria": [
+    "All applicable repository gates pass on the actual integration commit, with out-of-scope omissions either resolved or explicitly retained.",
+    "Independent reviewer confirms CLI examples, source links, licensing boundaries, unavailable graphics capabilities and research-task mapping.",
+    "Final documentation no longer presents closed K001/K002 gaps as open after accepted fixes, and does not claim unexecuted CI, hardware or training evidence."
+  ],
+  "commit_references": [
+    "Recovered base: 0de0b256e0f370854f8afbebbc3b8b91c46dc11d",
+    "Inspected registry/context integration: d7b4db0",
+    "Historical pre-recovery base: 198f9a0 (lost unpublished history; not asserted retrievable)",
+    "Coordinator records final A007 integration commit separately."
+  ],
+  "completion_evidence": [
+    "Sixteen substantive documentation files created or replaced in assigned scope.",
+    "51 recovered core tests passed with exit 0.",
+    "10 parser-help checks and 11 actual temporary-state CLI operations passed with exit 0, retaining zero reported executions despite registration and claim.",
+    "93 local links, 13 shell code blocks and all code-fence pairs verified with zero errors against A007 plus actual integration artifacts.",
+    "Registry-specific next-wave mapping and native capability naming checked against source/owner communication.",
+    "No source-policy, shared state, external provider, GPU, dataset or model work is claimed.",
+    "All 30 report fields validated; Markdown equals renderer output; 18 changed files match the declared A007 scope exactly."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

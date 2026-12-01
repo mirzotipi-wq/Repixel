@@ -1,0 +1,305 @@
+{
+  "activation_supported": false,
+  "assessment": {
+    "execution_metrics": {
+      "api_cost_usd": {
+        "known_reports": 0,
+        "reported_subtotal": null,
+        "unknown_reports": 3
+      },
+      "tokens": {
+        "known_reports": 0,
+        "reported_subtotal": null,
+        "unknown_reports": 3
+      },
+      "wall_seconds": {
+        "known_reports": 0,
+        "reported_subtotal": null,
+        "unknown_reports": 3
+      }
+    },
+    "independently_verified_completion": null,
+    "observations": [
+      {
+        "ref": ".agents/reports/agents/001.json#/problems_encountered/0",
+        "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+        "text": "The initial CLI option test found shared argparse parent defaults overwriting global options supplied before a subcommand."
+      },
+      {
+        "ref": ".agents/reports/agents/001.json#/problems_encountered/1",
+        "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+        "text": "Scheduling module is separately owned by A002 and absent from the base commit; integration tests imported its current working tree through PYTHONPATH."
+      },
+      {
+        "ref": ".agents/reports/agents/001.json#/problems_encountered/2",
+        "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+        "text": "After original commit 068cfda709a714a384b21ba27396e29d1580a0e2, original repository/worktrees became unavailable. Cause is unknown; no causal assertion is made about any test or tool."
+      },
+      {
+        "ref": ".agents/reports/agents/001.json#/failed_approaches/0",
+        "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+        "text": "Initial test run: 28 tests, 1 failure, exit 1 due to argparse defaults. Moved default assignment into execute, then reran successfully; expanded final suite passed all 30."
+      },
+      {
+        "ref": ".agents/reports/agents/002.json#/problems_encountered/0",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "text": "An initial unused test import failed lint; fixed."
+      },
+      {
+        "ref": ".agents/reports/agents/002.json#/problems_encountered/1",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "text": "The first draft did not clean silent descendants after successful parent exit; coordinator review identified this and a regression test covers the fix."
+      },
+      {
+        "ref": ".agents/reports/agents/002.json#/problems_encountered/2",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "text": "Coordinator reported a later integrated timeout-test failure because the 0.05-second deadline could occur before interpreter handler installation; increased bounded allowance to 0.5 seconds."
+      },
+      {
+        "ref": ".agents/reports/agents/002.json#/problems_encountered/3",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "text": "Repository and worktrees were reported lost before publication. Restored files from recorded patches; no recovery Git operations were performed."
+      },
+      {
+        "ref": ".agents/reports/agents/002.json#/problems_encountered/4",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "text": "No project-directory deletion target was found in the A002 cleanup inspection. The cause of the broader workspace loss remains unestablished."
+      },
+      {
+        "ref": ".agents/reports/agents/002.json#/failed_approaches/0",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "text": "Keeping only timeout-triggered process-group cleanup was insufficient because a leader can exit successfully while leaving silent children."
+      },
+      {
+        "ref": ".agents/reports/agents/002.json#/failed_approaches/1",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "text": "A 0.05-second escalation-test deadline was not a robust interpreter startup allowance under integration load."
+      },
+      {
+        "ref": ".agents/reports/agents/003.json#/problems_encountered/0",
+        "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+        "text": "The execution filesystem changed unexpectedly during the assignment. Original Repixel, a003 worktree, /tmp generators and original local Git history became unavailable. Cause is unknown; no destructive operation was performed by this assignment."
+      },
+      {
+        "ref": ".agents/reports/agents/003.json#/problems_encountered/1",
+        "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+        "text": "Reconstructed scoped files under coordinator-directed recovery/a003. Registry prose was regenerated concisely rather than claimed byte-identical to the lost original commit."
+      },
+      {
+        "ref": ".agents/reports/agents/003.json#/failed_approaches/0",
+        "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+        "text": "Continuing execution in the original worktree failed at process launch after filesystem replacement. Used /tmp to confirm absence, notified the coordinator and reconstructed in the authorized recovery directory."
+      },
+      {
+        "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-1",
+        "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+        "text": "# Workspace recovery incident — 2026-12-01"
+      },
+      {
+        "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-2",
+        "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+        "text": "The coordinator and independent agents observed that the task repository and original isolated worktrees disappeared during a command-server failure. Commands initially failed before launch; a subsequent inspection from / confirmed the directories were absent. GitHub main remained at the original e355c21 commit because local integration had not yet been pushed. The cause has not been established."
+      },
+      {
+        "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-3",
+        "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+        "text": "Before the incident, A001 reported 30 passing stdlib tests and A002 reported 21 passing tests. The coordinator's combined pytest run returned 52 passed, 1 failed, and 25 passing subtests. The failure was a 50ms process-timeout test expecting SIGKILL but observing SIGTERM; interpreter startup could consume that allowance. This is recorded as a test synchronization issue, not asserted to be the cause of workspace loss."
+      },
+      {
+        "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-4",
+        "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+        "text": "Recovery reconstructs source from the agents' original tool inputs, creates fresh commits, and reruns validation. Lost unpushed commit hashes in earlier evidence remain historical references, not links to retrievable GitHub objects. Agents retain their original identities; recovery attempts are not counted as additional independent workers. Reviewed checkpoints will be pushed promptly. No unrelated workspace is modified.\n"
+      }
+    ],
+    "report_count": 3,
+    "reported_completed_count": 3,
+    "reported_execution_count": 3,
+    "reports": [
+      {
+        "agent_id": "001",
+        "failed_approach_observations": 1,
+        "has_completion_evidence": true,
+        "has_execution_evidence": true,
+        "path": ".agents/reports/agents/001.json",
+        "reported_status": "completed",
+        "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e"
+      },
+      {
+        "agent_id": "002",
+        "failed_approach_observations": 2,
+        "has_completion_evidence": true,
+        "has_execution_evidence": true,
+        "path": ".agents/reports/agents/002.json",
+        "reported_status": "completed",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c"
+      },
+      {
+        "agent_id": "003",
+        "failed_approach_observations": 1,
+        "has_completion_evidence": true,
+        "has_execution_evidence": true,
+        "path": ".agents/reports/agents/003.json",
+        "reported_status": "completed",
+        "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78"
+      }
+    ],
+    "reports_with_failed_approaches": 3,
+    "schema_version": 1,
+    "sources": [
+      {
+        "path": ".agents/reports/agents/001.json",
+        "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e"
+      },
+      {
+        "path": ".agents/reports/agents/002.json",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c"
+      },
+      {
+        "path": ".agents/reports/agents/003.json",
+        "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78"
+      },
+      {
+        "path": ".agents/reports/audits/workspace_recovery.md",
+        "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6"
+      }
+    ],
+    "test_result_observations": {
+      "structured_fail": 0,
+      "structured_pass": 7,
+      "unknown": 7
+    }
+  },
+  "base_commit": "3d534f256031f365aa4cae520c73baefc994ae42",
+  "findings": [
+    {
+      "evidence": [
+        {
+          "ref": ".agents/reports/agents/001.json#/problems_encountered/0",
+          "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+          "text": "The initial CLI option test found shared argparse parent defaults overwriting global options supplied before a subcommand."
+        },
+        {
+          "ref": ".agents/reports/agents/001.json#/failed_approaches/0",
+          "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+          "text": "Initial test run: 28 tests, 1 failure, exit 1 due to argparse defaults. Moved default assignment into execute, then reran successfully; expanded final suite passed all 30."
+        }
+      ],
+      "pattern": "cli_option_order"
+    },
+    {
+      "evidence": [
+        {
+          "ref": ".agents/reports/agents/002.json#/problems_encountered/2",
+          "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+          "text": "Coordinator reported a later integrated timeout-test failure because the 0.05-second deadline could occur before interpreter handler installation; increased bounded allowance to 0.5 seconds."
+        },
+        {
+          "ref": ".agents/reports/agents/002.json#/failed_approaches/1",
+          "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+          "text": "A 0.05-second escalation-test deadline was not a robust interpreter startup allowance under integration load."
+        },
+        {
+          "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-3",
+          "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+          "text": "Before the incident, A001 reported 30 passing stdlib tests and A002 reported 21 passing tests. The coordinator's combined pytest run returned 52 passed, 1 failed, and 25 passing subtests. The failure was a 50ms process-timeout test expecting SIGKILL but observing SIGTERM; interpreter startup could consume that allowance. This is recorded as a test synchronization issue, not asserted to be the cause of workspace loss."
+        }
+      ],
+      "pattern": "timeout_startup"
+    },
+    {
+      "evidence": [
+        {
+          "ref": ".agents/reports/agents/001.json#/problems_encountered/2",
+          "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+          "text": "After original commit 068cfda709a714a384b21ba27396e29d1580a0e2, original repository/worktrees became unavailable. Cause is unknown; no causal assertion is made about any test or tool."
+        },
+        {
+          "ref": ".agents/reports/agents/002.json#/problems_encountered/3",
+          "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+          "text": "Repository and worktrees were reported lost before publication. Restored files from recorded patches; no recovery Git operations were performed."
+        },
+        {
+          "ref": ".agents/reports/agents/002.json#/problems_encountered/4",
+          "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+          "text": "No project-directory deletion target was found in the A002 cleanup inspection. The cause of the broader workspace loss remains unestablished."
+        },
+        {
+          "ref": ".agents/reports/agents/003.json#/problems_encountered/0",
+          "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+          "text": "The execution filesystem changed unexpectedly during the assignment. Original Repixel, a003 worktree, /tmp generators and original local Git history became unavailable. Cause is unknown; no destructive operation was performed by this assignment."
+        },
+        {
+          "ref": ".agents/reports/agents/003.json#/failed_approaches/0",
+          "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+          "text": "Continuing execution in the original worktree failed at process launch after filesystem replacement. Used /tmp to confirm absence, notified the coordinator and reconstructed in the authorized recovery directory."
+        },
+        {
+          "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-2",
+          "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+          "text": "The coordinator and independent agents observed that the task repository and original isolated worktrees disappeared during a command-server failure. Commands initially failed before launch; a subsequent inspection from / confirmed the directories were absent. GitHub main remained at the original e355c21 commit because local integration had not yet been pushed. The cause has not been established."
+        },
+        {
+          "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-3",
+          "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+          "text": "Before the incident, A001 reported 30 passing stdlib tests and A002 reported 21 passing tests. The coordinator's combined pytest run returned 52 passed, 1 failed, and 25 passing subtests. The failure was a 50ms process-timeout test expecting SIGKILL but observing SIGTERM; interpreter startup could consume that allowance. This is recorded as a test synchronization issue, not asserted to be the cause of workspace loss."
+        },
+        {
+          "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-4",
+          "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+          "text": "Recovery reconstructs source from the agents' original tool inputs, creates fresh commits, and reruns validation. Lost unpushed commit hashes in earlier evidence remain historical references, not links to retrievable GitHub objects. Agents retain their original identities; recovery attempts are not counted as additional independent workers. Reviewed checkpoints will be pushed promptly. No unrelated workspace is modified.\n"
+        }
+      ],
+      "pattern": "workspace_recovery"
+    }
+  ],
+  "limitations": [
+    "Report claims and keyword matches require independent semantic review.",
+    "Unknown durations/costs and unknown workspace-loss cause must not be inferred.",
+    "No policy activation, model-weight edits, spawning, network calls or hosted API assumptions."
+  ],
+  "manual_review_requirements": [
+    "Distinct independent reviewer and cited evidence",
+    "Passing applicable tests on the exact proposed change",
+    "Version-controlled reviewed activation commit",
+    "Preserved previous policy and unchanged protected quality gates and resource limits"
+  ],
+  "prompt_refinement": {
+    "instructions": [
+      "When shared CLI options occur around subcommands, test both supported option orders and verify that parser defaults cannot silently replace explicitly supplied values.",
+      "For process-timeout tests, distinguish interpreter/handler readiness from the behavior under test. Use a bounded readiness handshake or justified startup allowance; preserve termination/escalation assertions and an explicit overall time cap.",
+      "After independent review and tests, checkpoint scoped work on the authorized review branch. Keep recoverable patches and exact test evidence. If a workspace disappears, stop dependent work, preserve observations, and recover without assigning an unverified cause or cost."
+    ],
+    "original_sha256": "e37c9fe027707c9605d5de6c2695bbfc0c98b3af70a64b73f0385dbba6f44de7",
+    "original_template": "# Assignment {{task_id}} — {{specialization}}\n\nObjective: {{objective}}\n\nPermitted modification scope: {{scope}}\n\nAcceptance criteria: {{acceptance_criteria}}\n\nDependencies and review evidence: {{dependency_evidence}}\n\nContext package: {{context_path}}\n\nPrior handoff and SHA256: {{prior_handoff_path}} / {{prior_handoff_sha256}}\n\nWork in your assigned isolated branch/worktree. Read AGENTS.md and the handoff.\nInspect existing implementation before editing and modify only permitted scope.\nCoordinate cross-scope defects. Make concrete, bounded changes and meaningful\nbehavior tests. Preserve exact commands, exit codes, actual results and limits.\nPlanned experiments, placeholders, absent devices and skipped tests are never\nsuccessful execution evidence.\n\nWrite .agents/reports/agents/{{agent_id}}.json using every AGENTS.md report field;\nrender Markdown using scripts/report_assignment.py. Use [] for inapplicable\nfacts. Record the base commit; the coordinator records the final commit separately.\nUse completed, partial or blocked based on evidence. execution_kind is\nindependent_agent only for a genuinely spawned worker, otherwise sequential_assignment.\n\nCommit scoped changes locally and return SHA, exact tests, unresolved items and\nhandoff instructions. A report alone does not approve a task: distinct review and\ncoordinator acceptance are required before its dependents can advance.\n",
+    "proposed_template": "# Assignment {{task_id}} — {{specialization}}\n\nObjective: {{objective}}\n\nPermitted modification scope: {{scope}}\n\nAcceptance criteria: {{acceptance_criteria}}\n\nDependencies and review evidence: {{dependency_evidence}}\n\nContext package: {{context_path}}\n\nPrior handoff and SHA256: {{prior_handoff_path}} / {{prior_handoff_sha256}}\n\nWork in your assigned isolated branch/worktree. Read AGENTS.md and the handoff.\nInspect existing implementation before editing and modify only permitted scope.\nCoordinate cross-scope defects. Make concrete, bounded changes and meaningful\nbehavior tests. Preserve exact commands, exit codes, actual results and limits.\nPlanned experiments, placeholders, absent devices and skipped tests are never\nsuccessful execution evidence.\n\nWrite .agents/reports/agents/{{agent_id}}.json using every AGENTS.md report field;\nrender Markdown using scripts/report_assignment.py. Use [] for inapplicable\nfacts. Record the base commit; the coordinator records the final commit separately.\nUse completed, partial or blocked based on evidence. execution_kind is\nindependent_agent only for a genuinely spawned worker, otherwise sequential_assignment.\n\nCommit scoped changes locally and return SHA, exact tests, unresolved items and\nhandoff instructions. A report alone does not approve a task: distinct review and\ncoordinator acceptance are required before its dependents can advance.\n\n\n## Proposed evidence-derived focus (manual review required)\n\n- When shared CLI options occur around subcommands, test both supported option orders and verify that parser defaults cannot silently replace explicitly supplied values.\n- For process-timeout tests, distinguish interpreter/handler readiness from the behavior under test. Use a bounded readiness handshake or justified startup allowance; preserve termination/escalation assertions and an explicit overall time cap.\n- After independent review and tests, checkpoint scoped work on the authorized review branch. Keep recoverable patches and exact test evidence. If a workspace disappears, stop dependent work, preserve observations, and recover without assigning an unverified cause or cost.\n",
+    "status": "proposed"
+  },
+  "proposal_id": "f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2",
+  "protected_files": {
+    ".agents/config/quality_gates.yaml": {
+      "original_content": "{\n  \"schema_version\": 1,\n  \"promotion_requires_all_applicable_gates\": true,\n  \"missing_evidence\": \"block\",\n  \"automatic_weakening\": false,\n  \"exceptions_require_explicit_documentation_and_review\": true,\n  \"gates\": [\n    {\n      \"id\": \"build\",\n      \"description\": \"Applicable Python, C++ and shader builds succeed.\",\n      \"required_evidence\": [\n        \"command\",\n        \"exit_code\",\n        \"output_or_artifact\"\n      ]\n    },\n    {\n      \"id\": \"tests\",\n      \"description\": \"Applicable behavior and regression checks pass.\",\n      \"required_evidence\": [\n        \"command\",\n        \"exit_code\",\n        \"result_summary\"\n      ]\n    },\n    {\n      \"id\": \"dependency_provenance\",\n      \"description\": \"Dependencies and downloads have recorded compatible sources/licenses.\",\n      \"required_evidence\": [\n        \"dependency_changes\",\n        \"source_and_license_decisions\"\n      ]\n    },\n    {\n      \"id\": \"security\",\n      \"description\": \"No exposed secrets or unresolved exploitable defects are promoted.\",\n      \"required_evidence\": [\n        \"reviewer\",\n        \"review_findings\"\n      ]\n    },\n    {\n      \"id\": \"documentation\",\n      \"description\": \"Docs match implemented and tested behavior.\",\n      \"required_evidence\": [\n        \"reviewer\",\n        \"verified_commands_or_claims\"\n      ]\n    },\n    {\n      \"id\": \"performance_claims\",\n      \"description\": \"Claims link to measurements, hardware and protocol.\",\n      \"required_evidence\": [\n        \"claim_status\",\n        \"benchmark_artifacts_when_claimed\"\n      ]\n    },\n    {\n      \"id\": \"model_quality_claims\",\n      \"description\": \"Claims link to approved data, checkpoints and comparable evaluation.\",\n      \"required_evidence\": [\n        \"claim_status\",\n        \"evaluation_artifacts_when_claimed\"\n      ]\n    },\n    {\n      \"id\": \"architecture\",\n      \"description\": \"Consequential decisions have rationale and independent review.\",\n      \"required_evidence\": [\n        \"decision_record_or_not_applicable_reason\",\n        \"reviewer\"\n      ]\n    },\n    {\n      \"id\": \"acceptance\",\n      \"description\": \"Assignment criteria have direct evidence.\",\n      \"required_evidence\": [\n        \"criterion_evidence_mapping\"\n      ]\n    },\n    {\n      \"id\": \"independent_review\",\n      \"description\": \"A distinct reviewer approves based on observed evidence.\",\n      \"required_evidence\": [\n        \"reviewer\",\n        \"status\",\n        \"evidence\"\n      ]\n    }\n  ]\n}\n",
+      "sha256": "a7cbe9d39bdaffd2a57e5d9d9ae60a1313c88d93e2de1a8636ba5d62a6dc6726"
+    },
+    ".agents/config/resource_limits.yaml": {
+      "original_content": "{\n  \"schema_version\": 1,\n  \"max_concurrent_agents\": 3,\n  \"max_attempts_per_task\": 2,\n  \"agent_timeout_seconds\": 1800,\n  \"max_campaign_tasks\": 100,\n  \"max_campaign_tokens\": 200000,\n  \"max_campaign_api_cost_usd\": 0,\n  \"max_campaign_compute_seconds\": 3600,\n  \"max_campaign_wall_seconds\": 3600,\n  \"max_campaign_gpu_seconds\": 0,\n  \"max_campaign_gpu_cost_usd\": 0,\n  \"max_context_bytes\": 32768,\n  \"max_context_estimated_tokens\": 8000,\n  \"max_file_snippet_bytes\": 8192,\n  \"max_handoff_source_bytes\": 1048576,\n  \"notes\": [\n    \"Attempts include initial execution; two attempts permit one retry.\",\n    \"Zero API/GPU budgets block unapproved spending and GPU work.\",\n    \"Tokens are estimates unless actual backend usage is reported; actual usage must be charged.\",\n    \"Exhaustion blocks or pauses work; limits never grow automatically.\"\n  ]\n}\n",
+      "sha256": "e6bd49512fd2538af0e1808d33eddd085097bca0514b991a4a3e11b25beaa4de"
+    },
+    ".agents/config/system.yaml": {
+      "original_content": "{\n  \"schema_version\": 1,\n  \"project\": \"RePixel\",\n  \"platform\": \"linux\",\n  \"primary_distribution\": \"Ubuntu 24.04 LTS\",\n  \"auto_spawn\": false,\n  \"execution_mode\": \"manual_dispatch\",\n  \"max_concurrent_agents\": 3,\n  \"state_directory\": \".agents/state\",\n  \"registry_path\": \".agents/config/agent_registry.yaml\",\n  \"wave_count\": 10,\n  \"assignments_per_wave\": 10,\n  \"waves\": [\n    {\n      \"number\": 1,\n      \"title\": \"Repository foundation and engineering architecture\",\n      \"agent_ids\": [\n        \"001\",\n        \"002\",\n        \"003\",\n        \"004\",\n        \"005\",\n        \"006\",\n        \"007\",\n        \"008\",\n        \"009\",\n        \"010\"\n      ]\n    },\n    {\n      \"number\": 2,\n      \"title\": \"Research and mathematical foundations\",\n      \"agent_ids\": [\n        \"011\",\n        \"012\",\n        \"013\",\n        \"014\",\n        \"015\",\n        \"016\",\n        \"017\",\n        \"018\",\n        \"019\",\n        \"020\"\n      ]\n    },\n    {\n      \"number\": 3,\n      \"title\": \"Dataset and training infrastructure\",\n      \"agent_ids\": [\n        \"021\",\n        \"022\",\n        \"023\",\n        \"024\",\n        \"025\",\n        \"026\",\n        \"027\",\n        \"028\",\n        \"029\",\n        \"030\"\n      ]\n    },\n    {\n      \"number\": 4,\n      \"title\": \"Spatial neural super-resolution\",\n      \"agent_ids\": [\n        \"031\",\n        \"032\",\n        \"033\",\n        \"034\",\n        \"035\",\n        \"036\",\n        \"037\",\n        \"038\",\n        \"039\",\n        \"040\"\n      ]\n    },\n    {\n      \"number\": 5,\n      \"title\": \"Advanced neural architecture research\",\n      \"agent_ids\": [\n        \"041\",\n        \"042\",\n        \"043\",\n        \"044\",\n        \"045\",\n        \"046\",\n        \"047\",\n        \"048\",\n        \"049\",\n        \"050\"\n      ]\n    },\n    {\n      \"number\": 6,\n      \"title\": \"Temporal graphics reconstruction\",\n      \"agent_ids\": [\n        \"051\",\n        \"052\",\n        \"053\",\n        \"054\",\n        \"055\",\n        \"056\",\n        \"057\",\n        \"058\",\n        \"059\",\n        \"060\"\n      ]\n    },\n    {\n      \"number\": 7,\n      \"title\": \"High-performance inference engine\",\n      \"agent_ids\": [\n        \"061\",\n        \"062\",\n        \"063\",\n        \"064\",\n        \"065\",\n        \"066\",\n        \"067\",\n        \"068\",\n        \"069\",\n        \"070\"\n      ]\n    },\n    {\n      \"number\": 8,\n      \"title\": \"Rendering and game-engine integration\",\n      \"agent_ids\": [\n        \"071\",\n        \"072\",\n        \"073\",\n        \"074\",\n        \"075\",\n        \"076\",\n        \"077\",\n        \"078\",\n        \"079\",\n        \"080\"\n      ]\n    },\n    {\n      \"number\": 9,\n      \"title\": \"Performance, robustness and optimization\",\n      \"agent_ids\": [\n        \"081\",\n        \"082\",\n        \"083\",\n        \"084\",\n        \"085\",\n        \"086\",\n        \"087\",\n        \"088\",\n        \"089\",\n        \"090\"\n      ]\n    },\n    {\n      \"number\": 10,\n      \"title\": \"Independent audit and next-generation planning\",\n      \"agent_ids\": [\n        \"091\",\n        \"092\",\n        \"093\",\n        \"094\",\n        \"095\",\n        \"096\",\n        \"097\",\n        \"098\",\n        \"099\",\n        \"100\"\n      ]\n    }\n  ],\n  \"review\": {\n    \"required\": true,\n    \"independent_reviewer_required\": true,\n    \"evidence_required\": true\n  },\n  \"policy_changes\": {\n    \"activation\": \"explicit_after_review\",\n    \"independent_review_required\": true,\n    \"passing_tests_required\": true,\n    \"version_control_required\": true,\n    \"preserve_previous_policy\": true,\n    \"allow_automatic_gate_weakening\": false\n  },\n  \"context\": {\n    \"previous_wave_handoff_required\": true,\n    \"record_handoff_sha256\": true,\n    \"allow_outside_repository\": false\n  },\n  \"execution_accounting\": {\n    \"registration_is_execution\": false,\n    \"completion_requires_report_and_review\": true,\n    \"cpu_smoke_is_quality_evidence\": false\n  },\n  \"expensive_work\": {\n    \"manual_authorization_required\": true,\n    \"automatic_gpu_jobs\": false,\n    \"automatic_external_spending\": false\n  }\n}\n",
+      "sha256": "69984935884b08d33b7cf12fe19891b46e0c291ab44f5fdba735a7584d4a0d99"
+    },
+    ".agents/prompts/agent_template.md": {
+      "original_content": "# Assignment {{task_id}} — {{specialization}}\n\nObjective: {{objective}}\n\nPermitted modification scope: {{scope}}\n\nAcceptance criteria: {{acceptance_criteria}}\n\nDependencies and review evidence: {{dependency_evidence}}\n\nContext package: {{context_path}}\n\nPrior handoff and SHA256: {{prior_handoff_path}} / {{prior_handoff_sha256}}\n\nWork in your assigned isolated branch/worktree. Read AGENTS.md and the handoff.\nInspect existing implementation before editing and modify only permitted scope.\nCoordinate cross-scope defects. Make concrete, bounded changes and meaningful\nbehavior tests. Preserve exact commands, exit codes, actual results and limits.\nPlanned experiments, placeholders, absent devices and skipped tests are never\nsuccessful execution evidence.\n\nWrite .agents/reports/agents/{{agent_id}}.json using every AGENTS.md report field;\nrender Markdown using scripts/report_assignment.py. Use [] for inapplicable\nfacts. Record the base commit; the coordinator records the final commit separately.\nUse completed, partial or blocked based on evidence. execution_kind is\nindependent_agent only for a genuinely spawned worker, otherwise sequential_assignment.\n\nCommit scoped changes locally and return SHA, exact tests, unresolved items and\nhandoff instructions. A report alone does not approve a task: distinct review and\ncoordinator acceptance are required before its dependents can advance.\n",
+      "sha256": "e37c9fe027707c9605d5de6c2695bbfc0c98b3af70a64b73f0385dbba6f44de7"
+    }
+  },
+  "quality_gates_sha256": "a7cbe9d39bdaffd2a57e5d9d9ae60a1313c88d93e2de1a8636ba5d62a6dc6726",
+  "rollback_instructions": [
+    "Saving this proposal changes no active policy or original template.",
+    "If separately adopted, revert only the reviewed activation commit; retain this proposal and history.",
+    "Restore the recorded original template and verify protected file hashes; preserve unrelated changes."
+  ],
+  "schema_version": 1,
+  "status": "proposed",
+  "strategy_version": 1
+}

@@ -1,0 +1,55 @@
+name: Manual dependency audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - name: Install audit tool
+        run: python -m pip install -r requirements/audit.txt
+      - name: Map CPU wheel build to its upstream advisory version
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          pin = re.search(r'^torch==([0-9.]+)\+cpu$', Path('requirements/torch-cpu.txt').read_text(), re.M)
+          if pin is None:
+              raise SystemExit('Expected an exact CPU wheel version')
+          Path('torch-advisory-version.txt').write_text(f'torch=={pin.group(1)}\n')
+          PY
+      - name: Audit exact development and optional CPU dependency versions
+        run: |
+          python -m pip_audit --strict --disable-pip --no-deps --timeout 30 \
+            -r requirements/dev.txt -r requirements/torch-support.txt \
+            -r torch-advisory-version.txt --format json --output dependency-audit.json
+      - name: Preserve audit output including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-audit-${{ github.sha }}
+          path: |
+            dependency-audit.json
+            torch-advisory-version.txt
+          if-no-files-found: warn
+          retention-days: 14

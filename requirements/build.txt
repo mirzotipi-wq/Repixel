@@ -1,0 +1,6 @@
+# Python 3.12 build toolchain, including its transitive runtime dependencies.
+build==1.6.1
+packaging==26.4
+pyproject_hooks==1.3.3
+setuptools==84.2.1
+wheel==0.48.0
