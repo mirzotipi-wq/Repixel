@@ -38,6 +38,25 @@
         "sha256": "d26a841d05214d08e6fd24098553321185dff36bc7ef90444029a8ebcde23364"
       },
       "response": "Review a complete concise handoff bound to the full archive; retain unchanged context caps."
+    },
+    {
+      "id": "F005",
+      "observation": "A013 operator tests passed while a prose-only far-edge coordinate example disagreed with the stated equation.",
+      "evidence": {
+        "path": ".agents/reports/audits/A013-integration-corrections.json",
+        "sha256": "66dd753fa87efe3b0cf0a86546cf900e7303b6c187de1e8e8eb676a3ba8353ca"
+      },
+      "response": "Independently recompute displayed examples, correct before acceptance, and add narrowly targeted assertions for the missed case; preserve authored evidence."
+    },
+    {
+      "id": "F006",
+      "observation": "Runtime worker completion freed actual slots before canonical acceptance freed campaign slots; A015 canonical start was rejected.",
+      "evidence": {
+        "path": ".agents/reports/execution_log.jsonl",
+        "sha256_at_observation": "c799217c0acb93c94d8acf4f256641018c93930dde3b97c98981e691c65fc6cb",
+        "event": "canonical_capacity_delay_resolved"
+      },
+      "response": "Obtain independent acceptance of finished tasks before spawning their successors. On discrepancy, pause substantive work and preserve actual runtime and canonical timestamps; never override capacity."
     }
   ]
 }

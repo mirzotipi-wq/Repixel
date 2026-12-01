@@ -196,84 +196,84 @@
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "014",
       "attempts_allocated": 1,
-      "execution_reports_submitted": 0,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A014"
       ],
       "task_statuses": {
-        "A014": "running"
+        "A014": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "015",
       "attempts_allocated": 1,
-      "execution_reports_submitted": 0,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A015"
       ],
       "task_statuses": {
-        "A015": "running"
+        "A015": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "016",
       "attempts_allocated": 1,
-      "execution_reports_submitted": 0,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A016"
       ],
       "task_statuses": {
-        "A016": "running"
+        "A016": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "017",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A017"
       ],
       "task_statuses": {
-        "A017": "pending"
+        "A017": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "018",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A018"
       ],
       "task_statuses": {
-        "A018": "pending"
+        "A018": "completed"
       }
     },
     {
       "accepted_assignments": 0,
       "agent_id": "019",
-      "attempts_allocated": 0,
+      "attempts_allocated": 1,
       "execution_reports_submitted": 0,
       "identity_basis": "registry identity and human attestations; not authenticated",
       "independent_execution_reports": 0,
@@ -282,7 +282,7 @@
         "A019"
       ],
       "task_statuses": {
-        "A019": "pending"
+        "A019": "running"
       }
     },
     {
@@ -1505,7 +1505,7 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 32,
-  "source_state_sha256": "c858550e4da66214be6f0315ef991a65a6dcf68ab18059682e529c8df61cc984",
+  "source_state_revision": 40,
+  "source_state_sha256": "38f0be5cd8a5933644a1b51e30248963ec3f8cb5f58ada16f8bb5864431183f3",
   "view_kind": "agent_status"
 }

@@ -1,0 +1,11 @@
+{
+  "status": "passed_after_harness_corrections",
+  "assignment": "A014",
+  "recorded_at": "2026-12-01T21:40:50.293806+00:00",
+  "observations": [
+    "The embedded arithmetic and schema/render/scope checks passed on first root run.",
+    "An extra root table selector matched the unrelated six-column resolution table; restricting to the mechanism table passed.",
+    "A literal substring assertion expected 36 cells = 180 seconds, whereas prose correctly says 36 model/resolution/scale cells = 180 seconds. Manual exact-line inspection and6*3*2*5=180 recomputation passed. No source correction was required for either root harness mistake."
+  ],
+  "final_check": "Six mechanism header/separator/data rows have consistent fourcolumns; both-scale profilingcount36 andstagebudget180 verified."
+}

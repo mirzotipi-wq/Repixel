@@ -1,0 +1,165 @@
+{
+  "agent_id": "014",
+  "specialization": "Attention and efficient transformer feasibility",
+  "objective": "Assess channel, spatial and window attention under memory and latency constraints, with checked estimates and finite falsifiable experiments.",
+  "initial_repository_state": {
+    "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+    "branch": "work/a014",
+    "worktree": "/workspace/scratch/6f1f22639403/worktrees/a014",
+    "initial_git_status": "clean",
+    "runtime_status": "Research only. No neural upscaler/training/GPU capability is established."
+  },
+  "context_received": [
+    "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, wave_01_closeout.md and complete A014 context including complete embedded concise handoff. Large initial combined prints truncated; subsequent segmented reads supplied missing content.",
+    "Concise handoff .agents/reports/handoffs/wave_01_context.json SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; byte equality to embedded content and approved transition binding verified.",
+    "A014 context SHA256 48e18eebf0eef6434fad9c4882cd27c1cc20ef87a0e369b237640235aa6e4c34; matches .agents/reports/waves/01_audit.json approved transition_review.",
+    "Read A011 research/spatial_sampling.md at base for NCHW, linear SDR, half-pixel geometry, synthetic block-mean degradation and replicated boundaries.",
+    "Parent authorized scoped research, small CPU arithmetic, local commit and read-only use of existing root venv; prohibited runtime implementation/acquisition/install/GPU/paid API/canonical state mutation."
+  ],
+  "problems_investigated": [
+    "Distinguish channel gates, local spatial gates, global spatial attention, window attention and transposed channel attention.",
+    "Quantify matrix MAC, score tensors, Q/K/V storage, head factors, padding and FP16/FP32 assumptions across three resolutions.",
+    "Define prospective controls, seed/update/time/memory/storage limits, latency sampling and disqualifying numerical/quality regressions."
+  ],
+  "research_conducted": [
+    "Browsed primary CVF SE/Swin/Restormer records; inspected Swin and Restormer author-submitted arXiv HTML sections and observed paper licenses.",
+    "Derived integer MAC/bytes independently and checked literal expectations with embedded standard-library arithmetic verifier.",
+    "Reconciled attention at LR with A011 tensor/geometry/color contract; recorded A012/A013/A017/A018/A019 reconciliation prerequisites."
+  ],
+  "decisions": [
+    "Prioritize CNN control, channel gate and local spatial gate; treat window and transposed-channel variants as resource-gated ablations.",
+    "Reject materialized global score matrices at all three resolutions before allocation.",
+    "Use 512 MiB per-module temporary ceiling and 2 GiB future process RSS ceiling as proposed acceptance limits; no authorization expansion.",
+    "Proposal: 30 training runs total, 128 updates max/run, 30 seconds/run; 180-second profiling and 60-second correctness envelopes, aggregate at most 1140 seconds and existing lower campaign caps.",
+    "Keep commercial/code/weight/dataset permissions separate from paper reading; no artifact acquisition."
+  ],
+  "alternatives_considered": [
+    "Global spatial attention: rejected by checked score-storage estimates.",
+    "Unbounded/streaming/fused attention: potentially different memory behavior but no backend availability, runtime or equivalence established.",
+    "Independent tiling of globally pooled/channel-correlated operators: changes statistics; requires separate equivalence strategy rather than assumed identity.",
+    "Full Swin/Restormer reproduction: exceeds the finite research comparison and requires artifact-specific rights, implementation and hardware evidence."
+  ],
+  "tools_used": [
+    "exec_command for read-only inspection, scoped document/report writes, small standard-library arithmetic and Git operations",
+    "search_service_web_run for primary web research",
+    "Existing read-only root .venv/bin/python for strict JSON Schema/runtime/report checks",
+    "scripts/report_assignment.py for authoritative Markdown rendering"
+  ],
+  "files_created": [
+    "research/attention.md",
+    "research/references/attention.json",
+    ".agents/reports/agents/014.json",
+    ".agents/reports/agents/014.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "No runtime implementation. Authored research specification and source/license manifest. Embedded arithmetic-only verifier does not allocate tensors.",
+    "All 30 report fields retained; JSON rendered through existing script; no canonical state or registry changes."
+  ],
+  "reasoning": [
+    "Quadratic score storage disqualifies global spatial attention independently of hardware throughput.",
+    "Window attention needs padded shape accounting; transposed channel attention has tiny score matrices but large full-resolution activations.",
+    "Equal update counts plus equal hard wall caps do not equalize compute; record actual consumed steps/time and reject incomplete comparison promotion."
+  ],
+  "commands_executed": [
+    "Read scoped worktree instructions/context/audit and base docs via cat, sed, rg, and Python JSON projections; git status --short; git rev-parse HEAD; git branch --show-current.",
+    "python -B heredoc: verify complete handoff byte/hash equality, approved transition status and A014 context hash binding.",
+    "python -B heredoc: compute original MAC/byte estimates for 360x640, 540x960 and 1080x1920.",
+    "python -B heredoc: extract and exec A014-VERIFIER from research/attention.md.",
+    "python -B scripts/report_assignment.py .agents/reports/agents/014.json",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B heredoc: strict Draft202012Validator plus runtime validate_report, Markdown parity, source metadata and exact four-file scope checks.",
+    "git diff --check; git add the four assigned paths; git commit -m \"research: assess bounded attention feasibility (A014)\""
+  ],
+  "tests_executed": [
+    "Embedded A014 standard-library arithmetic verifier (3 resolutions; literal expected MAC and bytes; equivalent head/window formulas; FP32 factor; singleton/odd padding; 256-window score cap; finite budget arithmetic).",
+    "SHA256 context and complete concise-handoff equality plus approved transition binding.",
+    "Strict report.schema.json validation, orchestration runtime validate_report and scripts/report_assignment render parity.",
+    "Reference metadata completeness and exact scoped changed-path inspection; git diff --check."
+  ],
+  "test_results": [
+    {
+      "name": "embedded_arithmetic",
+      "status": "passed",
+      "exit_code": 0,
+      "detail": "Both PASS lines: 3 resolutions and independent counts; padded/chunk memory, odd/singleton sizes, finite budgets."
+    },
+    {
+      "name": "handoff_context_binding",
+      "status": "passed",
+      "exit_code": 0,
+      "detail": "Concise and context hashes exactly match approved transition; embedded concise content equals all 22122 file bytes."
+    },
+    {
+      "name": "strict_schema_runtime_parity_scope",
+      "status": "passed",
+      "exit_code": 0,
+      "detail": "Draft202012Validator, runtime validate_report, exactly 30 fields, renderer byte parity, primary source metadata and exact four-path scope passed."
+    },
+    {
+      "name": "strict_schema_runtime_parity_scope",
+      "status": "passed",
+      "exit_code": 0,
+      "detail": "Corrected isolated harness passed Draft202012Validator, runtime validate_report, exactly 30 fields, renderer byte parity, primary source metadata, four-column mechanism table, both-scale 36-cell profiling and exact four-path scope."
+    }
+  ],
+  "benchmark_methodology": [
+    "No runtime benchmark executed. Prospective method: B0/B1/G/P/W/T at 3 LR resolutions and 2 scales, FP32, CPU 1 intra/inter-op thread, 5 warmups + 20 samples, 5-second cell cap (36 cells/180 seconds), no missing-cell latency inference.",
+    "Per-module analytical MAC and storage estimates use C=48,h=4,m=8,b=2 or 4; exact units and exclusions appear in the research specification."
+  ],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "Large initial combined inspection outputs truncated, resolved by segmented field/document reads; preserved this evidence limitation.",
+    "Mistyped scripts/check_scope.py path did not exist; discovered actual scripts/validate_scope.py and used exact tracked/untracked scope comparison.",
+    "Direct CVF PDF requests returned HTTP 403; arXiv HTML provided primary full-text alternatives for Swin and Restormer."
+  ],
+  "failed_approaches": [
+    "S1 full-text arXiv HTML retrieval returned DisabledError; S1 citation intentionally limited to the observed primary abstract/copyright notice.",
+    "Secondary search mirror surfaced but was not relied upon; technical MDTA details checked in primary arXiv HTML.",
+    "First combined validation harness executed the embedded verifier in shared globals; its reduction-ratio r=8 overwrote the harness Path r and produced TypeError after arithmetic passed. Corrected harness uses isolated exec globals and a repo variable. Product/research arithmetic unchanged; full corrected checks passed."
+  ],
+  "limitations": [
+    "All neural-quality, latency, memory-peak, training and vendor behavior remain unmeasured; analytic estimates are not benchmarks.",
+    "No synthetic generator/manifests or attention implementation authored; future experiment is blocked until A019 freezes/reconciles interfaces and authorization/budget prerequisites.",
+    "Paper licensing is point-in-time observed metadata, not code/weights/data/patent clearance or legal certification.",
+    "Current CPU host differs from mandated Ubuntu 24.04 CI target; no CI or GPU job run.",
+    "Independent root acceptance and A020 review remain required; report completed means research deliverable authored/verified, not independently accepted."
+  ],
+  "technical_debt": [
+    "Freeze generator content hashes and common CNN/upscaler spec with A012/A013/A019.",
+    "Specify/verify actual tensor lifetimes, temporary-allocation measurement and exact tiled/global behavior before memory promotion.",
+    "Define absolute frame-time target and evaluate representative renderer distributions/temporal behavior in later authorized work."
+  ],
+  "next_tasks": [
+    "A018 reviews artifact permissions separately; no downloads presumed authorized.",
+    "A019 reconciles A011-A018 and reserves only available bounded future experiment resources.",
+    "A020 independently checks arithmetic, masks, experiment budgets and report evidence before research acceptance."
+  ],
+  "handoff_instructions": [
+    "Consume research/attention.md and research/references/attention.json; rerun embedded verifier; do not promote estimates into measured capabilities.",
+    "Keep immutable prior context hashes and failed retrieval history. Integrate only four scoped files after independent review; coordinator records integration SHA.",
+    "No push by worker; local commit is handed to root for authorized durable review-branch publication."
+  ],
+  "next_acceptance_criteria": [
+    "Independent verifier reproduces all integer estimates and padded FP32 memory thresholds.",
+    "All future candidates meet complete 3-seed/2-scale fixed budgets, correctness, memory, latency and predeclared quality gates before any promotion.",
+    "External artifact license review, original data manifest, precise reconstruction interfaces and remaining resource reservation exist before future execution."
+  ],
+  "commit_references": [
+    "base:f9e1bea4625dca025bfde07f232424c59ddf9f39"
+  ],
+  "completion_evidence": [
+    "research/attention.md contains >=3 resolution estimates, explicit precision/memory units/exclusions, fixed finite controls/budgets/rejection thresholds and executable arithmetic verification.",
+    "research/references/attention.json records primary direct URLs, retrieval dates, inspected extent, paper licenses and blocked artifact incorporation.",
+    "All completion evidence is local authored research; independent acceptance remains coordinator-owned.",
+    {
+      "path": "research/attention.md",
+      "sha256": "63dce40ebcb54f6e8bafc79ea68bcc32be6c926f304f65ed2db2cd4f5c572558"
+    },
+    {
+      "path": "research/references/attention.json",
+      "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9"
+    }
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

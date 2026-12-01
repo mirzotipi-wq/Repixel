@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "assignment": "A016",
+  "retrieved_at": "2026-12-01",
+  "purpose": "Research-only primary-source evidence; original fixtures; no acquisition or incorporation approval",
+  "sources": [
+    {
+      "retrieved_at": "2026-12-01",
+      "incorporation": "Read/cite and original derivations only; no source text blocks, figures, code, weights, datasets or assets incorporated.",
+      "allowed_use_decision": "Research citation only. Acquisition, implementation incorporation and redistribution require separate artifact-specific review and authorization.",
+      "id": "F1",
+      "title": "FidelityFX Super Resolution 2.3.3 (FSR2)",
+      "authors": [
+        "Advanced Micro Devices"
+      ],
+      "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "version": "2.3.3 documentation heading; rolling website accessed 2026-12-01",
+      "source_type": "official vendor technical documentation",
+      "inspected_sections": [
+        "Providing motion vectors",
+        "Input resources and jitter exclusion",
+        "Reactive mask",
+        "Transparency and composition mask"
+      ],
+      "claims_used": [
+        "Current-to-previous direction and explicit units/jitter contract",
+        "Appearance effects can require reactive/composition information beyond geometric motion"
+      ],
+      "license_evidence_url": "https://gpuopen.com/manuals/fidelityfx_sdk/license/",
+      "license_observation": "Official SDK license page states copyright 2024 AMD and MIT-form permission for software/associated documentation, conditional on retaining copyright/permission notice; warranty disclaimer. Exact artifact scope and revision remain prerequisites for incorporation.",
+      "limitations": [
+        "No SDK acquired or executed; no AMD performance/quality results transferred to RePixel; website-wide assets are not assumed licensed by SDK terms."
+      ]
+    },
+    {
+      "retrieved_at": "2026-12-01",
+      "incorporation": "Read/cite and original derivations only; no source text blocks, figures, code, weights, datasets or assets incorporated.",
+      "allowed_use_decision": "Research citation only. Acquisition, implementation incorporation and redistribution require separate artifact-specific review and authorization.",
+      "id": "F2",
+      "title": "UnFlow: Unsupervised Learning of Optical Flow with a Bidirectional Census Loss",
+      "authors": [
+        "Simon Meister",
+        "Junhwa Hur",
+        "Stefan Roth"
+      ],
+      "url": "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+      "version": "AAAI 2018; pp. 7251\u20137259",
+      "source_type": "publisher-hosted primary research paper",
+      "inspected_sections": [
+        "First-page copyright",
+        "Unsupervised loss, pp. 7252\u20137253; equation 1 and illumination discussion"
+      ],
+      "claims_used": [
+        "Occlusion invalidates visible-image correspondence",
+        "Forward/backward consistency is a diagnostic for occlusion",
+        "Brightness constancy is not invariant to illumination changes"
+      ],
+      "license_evidence_url": "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+      "license_observation": "First page: copyright 2018 Association for the Advancement of Artificial Intelligence, all rights reserved. No permissive reuse right established.",
+      "limitations": [
+        "No architecture, code, data, pretrained weights or benchmark results incorporated; source thresholds not adopted as calibrated RePixel values."
+      ]
+    },
+    {
+      "retrieved_at": "2026-12-01",
+      "incorporation": "Read/cite and original derivations only; no source text blocks, figures, code, weights, datasets or assets incorporated.",
+      "allowed_use_decision": "Research citation only. Acquisition, implementation incorporation and redistribution require separate artifact-specific review and authorization.",
+      "id": "F3",
+      "title": "A Survey of Temporal Antialiasing Techniques",
+      "authors": [
+        "Lei Yang",
+        "Shiqiu Liu",
+        "Marco Salvi"
+      ],
+      "url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "doi": "10.1111/cgf.14018",
+      "version": "Computer Graphics Forum 39(2), 607\u2013621, 2020; author page July 2020",
+      "source_type": "author institutional publication landing page",
+      "inspected_sections": [
+        "Abstract and bibliographic metadata only"
+      ],
+      "claims_used": [
+        "TAA includes sample accumulation and history validation",
+        "TAA can be framed as temporally amortized supersampling"
+      ],
+      "license_evidence_url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "license_observation": "No permissive reuse license established on inspected landing page; linked full PDF retrieval timed out. Treat all paper figures/text/assets as blocked for incorporation pending rights evidence.",
+      "limitations": [
+        "Full text not reviewed; no claim based on inaccessible sections."
+      ]
+    }
+  ],
+  "failed_retrievals": [
+    {
+      "url": "https://www.cs.cmu.edu/~16385/s17/Slides/14.1_Horn_Schunck.pdf",
+      "outcome": "Tool reported inaccessible; not used as evidence."
+    },
+    {
+      "url": "https://research.nvidia.com/publication/2020-07_survey-temporal-antialiasing-techniques",
+      "outcome": "Tool reported inaccessible; replaced by author lab landing page."
+    },
+    {
+      "url": "https://behindthepixels.io/assets/files/TemporalAA.pdf",
+      "outcome": "Linked PDF timed out; restricted F3 claims to accessible abstract."
+    }
+  ],
+  "local_dependencies": [
+    {
+      "assignment": "A011",
+      "path": "research/spatial_sampling.md",
+      "consumed_at_base": "f9e1bea4625dca025bfde07f232424c59ddf9f39"
+    },
+    {
+      "assignment": "A015",
+      "evidence": "Direct worker coordination: normalized backward UV, raw-history jitter equation, unjittered output history, size-change resets and nonzero-weight footprint validity; final source remains subject to coordinator integration."
+    }
+  ],
+  "fixture_provenance": "All numeric examples and verifier are original author-created scalar arithmetic; no external data or implementation copied."
+}

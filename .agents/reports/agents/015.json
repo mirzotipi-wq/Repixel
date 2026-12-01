@@ -1,0 +1,194 @@
+{
+  "agent_id": "015",
+  "specialization": "Motion reprojection and temporal history research",
+  "objective": "Specify history accumulation, reprojection and disocclusion with unambiguous motion, jitter, visibility and reset conventions.",
+  "initial_repository_state": {
+    "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+    "branch": "work/a015",
+    "worktree": "/workspace/scratch/6f1f22639403/worktrees/a015",
+    "initial_status": "Clean; A011 research present; no temporal reconstruction implementation."
+  },
+  "context_received": [
+    "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest wave_01_closeout.md and complete A015 context plus approved transition_review read.",
+    {
+      "path": ".agents/reports/contexts/A015.json",
+      "sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194"
+    },
+    {
+      "path": ".agents/reports/handoffs/wave_01_context.json",
+      "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+      "verification": "Actual bytes, embedded context content and approved transition binding match."
+    },
+    "Canonical capacity pause: context inspection and one primary-source search happened before coordinator reported the start gate rejection; no files were changed. Paused immediately, then resumed only after coordinator confirmed canonical A015 start at 2026-12-01 21:34:34 UTC. No added attempt or worker identity claimed.",
+    "A011 half-pixel/linear-light conventions consumed; A016 directly confirmed matching UV/jitter/raw-history contract. A017/A019 reconciliation remains explicit."
+  ],
+  "problems_investigated": [
+    "Motion sign, units, frame pair and coordinate-space ambiguity.",
+    "Jitter sample offset versus opposite raster projection shift.",
+    "Raw previous image versus accumulated unjittered output history.",
+    "Previous-view depth, disocclusion, border support, exposure and dynamic resolution."
+  ],
+  "research_conducted": [
+    "Inspected AMD FSR2 primary manual motion/jitter/reactivity/reset sections.",
+    "Inspected Yang/Liu/Salvi institution publication metadata and abstract only.",
+    "Inspected upstream AMD FSR2 license file; recorded artifact/version limits and no incorporation.",
+    "Derived original equations, deterministic test matrix and 32 exact arithmetic assertions."
+  ],
+  "decisions": [
+    "Canonical motion is current-to-previous unjittered normalized UV; x right/y down.",
+    "Define jitter as positive sample offset and separate current/raw/history equations.",
+    "Use prior-view predicted depth and require all nonzero history taps to be valid and in bounds.",
+    "Reset on any render/output/viewport dimension change for initial baseline.",
+    "Preserve A011 spatial replication while rejecting unavailable temporal history; clearly label this different purpose.",
+    "Research-only deliverables; no environment, runtime, state, dependency, weight or asset mutation."
+  ],
+  "alternatives_considered": [
+    "Pixel-unit motion: acceptable only as an explicitly dimensioned boundary adapter.",
+    "Forward flow: inversion needed; negation at the same grid index rejected as general solution.",
+    "Jittered raw history: diagnostic equation provided, separate from accumulated history.",
+    "History clamping/partial tap renormalization: excluded from conservative baseline.",
+    "Dynamic resolution retention and neighborhood color clipping: deferred named experiments."
+  ],
+  "tools_used": [
+    "functions.exec with bounded exec_command",
+    "Primary-source web search/open/find",
+    "Readonly existing root Python virtual environment for strict schema validation",
+    "scripts/report_assignment.py and scripts/validate_scope.py",
+    "Git local scoped commit; no push"
+  ],
+  "files_created": [
+    "research/temporal_reconstruction.md",
+    "research/references/temporal_reconstruction.json",
+    ".agents/reports/agents/015.json",
+    ".agents/reports/agents/015.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "No runtime implementation. Original specification, reference manifest and embedded standard-library arithmetic verifier only."
+  ],
+  "reasoning": [
+    "Explicit endpoints and normalized UV prevent sign and dynamic-size mistakes.",
+    "Unjittered output history and raw-frame grids require different lookup equations.",
+    "Previous-view depth prevents camera motion from causing false mismatches; masks and IDs preserve visibility uncertainty.",
+    "Strict reset/rejection favors auditability before later measured quality tradeoffs."
+  ],
+  "commands_executed": [
+    "pwd; cat AGENTS.md .agents/reports/contexts/A015.json .agents/reports/waves/01_audit.json (read-only combined inspection; output truncated, recovered through focused JSON reads).",
+    "cat PROJECT_STATUS.md HANDOFF.md research/spatial_sampling.md scripts/report_assignment.py scripts/validate_scopes.py (last path absent; actual validator is scripts/validate_scope.py).",
+    "Focused Python -B JSON projections and SHA256 checks; git status --short; git rev-parse HEAD; rg --files scripts .agents/orchestration .agents/reports/handoffs; read report schema and validator functions.",
+    "Web search/open/find primary URLs listed in research/references/temporal_reconstruction.json on 2026-12-01.",
+    "python3 -B heredoc: extract fenced Python between A015-VERIFIER markers from research/temporal_reconstruction.md and exec(compile(code, path, 'exec')).",
+    "python3 -B scripts/report_assignment.py .agents/reports/agents/015.json",
+    {
+      "name": "Exact precommit validation command",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - <<'PY'\nimport json,pathlib,sys,subprocess,hashlib\nimport jsonschema\nr=pathlib.Path('.')\nsys.path[:0]=[str(r.resolve()/'scripts'),str(r.resolve()/'.agents/orchestration')]\nfrom report_assignment import render,validate\nfrom orchestrator import validate_report\nfrom validate_scope import permitted\np=r/'.agents/reports/agents/015.json';report=json.loads(p.read_text());schema=json.loads((r/'.agents/schemas/report.schema.json').read_text())\njsonschema.Draft202012Validator.check_schema(schema)\njsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(report)\nvalidate(report)\ntask=next(t for t in json.loads((r/'.agents/config/agent_registry.yaml').read_text())['tasks'] if t['id']=='A015')\nvalidate_report(report,task)\nassert p.with_suffix('.md').read_text()==render(report)\nchanged=set(subprocess.check_output(['git','diff','HEAD','--name-only'],text=True).splitlines()) | set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())\nassert changed==set(task['scope']),(changed,task['scope'])\nassert all(permitted(p,task['scope']) for p in changed)\ns=(r/'research/temporal_reconstruction.md').read_text();code=s.split('<!-- A015-VERIFIER-BEGIN -->')[1].split('```python\\n')[1].split('```')[0];exec(compile(code,'A015 embedded verifier','exec'))\nrefs=json.loads((r/'research/references/temporal_reconstruction.json').read_text());assert len(refs['sources'])==3 and all(x['retrieved_on']=='2026-12-01' and x['url'].startswith('https://') for x in refs['sources'])\nassert len(report)==30\nprint('PASS strict Draft202012 schema, runtime validator, 30 fields, exact Markdown parity, exact four-file working scope, reference structure')\nprint('Verifier SHA256',hashlib.sha256(code.encode()).hexdigest())\nPY"
+    },
+    "git diff --check",
+    "git add research/temporal_reconstruction.md research/references/temporal_reconstruction.json .agents/reports/agents/015.json .agents/reports/agents/015.md",
+    "git commit -m \"research: specify temporal motion history and validity (A015)\""
+  ],
+  "tests_executed": [
+    "Exact SHA256/context-content/transition-binding assertions.",
+    "Embedded rational arithmetic verifier: sign, jitter, dimensions, NDC conversion, half-pixel compatibility, borders, depth thresholds, exposure and accumulation.",
+    "Strict Draft202012 report schema plus repository runtime validator, exact 30-field count and Markdown renderer parity.",
+    "Exact four-file working scope compared with A015 registry; reference structure and git diff --check."
+  ],
+  "test_results": [
+    {
+      "name": "Context binding",
+      "status": "passed",
+      "exit_code": 0,
+      "context_sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194",
+      "handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+    },
+    {
+      "name": "Exact arithmetic",
+      "status": "passed",
+      "exit_code": 0,
+      "assertions": 32,
+      "result": "PASS: 32 exact arithmetic assertions; no runtime or quality benchmark"
+    },
+    {
+      "name": "Report and scope validation",
+      "status": "passed",
+      "exit_code": 0,
+      "checks": [
+        "Strict Draft202012 schema",
+        "Runtime validate_report",
+        "30 fields",
+        "Exact Markdown parity",
+        "Exact four-file working scope",
+        "Three-source reference structure",
+        "git diff --check"
+      ]
+    },
+    {
+      "name": "Embedded verifier integrity",
+      "status": "passed",
+      "exit_code": 0,
+      "sha256": "785c0de114e14ea710df79c827ffed5dfc158bb31471b3a44f7d454f9ced1d40"
+    }
+  ],
+  "benchmark_methodology": [
+    "No benchmarks performed. Future synthetic comparisons, controls, region-specific metrics and disqualifying errors are specified in section 6."
+  ],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "Initial combined reads exceeded output limits; recovered relevant whole context/audit components through focused reads.",
+    "One guessed script filename was plural; corrected after listing actual scripts.",
+    "Initial NVIDIA source URL inaccessible and initial GitHub license fetch returned 503; alternate correct institution URL and repeated direct license retrieval succeeded.",
+    "Canonical allocation initially blocked; pause honored until coordinator confirmed accepted start."
+  ],
+  "failed_approaches": [
+    "Reading scripts/validate_scopes.py failed because the repository uses scripts/validate_scope.py.",
+    "Initial inaccessible NVIDIA URL and transient GitHub 503 retained as retrieval failures; neither was used as evidence."
+  ],
+  "limitations": [
+    "Independent acceptance is coordinator/A020-owned and not self-asserted.",
+    "Only 32 small arithmetic assertions executed; scenario tests are specifications, not executed renderer tests.",
+    "No neural, temporal runtime, GPU, quality, latency or HDR implementation established.",
+    "Depth thresholds, age cap and ownership rules are proposed values, not optimized measurements.",
+    "Paper abstract only inspected; primary web URLs are mutable and no immutable source archive/commit was acquired.",
+    "Missing predicted previous depth, sky and unreliable transparency fall back to spatial reconstruction in the baseline.",
+    "A017/A019 must reconcile HDR/depth semantics before implementation; resolution-retention experiments deferred.",
+    "External/session token and billing usage remain unmeasured; no paid API or GPU work authorized or executed by this assignment."
+  ],
+  "technical_debt": [
+    "Nearest motion/depth ownership can over-reject on thin/sloped geometry.",
+    "HDR negative-range, projection adapter and surface-ID availability need A017/A019 integration.",
+    "No backend conformance or floating-point boundary tolerance established."
+  ],
+  "next_tasks": [
+    "A019 reconcile A011/A015/A016/A017 exact interfaces and original fixtures.",
+    "A020 independently inspect equations/references and rerun embedded verifier.",
+    "After research exit, implement separately authorized CPU baseline and scene-case tests."
+  ],
+  "handoff_instructions": [
+    "Keep history UV and sample-offset jitter definitions unchanged or record an explicit migration.",
+    "Never apply raw-frame jitter correction again to unjittered output history.",
+    "Do not count test plans, source claims or arithmetic fixtures as temporal implementation or image-quality evidence.",
+    "Coordinator owns independent acceptance, integration/publication and canonical state; worker makes no such mutations."
+  ],
+  "next_acceptance_criteria": [
+    "Independent rerun of 32 arithmetic assertions and mapping review.",
+    "Strict report schema/runtime/Markdown parity and exact four-path scope validation.",
+    "Review motion direction/units/spaces/jitter plus static, camera/object, cut, invalid-history, depth, exposure and resize tests.",
+    "Reconcile pending color/depth details before any runtime implementation."
+  ],
+  "commit_references": [
+    {
+      "kind": "base",
+      "sha": "f9e1bea4625dca025bfde07f232424c59ddf9f39"
+    },
+    "Final worker and integration SHA recorded externally to avoid report self-reference."
+  ],
+  "completion_evidence": [
+    "research/temporal_reconstruction.md sections 2-5 specify complete mapping/history/reset choices.",
+    "Section 6 specifies static/camera/object/invalid-history test expectations.",
+    "Section 7 embedded original verifier passed 32 exact assertions.",
+    "research/references/temporal_reconstruction.json records three primary sources, retrieved scope/date, licensing limits and no external incorporation.",
+    "Strict schema/runtime/Markdown parity and exact four-file working scope checks passed; final commit scope verified separately by coordinator/worker command."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

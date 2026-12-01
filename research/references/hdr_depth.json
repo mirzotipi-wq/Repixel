@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "assignment": "A017",
+  "date": "2026-12-01",
+  "scope": "research-only depth/HDR equations; no acquired external artifact",
+  "sources": [
+    {
+      "id": "D1",
+      "title": "Vulkan Guide: Depth",
+      "publisher": "Khronos",
+      "url": "https://docs.vulkan.org/guide/latest/depth.html",
+      "retrieved_at": "2026-12-01",
+      "type": "primary API guide",
+      "inspected_scope": "clip convention; negativeOneToOne; viewport affine depth mapping",
+      "license_evidence_url": "https://github.com/KhronosGroup/Vulkan-Guide/blob/main/LICENSE.adoc",
+      "license_status": "unresolved: attempted evidence URL inaccessible",
+      "allowed_use": "read, link, original paraphrase and independently derived equations only; copying documentation/code/figures blocked pending exact license review"
+    },
+    {
+      "id": "C1",
+      "title": "Scene-Linear Image Representation",
+      "publisher": "OpenEXR project",
+      "url": "https://openexr.com/en/latest/SceneLinear.html",
+      "retrieved_at": "2026-12-01",
+      "type": "primary project documentation",
+      "inspected_scope": "linear versus display-referred representations; format does not enforce semantics; HDR above one",
+      "license_evidence_url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+      "license_status": "software BSD-3-Clause inspected; webpage/figure-specific grant not established",
+      "allowed_use": "read, link and original paraphrase only; no source or figures incorporated"
+    },
+    {
+      "id": "C2",
+      "title": "Test Images descriptions",
+      "publisher": "OpenEXR project",
+      "url": "https://openexr.com/en/latest/test_images/index.html",
+      "retrieved_at": "2026-12-01",
+      "type": "primary image catalog documentation",
+      "inspected_scope": "descriptions of BrightRings and WideColorGamut; signed and above-one RGB; no image files acquired",
+      "license_evidence_url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+      "license_status": "software license does not establish per-image rights; image acquisition/redistribution blocked pending artifact review",
+      "allowed_use": "read textual descriptions, link, original scalar fixtures; no image acquisition or incorporation"
+    },
+    {
+      "id": "E1",
+      "title": "FidelityFX Super Resolution 2.3.3: Exposure",
+      "publisher": "AMD GPUOpen",
+      "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "retrieved_at": "2026-12-01",
+      "type": "primary vendor documentation",
+      "inspected_scope": "separate input pre-exposure divisor and exposure multiplier",
+      "license_evidence_url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "license_status": "MIT-form software/associated-documentation license inspected, displayed FSR2 2.2; 2.3.3 webpage-specific rights not inferred",
+      "allowed_use": "read, link and original paraphrase; future code requires exact version/license/notices review"
+    },
+    {
+      "id": "L1",
+      "title": "OpenEXR LICENSE.md",
+      "publisher": "OpenEXR project",
+      "url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+      "retrieved_at": "2026-12-01",
+      "type": "primary repository license",
+      "inspected_scope": "three redistribution conditions and disclaimer",
+      "license_status": "BSD-3-Clause form for identified software",
+      "allowed_use": "license evidence only; future source redistribution retains notice/conditions/disclaimer, binary distribution reproduces them; no endorsement; no blanket dataset grant"
+    },
+    {
+      "id": "L2",
+      "title": "FidelityFX-FSR2 LICENSE.txt",
+      "publisher": "AMD",
+      "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "retrieved_at": "2026-12-01",
+      "type": "primary repository license",
+      "inspected_scope": "FSR2 2.2 header and MIT-form grant/notice condition",
+      "license_status": "MIT form for identified software and associated documentation",
+      "allowed_use": "license evidence only; future incorporated substantial software portions retain copyright and permission notice; does not resolve unrelated images/weights/webpage rights"
+    }
+  ],
+  "external_artifacts_acquired": [],
+  "original_artifacts": [
+    "independent depth/exposure equations",
+    "original scalar fixtures and embedded arithmetic verifier"
+  ],
+  "source_version_limit": "latest/main/master URLs are mutable; no source content hashes or immutable revisions claimed",
+  "failed_retrievals": [
+    "https://openexr.com/en/latest/LICENSE.html inaccessible; substituted upstream LICENSE.md",
+    "https://github.com/KhronosGroup/Vulkan-Guide/blob/main/LICENSE.adoc inaccessible; rights unresolved"
+  ],
+  "incorporation_decision": "No external code/text/figures/assets/weights incorporated. Artifact-specific review remains mandatory for future acquisition or redistribution."
+}

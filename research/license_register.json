@@ -1,0 +1,1579 @@
+{
+  "schema_version": 1,
+  "assignment": "A018",
+  "reviewed_on": "2026-12-01",
+  "repository_base_commit": "35f54a2c7b62d921195fb949334bffc8313d07d2",
+  "context_binding": {
+    "context_sha256": "ba17afe2d3e6d333a19cfde14a60fc7cfe9828342b004582f18bceee40699cc2",
+    "concise_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+    "transition_review_status": "approved"
+  },
+  "scope": "Engineering provenance screening of accepted A011-A016 and hash-bound A017 references. Research use decisions do not provide legal clearance, acquire assets or change implementation maturity.",
+  "acquisitions": [],
+  "reviewed_manifests": [
+    {
+      "path": "research/references/attention.json",
+      "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9",
+      "assignment": "A014",
+      "reference_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "reviewed_location": "assigned base checkout"
+    },
+    {
+      "path": "research/references/cnn_residual.json",
+      "sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+      "assignment": "A012",
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "reviewed_location": "assigned base checkout"
+    },
+    {
+      "path": "research/references/flow_antialiasing.json",
+      "sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3",
+      "assignment": "A016",
+      "reference_ids": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "reviewed_location": "assigned base checkout"
+    },
+    {
+      "path": "research/references/spatial_sampling.json",
+      "sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498",
+      "assignment": "A011",
+      "reference_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "reviewed_location": "assigned base checkout"
+    },
+    {
+      "path": "research/references/subpixel_upsampling.json",
+      "sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "assignment": "A013",
+      "reference_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "reviewed_location": "assigned base checkout"
+    },
+    {
+      "path": "research/references/temporal_reconstruction.json",
+      "sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b",
+      "assignment": "A015",
+      "reference_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "reviewed_location": "assigned base checkout"
+    },
+    {
+      "path": "research/references/hdr_depth.json",
+      "sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "assignment": "A017",
+      "reference_ids": [
+        "D1",
+        "C1",
+        "C2",
+        "E1",
+        "L1",
+        "L2"
+      ],
+      "reviewed_location": "A017 isolated worktree; integration must match hash"
+    }
+  ],
+  "evidence_catalog": {
+    "cvf_espcn": {
+      "source_url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Shi_Real-Time_Single_Image_CVPR_2016_paper.html",
+      "observed_on": "2026-12-01",
+      "license": null,
+      "evidence_status": "primary_notice_verified",
+      "observation": "CVF says copyright and rights remain with authors or other rightsholders.",
+      "limits": "Open access is not a general grant for figures, text, code, data or weights.",
+      "retrieval_refs": [
+        "turn855142322view0"
+      ]
+    },
+    "cvf_senet": {
+      "source_url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html",
+      "observed_on": "2026-12-01",
+      "license": null,
+      "evidence_status": "primary_search_record_verified",
+      "observation": "Primary CVF search result supplies its retained-rights notice; direct open returned HTTP 403.",
+      "limits": "No full-page or permissive reuse grant claimed.",
+      "retrieval_refs": [
+        "turn123228577search0",
+        "turn951567536view3"
+      ]
+    },
+    "edsr_paper": {
+      "source_url": "https://arxiv.org/html/1707.02921v1",
+      "observed_on": "2026-12-01",
+      "license": "arXiv nonexclusive distribution license",
+      "evidence_status": "primary_header_verified",
+      "observation": "Version 1 identifies the arXiv perpetual non-exclusive license.",
+      "limits": "The author grant to arXiv is not a general downstream paper/code/weight license.",
+      "retrieval_refs": [
+        "turn980230975view4"
+      ]
+    },
+    "espcn_arxiv": {
+      "source_url": "https://arxiv.org/abs/1609.05158v2",
+      "observed_on": "2026-12-01",
+      "license": "arXiv nonexclusive distribution license",
+      "evidence_status": "primary_link_followed",
+      "observation": "Version 2 view-license link resolves to arXiv nonexclusive distribution terms.",
+      "limits": "No permissive downstream paper-asset reuse grant inferred.",
+      "retrieval_refs": [
+        "turn980230975view5",
+        "turn123228577view0"
+      ]
+    },
+    "icnr_paper": {
+      "source_url": "https://arxiv.org/abs/1707.02937",
+      "observed_on": "2026-12-01",
+      "license": "arXiv nonexclusive distribution license",
+      "evidence_status": "primary_link_followed",
+      "observation": "Paper view-license link resolves to arXiv nonexclusive distribution terms.",
+      "limits": "No separate implementation, weight or dataset license established.",
+      "retrieval_refs": [
+        "turn980230975view6",
+        "turn123228577view1"
+      ]
+    },
+    "swin_paper": {
+      "source_url": "https://arxiv.org/html/2103.14030v2",
+      "observed_on": "2026-12-01",
+      "license": "CC-BY-4.0",
+      "evidence_status": "primary_header_and_terms_verified",
+      "observation": "This version is labeled CC BY 4.0; the official deed requires attribution, license link and change indication.",
+      "limits": "Only material actually covered by that paper license; no third-party or separate code/data/model rights inferred.",
+      "retrieval_refs": [
+        "turn951567536view2",
+        "turn123228577view9"
+      ]
+    },
+    "restormer_paper": {
+      "source_url": "https://arxiv.org/html/2111.09881v2",
+      "observed_on": "2026-12-01",
+      "license": "CC-BY-NC-SA-4.0",
+      "evidence_status": "primary_header_and_terms_verified",
+      "observation": "This version is labeled CC BY-NC-SA 4.0. Official terms include attribution, noncommercial use and share-alike for adaptations.",
+      "limits": "Copying into unrestricted distributable project material remains blocked; no commercial permission or separate model/code license inferred.",
+      "retrieval_refs": [
+        "turn980230975view9",
+        "turn123228577view8"
+      ]
+    },
+    "distill": {
+      "source_url": "https://distill.pub/2016/deconv-checkerboard/",
+      "observed_on": "2026-12-01",
+      "license": "CC-BY-2.0",
+      "evidence_status": "primary_notice_verified",
+      "observation": "Article licenses its diagrams and text under CC BY 2.0 except otherwise noted; reused figures are explicitly excluded.",
+      "limits": "Review each figure caption and attribution before any reuse; linked source repository not reviewed or acquired.",
+      "retrieval_refs": [
+        "turn361598477view9"
+      ]
+    },
+    "pytorch": {
+      "source_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE",
+      "observed_on": "2026-12-01",
+      "license": "BSD-style upstream software terms; exact documentation version scope unresolved",
+      "evidence_status": "primary_license_verified",
+      "observation": "Mutable upstream LICENSE permits source/binary redistribution with retained notices and conditions; multiple contributor notices appear.",
+      "limits": "Not a frozen 2.15 documentation or wheel inventory; package licenses do not authorize external model weights. No documentation blocks or code copied.",
+      "retrieval_refs": [
+        "turn361598477view10",
+        "turn816825844view0",
+        "turn816825844view1",
+        "turn816825844view2",
+        "turn816825844view3"
+      ]
+    },
+    "onnx": {
+      "source_url": "https://github.com/onnx/onnx/blob/main/LICENSE",
+      "observed_on": "2026-12-01",
+      "license": "Apache-2.0",
+      "evidence_status": "primary_license_verified",
+      "observation": "Upstream Apache 2.0 terms include license, modified-file notices, retained notices and applicable NOTICE obligations.",
+      "limits": "Mutable repository license alone does not identify every hosted document/image artifact; exact revision and provenance remain required.",
+      "retrieval_refs": [
+        "turn123228577view4",
+        "turn855142322view4",
+        "turn980230975view2"
+      ]
+    },
+    "w3c": {
+      "source_url": "https://www.w3.org/copyright/software-license-2023/",
+      "observed_on": "2026-12-01",
+      "license": "W3C Software and Document License 2023",
+      "evidence_status": "primary_document_link_and_terms_verified",
+      "observation": "CSS Color 4 permissive-document link resolves to this software/document license; grants copying/modification/distribution subject to full notice, existing notices and change attribution.",
+      "limits": "Do not substitute the separately titled restrictive document license. Draft/version and per-asset notices still matter.",
+      "retrieval_refs": [
+        "turn361598477view0",
+        "turn123228577view2",
+        "turn855142322view3"
+      ]
+    },
+    "unser": {
+      "source_url": "https://bigwww.epfl.ch/publications/unser0001.pdf",
+      "observed_on": "2026-12-01",
+      "license": null,
+      "evidence_status": "primary_pdf_notice_verified",
+      "observation": "First page identifies copyright 2000 IEEE.",
+      "limits": "Author-hosted accessibility is not a permissive copying grant.",
+      "retrieval_refs": [
+        "turn855142322view1"
+      ]
+    },
+    "unflow": {
+      "source_url": "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+      "observed_on": "2026-12-01",
+      "license": null,
+      "evidence_status": "primary_pdf_notice_verified",
+      "observation": "First page identifies copyright 2018 AAAI and all rights reserved.",
+      "limits": "AAAI article landing returned only a short response; PDF notice used. No code/data/weight permission inferred.",
+      "retrieval_refs": [
+        "turn855142322view2",
+        "turn980230975view7"
+      ]
+    },
+    "taa_survey": {
+      "source_url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "observed_on": "2026-12-01",
+      "license": null,
+      "evidence_status": "primary_landing_inspected_no_grant_verified",
+      "observation": "Institutional page provides publication metadata and abstract; no permissive asset reuse grant was established.",
+      "limits": "No full-paper rights inference and no full-text claim.",
+      "retrieval_refs": [
+        "turn361598477view6"
+      ]
+    },
+    "fsr_sdk": {
+      "source_url": "https://gpuopen.com/manuals/fidelityfx_sdk/license/",
+      "observed_on": "2026-12-01",
+      "license": "MIT-form",
+      "evidence_status": "primary_license_verified",
+      "observation": "AMD 2024 SDK license grants software and associated-documentation reuse subject to retaining copyright and permission notice.",
+      "limits": "Unpinned SDK page does not prove coverage of every website image, sample dependency or independently downloaded artifact.",
+      "retrieval_refs": [
+        "turn123228577view6"
+      ]
+    },
+    "fsr2_code": {
+      "source_url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "observed_on": "2026-12-01",
+      "license": "MIT-form",
+      "evidence_status": "primary_license_verified",
+      "observation": "FSR2 license labels 2.2 and copyright 2022-2023 AMD; source reuse requires copyright and permission notice.",
+      "limits": "Mutable master was not pinned; this is not blanket clearance for the 2.3.3 website or third-party assets.",
+      "retrieval_refs": [
+        "turn980230975view8"
+      ]
+    },
+    "vulkan": {
+      "source_url": "https://github.com/KhronosGroup/Vulkan-Guide/blob/main/LICENSE.adoc",
+      "observed_on": "2026-12-01",
+      "license": null,
+      "evidence_status": "license_retrieval_failed_primary_guide_accessible",
+      "observation": "Primary Vulkan depth guide opened; license URL returned DisabledError. No reuse grant established.",
+      "limits": "All copied documentation/code/figures blocked; original scalar depth equations and citations only.",
+      "retrieval_refs": [
+        "turn852570541view1",
+        "turn852570541view2"
+      ]
+    },
+    "openexr": {
+      "source_url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+      "observed_on": "2026-12-01",
+      "license": "BSD-3-Clause form for identified software",
+      "evidence_status": "primary_license_verified",
+      "observation": "Source redistribution retains copyright, conditions and disclaimer; binary distribution reproduces these; names may not endorse derived products without permission.",
+      "limits": "Mutable software license does not establish exact webpage/figure or test-image rights. No source/images acquired.",
+      "retrieval_refs": [
+        "turn852570541view0",
+        "turn852570541view3",
+        "turn852570541view4"
+      ]
+    }
+  },
+  "reference_artifacts": [
+    {
+      "id": "attention:S1",
+      "manifest_path": "research/references/attention.json",
+      "reference_id": "S1",
+      "title": "Squeeze-and-Excitation Networks",
+      "source_url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "cvf_senet"
+      ],
+      "license_observation": [
+        null
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original finite channel-gating/window ablations using the accepted CNN control; draw original diagrams and derive counts; no pretrained attention model.",
+      "acquired": false
+    },
+    {
+      "id": "attention:S2",
+      "manifest_path": "research/references/attention.json",
+      "reference_id": "S2",
+      "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+      "source_url": "https://arxiv.org/html/2103.14030v2",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "swin_paper"
+      ],
+      "license_observation": [
+        "CC-BY-4.0"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_specific_notice_and_asset_check",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original finite channel-gating/window ablations using the accepted CNN control; draw original diagrams and derive counts; no pretrained attention model.",
+      "acquired": false
+    },
+    {
+      "id": "attention:S3",
+      "manifest_path": "research/references/attention.json",
+      "reference_id": "S3",
+      "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "source_url": "https://arxiv.org/html/2111.09881v2",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "restormer_paper"
+      ],
+      "license_observation": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_for_unrestricted_project_incorporation_NC_SA",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original finite channel-gating/window ablations using the accepted CNN control; draw original diagrams and derive counts; no pretrained attention model.",
+      "acquired": false
+    },
+    {
+      "id": "cnn_residual:R1",
+      "manifest_path": "research/references/cnn_residual.json",
+      "reference_id": "R1",
+      "title": "Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network",
+      "source_url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "cvf_espcn"
+      ],
+      "license_observation": [
+        null
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original Plain24 and Res16x3 specifications with from-scratch initialization and original synthetic tensors; no EDSR/ESPCN source or checkpoints.",
+      "acquired": false
+    },
+    {
+      "id": "cnn_residual:R2",
+      "manifest_path": "research/references/cnn_residual.json",
+      "reference_id": "R2",
+      "title": "Enhanced Deep Residual Networks for Single Image Super-Resolution",
+      "source_url": "https://arxiv.org/html/1707.02921v1",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "edsr_paper"
+      ],
+      "license_observation": [
+        "arXiv nonexclusive distribution license"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original Plain24 and Res16x3 specifications with from-scratch initialization and original synthetic tensors; no EDSR/ESPCN source or checkpoints.",
+      "acquired": false
+    },
+    {
+      "id": "cnn_residual:R3",
+      "manifest_path": "research/references/cnn_residual.json",
+      "reference_id": "R3",
+      "title": "torch.nn.Conv2d",
+      "source_url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "pytorch"
+      ],
+      "license_observation": [
+        "BSD-style upstream software terms; exact documentation version scope unresolved"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original Plain24 and Res16x3 specifications with from-scratch initialization and original synthetic tensors; no EDSR/ESPCN source or checkpoints.",
+      "acquired": false
+    },
+    {
+      "id": "cnn_residual:R4",
+      "manifest_path": "research/references/cnn_residual.json",
+      "reference_id": "R4",
+      "title": "torch.nn.PixelShuffle",
+      "source_url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "pytorch"
+      ],
+      "license_observation": [
+        "BSD-style upstream software terms; exact documentation version scope unresolved"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original Plain24 and Res16x3 specifications with from-scratch initialization and original synthetic tensors; no EDSR/ESPCN source or checkpoints.",
+      "acquired": false
+    },
+    {
+      "id": "flow_antialiasing:F1",
+      "manifest_path": "research/references/flow_antialiasing.json",
+      "reference_id": "F1",
+      "title": "FidelityFX Super Resolution 2.3.3 (FSR2)",
+      "source_url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "fsr_sdk",
+        "fsr2_code"
+      ],
+      "license_observation": [
+        "MIT-form",
+        "MIT-form"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original translated grids, occlusion masks and brightness-change fixtures with known analytic motion; no UnFlow model or external flow dataset.",
+      "acquired": false
+    },
+    {
+      "id": "flow_antialiasing:F2",
+      "manifest_path": "research/references/flow_antialiasing.json",
+      "reference_id": "F2",
+      "title": "UnFlow: Unsupervised Learning of Optical Flow with a Bidirectional Census Loss",
+      "source_url": "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "unflow"
+      ],
+      "license_observation": [
+        null
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original translated grids, occlusion masks and brightness-change fixtures with known analytic motion; no UnFlow model or external flow dataset.",
+      "acquired": false
+    },
+    {
+      "id": "flow_antialiasing:F3",
+      "manifest_path": "research/references/flow_antialiasing.json",
+      "reference_id": "F3",
+      "title": "A Survey of Temporal Antialiasing Techniques",
+      "source_url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "taa_survey"
+      ],
+      "license_observation": [
+        null
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original translated grids, occlusion masks and brightness-change fixtures with known analytic motion; no UnFlow model or external flow dataset.",
+      "acquired": false
+    },
+    {
+      "id": "spatial_sampling:S1",
+      "manifest_path": "research/references/spatial_sampling.json",
+      "reference_id": "S1",
+      "title": "Sampling—50 Years After Shannon",
+      "source_url": "https://bigwww.epfl.ch/publications/unser0001.pdf",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "unser"
+      ],
+      "license_observation": [
+        null
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar half-pixel/bilinear/box arithmetic, ramps, constants, impulses and checkerboards from A011; no external images.",
+      "acquired": false
+    },
+    {
+      "id": "spatial_sampling:S2",
+      "manifest_path": "research/references/spatial_sampling.json",
+      "reference_id": "S2",
+      "title": "ONNX Resize operator documentation",
+      "source_url": "https://onnx.ai/onnx/operators/onnx__Resize.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "onnx"
+      ],
+      "license_observation": [
+        "Apache-2.0"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar half-pixel/bilinear/box arithmetic, ramps, constants, impulses and checkerboards from A011; no external images.",
+      "acquired": false
+    },
+    {
+      "id": "spatial_sampling:S3",
+      "manifest_path": "research/references/spatial_sampling.json",
+      "reference_id": "S3",
+      "title": "CSS Color Module Level 4",
+      "source_url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261201/",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "w3c"
+      ],
+      "license_observation": [
+        "W3C Software and Document License 2023"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_specific_notice_and_asset_check",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar half-pixel/bilinear/box arithmetic, ramps, constants, impulses and checkerboards from A011; no external images.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:R1",
+      "manifest_path": "research/references/subpixel_upsampling.json",
+      "reference_id": "R1",
+      "title": "PixelShuffle — PyTorch 2.15 documentation",
+      "source_url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "pytorch"
+      ],
+      "license_observation": [
+        "BSD-style upstream software terms; exact documentation version scope unresolved"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:R2",
+      "manifest_path": "research/references/subpixel_upsampling.json",
+      "reference_id": "R2",
+      "title": "Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network",
+      "source_url": "https://arxiv.org/abs/1609.05158v2",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "espcn_arxiv"
+      ],
+      "license_observation": [
+        "arXiv nonexclusive distribution license"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:R3",
+      "manifest_path": "research/references/subpixel_upsampling.json",
+      "reference_id": "R3",
+      "title": "torch.nn.functional.interpolate — PyTorch 2.15 documentation",
+      "source_url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "pytorch"
+      ],
+      "license_observation": [
+        "BSD-style upstream software terms; exact documentation version scope unresolved"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:R4",
+      "manifest_path": "research/references/subpixel_upsampling.json",
+      "reference_id": "R4",
+      "title": "Checkerboard artifact free sub-pixel convolution: A note on sub-pixel convolution, resize convolution and convolution resize",
+      "source_url": "https://arxiv.org/pdf/1707.02937",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "icnr_paper"
+      ],
+      "license_observation": [
+        "arXiv nonexclusive distribution license"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:R5",
+      "manifest_path": "research/references/subpixel_upsampling.json",
+      "reference_id": "R5",
+      "title": "Deconvolution and Checkerboard Artifacts",
+      "source_url": "https://distill.pub/2016/deconv-checkerboard/",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "distill"
+      ],
+      "license_observation": [
+        "CC-BY-2.0"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_specific_notice_and_asset_check",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:R6",
+      "manifest_path": "research/references/subpixel_upsampling.json",
+      "reference_id": "R6",
+      "title": "ConvTranspose2d — PyTorch 2.15 documentation",
+      "source_url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "pytorch"
+      ],
+      "license_observation": [
+        "BSD-style upstream software terms; exact documentation version scope unresolved"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "temporal_reconstruction:T1",
+      "manifest_path": "research/references/temporal_reconstruction.json",
+      "reference_id": "T1",
+      "title": "FidelityFX Super Resolution 2.3.3 manual",
+      "source_url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "fsr_sdk",
+        "fsr2_code"
+      ],
+      "license_observation": [
+        "MIT-form",
+        "MIT-form"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original bilinear history equations and synthetic moving shapes with analytic displacement/depth; no FSR2 implementation.",
+      "acquired": false
+    },
+    {
+      "id": "temporal_reconstruction:T2",
+      "manifest_path": "research/references/temporal_reconstruction.json",
+      "reference_id": "T2",
+      "title": "A Survey of Temporal Antialiasing Techniques",
+      "source_url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "taa_survey"
+      ],
+      "license_observation": [
+        null
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original bilinear history equations and synthetic moving shapes with analytic displacement/depth; no FSR2 implementation.",
+      "acquired": false
+    },
+    {
+      "id": "temporal_reconstruction:T3",
+      "manifest_path": "research/references/temporal_reconstruction.json",
+      "reference_id": "T3",
+      "title": "FidelityFX FSR2 LICENSE.txt",
+      "source_url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "artifact_kind": "license_record",
+      "license_evidence": [
+        "fsr2_code"
+      ],
+      "license_observation": [
+        "MIT-form"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original bilinear history equations and synthetic moving shapes with analytic displacement/depth; no FSR2 implementation.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:D1",
+      "manifest_path": "research/references/hdr_depth.json",
+      "reference_id": "D1",
+      "title": "Vulkan Guide: Depth",
+      "source_url": "https://docs.vulkan.org/guide/latest/depth.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "vulkan"
+      ],
+      "license_observation": [
+        null
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:C1",
+      "manifest_path": "research/references/hdr_depth.json",
+      "reference_id": "C1",
+      "title": "Scene-Linear Image Representation",
+      "source_url": "https://openexr.com/en/latest/SceneLinear.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "openexr"
+      ],
+      "license_observation": [
+        "BSD-3-Clause form for identified software"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:C2",
+      "manifest_path": "research/references/hdr_depth.json",
+      "reference_id": "C2",
+      "title": "Test Images descriptions",
+      "source_url": "https://openexr.com/en/latest/test_images/index.html",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "openexr"
+      ],
+      "license_observation": [
+        "BSD-3-Clause form for identified software"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:E1",
+      "manifest_path": "research/references/hdr_depth.json",
+      "reference_id": "E1",
+      "title": "FidelityFX Super Resolution 2.3.3: Exposure",
+      "source_url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "artifact_kind": "research_paper_or_documentation",
+      "license_evidence": [
+        "fsr_sdk",
+        "fsr2_code"
+      ],
+      "license_observation": [
+        "MIT-form",
+        "MIT-form"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:L1",
+      "manifest_path": "research/references/hdr_depth.json",
+      "reference_id": "L1",
+      "title": "OpenEXR LICENSE.md",
+      "source_url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+      "artifact_kind": "license_record",
+      "license_evidence": [
+        "openexr"
+      ],
+      "license_observation": [
+        "BSD-3-Clause form for identified software"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_unresolved_or_restricted_rights",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:L2",
+      "manifest_path": "research/references/hdr_depth.json",
+      "reference_id": "L2",
+      "title": "FidelityFX-FSR2 LICENSE.txt",
+      "source_url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "artifact_kind": "license_record",
+      "license_evidence": [
+        "fsr2_code"
+      ],
+      "license_observation": [
+        "MIT-form"
+      ],
+      "allowed_use_decision": {
+        "reading_and_citation": "allowed_for_current_research_scope",
+        "original_paraphrase_and_math": "allowed_with_attribution_and_no_copied_protected_expression",
+        "independent_implementation": "deferred_until_accepted_Wave_2_specification; no patent clearance claimed",
+        "copying_text_figures_or_source": "blocked_pending_exact_artifact_revision_scope_and_notices",
+        "code_data_weights_acquisition": "blocked_separate_artifact_manifest_required",
+        "redistribution": "blocked_until_exact_asset_terms_and_notices_reviewed"
+      },
+      "required_before_incorporation": [
+        "Identify exact asset/version/content hash and origin.",
+        "Verify license applies to that asset, separately checking third-party notices.",
+        "Record intended use, required attribution/notices and independent acceptance.",
+        "Respect campaign authorization and acquisition limits."
+      ],
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    }
+  ],
+  "unselected_external_asset_categories": [
+    {
+      "id": "attention:associated_external_code",
+      "artifact_kind": "associated_external_code",
+      "source_manifest": "research/references/attention.json",
+      "source_urls": [
+        "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html",
+        "https://arxiv.org/html/2103.14030v2",
+        "https://arxiv.org/html/2111.09881v2"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original finite channel-gating/window ablations using the accepted CNN control; draw original diagrams and derive counts; no pretrained attention model.",
+      "acquired": false
+    },
+    {
+      "id": "attention:associated_external_datasets",
+      "artifact_kind": "associated_external_datasets",
+      "source_manifest": "research/references/attention.json",
+      "source_urls": [
+        "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html",
+        "https://arxiv.org/html/2103.14030v2",
+        "https://arxiv.org/html/2111.09881v2"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original finite channel-gating/window ablations using the accepted CNN control; draw original diagrams and derive counts; no pretrained attention model.",
+      "acquired": false
+    },
+    {
+      "id": "attention:associated_pretrained_weights",
+      "artifact_kind": "associated_pretrained_weights",
+      "source_manifest": "research/references/attention.json",
+      "source_urls": [
+        "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html",
+        "https://arxiv.org/html/2103.14030v2",
+        "https://arxiv.org/html/2111.09881v2"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original finite channel-gating/window ablations using the accepted CNN control; draw original diagrams and derive counts; no pretrained attention model.",
+      "acquired": false
+    },
+    {
+      "id": "cnn_residual:associated_external_code",
+      "artifact_kind": "associated_external_code",
+      "source_manifest": "research/references/cnn_residual.json",
+      "source_urls": [
+        "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf",
+        "https://arxiv.org/html/1707.02921v1",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original Plain24 and Res16x3 specifications with from-scratch initialization and original synthetic tensors; no EDSR/ESPCN source or checkpoints.",
+      "acquired": false
+    },
+    {
+      "id": "cnn_residual:associated_external_datasets",
+      "artifact_kind": "associated_external_datasets",
+      "source_manifest": "research/references/cnn_residual.json",
+      "source_urls": [
+        "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf",
+        "https://arxiv.org/html/1707.02921v1",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original Plain24 and Res16x3 specifications with from-scratch initialization and original synthetic tensors; no EDSR/ESPCN source or checkpoints.",
+      "acquired": false
+    },
+    {
+      "id": "cnn_residual:associated_pretrained_weights",
+      "artifact_kind": "associated_pretrained_weights",
+      "source_manifest": "research/references/cnn_residual.json",
+      "source_urls": [
+        "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf",
+        "https://arxiv.org/html/1707.02921v1",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original Plain24 and Res16x3 specifications with from-scratch initialization and original synthetic tensors; no EDSR/ESPCN source or checkpoints.",
+      "acquired": false
+    },
+    {
+      "id": "flow_antialiasing:associated_external_code",
+      "artifact_kind": "associated_external_code",
+      "source_manifest": "research/references/flow_antialiasing.json",
+      "source_urls": [
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+        "https://research.nvidia.com/labs/rtr/publication/yang2020survey/"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original translated grids, occlusion masks and brightness-change fixtures with known analytic motion; no UnFlow model or external flow dataset.",
+      "acquired": false
+    },
+    {
+      "id": "flow_antialiasing:associated_external_datasets",
+      "artifact_kind": "associated_external_datasets",
+      "source_manifest": "research/references/flow_antialiasing.json",
+      "source_urls": [
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+        "https://research.nvidia.com/labs/rtr/publication/yang2020survey/"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original translated grids, occlusion masks and brightness-change fixtures with known analytic motion; no UnFlow model or external flow dataset.",
+      "acquired": false
+    },
+    {
+      "id": "flow_antialiasing:associated_pretrained_weights",
+      "artifact_kind": "associated_pretrained_weights",
+      "source_manifest": "research/references/flow_antialiasing.json",
+      "source_urls": [
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+        "https://research.nvidia.com/labs/rtr/publication/yang2020survey/"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original translated grids, occlusion masks and brightness-change fixtures with known analytic motion; no UnFlow model or external flow dataset.",
+      "acquired": false
+    },
+    {
+      "id": "spatial_sampling:associated_external_code",
+      "artifact_kind": "associated_external_code",
+      "source_manifest": "research/references/spatial_sampling.json",
+      "source_urls": [
+        "https://bigwww.epfl.ch/publications/unser0001.pdf",
+        "https://onnx.ai/onnx/operators/onnx__Resize.html",
+        "https://www.w3.org/TR/2026/CRD-css-color-4-20261201/"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original scalar half-pixel/bilinear/box arithmetic, ramps, constants, impulses and checkerboards from A011; no external images.",
+      "acquired": false
+    },
+    {
+      "id": "spatial_sampling:associated_external_datasets",
+      "artifact_kind": "associated_external_datasets",
+      "source_manifest": "research/references/spatial_sampling.json",
+      "source_urls": [
+        "https://bigwww.epfl.ch/publications/unser0001.pdf",
+        "https://onnx.ai/onnx/operators/onnx__Resize.html",
+        "https://www.w3.org/TR/2026/CRD-css-color-4-20261201/"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original scalar half-pixel/bilinear/box arithmetic, ramps, constants, impulses and checkerboards from A011; no external images.",
+      "acquired": false
+    },
+    {
+      "id": "spatial_sampling:associated_pretrained_weights",
+      "artifact_kind": "associated_pretrained_weights",
+      "source_manifest": "research/references/spatial_sampling.json",
+      "source_urls": [
+        "https://bigwww.epfl.ch/publications/unser0001.pdf",
+        "https://onnx.ai/onnx/operators/onnx__Resize.html",
+        "https://www.w3.org/TR/2026/CRD-css-color-4-20261201/"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original scalar half-pixel/bilinear/box arithmetic, ramps, constants, impulses and checkerboards from A011; no external images.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:associated_external_code",
+      "artifact_kind": "associated_external_code",
+      "source_manifest": "research/references/subpixel_upsampling.json",
+      "source_urls": [
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+        "https://arxiv.org/abs/1609.05158v2",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html",
+        "https://arxiv.org/pdf/1707.02937",
+        "https://distill.pub/2016/deconv-checkerboard/",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:associated_external_datasets",
+      "artifact_kind": "associated_external_datasets",
+      "source_manifest": "research/references/subpixel_upsampling.json",
+      "source_urls": [
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+        "https://arxiv.org/abs/1609.05158v2",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html",
+        "https://arxiv.org/pdf/1707.02937",
+        "https://distill.pub/2016/deconv-checkerboard/",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "subpixel_upsampling:associated_pretrained_weights",
+      "artifact_kind": "associated_pretrained_weights",
+      "source_manifest": "research/references/subpixel_upsampling.json",
+      "source_urls": [
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+        "https://arxiv.org/abs/1609.05158v2",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html",
+        "https://arxiv.org/pdf/1707.02937",
+        "https://distill.pub/2016/deconv-checkerboard/",
+        "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original explicit index-permutation and resize operators with one-hot/constant fixtures; no copied ICNR or Distill implementation.",
+      "acquired": false
+    },
+    {
+      "id": "temporal_reconstruction:associated_external_code",
+      "artifact_kind": "associated_external_code",
+      "source_manifest": "research/references/temporal_reconstruction.json",
+      "source_urls": [
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+        "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original bilinear history equations and synthetic moving shapes with analytic displacement/depth; no FSR2 implementation.",
+      "acquired": false
+    },
+    {
+      "id": "temporal_reconstruction:associated_external_datasets",
+      "artifact_kind": "associated_external_datasets",
+      "source_manifest": "research/references/temporal_reconstruction.json",
+      "source_urls": [
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+        "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original bilinear history equations and synthetic moving shapes with analytic displacement/depth; no FSR2 implementation.",
+      "acquired": false
+    },
+    {
+      "id": "temporal_reconstruction:associated_pretrained_weights",
+      "artifact_kind": "associated_pretrained_weights",
+      "source_manifest": "research/references/temporal_reconstruction.json",
+      "source_urls": [
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+        "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original bilinear history equations and synthetic moving shapes with analytic displacement/depth; no FSR2 implementation.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:associated_external_code",
+      "artifact_kind": "associated_external_code",
+      "source_manifest": "research/references/hdr_depth.json",
+      "source_urls": [
+        "https://docs.vulkan.org/guide/latest/depth.html",
+        "https://openexr.com/en/latest/SceneLinear.html",
+        "https://openexr.com/en/latest/test_images/index.html",
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+        "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:associated_external_datasets",
+      "artifact_kind": "associated_external_datasets",
+      "source_manifest": "research/references/hdr_depth.json",
+      "source_urls": [
+        "https://docs.vulkan.org/guide/latest/depth.html",
+        "https://openexr.com/en/latest/SceneLinear.html",
+        "https://openexr.com/en/latest/test_images/index.html",
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+        "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    },
+    {
+      "id": "hdr_depth:associated_pretrained_weights",
+      "artifact_kind": "associated_pretrained_weights",
+      "source_manifest": "research/references/hdr_depth.json",
+      "source_urls": [
+        "https://docs.vulkan.org/guide/latest/depth.html",
+        "https://openexr.com/en/latest/SceneLinear.html",
+        "https://openexr.com/en/latest/test_images/index.html",
+        "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+        "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+        "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+      ],
+      "identity_status": "No exact artifact proposed or acquired in reviewed manifest; category reserved to prevent paper-to-asset license inheritance.",
+      "license_evidence": "None for an exact selected asset; paper/documentation evidence does not cover it.",
+      "allowed_use_decision": "blocked_until_specific_asset_source_license_hash_and_independent_review",
+      "original_alternative": "Original scalar projection/exposure derivations and synthetic depth/HDR numeric vectors; no copied graphics, textures, models or scene assets.",
+      "acquired": false
+    }
+  ],
+  "original_material": [
+    {
+      "name": "Original proposed baselines and synthetic fixtures",
+      "sources": [
+        "research/spatial_sampling.md",
+        "research/cnn_residual.md",
+        "research/subpixel_upsampling.md",
+        "research/attention.md",
+        "research/temporal_reconstruction.md",
+        "research/flow_antialiasing.md",
+        "research/hdr_depth.md"
+      ],
+      "license_evidence": {
+        "path": "LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "label": "Apache-2.0 repository license; original author provenance assertions in source manifests"
+      },
+      "allowed_use_decision": "Original specification and arithmetic only now; future implementation/generated fixture manifest requires Wave 2 acceptance and normal gates.",
+      "restrictions": "Do not mix in downloaded textures, fonts, meshes, screenshots, photographs or checkpoints without their own records. Original design does not constitute a patent search."
+    }
+  ],
+  "dependency_inventory_boundary": {
+    "path": "third_party/licenses.json",
+    "sha256": "e41be122c7217c7a26de1f470641bf0c51cb5329e242ddfaf1a0b55653fcf48f",
+    "declared_package_pins": 22,
+    "meaning": "Existing package metadata review; separate from research artifacts, binary/transitive notices and future data/model rights."
+  },
+  "known_limits": [
+    "Mutable license/documentation URLs were inspected on the stated date; no immutable upstream artifact hash acquired.",
+    "No assets downloaded into repository; tool-assisted paper/page inspection is distinct from incorporating or distributing them.",
+    "No legal, patent, trademark, privacy, benchmark-training-data or model-provenance certification.",
+    "All external code/data/model acquisition and copying stays blocked pending exact artifact review even where a permissive paper/software license exists."
+  ],
+  "failed_approaches": [
+    "Initial combined context/output display truncated; repeated structured projections and hashes consumed the omitted sections.",
+    "Initial attempt to read scripts/check_scope.py failed because the actual script is scripts/validate_scope.py; no product changes made.",
+    "CVF SENet direct open returned HTTP 403; primary CVF search-indexed notice used with access limitation.",
+    "AAAI article landing gave a short response; primary publisher PDF notice used.",
+    "A017 manifest was absent on first inspection; final coverage must be refreshed before commit.",
+    "Vulkan Guide LICENSE.adoc independently returned DisabledError; primary guide accessible, copying rights unresolved and blocked."
+  ],
+  "coverage": {
+    "manifest_count": 7,
+    "reference_records": 28,
+    "external_category_records": 21,
+    "a017_present": true,
+    "named_asset_records": 2,
+    "a017_final_manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b"
+  },
+  "named_unacquired_assets": [
+    {
+      "id": "openexr:BrightRings.exr",
+      "title": "BrightRings.exr",
+      "artifact_kind": "test_image",
+      "source_url": "https://openexr.com/en/latest/test_images/index.html",
+      "source_reference": "hdr_depth:C2",
+      "license_evidence": [
+        "openexr"
+      ],
+      "allowed_use_decision": "blocked_per_image_license_and_provenance_unverified",
+      "original_alternative": "Generate original scalar RGB vectors and procedural rings with signed/HDR/nonfinite test cases; record generator/seed/formula provenance.",
+      "acquired": false
+    },
+    {
+      "id": "openexr:WideColorGamut.exr",
+      "title": "WideColorGamut.exr",
+      "artifact_kind": "test_image",
+      "source_url": "https://openexr.com/en/latest/test_images/index.html",
+      "source_reference": "hdr_depth:C2",
+      "license_evidence": [
+        "openexr"
+      ],
+      "allowed_use_decision": "blocked_per_image_license_and_provenance_unverified",
+      "original_alternative": "Generate original scalar RGB vectors and procedural rings with signed/HDR/nonfinite test cases; record generator/seed/formula provenance.",
+      "acquired": false
+    }
+  ]
+}

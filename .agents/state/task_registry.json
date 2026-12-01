@@ -3,8 +3,8 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 32,
-  "source_state_sha256": "c858550e4da66214be6f0315ef991a65a6dcf68ab18059682e529c8df61cc984",
+  "source_state_revision": 40,
+  "source_state_sha256": "38f0be5cd8a5933644a1b51e30248963ec3f8cb5f58ada16f8bb5864431183f3",
   "tasks": [
     {
       "acceptance_criteria": [
@@ -7224,19 +7224,38 @@
         "Complexity estimates cover at least three image resolutions.",
         "Experiments define fixed budgets, baselines and disqualifying regressions."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "014",
       "attempts": [
         {
           "allocated_at": "2026-12-01T21:33:29.582311+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T21:40:04.594623+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "0aa8dedf4b58a62c57d0ffdce6c134f0676e4f4084c6bc8561799f9810e29b57"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read complete attention mechanisms, three-resolution estimates, memory exclusions and finite protocols; primary Swin/Restormer sources and displayed licenses opened.",
+                "Independently executed exact integer verifier: global/window/channel MACs, head factors, padded dimensions, storage conversions and stage budgets passed.",
+                "Precommit reviewer feedback corrected mechanism table column consistency and profiling to both scales, 36 cells times5seconds within unchanged180seconds.",
+                "Strict schema, exact30field report, renderer parity and four-file scope passed. Root table-selector initially matched an unrelated table; restricted selector passed without source change.",
+                "Research remains unimplemented and unbenchmarked; A019 reconciles common model/data and adopts only feasible budgets."
+              ],
+              "recorded_at": "2026-12-01T21:40:04.597561+00:00",
+              "report_sha256": "0aa8dedf4b58a62c57d0ffdce6c134f0676e4f4084c6bc8561799f9810e29b57",
+              "reviewed_at": "2026-12-01T21:40:04.508315+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T21:33:29.584913+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -7253,16 +7272,365 @@
       ],
       "id": "A014",
       "objective": "Assess channel, spatial and window attention under memory and latency constraints.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "014",
+        "alternatives_considered": [
+          "Global spatial attention: rejected by checked score-storage estimates.",
+          "Unbounded/streaming/fused attention: potentially different memory behavior but no backend availability, runtime or equivalence established.",
+          "Independent tiling of globally pooled/channel-correlated operators: changes statistics; requires separate equivalence strategy rather than assumed identity.",
+          "Full Swin/Restormer reproduction: exceeds the finite research comparison and requires artifact-specific rights, implementation and hardware evidence."
+        ],
+        "benchmark_methodology": [
+          "No runtime benchmark executed. Prospective method: B0/B1/G/P/W/T at 3 LR resolutions and 2 scales, FP32, CPU 1 intra/inter-op thread, 5 warmups + 20 samples, 5-second cell cap (36 cells/180 seconds), no missing-cell latency inference.",
+          "Per-module analytical MAC and storage estimates use C=48,h=4,m=8,b=2 or 4; exact units and exclusions appear in the research specification."
+        ],
+        "benchmark_results": [],
+        "commands_executed": [
+          "Read scoped worktree instructions/context/audit and base docs via cat, sed, rg, and Python JSON projections; git status --short; git rev-parse HEAD; git branch --show-current.",
+          "python -B heredoc: verify complete handoff byte/hash equality, approved transition status and A014 context hash binding.",
+          "python -B heredoc: compute original MAC/byte estimates for 360x640, 540x960 and 1080x1920.",
+          "python -B heredoc: extract and exec A014-VERIFIER from research/attention.md.",
+          "python -B scripts/report_assignment.py .agents/reports/agents/014.json",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B heredoc: strict Draft202012Validator plus runtime validate_report, Markdown parity, source metadata and exact four-file scope checks.",
+          "git diff --check; git add the four assigned paths; git commit -m \"research: assess bounded attention feasibility (A014)\""
+        ],
+        "commit_references": [
+          "base:f9e1bea4625dca025bfde07f232424c59ddf9f39"
+        ],
+        "completion_evidence": [
+          "research/attention.md contains >=3 resolution estimates, explicit precision/memory units/exclusions, fixed finite controls/budgets/rejection thresholds and executable arithmetic verification.",
+          "research/references/attention.json records primary direct URLs, retrieval dates, inspected extent, paper licenses and blocked artifact incorporation.",
+          "All completion evidence is local authored research; independent acceptance remains coordinator-owned.",
+          {
+            "path": "research/attention.md",
+            "sha256": "63dce40ebcb54f6e8bafc79ea68bcc32be6c926f304f65ed2db2cd4f5c572558"
+          },
+          {
+            "path": "research/references/attention.json",
+            "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9"
+          }
+        ],
+        "context_received": [
+          "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, wave_01_closeout.md and complete A014 context including complete embedded concise handoff. Large initial combined prints truncated; subsequent segmented reads supplied missing content.",
+          "Concise handoff .agents/reports/handoffs/wave_01_context.json SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; byte equality to embedded content and approved transition binding verified.",
+          "A014 context SHA256 48e18eebf0eef6434fad9c4882cd27c1cc20ef87a0e369b237640235aa6e4c34; matches .agents/reports/waves/01_audit.json approved transition_review.",
+          "Read A011 research/spatial_sampling.md at base for NCHW, linear SDR, half-pixel geometry, synthetic block-mean degradation and replicated boundaries.",
+          "Parent authorized scoped research, small CPU arithmetic, local commit and read-only use of existing root venv; prohibited runtime implementation/acquisition/install/GPU/paid API/canonical state mutation."
+        ],
+        "decisions": [
+          "Prioritize CNN control, channel gate and local spatial gate; treat window and transposed-channel variants as resource-gated ablations.",
+          "Reject materialized global score matrices at all three resolutions before allocation.",
+          "Use 512 MiB per-module temporary ceiling and 2 GiB future process RSS ceiling as proposed acceptance limits; no authorization expansion.",
+          "Proposal: 30 training runs total, 128 updates max/run, 30 seconds/run; 180-second profiling and 60-second correctness envelopes, aggregate at most 1140 seconds and existing lower campaign caps.",
+          "Keep commercial/code/weight/dataset permissions separate from paper reading; no artifact acquisition."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "S1 full-text arXiv HTML retrieval returned DisabledError; S1 citation intentionally limited to the observed primary abstract/copyright notice.",
+          "Secondary search mirror surfaced but was not relied upon; technical MDTA details checked in primary arXiv HTML.",
+          "First combined validation harness executed the embedded verifier in shared globals; its reduction-ratio r=8 overwrote the harness Path r and produced TypeError after arithmetic passed. Corrected harness uses isolated exec globals and a repo variable. Product/research arithmetic unchanged; full corrected checks passed."
+        ],
+        "files_created": [
+          "research/attention.md",
+          "research/references/attention.json",
+          ".agents/reports/agents/014.json",
+          ".agents/reports/agents/014.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Consume research/attention.md and research/references/attention.json; rerun embedded verifier; do not promote estimates into measured capabilities.",
+          "Keep immutable prior context hashes and failed retrieval history. Integrate only four scoped files after independent review; coordinator records integration SHA.",
+          "No push by worker; local commit is handed to root for authorized durable review-branch publication."
+        ],
+        "implementation_details": [
+          "No runtime implementation. Authored research specification and source/license manifest. Embedded arithmetic-only verifier does not allocate tensors.",
+          "All 30 report fields retained; JSON rendered through existing script; no canonical state or registry changes."
+        ],
+        "initial_repository_state": {
+          "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+          "branch": "work/a014",
+          "initial_git_status": "clean",
+          "runtime_status": "Research only. No neural upscaler/training/GPU capability is established.",
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a014"
+        },
+        "limitations": [
+          "All neural-quality, latency, memory-peak, training and vendor behavior remain unmeasured; analytic estimates are not benchmarks.",
+          "No synthetic generator/manifests or attention implementation authored; future experiment is blocked until A019 freezes/reconciles interfaces and authorization/budget prerequisites.",
+          "Paper licensing is point-in-time observed metadata, not code/weights/data/patent clearance or legal certification.",
+          "Current CPU host differs from mandated Ubuntu 24.04 CI target; no CI or GPU job run.",
+          "Independent root acceptance and A020 review remain required; report completed means research deliverable authored/verified, not independently accepted."
+        ],
+        "next_acceptance_criteria": [
+          "Independent verifier reproduces all integer estimates and padded FP32 memory thresholds.",
+          "All future candidates meet complete 3-seed/2-scale fixed budgets, correctness, memory, latency and predeclared quality gates before any promotion.",
+          "External artifact license review, original data manifest, precise reconstruction interfaces and remaining resource reservation exist before future execution."
+        ],
+        "next_tasks": [
+          "A018 reviews artifact permissions separately; no downloads presumed authorized.",
+          "A019 reconciles A011-A018 and reserves only available bounded future experiment resources.",
+          "A020 independently checks arithmetic, masks, experiment budgets and report evidence before research acceptance."
+        ],
+        "objective": "Assess channel, spatial and window attention under memory and latency constraints, with checked estimates and finite falsifiable experiments.",
+        "problems_encountered": [
+          "Large initial combined inspection outputs truncated, resolved by segmented field/document reads; preserved this evidence limitation.",
+          "Mistyped scripts/check_scope.py path did not exist; discovered actual scripts/validate_scope.py and used exact tracked/untracked scope comparison.",
+          "Direct CVF PDF requests returned HTTP 403; arXiv HTML provided primary full-text alternatives for Swin and Restormer."
+        ],
+        "problems_investigated": [
+          "Distinguish channel gates, local spatial gates, global spatial attention, window attention and transposed channel attention.",
+          "Quantify matrix MAC, score tensors, Q/K/V storage, head factors, padding and FP16/FP32 assumptions across three resolutions.",
+          "Define prospective controls, seed/update/time/memory/storage limits, latency sampling and disqualifying numerical/quality regressions."
+        ],
+        "reasoning": [
+          "Quadratic score storage disqualifies global spatial attention independently of hardware throughput.",
+          "Window attention needs padded shape accounting; transposed channel attention has tiny score matrices but large full-resolution activations.",
+          "Equal update counts plus equal hard wall caps do not equalize compute; record actual consumed steps/time and reject incomplete comparison promotion."
+        ],
+        "research_conducted": [
+          "Browsed primary CVF SE/Swin/Restormer records; inspected Swin and Restormer author-submitted arXiv HTML sections and observed paper licenses.",
+          "Derived integer MAC/bytes independently and checked literal expectations with embedded standard-library arithmetic verifier.",
+          "Reconciled attention at LR with A011 tensor/geometry/color contract; recorded A012/A013/A017/A018/A019 reconciliation prerequisites."
+        ],
+        "specialization": "Attention and efficient transformer feasibility",
+        "status": "completed",
+        "technical_debt": [
+          "Freeze generator content hashes and common CNN/upscaler spec with A012/A013/A019.",
+          "Specify/verify actual tensor lifetimes, temporary-allocation measurement and exact tiled/global behavior before memory promotion.",
+          "Define absolute frame-time target and evaluate representative renderer distributions/temporal behavior in later authorized work."
+        ],
+        "test_results": [
+          {
+            "detail": "Both PASS lines: 3 resolutions and independent counts; padded/chunk memory, odd/singleton sizes, finite budgets.",
+            "exit_code": 0,
+            "name": "embedded_arithmetic",
+            "status": "passed"
+          },
+          {
+            "detail": "Concise and context hashes exactly match approved transition; embedded concise content equals all 22122 file bytes.",
+            "exit_code": 0,
+            "name": "handoff_context_binding",
+            "status": "passed"
+          },
+          {
+            "detail": "Draft202012Validator, runtime validate_report, exactly 30 fields, renderer byte parity, primary source metadata and exact four-path scope passed.",
+            "exit_code": 0,
+            "name": "strict_schema_runtime_parity_scope",
+            "status": "passed"
+          },
+          {
+            "detail": "Corrected isolated harness passed Draft202012Validator, runtime validate_report, exactly 30 fields, renderer byte parity, primary source metadata, four-column mechanism table, both-scale 36-cell profiling and exact four-path scope.",
+            "exit_code": 0,
+            "name": "strict_schema_runtime_parity_scope",
+            "status": "passed"
+          }
+        ],
+        "tests_executed": [
+          "Embedded A014 standard-library arithmetic verifier (3 resolutions; literal expected MAC and bytes; equivalent head/window formulas; FP32 factor; singleton/odd padding; 256-window score cap; finite budget arithmetic).",
+          "SHA256 context and complete concise-handoff equality plus approved transition binding.",
+          "Strict report.schema.json validation, orchestration runtime validate_report and scripts/report_assignment render parity.",
+          "Reference metadata completeness and exact scoped changed-path inspection; git diff --check."
+        ],
+        "tools_used": [
+          "exec_command for read-only inspection, scoped document/report writes, small standard-library arithmetic and Git operations",
+          "search_service_web_run for primary web research",
+          "Existing read-only root .venv/bin/python for strict JSON Schema/runtime/report checks",
+          "scripts/report_assignment.py for authoritative Markdown rendering"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:40:04.594623+00:00",
+          "report": {
+            "agent_id": "014",
+            "alternatives_considered": [
+              "Global spatial attention: rejected by checked score-storage estimates.",
+              "Unbounded/streaming/fused attention: potentially different memory behavior but no backend availability, runtime or equivalence established.",
+              "Independent tiling of globally pooled/channel-correlated operators: changes statistics; requires separate equivalence strategy rather than assumed identity.",
+              "Full Swin/Restormer reproduction: exceeds the finite research comparison and requires artifact-specific rights, implementation and hardware evidence."
+            ],
+            "benchmark_methodology": [
+              "No runtime benchmark executed. Prospective method: B0/B1/G/P/W/T at 3 LR resolutions and 2 scales, FP32, CPU 1 intra/inter-op thread, 5 warmups + 20 samples, 5-second cell cap (36 cells/180 seconds), no missing-cell latency inference.",
+              "Per-module analytical MAC and storage estimates use C=48,h=4,m=8,b=2 or 4; exact units and exclusions appear in the research specification."
+            ],
+            "benchmark_results": [],
+            "commands_executed": [
+              "Read scoped worktree instructions/context/audit and base docs via cat, sed, rg, and Python JSON projections; git status --short; git rev-parse HEAD; git branch --show-current.",
+              "python -B heredoc: verify complete handoff byte/hash equality, approved transition status and A014 context hash binding.",
+              "python -B heredoc: compute original MAC/byte estimates for 360x640, 540x960 and 1080x1920.",
+              "python -B heredoc: extract and exec A014-VERIFIER from research/attention.md.",
+              "python -B scripts/report_assignment.py .agents/reports/agents/014.json",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B heredoc: strict Draft202012Validator plus runtime validate_report, Markdown parity, source metadata and exact four-file scope checks.",
+              "git diff --check; git add the four assigned paths; git commit -m \"research: assess bounded attention feasibility (A014)\""
+            ],
+            "commit_references": [
+              "base:f9e1bea4625dca025bfde07f232424c59ddf9f39"
+            ],
+            "completion_evidence": [
+              "research/attention.md contains >=3 resolution estimates, explicit precision/memory units/exclusions, fixed finite controls/budgets/rejection thresholds and executable arithmetic verification.",
+              "research/references/attention.json records primary direct URLs, retrieval dates, inspected extent, paper licenses and blocked artifact incorporation.",
+              "All completion evidence is local authored research; independent acceptance remains coordinator-owned.",
+              {
+                "path": "research/attention.md",
+                "sha256": "63dce40ebcb54f6e8bafc79ea68bcc32be6c926f304f65ed2db2cd4f5c572558"
+              },
+              {
+                "path": "research/references/attention.json",
+                "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9"
+              }
+            ],
+            "context_received": [
+              "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, wave_01_closeout.md and complete A014 context including complete embedded concise handoff. Large initial combined prints truncated; subsequent segmented reads supplied missing content.",
+              "Concise handoff .agents/reports/handoffs/wave_01_context.json SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; byte equality to embedded content and approved transition binding verified.",
+              "A014 context SHA256 48e18eebf0eef6434fad9c4882cd27c1cc20ef87a0e369b237640235aa6e4c34; matches .agents/reports/waves/01_audit.json approved transition_review.",
+              "Read A011 research/spatial_sampling.md at base for NCHW, linear SDR, half-pixel geometry, synthetic block-mean degradation and replicated boundaries.",
+              "Parent authorized scoped research, small CPU arithmetic, local commit and read-only use of existing root venv; prohibited runtime implementation/acquisition/install/GPU/paid API/canonical state mutation."
+            ],
+            "decisions": [
+              "Prioritize CNN control, channel gate and local spatial gate; treat window and transposed-channel variants as resource-gated ablations.",
+              "Reject materialized global score matrices at all three resolutions before allocation.",
+              "Use 512 MiB per-module temporary ceiling and 2 GiB future process RSS ceiling as proposed acceptance limits; no authorization expansion.",
+              "Proposal: 30 training runs total, 128 updates max/run, 30 seconds/run; 180-second profiling and 60-second correctness envelopes, aggregate at most 1140 seconds and existing lower campaign caps.",
+              "Keep commercial/code/weight/dataset permissions separate from paper reading; no artifact acquisition."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "S1 full-text arXiv HTML retrieval returned DisabledError; S1 citation intentionally limited to the observed primary abstract/copyright notice.",
+              "Secondary search mirror surfaced but was not relied upon; technical MDTA details checked in primary arXiv HTML.",
+              "First combined validation harness executed the embedded verifier in shared globals; its reduction-ratio r=8 overwrote the harness Path r and produced TypeError after arithmetic passed. Corrected harness uses isolated exec globals and a repo variable. Product/research arithmetic unchanged; full corrected checks passed."
+            ],
+            "files_created": [
+              "research/attention.md",
+              "research/references/attention.json",
+              ".agents/reports/agents/014.json",
+              ".agents/reports/agents/014.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Consume research/attention.md and research/references/attention.json; rerun embedded verifier; do not promote estimates into measured capabilities.",
+              "Keep immutable prior context hashes and failed retrieval history. Integrate only four scoped files after independent review; coordinator records integration SHA.",
+              "No push by worker; local commit is handed to root for authorized durable review-branch publication."
+            ],
+            "implementation_details": [
+              "No runtime implementation. Authored research specification and source/license manifest. Embedded arithmetic-only verifier does not allocate tensors.",
+              "All 30 report fields retained; JSON rendered through existing script; no canonical state or registry changes."
+            ],
+            "initial_repository_state": {
+              "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+              "branch": "work/a014",
+              "initial_git_status": "clean",
+              "runtime_status": "Research only. No neural upscaler/training/GPU capability is established.",
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a014"
+            },
+            "limitations": [
+              "All neural-quality, latency, memory-peak, training and vendor behavior remain unmeasured; analytic estimates are not benchmarks.",
+              "No synthetic generator/manifests or attention implementation authored; future experiment is blocked until A019 freezes/reconciles interfaces and authorization/budget prerequisites.",
+              "Paper licensing is point-in-time observed metadata, not code/weights/data/patent clearance or legal certification.",
+              "Current CPU host differs from mandated Ubuntu 24.04 CI target; no CI or GPU job run.",
+              "Independent root acceptance and A020 review remain required; report completed means research deliverable authored/verified, not independently accepted."
+            ],
+            "next_acceptance_criteria": [
+              "Independent verifier reproduces all integer estimates and padded FP32 memory thresholds.",
+              "All future candidates meet complete 3-seed/2-scale fixed budgets, correctness, memory, latency and predeclared quality gates before any promotion.",
+              "External artifact license review, original data manifest, precise reconstruction interfaces and remaining resource reservation exist before future execution."
+            ],
+            "next_tasks": [
+              "A018 reviews artifact permissions separately; no downloads presumed authorized.",
+              "A019 reconciles A011-A018 and reserves only available bounded future experiment resources.",
+              "A020 independently checks arithmetic, masks, experiment budgets and report evidence before research acceptance."
+            ],
+            "objective": "Assess channel, spatial and window attention under memory and latency constraints, with checked estimates and finite falsifiable experiments.",
+            "problems_encountered": [
+              "Large initial combined inspection outputs truncated, resolved by segmented field/document reads; preserved this evidence limitation.",
+              "Mistyped scripts/check_scope.py path did not exist; discovered actual scripts/validate_scope.py and used exact tracked/untracked scope comparison.",
+              "Direct CVF PDF requests returned HTTP 403; arXiv HTML provided primary full-text alternatives for Swin and Restormer."
+            ],
+            "problems_investigated": [
+              "Distinguish channel gates, local spatial gates, global spatial attention, window attention and transposed channel attention.",
+              "Quantify matrix MAC, score tensors, Q/K/V storage, head factors, padding and FP16/FP32 assumptions across three resolutions.",
+              "Define prospective controls, seed/update/time/memory/storage limits, latency sampling and disqualifying numerical/quality regressions."
+            ],
+            "reasoning": [
+              "Quadratic score storage disqualifies global spatial attention independently of hardware throughput.",
+              "Window attention needs padded shape accounting; transposed channel attention has tiny score matrices but large full-resolution activations.",
+              "Equal update counts plus equal hard wall caps do not equalize compute; record actual consumed steps/time and reject incomplete comparison promotion."
+            ],
+            "research_conducted": [
+              "Browsed primary CVF SE/Swin/Restormer records; inspected Swin and Restormer author-submitted arXiv HTML sections and observed paper licenses.",
+              "Derived integer MAC/bytes independently and checked literal expectations with embedded standard-library arithmetic verifier.",
+              "Reconciled attention at LR with A011 tensor/geometry/color contract; recorded A012/A013/A017/A018/A019 reconciliation prerequisites."
+            ],
+            "specialization": "Attention and efficient transformer feasibility",
+            "status": "completed",
+            "technical_debt": [
+              "Freeze generator content hashes and common CNN/upscaler spec with A012/A013/A019.",
+              "Specify/verify actual tensor lifetimes, temporary-allocation measurement and exact tiled/global behavior before memory promotion.",
+              "Define absolute frame-time target and evaluate representative renderer distributions/temporal behavior in later authorized work."
+            ],
+            "test_results": [
+              {
+                "detail": "Both PASS lines: 3 resolutions and independent counts; padded/chunk memory, odd/singleton sizes, finite budgets.",
+                "exit_code": 0,
+                "name": "embedded_arithmetic",
+                "status": "passed"
+              },
+              {
+                "detail": "Concise and context hashes exactly match approved transition; embedded concise content equals all 22122 file bytes.",
+                "exit_code": 0,
+                "name": "handoff_context_binding",
+                "status": "passed"
+              },
+              {
+                "detail": "Draft202012Validator, runtime validate_report, exactly 30 fields, renderer byte parity, primary source metadata and exact four-path scope passed.",
+                "exit_code": 0,
+                "name": "strict_schema_runtime_parity_scope",
+                "status": "passed"
+              },
+              {
+                "detail": "Corrected isolated harness passed Draft202012Validator, runtime validate_report, exactly 30 fields, renderer byte parity, primary source metadata, four-column mechanism table, both-scale 36-cell profiling and exact four-path scope.",
+                "exit_code": 0,
+                "name": "strict_schema_runtime_parity_scope",
+                "status": "passed"
+              }
+            ],
+            "tests_executed": [
+              "Embedded A014 standard-library arithmetic verifier (3 resolutions; literal expected MAC and bytes; equivalent head/window formulas; FP32 factor; singleton/odd padding; 256-window score cap; finite budget arithmetic).",
+              "SHA256 context and complete concise-handoff equality plus approved transition binding.",
+              "Strict report.schema.json validation, orchestration runtime validate_report and scripts/report_assignment render parity.",
+              "Reference metadata completeness and exact scoped changed-path inspection; git diff --check."
+            ],
+            "tools_used": [
+              "exec_command for read-only inspection, scoped document/report writes, small standard-library arithmetic and Git operations",
+              "search_service_web_run for primary web research",
+              "Existing read-only root .venv/bin/python for strict JSON Schema/runtime/report checks",
+              "scripts/report_assignment.py for authoritative Markdown rendering"
+            ]
+          },
+          "sha256": "0aa8dedf4b58a62c57d0ffdce6c134f0676e4f4084c6bc8561799f9810e29b57"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read complete attention mechanisms, three-resolution estimates, memory exclusions and finite protocols; primary Swin/Restormer sources and displayed licenses opened.",
+          "Independently executed exact integer verifier: global/window/channel MACs, head factors, padded dimensions, storage conversions and stage budgets passed.",
+          "Precommit reviewer feedback corrected mechanism table column consistency and profiling to both scales, 36 cells times5seconds within unchanged180seconds.",
+          "Strict schema, exact30field report, renderer parity and four-file scope passed. Root table-selector initially matched an unrelated table; restricted selector passed without source change.",
+          "Research remains unimplemented and unbenchmarked; A019 reconciles common model/data and adopts only feasible budgets."
+        ],
+        "recorded_at": "2026-12-01T21:40:04.597561+00:00",
+        "report_sha256": "0aa8dedf4b58a62c57d0ffdce6c134f0676e4f4084c6bc8561799f9810e29b57",
+        "reviewed_at": "2026-12-01T21:40:04.508315+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/attention.md",
         "research/references/attention.json",
         ".agents/reports/agents/014.json",
         ".agents/reports/agents/014.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Attention and efficient transformer feasibility",
       "wave": 2
     },
@@ -7271,19 +7639,38 @@
         "Motion-vector direction, units, coordinate spaces and jitter are unambiguous.",
         "Tests are specified for static scenes, camera motion, objects and invalid history."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "015",
       "attempts": [
         {
           "allocated_at": "2026-12-01T21:34:34.586537+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T21:41:24.570650+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "becc1f5b8da2272a87ada80cf6eb4eee569950635abaa99cf7ef31a25069f0ef"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read full specification and independently checked cross-topic UV, direction, raw/output history, jitter and hard-invalid masking conventions against A011 and the companion temporal proposal.",
+                "Opened AMD primary documentation, author TAA abstract and UnFlow primary text (A016); attributed claims stay within inspected sources.",
+                "Independently reran 32 exact rational assertions covering mapping/jitter/bounds/depth/exposure.",
+                "Strict schema, exact30field report, Markdown parity and exact four-file scope passed.",
+                "Historical capacity delay is retained. No runtime, training, measured image quality or latency claim; A017/A019 reconcile HDR/depth and aggregate protocols."
+              ],
+              "recorded_at": "2026-12-01T21:41:24.573294+00:00",
+              "report_sha256": "becc1f5b8da2272a87ada80cf6eb4eee569950635abaa99cf7ef31a25069f0ef",
+              "reviewed_at": "2026-12-01T21:41:24.480662+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T21:34:34.589488+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -7300,16 +7687,423 @@
       ],
       "id": "A015",
       "objective": "Specify history accumulation, reprojection and disocclusion requirements.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "015",
+        "alternatives_considered": [
+          "Pixel-unit motion: acceptable only as an explicitly dimensioned boundary adapter.",
+          "Forward flow: inversion needed; negation at the same grid index rejected as general solution.",
+          "Jittered raw history: diagnostic equation provided, separate from accumulated history.",
+          "History clamping/partial tap renormalization: excluded from conservative baseline.",
+          "Dynamic resolution retention and neighborhood color clipping: deferred named experiments."
+        ],
+        "benchmark_methodology": [
+          "No benchmarks performed. Future synthetic comparisons, controls, region-specific metrics and disqualifying errors are specified in section 6."
+        ],
+        "benchmark_results": [],
+        "commands_executed": [
+          "pwd; cat AGENTS.md .agents/reports/contexts/A015.json .agents/reports/waves/01_audit.json (read-only combined inspection; output truncated, recovered through focused JSON reads).",
+          "cat PROJECT_STATUS.md HANDOFF.md research/spatial_sampling.md scripts/report_assignment.py scripts/validate_scopes.py (last path absent; actual validator is scripts/validate_scope.py).",
+          "Focused Python -B JSON projections and SHA256 checks; git status --short; git rev-parse HEAD; rg --files scripts .agents/orchestration .agents/reports/handoffs; read report schema and validator functions.",
+          "Web search/open/find primary URLs listed in research/references/temporal_reconstruction.json on 2026-12-01.",
+          "python3 -B heredoc: extract fenced Python between A015-VERIFIER markers from research/temporal_reconstruction.md and exec(compile(code, path, 'exec')).",
+          "python3 -B scripts/report_assignment.py .agents/reports/agents/015.json",
+          {
+            "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - <<'PY'\nimport json,pathlib,sys,subprocess,hashlib\nimport jsonschema\nr=pathlib.Path('.')\nsys.path[:0]=[str(r.resolve()/'scripts'),str(r.resolve()/'.agents/orchestration')]\nfrom report_assignment import render,validate\nfrom orchestrator import validate_report\nfrom validate_scope import permitted\np=r/'.agents/reports/agents/015.json';report=json.loads(p.read_text());schema=json.loads((r/'.agents/schemas/report.schema.json').read_text())\njsonschema.Draft202012Validator.check_schema(schema)\njsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(report)\nvalidate(report)\ntask=next(t for t in json.loads((r/'.agents/config/agent_registry.yaml').read_text())['tasks'] if t['id']=='A015')\nvalidate_report(report,task)\nassert p.with_suffix('.md').read_text()==render(report)\nchanged=set(subprocess.check_output(['git','diff','HEAD','--name-only'],text=True).splitlines()) | set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())\nassert changed==set(task['scope']),(changed,task['scope'])\nassert all(permitted(p,task['scope']) for p in changed)\ns=(r/'research/temporal_reconstruction.md').read_text();code=s.split('<!-- A015-VERIFIER-BEGIN -->')[1].split('```python\\n')[1].split('```')[0];exec(compile(code,'A015 embedded verifier','exec'))\nrefs=json.loads((r/'research/references/temporal_reconstruction.json').read_text());assert len(refs['sources'])==3 and all(x['retrieved_on']=='2026-12-01' and x['url'].startswith('https://') for x in refs['sources'])\nassert len(report)==30\nprint('PASS strict Draft202012 schema, runtime validator, 30 fields, exact Markdown parity, exact four-file working scope, reference structure')\nprint('Verifier SHA256',hashlib.sha256(code.encode()).hexdigest())\nPY",
+            "name": "Exact precommit validation command"
+          },
+          "git diff --check",
+          "git add research/temporal_reconstruction.md research/references/temporal_reconstruction.json .agents/reports/agents/015.json .agents/reports/agents/015.md",
+          "git commit -m \"research: specify temporal motion history and validity (A015)\""
+        ],
+        "commit_references": [
+          {
+            "kind": "base",
+            "sha": "f9e1bea4625dca025bfde07f232424c59ddf9f39"
+          },
+          "Final worker and integration SHA recorded externally to avoid report self-reference."
+        ],
+        "completion_evidence": [
+          "research/temporal_reconstruction.md sections 2-5 specify complete mapping/history/reset choices.",
+          "Section 6 specifies static/camera/object/invalid-history test expectations.",
+          "Section 7 embedded original verifier passed 32 exact assertions.",
+          "research/references/temporal_reconstruction.json records three primary sources, retrieved scope/date, licensing limits and no external incorporation.",
+          "Strict schema/runtime/Markdown parity and exact four-file working scope checks passed; final commit scope verified separately by coordinator/worker command."
+        ],
+        "context_received": [
+          "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest wave_01_closeout.md and complete A015 context plus approved transition_review read.",
+          {
+            "path": ".agents/reports/contexts/A015.json",
+            "sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194"
+          },
+          {
+            "path": ".agents/reports/handoffs/wave_01_context.json",
+            "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+            "verification": "Actual bytes, embedded context content and approved transition binding match."
+          },
+          "Canonical capacity pause: context inspection and one primary-source search happened before coordinator reported the start gate rejection; no files were changed. Paused immediately, then resumed only after coordinator confirmed canonical A015 start at 2026-12-01 21:34:34 UTC. No added attempt or worker identity claimed.",
+          "A011 half-pixel/linear-light conventions consumed; A016 directly confirmed matching UV/jitter/raw-history contract. A017/A019 reconciliation remains explicit."
+        ],
+        "decisions": [
+          "Canonical motion is current-to-previous unjittered normalized UV; x right/y down.",
+          "Define jitter as positive sample offset and separate current/raw/history equations.",
+          "Use prior-view predicted depth and require all nonzero history taps to be valid and in bounds.",
+          "Reset on any render/output/viewport dimension change for initial baseline.",
+          "Preserve A011 spatial replication while rejecting unavailable temporal history; clearly label this different purpose.",
+          "Research-only deliverables; no environment, runtime, state, dependency, weight or asset mutation."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Reading scripts/validate_scopes.py failed because the repository uses scripts/validate_scope.py.",
+          "Initial inaccessible NVIDIA URL and transient GitHub 503 retained as retrieval failures; neither was used as evidence."
+        ],
+        "files_created": [
+          "research/temporal_reconstruction.md",
+          "research/references/temporal_reconstruction.json",
+          ".agents/reports/agents/015.json",
+          ".agents/reports/agents/015.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Keep history UV and sample-offset jitter definitions unchanged or record an explicit migration.",
+          "Never apply raw-frame jitter correction again to unjittered output history.",
+          "Do not count test plans, source claims or arithmetic fixtures as temporal implementation or image-quality evidence.",
+          "Coordinator owns independent acceptance, integration/publication and canonical state; worker makes no such mutations."
+        ],
+        "implementation_details": [
+          "No runtime implementation. Original specification, reference manifest and embedded standard-library arithmetic verifier only."
+        ],
+        "initial_repository_state": {
+          "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+          "branch": "work/a015",
+          "initial_status": "Clean; A011 research present; no temporal reconstruction implementation.",
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a015"
+        },
+        "limitations": [
+          "Independent acceptance is coordinator/A020-owned and not self-asserted.",
+          "Only 32 small arithmetic assertions executed; scenario tests are specifications, not executed renderer tests.",
+          "No neural, temporal runtime, GPU, quality, latency or HDR implementation established.",
+          "Depth thresholds, age cap and ownership rules are proposed values, not optimized measurements.",
+          "Paper abstract only inspected; primary web URLs are mutable and no immutable source archive/commit was acquired.",
+          "Missing predicted previous depth, sky and unreliable transparency fall back to spatial reconstruction in the baseline.",
+          "A017/A019 must reconcile HDR/depth semantics before implementation; resolution-retention experiments deferred.",
+          "External/session token and billing usage remain unmeasured; no paid API or GPU work authorized or executed by this assignment."
+        ],
+        "next_acceptance_criteria": [
+          "Independent rerun of 32 arithmetic assertions and mapping review.",
+          "Strict report schema/runtime/Markdown parity and exact four-path scope validation.",
+          "Review motion direction/units/spaces/jitter plus static, camera/object, cut, invalid-history, depth, exposure and resize tests.",
+          "Reconcile pending color/depth details before any runtime implementation."
+        ],
+        "next_tasks": [
+          "A019 reconcile A011/A015/A016/A017 exact interfaces and original fixtures.",
+          "A020 independently inspect equations/references and rerun embedded verifier.",
+          "After research exit, implement separately authorized CPU baseline and scene-case tests."
+        ],
+        "objective": "Specify history accumulation, reprojection and disocclusion with unambiguous motion, jitter, visibility and reset conventions.",
+        "problems_encountered": [
+          "Initial combined reads exceeded output limits; recovered relevant whole context/audit components through focused reads.",
+          "One guessed script filename was plural; corrected after listing actual scripts.",
+          "Initial NVIDIA source URL inaccessible and initial GitHub license fetch returned 503; alternate correct institution URL and repeated direct license retrieval succeeded.",
+          "Canonical allocation initially blocked; pause honored until coordinator confirmed accepted start."
+        ],
+        "problems_investigated": [
+          "Motion sign, units, frame pair and coordinate-space ambiguity.",
+          "Jitter sample offset versus opposite raster projection shift.",
+          "Raw previous image versus accumulated unjittered output history.",
+          "Previous-view depth, disocclusion, border support, exposure and dynamic resolution."
+        ],
+        "reasoning": [
+          "Explicit endpoints and normalized UV prevent sign and dynamic-size mistakes.",
+          "Unjittered output history and raw-frame grids require different lookup equations.",
+          "Previous-view depth prevents camera motion from causing false mismatches; masks and IDs preserve visibility uncertainty.",
+          "Strict reset/rejection favors auditability before later measured quality tradeoffs."
+        ],
+        "research_conducted": [
+          "Inspected AMD FSR2 primary manual motion/jitter/reactivity/reset sections.",
+          "Inspected Yang/Liu/Salvi institution publication metadata and abstract only.",
+          "Inspected upstream AMD FSR2 license file; recorded artifact/version limits and no incorporation.",
+          "Derived original equations, deterministic test matrix and 32 exact arithmetic assertions."
+        ],
+        "specialization": "Motion reprojection and temporal history research",
+        "status": "completed",
+        "technical_debt": [
+          "Nearest motion/depth ownership can over-reject on thin/sloped geometry.",
+          "HDR negative-range, projection adapter and surface-ID availability need A017/A019 integration.",
+          "No backend conformance or floating-point boundary tolerance established."
+        ],
+        "test_results": [
+          {
+            "context_sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194",
+            "exit_code": 0,
+            "handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+            "name": "Context binding",
+            "status": "passed"
+          },
+          {
+            "assertions": 32,
+            "exit_code": 0,
+            "name": "Exact arithmetic",
+            "result": "PASS: 32 exact arithmetic assertions; no runtime or quality benchmark",
+            "status": "passed"
+          },
+          {
+            "checks": [
+              "Strict Draft202012 schema",
+              "Runtime validate_report",
+              "30 fields",
+              "Exact Markdown parity",
+              "Exact four-file working scope",
+              "Three-source reference structure",
+              "git diff --check"
+            ],
+            "exit_code": 0,
+            "name": "Report and scope validation",
+            "status": "passed"
+          },
+          {
+            "exit_code": 0,
+            "name": "Embedded verifier integrity",
+            "sha256": "785c0de114e14ea710df79c827ffed5dfc158bb31471b3a44f7d454f9ced1d40",
+            "status": "passed"
+          }
+        ],
+        "tests_executed": [
+          "Exact SHA256/context-content/transition-binding assertions.",
+          "Embedded rational arithmetic verifier: sign, jitter, dimensions, NDC conversion, half-pixel compatibility, borders, depth thresholds, exposure and accumulation.",
+          "Strict Draft202012 report schema plus repository runtime validator, exact 30-field count and Markdown renderer parity.",
+          "Exact four-file working scope compared with A015 registry; reference structure and git diff --check."
+        ],
+        "tools_used": [
+          "functions.exec with bounded exec_command",
+          "Primary-source web search/open/find",
+          "Readonly existing root Python virtual environment for strict schema validation",
+          "scripts/report_assignment.py and scripts/validate_scope.py",
+          "Git local scoped commit; no push"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:41:24.570650+00:00",
+          "report": {
+            "agent_id": "015",
+            "alternatives_considered": [
+              "Pixel-unit motion: acceptable only as an explicitly dimensioned boundary adapter.",
+              "Forward flow: inversion needed; negation at the same grid index rejected as general solution.",
+              "Jittered raw history: diagnostic equation provided, separate from accumulated history.",
+              "History clamping/partial tap renormalization: excluded from conservative baseline.",
+              "Dynamic resolution retention and neighborhood color clipping: deferred named experiments."
+            ],
+            "benchmark_methodology": [
+              "No benchmarks performed. Future synthetic comparisons, controls, region-specific metrics and disqualifying errors are specified in section 6."
+            ],
+            "benchmark_results": [],
+            "commands_executed": [
+              "pwd; cat AGENTS.md .agents/reports/contexts/A015.json .agents/reports/waves/01_audit.json (read-only combined inspection; output truncated, recovered through focused JSON reads).",
+              "cat PROJECT_STATUS.md HANDOFF.md research/spatial_sampling.md scripts/report_assignment.py scripts/validate_scopes.py (last path absent; actual validator is scripts/validate_scope.py).",
+              "Focused Python -B JSON projections and SHA256 checks; git status --short; git rev-parse HEAD; rg --files scripts .agents/orchestration .agents/reports/handoffs; read report schema and validator functions.",
+              "Web search/open/find primary URLs listed in research/references/temporal_reconstruction.json on 2026-12-01.",
+              "python3 -B heredoc: extract fenced Python between A015-VERIFIER markers from research/temporal_reconstruction.md and exec(compile(code, path, 'exec')).",
+              "python3 -B scripts/report_assignment.py .agents/reports/agents/015.json",
+              {
+                "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - <<'PY'\nimport json,pathlib,sys,subprocess,hashlib\nimport jsonschema\nr=pathlib.Path('.')\nsys.path[:0]=[str(r.resolve()/'scripts'),str(r.resolve()/'.agents/orchestration')]\nfrom report_assignment import render,validate\nfrom orchestrator import validate_report\nfrom validate_scope import permitted\np=r/'.agents/reports/agents/015.json';report=json.loads(p.read_text());schema=json.loads((r/'.agents/schemas/report.schema.json').read_text())\njsonschema.Draft202012Validator.check_schema(schema)\njsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(report)\nvalidate(report)\ntask=next(t for t in json.loads((r/'.agents/config/agent_registry.yaml').read_text())['tasks'] if t['id']=='A015')\nvalidate_report(report,task)\nassert p.with_suffix('.md').read_text()==render(report)\nchanged=set(subprocess.check_output(['git','diff','HEAD','--name-only'],text=True).splitlines()) | set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())\nassert changed==set(task['scope']),(changed,task['scope'])\nassert all(permitted(p,task['scope']) for p in changed)\ns=(r/'research/temporal_reconstruction.md').read_text();code=s.split('<!-- A015-VERIFIER-BEGIN -->')[1].split('```python\\n')[1].split('```')[0];exec(compile(code,'A015 embedded verifier','exec'))\nrefs=json.loads((r/'research/references/temporal_reconstruction.json').read_text());assert len(refs['sources'])==3 and all(x['retrieved_on']=='2026-12-01' and x['url'].startswith('https://') for x in refs['sources'])\nassert len(report)==30\nprint('PASS strict Draft202012 schema, runtime validator, 30 fields, exact Markdown parity, exact four-file working scope, reference structure')\nprint('Verifier SHA256',hashlib.sha256(code.encode()).hexdigest())\nPY",
+                "name": "Exact precommit validation command"
+              },
+              "git diff --check",
+              "git add research/temporal_reconstruction.md research/references/temporal_reconstruction.json .agents/reports/agents/015.json .agents/reports/agents/015.md",
+              "git commit -m \"research: specify temporal motion history and validity (A015)\""
+            ],
+            "commit_references": [
+              {
+                "kind": "base",
+                "sha": "f9e1bea4625dca025bfde07f232424c59ddf9f39"
+              },
+              "Final worker and integration SHA recorded externally to avoid report self-reference."
+            ],
+            "completion_evidence": [
+              "research/temporal_reconstruction.md sections 2-5 specify complete mapping/history/reset choices.",
+              "Section 6 specifies static/camera/object/invalid-history test expectations.",
+              "Section 7 embedded original verifier passed 32 exact assertions.",
+              "research/references/temporal_reconstruction.json records three primary sources, retrieved scope/date, licensing limits and no external incorporation.",
+              "Strict schema/runtime/Markdown parity and exact four-file working scope checks passed; final commit scope verified separately by coordinator/worker command."
+            ],
+            "context_received": [
+              "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest wave_01_closeout.md and complete A015 context plus approved transition_review read.",
+              {
+                "path": ".agents/reports/contexts/A015.json",
+                "sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194"
+              },
+              {
+                "path": ".agents/reports/handoffs/wave_01_context.json",
+                "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+                "verification": "Actual bytes, embedded context content and approved transition binding match."
+              },
+              "Canonical capacity pause: context inspection and one primary-source search happened before coordinator reported the start gate rejection; no files were changed. Paused immediately, then resumed only after coordinator confirmed canonical A015 start at 2026-12-01 21:34:34 UTC. No added attempt or worker identity claimed.",
+              "A011 half-pixel/linear-light conventions consumed; A016 directly confirmed matching UV/jitter/raw-history contract. A017/A019 reconciliation remains explicit."
+            ],
+            "decisions": [
+              "Canonical motion is current-to-previous unjittered normalized UV; x right/y down.",
+              "Define jitter as positive sample offset and separate current/raw/history equations.",
+              "Use prior-view predicted depth and require all nonzero history taps to be valid and in bounds.",
+              "Reset on any render/output/viewport dimension change for initial baseline.",
+              "Preserve A011 spatial replication while rejecting unavailable temporal history; clearly label this different purpose.",
+              "Research-only deliverables; no environment, runtime, state, dependency, weight or asset mutation."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Reading scripts/validate_scopes.py failed because the repository uses scripts/validate_scope.py.",
+              "Initial inaccessible NVIDIA URL and transient GitHub 503 retained as retrieval failures; neither was used as evidence."
+            ],
+            "files_created": [
+              "research/temporal_reconstruction.md",
+              "research/references/temporal_reconstruction.json",
+              ".agents/reports/agents/015.json",
+              ".agents/reports/agents/015.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Keep history UV and sample-offset jitter definitions unchanged or record an explicit migration.",
+              "Never apply raw-frame jitter correction again to unjittered output history.",
+              "Do not count test plans, source claims or arithmetic fixtures as temporal implementation or image-quality evidence.",
+              "Coordinator owns independent acceptance, integration/publication and canonical state; worker makes no such mutations."
+            ],
+            "implementation_details": [
+              "No runtime implementation. Original specification, reference manifest and embedded standard-library arithmetic verifier only."
+            ],
+            "initial_repository_state": {
+              "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+              "branch": "work/a015",
+              "initial_status": "Clean; A011 research present; no temporal reconstruction implementation.",
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a015"
+            },
+            "limitations": [
+              "Independent acceptance is coordinator/A020-owned and not self-asserted.",
+              "Only 32 small arithmetic assertions executed; scenario tests are specifications, not executed renderer tests.",
+              "No neural, temporal runtime, GPU, quality, latency or HDR implementation established.",
+              "Depth thresholds, age cap and ownership rules are proposed values, not optimized measurements.",
+              "Paper abstract only inspected; primary web URLs are mutable and no immutable source archive/commit was acquired.",
+              "Missing predicted previous depth, sky and unreliable transparency fall back to spatial reconstruction in the baseline.",
+              "A017/A019 must reconcile HDR/depth semantics before implementation; resolution-retention experiments deferred.",
+              "External/session token and billing usage remain unmeasured; no paid API or GPU work authorized or executed by this assignment."
+            ],
+            "next_acceptance_criteria": [
+              "Independent rerun of 32 arithmetic assertions and mapping review.",
+              "Strict report schema/runtime/Markdown parity and exact four-path scope validation.",
+              "Review motion direction/units/spaces/jitter plus static, camera/object, cut, invalid-history, depth, exposure and resize tests.",
+              "Reconcile pending color/depth details before any runtime implementation."
+            ],
+            "next_tasks": [
+              "A019 reconcile A011/A015/A016/A017 exact interfaces and original fixtures.",
+              "A020 independently inspect equations/references and rerun embedded verifier.",
+              "After research exit, implement separately authorized CPU baseline and scene-case tests."
+            ],
+            "objective": "Specify history accumulation, reprojection and disocclusion with unambiguous motion, jitter, visibility and reset conventions.",
+            "problems_encountered": [
+              "Initial combined reads exceeded output limits; recovered relevant whole context/audit components through focused reads.",
+              "One guessed script filename was plural; corrected after listing actual scripts.",
+              "Initial NVIDIA source URL inaccessible and initial GitHub license fetch returned 503; alternate correct institution URL and repeated direct license retrieval succeeded.",
+              "Canonical allocation initially blocked; pause honored until coordinator confirmed accepted start."
+            ],
+            "problems_investigated": [
+              "Motion sign, units, frame pair and coordinate-space ambiguity.",
+              "Jitter sample offset versus opposite raster projection shift.",
+              "Raw previous image versus accumulated unjittered output history.",
+              "Previous-view depth, disocclusion, border support, exposure and dynamic resolution."
+            ],
+            "reasoning": [
+              "Explicit endpoints and normalized UV prevent sign and dynamic-size mistakes.",
+              "Unjittered output history and raw-frame grids require different lookup equations.",
+              "Previous-view depth prevents camera motion from causing false mismatches; masks and IDs preserve visibility uncertainty.",
+              "Strict reset/rejection favors auditability before later measured quality tradeoffs."
+            ],
+            "research_conducted": [
+              "Inspected AMD FSR2 primary manual motion/jitter/reactivity/reset sections.",
+              "Inspected Yang/Liu/Salvi institution publication metadata and abstract only.",
+              "Inspected upstream AMD FSR2 license file; recorded artifact/version limits and no incorporation.",
+              "Derived original equations, deterministic test matrix and 32 exact arithmetic assertions."
+            ],
+            "specialization": "Motion reprojection and temporal history research",
+            "status": "completed",
+            "technical_debt": [
+              "Nearest motion/depth ownership can over-reject on thin/sloped geometry.",
+              "HDR negative-range, projection adapter and surface-ID availability need A017/A019 integration.",
+              "No backend conformance or floating-point boundary tolerance established."
+            ],
+            "test_results": [
+              {
+                "context_sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194",
+                "exit_code": 0,
+                "handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+                "name": "Context binding",
+                "status": "passed"
+              },
+              {
+                "assertions": 32,
+                "exit_code": 0,
+                "name": "Exact arithmetic",
+                "result": "PASS: 32 exact arithmetic assertions; no runtime or quality benchmark",
+                "status": "passed"
+              },
+              {
+                "checks": [
+                  "Strict Draft202012 schema",
+                  "Runtime validate_report",
+                  "30 fields",
+                  "Exact Markdown parity",
+                  "Exact four-file working scope",
+                  "Three-source reference structure",
+                  "git diff --check"
+                ],
+                "exit_code": 0,
+                "name": "Report and scope validation",
+                "status": "passed"
+              },
+              {
+                "exit_code": 0,
+                "name": "Embedded verifier integrity",
+                "sha256": "785c0de114e14ea710df79c827ffed5dfc158bb31471b3a44f7d454f9ced1d40",
+                "status": "passed"
+              }
+            ],
+            "tests_executed": [
+              "Exact SHA256/context-content/transition-binding assertions.",
+              "Embedded rational arithmetic verifier: sign, jitter, dimensions, NDC conversion, half-pixel compatibility, borders, depth thresholds, exposure and accumulation.",
+              "Strict Draft202012 report schema plus repository runtime validator, exact 30-field count and Markdown renderer parity.",
+              "Exact four-file working scope compared with A015 registry; reference structure and git diff --check."
+            ],
+            "tools_used": [
+              "functions.exec with bounded exec_command",
+              "Primary-source web search/open/find",
+              "Readonly existing root Python virtual environment for strict schema validation",
+              "scripts/report_assignment.py and scripts/validate_scope.py",
+              "Git local scoped commit; no push"
+            ]
+          },
+          "sha256": "becc1f5b8da2272a87ada80cf6eb4eee569950635abaa99cf7ef31a25069f0ef"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read full specification and independently checked cross-topic UV, direction, raw/output history, jitter and hard-invalid masking conventions against A011 and the companion temporal proposal.",
+          "Opened AMD primary documentation, author TAA abstract and UnFlow primary text (A016); attributed claims stay within inspected sources.",
+          "Independently reran 32 exact rational assertions covering mapping/jitter/bounds/depth/exposure.",
+          "Strict schema, exact30field report, Markdown parity and exact four-file scope passed.",
+          "Historical capacity delay is retained. No runtime, training, measured image quality or latency claim; A017/A019 reconcile HDR/depth and aggregate protocols."
+        ],
+        "recorded_at": "2026-12-01T21:41:24.573294+00:00",
+        "report_sha256": "becc1f5b8da2272a87ada80cf6eb4eee569950635abaa99cf7ef31a25069f0ef",
+        "reviewed_at": "2026-12-01T21:41:24.480662+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/temporal_reconstruction.md",
         "research/references/temporal_reconstruction.json",
         ".agents/reports/agents/015.json",
         ".agents/reports/agents/015.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Motion reprojection and history specifications",
       "wave": 2
     },
@@ -7318,19 +8112,38 @@
         "Confidence failures include occlusion and brightness changes.",
         "Aliasing, flicker and ghosting protocols avoid claims of unmeasured results."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "016",
       "attempts": [
         {
           "allocated_at": "2026-12-01T21:35:19.130581+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T21:41:24.679984+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "e8438a68223f4114d5cc404ab3d0849e3238437c90492a28c2492576a47221e7"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read full specification and independently checked cross-topic UV, direction, raw/output history, jitter and hard-invalid masking conventions against A011 and the companion temporal proposal.",
+                "Opened AMD primary documentation, author TAA abstract and UnFlow primary text (A016); attributed claims stay within inspected sources.",
+                "Independently reran eight scalar groups covering translation, jitter, differing dimensions, occlusion, brightness, alias phases, ghost decay and ambiguity.",
+                "Strict schema, exact30field report, Markdown parity and exact four-file scope passed.",
+                "Historical capacity delay is retained. No runtime, training, measured image quality or latency claim; A017/A019 reconcile HDR/depth and aggregate protocols."
+              ],
+              "recorded_at": "2026-12-01T21:41:24.683224+00:00",
+              "report_sha256": "e8438a68223f4114d5cc404ab3d0849e3238437c90492a28c2492576a47221e7",
+              "reviewed_at": "2026-12-01T21:41:24.480842+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T21:35:19.133237+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -7347,16 +8160,321 @@
       ],
       "id": "A016",
       "objective": "Compare optical flow and engine vectors and document temporal anti-aliasing failures.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "016",
+        "alternatives_considered": [
+          "Forward flow requires inversion at corresponding positions, not same-index negation.",
+          "Current-only bilinear, naive temporal accumulation and gated temporal accumulation are proposed comparison arms.",
+          "Downloaded flow models deferred; no license/acquisition or measured need established."
+        ],
+        "benchmark_methodology": [
+          "Unexecuted32-frame original64x48 protocols at2x/4x specify exact-motion/current-only/gated controls, acquisition kernels, jitter, fixed scoring masks, error metrics, threshold sweeps and stop criteria."
+        ],
+        "benchmark_results": [],
+        "commands_executed": [
+          "git status --short; git rev-parse HEAD (separate shell commands in inspected worktree).",
+          "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, A016 context, approved transition and wave_01_closeout.md; Python SHA256 assertions compared archive/concise/context bytes and approved bindings.",
+          "Read research/spatial_sampling.md, scripts/report_assignment.py, scripts/validate_scope.py and orchestrator.validate_report.",
+          "python inline authoring command wrote only the four registered research/report files.",
+          "python scripts/report_assignment.py .agents/reports/agents/016.json",
+          "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/6f1f22639403/Repixel/.venv/bin/python: inline verifier extraction, Draft202012Validator, runtime validate_report, exact field count, renderer equality, reference JSON and staged scope checks.",
+          "git diff --check; git add research/flow_antialiasing.md research/references/flow_antialiasing.json .agents/reports/agents/016.json .agents/reports/agents/016.md",
+          "git commit -m \"research: specify optical flow confidence and temporal artifact protocols\"",
+          "python scripts/validate_scope.py A016 f9e1bea4625dca025bfde07f232424c59ddf9f39 HEAD"
+        ],
+        "commit_references": [
+          {
+            "kind": "base",
+            "sha": "f9e1bea4625dca025bfde07f232424c59ddf9f39"
+          },
+          "Worker commit is returned to coordinator outside this report to avoid self-reference."
+        ],
+        "completion_evidence": [
+          "research/flow_antialiasing.md provides comparison, convention adapters, failure analysis, eight original scalar fixture groups and three artifact protocols.",
+          "research/references/flow_antialiasing.json binds three primary sources to retrieval dates, inspected sections and incorporation restrictions.",
+          "Scalar verifier executed and passed; report strict schema/runtime/parity/scope checks are reproduced in final handoff."
+        ],
+        "context_received": [
+          {
+            "complete": true,
+            "path": ".agents/reports/contexts/A016.json",
+            "sha256": "f755402c44f8ba9294de3ed8d26dc506138ea4a89942c9370b9cb515ec6e1bc2"
+          },
+          {
+            "complete": true,
+            "path": ".agents/reports/handoffs/wave_01_context.json",
+            "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+          },
+          {
+            "consumption": "Hash verified; full archive not needed for this bounded assignment.",
+            "path": ".agents/reports/handoffs/wave_01.json",
+            "sha256": "bdbec99b299d86baada0d51ca34a753b96ec5b6c2bf015ef2659edf20fe61bc6"
+          },
+          "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and wave_01_closeout.md read; approved transition_review bindings verified.",
+          "A011 source inspected at base. A015 convention synchronized by direct worker messages.",
+          "Context-only allocation delay: coordinator requested pause before substantive work; canonical start confirmed at 2026-12-01 21:35:19 UTC. No edits or browsing occurred before confirmation."
+        ],
+        "decisions": [
+          "Adopt A015 backward normalized UV, A011 half-pixel centers and linear-light SDR; LR-pixel flow is a declared fixed-size adapter.",
+          "Separate hard validity, geometric confidence and photometric compatibility.",
+          "Use original oracle-motion scenes before any independently approved optical-flow estimator.",
+          "Predeclare aliasing, flicker and ghosting controls, masks, metrics, threshold sweeps and censoring."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial Horn-Schunck guessed PDF URL inaccessible; not cited as evidence.",
+          "Initial older NVIDIA survey URL inaccessible; discovered accessible author lab landing page.",
+          "Linked TAA full PDF timed out; source claims restricted to inspected abstract.",
+          "Literal phrase search for occlusion mask returned no match; inspected UnFlow unsupervised-loss section directly."
+        ],
+        "files_created": [
+          "research/flow_antialiasing.md",
+          "research/references/flow_antialiasing.json",
+          ".agents/reports/agents/016.json",
+          ".agents/reports/agents/016.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Preserve raw versus output-history distinction, sample-offset jitter sign, normalized units and hard-invalid precedence.",
+          "Preserve A015 reset on every size/viewport change; dynamic mapping fixture does not authorize retention.",
+          "Never use method-selected confidence masks as benchmark scoring masks."
+        ],
+        "implementation_details": [
+          "Research documents and original inline scalar verifier only; no reusable implementation, assets, dependency installs, GPU work or shared configuration changes."
+        ],
+        "initial_repository_state": {
+          "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+          "branch": "work/a016",
+          "graphics_state": "Research only; no temporal/flow implementation or quality result.",
+          "initial_status": "clean",
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a016"
+        },
+        "limitations": [
+          "No executed flow/TAA/image experiment, neural training, GPU use, latency or quality benchmark.",
+          "TAA full text unavailable; no derived claims attributed to inaccessible sections.",
+          "Soft thresholds are proposed uncalibrated SDR sweeps; broader HDR/depth semantics require A017/A019.",
+          "External token/provider billing and manual compute are unmeasured; no paid API/GPU authorization used.",
+          "Report completion denotes authored research and checks, not independent acceptance or canonical maturity promotion."
+        ],
+        "next_acceptance_criteria": [
+          "Independent review confirms current-to-previous equations, occlusion/brightness failures, source rights and every named artifact protocol.",
+          "Future implementation passes fixtures with explicit float tolerance and records actual failures/results without borrowing paper measurements."
+        ],
+        "next_tasks": [
+          "A019 reconcile A011/A015/A017 sampling, motion, exposure and lifecycle choices.",
+          "A020 independently rerun scalar checks, review source restrictions and challenge metric definitions."
+        ],
+        "objective": "Compare optical flow and engine vectors and document temporal anti-aliasing failures.",
+        "problems_encountered": [
+          "Initial combined context read output was truncated; subsequently consumed complete context/handoff sections in bounded pieces and verified embedded bytes exactly.",
+          "One exploratory rg command named nonexistent candidate report/validation files and exited2; actual validators were located and read.",
+          "Capacity gate delayed substantive start until coordinator confirmed canonical allocation."
+        ],
+        "problems_investigated": [
+          "Engine geometric motion versus image correspondence and color transport.",
+          "Occlusion/disocclusion, brightness changes, repeated patterns, aperture ambiguity, alpha layers, reflections and motion blur.",
+          "Unambiguous UV/backward direction, raw/unjittered history, border validity, scale and dynamic-resolution reset.",
+          "Aliasing/flicker/ghosting evaluation with oracle scoring masks and no unmeasured result claims."
+        ],
+        "reasoning": "Valid geometric mappings do not establish visible and appearance-compatible history. Separate diagnostics and known-scene masks make later failures attributable, while explicit sampling conventions prevent accidental sign/unit/jitter differences.",
+        "research_conducted": [
+          "Browsed primary AMD FSR2 2.3.3 documentation and SDK license; AAAI UnFlow paper loss/occlusion/illumination sections; NVIDIA author TAA survey abstract. Direct URLs, dates, rights and failed retrievals recorded in source manifest.",
+          "Original mathematical fixtures and explicit proposed protocols; no implementation or model acquisition."
+        ],
+        "specialization": "Optical flow and anti-aliasing foundations",
+        "status": "completed",
+        "technical_debt": [
+          "Implement proposed fixtures only after Wave2 exit and accepted A019 budget/interface plan.",
+          "Calibrate confidence only after representative valid/invalid data exists.",
+          "Any external estimator/code/data/weights require artifact-specific rights and acquisition review."
+        ],
+        "test_results": [
+          "Original scalar fixture verifier passed: translation/bounds, static jitter, dynamic dimensions, disocclusion ownership, exposure, alias phases, ghost decay and ambiguity counterexample.",
+          "Final schema/runtime/parity/scope checks recorded after actual execution; independent acceptance remains coordinator-owned."
+        ],
+        "tests_executed": [
+          "Extract and execute the A016-VERIFIER-BEGIN/END Python fence from research/flow_antialiasing.md.",
+          "Strict report schema, exact30 fields, orchestrator runtime report validator, Markdown renderer parity and registered scope inspection."
+        ],
+        "tools_used": [
+          "functions.exec / exec_command: bounded shell, standard-library Python scalar arithmetic, git and report checks.",
+          "Primary-source web open/find/search; no repository artifact downloads.",
+          "Read-only existing root .venv Python for jsonschema validation.",
+          "Collaboration messages to coordinator and A015."
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:41:24.679984+00:00",
+          "report": {
+            "agent_id": "016",
+            "alternatives_considered": [
+              "Forward flow requires inversion at corresponding positions, not same-index negation.",
+              "Current-only bilinear, naive temporal accumulation and gated temporal accumulation are proposed comparison arms.",
+              "Downloaded flow models deferred; no license/acquisition or measured need established."
+            ],
+            "benchmark_methodology": [
+              "Unexecuted32-frame original64x48 protocols at2x/4x specify exact-motion/current-only/gated controls, acquisition kernels, jitter, fixed scoring masks, error metrics, threshold sweeps and stop criteria."
+            ],
+            "benchmark_results": [],
+            "commands_executed": [
+              "git status --short; git rev-parse HEAD (separate shell commands in inspected worktree).",
+              "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, A016 context, approved transition and wave_01_closeout.md; Python SHA256 assertions compared archive/concise/context bytes and approved bindings.",
+              "Read research/spatial_sampling.md, scripts/report_assignment.py, scripts/validate_scope.py and orchestrator.validate_report.",
+              "python inline authoring command wrote only the four registered research/report files.",
+              "python scripts/report_assignment.py .agents/reports/agents/016.json",
+              "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/6f1f22639403/Repixel/.venv/bin/python: inline verifier extraction, Draft202012Validator, runtime validate_report, exact field count, renderer equality, reference JSON and staged scope checks.",
+              "git diff --check; git add research/flow_antialiasing.md research/references/flow_antialiasing.json .agents/reports/agents/016.json .agents/reports/agents/016.md",
+              "git commit -m \"research: specify optical flow confidence and temporal artifact protocols\"",
+              "python scripts/validate_scope.py A016 f9e1bea4625dca025bfde07f232424c59ddf9f39 HEAD"
+            ],
+            "commit_references": [
+              {
+                "kind": "base",
+                "sha": "f9e1bea4625dca025bfde07f232424c59ddf9f39"
+              },
+              "Worker commit is returned to coordinator outside this report to avoid self-reference."
+            ],
+            "completion_evidence": [
+              "research/flow_antialiasing.md provides comparison, convention adapters, failure analysis, eight original scalar fixture groups and three artifact protocols.",
+              "research/references/flow_antialiasing.json binds three primary sources to retrieval dates, inspected sections and incorporation restrictions.",
+              "Scalar verifier executed and passed; report strict schema/runtime/parity/scope checks are reproduced in final handoff."
+            ],
+            "context_received": [
+              {
+                "complete": true,
+                "path": ".agents/reports/contexts/A016.json",
+                "sha256": "f755402c44f8ba9294de3ed8d26dc506138ea4a89942c9370b9cb515ec6e1bc2"
+              },
+              {
+                "complete": true,
+                "path": ".agents/reports/handoffs/wave_01_context.json",
+                "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+              },
+              {
+                "consumption": "Hash verified; full archive not needed for this bounded assignment.",
+                "path": ".agents/reports/handoffs/wave_01.json",
+                "sha256": "bdbec99b299d86baada0d51ca34a753b96ec5b6c2bf015ef2659edf20fe61bc6"
+              },
+              "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and wave_01_closeout.md read; approved transition_review bindings verified.",
+              "A011 source inspected at base. A015 convention synchronized by direct worker messages.",
+              "Context-only allocation delay: coordinator requested pause before substantive work; canonical start confirmed at 2026-12-01 21:35:19 UTC. No edits or browsing occurred before confirmation."
+            ],
+            "decisions": [
+              "Adopt A015 backward normalized UV, A011 half-pixel centers and linear-light SDR; LR-pixel flow is a declared fixed-size adapter.",
+              "Separate hard validity, geometric confidence and photometric compatibility.",
+              "Use original oracle-motion scenes before any independently approved optical-flow estimator.",
+              "Predeclare aliasing, flicker and ghosting controls, masks, metrics, threshold sweeps and censoring."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial Horn-Schunck guessed PDF URL inaccessible; not cited as evidence.",
+              "Initial older NVIDIA survey URL inaccessible; discovered accessible author lab landing page.",
+              "Linked TAA full PDF timed out; source claims restricted to inspected abstract.",
+              "Literal phrase search for occlusion mask returned no match; inspected UnFlow unsupervised-loss section directly."
+            ],
+            "files_created": [
+              "research/flow_antialiasing.md",
+              "research/references/flow_antialiasing.json",
+              ".agents/reports/agents/016.json",
+              ".agents/reports/agents/016.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Preserve raw versus output-history distinction, sample-offset jitter sign, normalized units and hard-invalid precedence.",
+              "Preserve A015 reset on every size/viewport change; dynamic mapping fixture does not authorize retention.",
+              "Never use method-selected confidence masks as benchmark scoring masks."
+            ],
+            "implementation_details": [
+              "Research documents and original inline scalar verifier only; no reusable implementation, assets, dependency installs, GPU work or shared configuration changes."
+            ],
+            "initial_repository_state": {
+              "base_commit": "f9e1bea4625dca025bfde07f232424c59ddf9f39",
+              "branch": "work/a016",
+              "graphics_state": "Research only; no temporal/flow implementation or quality result.",
+              "initial_status": "clean",
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a016"
+            },
+            "limitations": [
+              "No executed flow/TAA/image experiment, neural training, GPU use, latency or quality benchmark.",
+              "TAA full text unavailable; no derived claims attributed to inaccessible sections.",
+              "Soft thresholds are proposed uncalibrated SDR sweeps; broader HDR/depth semantics require A017/A019.",
+              "External token/provider billing and manual compute are unmeasured; no paid API/GPU authorization used.",
+              "Report completion denotes authored research and checks, not independent acceptance or canonical maturity promotion."
+            ],
+            "next_acceptance_criteria": [
+              "Independent review confirms current-to-previous equations, occlusion/brightness failures, source rights and every named artifact protocol.",
+              "Future implementation passes fixtures with explicit float tolerance and records actual failures/results without borrowing paper measurements."
+            ],
+            "next_tasks": [
+              "A019 reconcile A011/A015/A017 sampling, motion, exposure and lifecycle choices.",
+              "A020 independently rerun scalar checks, review source restrictions and challenge metric definitions."
+            ],
+            "objective": "Compare optical flow and engine vectors and document temporal anti-aliasing failures.",
+            "problems_encountered": [
+              "Initial combined context read output was truncated; subsequently consumed complete context/handoff sections in bounded pieces and verified embedded bytes exactly.",
+              "One exploratory rg command named nonexistent candidate report/validation files and exited2; actual validators were located and read.",
+              "Capacity gate delayed substantive start until coordinator confirmed canonical allocation."
+            ],
+            "problems_investigated": [
+              "Engine geometric motion versus image correspondence and color transport.",
+              "Occlusion/disocclusion, brightness changes, repeated patterns, aperture ambiguity, alpha layers, reflections and motion blur.",
+              "Unambiguous UV/backward direction, raw/unjittered history, border validity, scale and dynamic-resolution reset.",
+              "Aliasing/flicker/ghosting evaluation with oracle scoring masks and no unmeasured result claims."
+            ],
+            "reasoning": "Valid geometric mappings do not establish visible and appearance-compatible history. Separate diagnostics and known-scene masks make later failures attributable, while explicit sampling conventions prevent accidental sign/unit/jitter differences.",
+            "research_conducted": [
+              "Browsed primary AMD FSR2 2.3.3 documentation and SDK license; AAAI UnFlow paper loss/occlusion/illumination sections; NVIDIA author TAA survey abstract. Direct URLs, dates, rights and failed retrievals recorded in source manifest.",
+              "Original mathematical fixtures and explicit proposed protocols; no implementation or model acquisition."
+            ],
+            "specialization": "Optical flow and anti-aliasing foundations",
+            "status": "completed",
+            "technical_debt": [
+              "Implement proposed fixtures only after Wave2 exit and accepted A019 budget/interface plan.",
+              "Calibrate confidence only after representative valid/invalid data exists.",
+              "Any external estimator/code/data/weights require artifact-specific rights and acquisition review."
+            ],
+            "test_results": [
+              "Original scalar fixture verifier passed: translation/bounds, static jitter, dynamic dimensions, disocclusion ownership, exposure, alias phases, ghost decay and ambiguity counterexample.",
+              "Final schema/runtime/parity/scope checks recorded after actual execution; independent acceptance remains coordinator-owned."
+            ],
+            "tests_executed": [
+              "Extract and execute the A016-VERIFIER-BEGIN/END Python fence from research/flow_antialiasing.md.",
+              "Strict report schema, exact30 fields, orchestrator runtime report validator, Markdown renderer parity and registered scope inspection."
+            ],
+            "tools_used": [
+              "functions.exec / exec_command: bounded shell, standard-library Python scalar arithmetic, git and report checks.",
+              "Primary-source web open/find/search; no repository artifact downloads.",
+              "Read-only existing root .venv Python for jsonschema validation.",
+              "Collaboration messages to coordinator and A015."
+            ]
+          },
+          "sha256": "e8438a68223f4114d5cc404ab3d0849e3238437c90492a28c2492576a47221e7"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read full specification and independently checked cross-topic UV, direction, raw/output history, jitter and hard-invalid masking conventions against A011 and the companion temporal proposal.",
+          "Opened AMD primary documentation, author TAA abstract and UnFlow primary text (A016); attributed claims stay within inspected sources.",
+          "Independently reran eight scalar groups covering translation, jitter, differing dimensions, occlusion, brightness, alias phases, ghost decay and ambiguity.",
+          "Strict schema, exact30field report, Markdown parity and exact four-file scope passed.",
+          "Historical capacity delay is retained. No runtime, training, measured image quality or latency claim; A017/A019 reconcile HDR/depth and aggregate protocols."
+        ],
+        "recorded_at": "2026-12-01T21:41:24.683224+00:00",
+        "report_sha256": "e8438a68223f4114d5cc404ab3d0849e3238437c90492a28c2492576a47221e7",
+        "reviewed_at": "2026-12-01T21:41:24.480842+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/flow_antialiasing.md",
         "research/references/flow_antialiasing.json",
         ".agents/reports/agents/016.json",
         ".agents/reports/agents/016.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Optical flow and anti-aliasing foundations",
       "wave": 2
     },
@@ -7365,9 +8483,40 @@
         "Equations cover near/far conventions, reversed depth and invalid inputs.",
         "HDR test vectors cover highlights, negative handling and exposure changes."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "017",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T21:40:49.999415+00:00",
+          "execution_evidence": "human_report",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "finished_at": "2026-12-01T21:45:57.905246+00:00",
+          "number": 1,
+          "reports": [
+            "66bc3e9ba62fd3cc18cc69e56e99073767e9307ef3bb432d22e356049fd390a5"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read all projection/viewport/finite-infinite/reversed-depth equations and independently checked n=1,f=101 endpoints/interior and axial-versus-range example.",
+                "Opened primary Vulkan Depth guide, OpenEXR linear/negative/highlight descriptions and AMD pre-exposure section; no dataset/image acquisition or blanket license claim.",
+                "Independently reran61 scalar assertions including depth inverses, invalid inputs, viewport reversal, units, highlights, signed color and exposure/overflow decisions.",
+                "Strict30field schema, exactreport parity and four-file scope passed.",
+                "A015 previous-view meters and canonical L=I/E semantics reconciled; SDR remains first baseline, HDR and actual float32/backend validation remain deferred."
+              ],
+              "recorded_at": "2026-12-01T21:45:57.907918+00:00",
+              "report_sha256": "66bc3e9ba62fd3cc18cc69e56e99073767e9307ef3bb432d22e356049fd390a5",
+              "reviewed_at": "2026-12-01T21:45:57.830657+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
+          "started_at": "2026-12-01T21:40:50.001811+00:00",
+          "status": "accepted"
+        }
+      ],
       "dependencies": [
         "A001",
         "A002",
@@ -7382,16 +8531,343 @@
       ],
       "id": "A017",
       "objective": "Specify depth linearization, scene-linear color and exposure normalization.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "017",
+        "alternatives_considered": [
+          "Old pre-exposed history would need exposure-ratio scaling; rejected as canonical storage policy to avoid double scaling.",
+          "Euclidean range or current-frame depth cannot replace previous-view axial depth in the temporal validator.",
+          "Silent clamps, epsilon substitution and automatic unknown-color-space assumptions rejected because they conceal invalid inputs.",
+          "General inverse projection described as a separately verified adapter; scalar equations do not claim logarithmic/oblique support."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "Read task/contract/status/handoff/schema/report-validator/scope-validator and A011/A015 research files using cat, rg and sed.",
+          "git status --short; git rev-parse HEAD.",
+          "Python -B inline SHA256 comparison against transition_review for context, embedded handoff and on-disk concise handoff: PASS.",
+          "Primary web search/open/find on URLs recorded in research/references/hdr_depth.json, inspected 2026-12-01.",
+          "Python -B extraction and exec of fenced A017-VERIFIER block: PASS 61 assertions; SHA256 802756aa52cfd4ffda3752d2ef02f310cfea9d3c524ab95bac65b00632d7adcb.",
+          "python -B scripts/report_assignment.py .agents/reports/agents/017.json",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - (inline strict validation: jsonschema.Draft202012Validator(report.schema).validate(report); orchestrator.validate_report(report, context.task); exact len/report FIELDS equality; report_assignment.render parity; six-source URL/date/allowed_use checks; git status --porcelain --untracked-files=all path equality with scope; git diff --check)."
+        ],
+        "commit_references": [
+          "base:99dfb4c682e6bc6b4fd0f5910e8b3ea16b5aac0f",
+          "A015 referenced source commit:781fce63329503129b942df996d45368fd334bc6; coordinator records integration separately"
+        ],
+        "completion_evidence": [
+          "research/hdr_depth.md contains all requested depth/exposure equations, original HDR vectors and executable 61-assertion program.",
+          "research/references/hdr_depth.json source manifest SHA256 94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b.",
+          "Author research work complete; distinct independent acceptance remains coordinator-owned.",
+          "Strict report schema/runtime/field count, renderer parity, six source records and precommit four-file scope validation passed.",
+          "A018 confirmed exact manifest hash and inspected six records; independently confirmed inaccessible Vulkan license URL and unresolved per-image rights."
+        ],
+        "context_received": [
+          "Read complete AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and wave_01_closeout.md.",
+          "Read full .agents/reports/contexts/A017.json; SHA256 d1b749cdd6719802bfdf51448acb668df289c4ae817b706c60a270cf4f4630cc.",
+          "Read full embedded concise handoff; embedded and file SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; verified matching approved transition_review and own context binding.",
+          "Read A011 color section and complete A015 temporal draft read-only at its assigned worktree. Coordinator confirmed accepted A015/A016 unchanged depth/exposure proposals."
+        ],
+        "decisions": [
+          "Canonical positive axial depth in meters; compare predicted same-surface previous-view depth with previous history.",
+          "Keep projection reversal and viewport reversal separate; invalidate infinite sky for finite-surface history.",
+          "Preserve A011 SDR baseline; proposed HDR is separately tagged signed finite scene-linear sRGB-primary/D65 RGB.",
+          "Store canonical L=I/E history; no additional E_current/E_previous scaling. Output domain explicitly canonical or current pre-exposed.",
+          "No external artifacts acquired/incorporated; unresolved documentation/image rights remain blocked for copying."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial oversized combined inspection returned truncated output; corrected with bounded independent reads rather than treating it as complete.",
+          "https://openexr.com/en/latest/LICENSE.html inaccessible via web tool; replaced with upstream evidence.",
+          "https://github.com/KhronosGroup/Vulkan-Guide/blob/main/LICENSE.adoc fetch disabled; no grant inferred."
+        ],
+        "files_created": [
+          "research/hdr_depth.md",
+          "research/references/hdr_depth.json",
+          ".agents/reports/agents/017.json",
+          ".agents/reports/agents/017.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Integrate only the four scoped files after distinct independent review; do not infer implementation maturity or runtime performance from arithmetic success.",
+          "Preserve A015 same-surface previous-view axial meters and canonical L=I/E; no extra exposure rescaling on canonical history or jitter correction on accumulated unjittered history.",
+          "Use committed-scope validator with exact base and worker commit; report Markdown must match renderer."
+        ],
+        "implementation_details": [
+          "Research Markdown with equations, original vector tables and embedded standard-library verifier; six-source JSON manifest; exact 30-field JSON report and generated Markdown.",
+          "No changes to src, runtime, SDK, assets, weights, dependencies, state, configuration or policy."
+        ],
+        "initial_repository_state": {
+          "base_commit": "99dfb4c682e6bc6b4fd0f5910e8b3ea16b5aac0f",
+          "branch": "work/a017",
+          "graphics_implementation": "research only; no HDR/depth runtime",
+          "initial_status": "clean",
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a017"
+        },
+        "limitations": [
+          "Research equations and scalar checks only, awaiting independent acceptance; no depth/HDR/temporal runtime, trained model or benchmark.",
+          "Arithmetic uses exact rationals and Python float64 checks, not a float32 precision certification, buffer adapter or GPU test.",
+          "No assets, images, weights, package installations, GPU work or paid API calls initiated.",
+          "Mutable web references are not immutable artifact pins; software-license evidence is not a blanket grant for websites, figures or images.",
+          "Infinite sky, alpha/premultiplication, wide-gamut transforms, log/oblique projections, FP16 and perceptual HDR metrics remain deferred."
+        ],
+        "next_acceptance_criteria": [
+          "Independent derivation/verifier review covers all depth endpoints and invalids plus highlights, negative values and exposure changes.",
+          "Strict report schema/runtime/parity/scope checks pass; A018 source rights and A019 convention reconciliation remain explicit.",
+          "Future runtime acceptance separately tests coverage masks, frame units, buffer formats, float32 extremes, overflow, output tags and all table vectors."
+        ],
+        "next_tasks": [
+          "A018 consumes source manifest at SHA256 94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b.",
+          "A019 retains SDR baseline and adds separate prerequisite-gated depth/HDR experiments with these conventions.",
+          "A020 independently reruns verifier and challenges all derivations/source-rights boundaries."
+        ],
+        "objective": "Specify depth linearization, scene-linear color and exposure normalization with primary sources and executed original arithmetic.",
+        "problems_encountered": [
+          "Large combined reads truncated tool output; full A017 context was then read alone and critical transition/validator sections reread.",
+          "OpenEXR guessed LICENSE.html URL inaccessible; actual upstream LICENSE.md read successfully.",
+          "Vulkan Guide LICENSE.adoc URL inaccessible; corresponding incorporation rights explicitly unresolved."
+        ],
+        "problems_investigated": [
+          "Depth meanings: hardware/NDC/viewport, view axial versus Euclidean range, units and frame ownership.",
+          "Near/far endpoints, perspective finite/reversed/infinite and finite orthographic inverse equations.",
+          "HDR versus SDR profiles, negative RGB, highlights, exposure normalization, history/output domains and invalid data."
+        ],
+        "reasoning": [
+          "The temporal depth comparison must use the same camera frame and surface correspondence; conversion and units must occur before tolerance checks.",
+          "Canonical exposure normalization makes constant scene values invariant while preserving actual lighting changes.",
+          "Signed HDR is a distinct declared input profile; it cannot silently expand A011 SDR acceptance."
+        ],
+        "research_conducted": [
+          "Inspected primary Khronos depth guide, OpenEXR scene-linear documentation and test-image descriptions, AMD exposure manual and upstream OpenEXR/FSR2 license texts; direct URLs, retrieval date and scope in source manifest.",
+          "Independently derived inverse depth equations from q=a+b/z and endpoints; derived exposure invariance from I=E*L.",
+          "Executed 61 original scalar arithmetic assertions embedded in research/hdr_depth.md."
+        ],
+        "specialization": "Depth, scene-linear color and exposure mathematics",
+        "status": "completed",
+        "technical_debt": [
+          "Implementation must add independent buffer-format/float32 roundoff and extreme-range tests before enabling adapters.",
+          "Exact version/artifact license review is still required for any future external code/image acquisition or redistribution."
+        ],
+        "test_results": [
+          {
+            "exit_code": 0,
+            "name": "Context and handoff bindings",
+            "status": "passed"
+          },
+          {
+            "assertions": 61,
+            "exit_code": 0,
+            "name": "Original arithmetic verifier",
+            "sha256": "802756aa52cfd4ffda3752d2ef02f310cfea9d3c524ab95bac65b00632d7adcb",
+            "status": "passed"
+          },
+          {
+            "exit_code": 0,
+            "name": "Report schema/runtime/30-fields/Markdown parity",
+            "status": "passed"
+          },
+          {
+            "exit_code": 0,
+            "name": "Source metadata and precommit four-file scope/diff check",
+            "status": "passed"
+          }
+        ],
+        "tests_executed": [
+          "Approved transition/context/handoff SHA256 binding assertions.",
+          "Embedded arithmetic verifier: endpoints/interior, finite/reversed/infinite/orthographic depth, invalid numeric metadata, viewport reversal, unit/frame distinction, signed/highlight HDR, exposure invariance and invalid/overflow normalization.",
+          "Strict Draft202012 report.schema validation and repository runtime validate_report.",
+          "Exactly 30 authoritative fields and exact Markdown renderer parity.",
+          "Six-source manifest required metadata; precommit four-file registered-scope equality; git diff --check."
+        ],
+        "tools_used": [
+          "Local git and shell read/write commands",
+          "Python standard library and existing read-only root virtualenv for JSON Schema",
+          "Primary-source web search/open/find",
+          "Coordinator and A018 collaboration messages"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:45:57.905246+00:00",
+          "report": {
+            "agent_id": "017",
+            "alternatives_considered": [
+              "Old pre-exposed history would need exposure-ratio scaling; rejected as canonical storage policy to avoid double scaling.",
+              "Euclidean range or current-frame depth cannot replace previous-view axial depth in the temporal validator.",
+              "Silent clamps, epsilon substitution and automatic unknown-color-space assumptions rejected because they conceal invalid inputs.",
+              "General inverse projection described as a separately verified adapter; scalar equations do not claim logarithmic/oblique support."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "Read task/contract/status/handoff/schema/report-validator/scope-validator and A011/A015 research files using cat, rg and sed.",
+              "git status --short; git rev-parse HEAD.",
+              "Python -B inline SHA256 comparison against transition_review for context, embedded handoff and on-disk concise handoff: PASS.",
+              "Primary web search/open/find on URLs recorded in research/references/hdr_depth.json, inspected 2026-12-01.",
+              "Python -B extraction and exec of fenced A017-VERIFIER block: PASS 61 assertions; SHA256 802756aa52cfd4ffda3752d2ef02f310cfea9d3c524ab95bac65b00632d7adcb.",
+              "python -B scripts/report_assignment.py .agents/reports/agents/017.json",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - (inline strict validation: jsonschema.Draft202012Validator(report.schema).validate(report); orchestrator.validate_report(report, context.task); exact len/report FIELDS equality; report_assignment.render parity; six-source URL/date/allowed_use checks; git status --porcelain --untracked-files=all path equality with scope; git diff --check)."
+            ],
+            "commit_references": [
+              "base:99dfb4c682e6bc6b4fd0f5910e8b3ea16b5aac0f",
+              "A015 referenced source commit:781fce63329503129b942df996d45368fd334bc6; coordinator records integration separately"
+            ],
+            "completion_evidence": [
+              "research/hdr_depth.md contains all requested depth/exposure equations, original HDR vectors and executable 61-assertion program.",
+              "research/references/hdr_depth.json source manifest SHA256 94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b.",
+              "Author research work complete; distinct independent acceptance remains coordinator-owned.",
+              "Strict report schema/runtime/field count, renderer parity, six source records and precommit four-file scope validation passed.",
+              "A018 confirmed exact manifest hash and inspected six records; independently confirmed inaccessible Vulkan license URL and unresolved per-image rights."
+            ],
+            "context_received": [
+              "Read complete AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and wave_01_closeout.md.",
+              "Read full .agents/reports/contexts/A017.json; SHA256 d1b749cdd6719802bfdf51448acb668df289c4ae817b706c60a270cf4f4630cc.",
+              "Read full embedded concise handoff; embedded and file SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; verified matching approved transition_review and own context binding.",
+              "Read A011 color section and complete A015 temporal draft read-only at its assigned worktree. Coordinator confirmed accepted A015/A016 unchanged depth/exposure proposals."
+            ],
+            "decisions": [
+              "Canonical positive axial depth in meters; compare predicted same-surface previous-view depth with previous history.",
+              "Keep projection reversal and viewport reversal separate; invalidate infinite sky for finite-surface history.",
+              "Preserve A011 SDR baseline; proposed HDR is separately tagged signed finite scene-linear sRGB-primary/D65 RGB.",
+              "Store canonical L=I/E history; no additional E_current/E_previous scaling. Output domain explicitly canonical or current pre-exposed.",
+              "No external artifacts acquired/incorporated; unresolved documentation/image rights remain blocked for copying."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial oversized combined inspection returned truncated output; corrected with bounded independent reads rather than treating it as complete.",
+              "https://openexr.com/en/latest/LICENSE.html inaccessible via web tool; replaced with upstream evidence.",
+              "https://github.com/KhronosGroup/Vulkan-Guide/blob/main/LICENSE.adoc fetch disabled; no grant inferred."
+            ],
+            "files_created": [
+              "research/hdr_depth.md",
+              "research/references/hdr_depth.json",
+              ".agents/reports/agents/017.json",
+              ".agents/reports/agents/017.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Integrate only the four scoped files after distinct independent review; do not infer implementation maturity or runtime performance from arithmetic success.",
+              "Preserve A015 same-surface previous-view axial meters and canonical L=I/E; no extra exposure rescaling on canonical history or jitter correction on accumulated unjittered history.",
+              "Use committed-scope validator with exact base and worker commit; report Markdown must match renderer."
+            ],
+            "implementation_details": [
+              "Research Markdown with equations, original vector tables and embedded standard-library verifier; six-source JSON manifest; exact 30-field JSON report and generated Markdown.",
+              "No changes to src, runtime, SDK, assets, weights, dependencies, state, configuration or policy."
+            ],
+            "initial_repository_state": {
+              "base_commit": "99dfb4c682e6bc6b4fd0f5910e8b3ea16b5aac0f",
+              "branch": "work/a017",
+              "graphics_implementation": "research only; no HDR/depth runtime",
+              "initial_status": "clean",
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a017"
+            },
+            "limitations": [
+              "Research equations and scalar checks only, awaiting independent acceptance; no depth/HDR/temporal runtime, trained model or benchmark.",
+              "Arithmetic uses exact rationals and Python float64 checks, not a float32 precision certification, buffer adapter or GPU test.",
+              "No assets, images, weights, package installations, GPU work or paid API calls initiated.",
+              "Mutable web references are not immutable artifact pins; software-license evidence is not a blanket grant for websites, figures or images.",
+              "Infinite sky, alpha/premultiplication, wide-gamut transforms, log/oblique projections, FP16 and perceptual HDR metrics remain deferred."
+            ],
+            "next_acceptance_criteria": [
+              "Independent derivation/verifier review covers all depth endpoints and invalids plus highlights, negative values and exposure changes.",
+              "Strict report schema/runtime/parity/scope checks pass; A018 source rights and A019 convention reconciliation remain explicit.",
+              "Future runtime acceptance separately tests coverage masks, frame units, buffer formats, float32 extremes, overflow, output tags and all table vectors."
+            ],
+            "next_tasks": [
+              "A018 consumes source manifest at SHA256 94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b.",
+              "A019 retains SDR baseline and adds separate prerequisite-gated depth/HDR experiments with these conventions.",
+              "A020 independently reruns verifier and challenges all derivations/source-rights boundaries."
+            ],
+            "objective": "Specify depth linearization, scene-linear color and exposure normalization with primary sources and executed original arithmetic.",
+            "problems_encountered": [
+              "Large combined reads truncated tool output; full A017 context was then read alone and critical transition/validator sections reread.",
+              "OpenEXR guessed LICENSE.html URL inaccessible; actual upstream LICENSE.md read successfully.",
+              "Vulkan Guide LICENSE.adoc URL inaccessible; corresponding incorporation rights explicitly unresolved."
+            ],
+            "problems_investigated": [
+              "Depth meanings: hardware/NDC/viewport, view axial versus Euclidean range, units and frame ownership.",
+              "Near/far endpoints, perspective finite/reversed/infinite and finite orthographic inverse equations.",
+              "HDR versus SDR profiles, negative RGB, highlights, exposure normalization, history/output domains and invalid data."
+            ],
+            "reasoning": [
+              "The temporal depth comparison must use the same camera frame and surface correspondence; conversion and units must occur before tolerance checks.",
+              "Canonical exposure normalization makes constant scene values invariant while preserving actual lighting changes.",
+              "Signed HDR is a distinct declared input profile; it cannot silently expand A011 SDR acceptance."
+            ],
+            "research_conducted": [
+              "Inspected primary Khronos depth guide, OpenEXR scene-linear documentation and test-image descriptions, AMD exposure manual and upstream OpenEXR/FSR2 license texts; direct URLs, retrieval date and scope in source manifest.",
+              "Independently derived inverse depth equations from q=a+b/z and endpoints; derived exposure invariance from I=E*L.",
+              "Executed 61 original scalar arithmetic assertions embedded in research/hdr_depth.md."
+            ],
+            "specialization": "Depth, scene-linear color and exposure mathematics",
+            "status": "completed",
+            "technical_debt": [
+              "Implementation must add independent buffer-format/float32 roundoff and extreme-range tests before enabling adapters.",
+              "Exact version/artifact license review is still required for any future external code/image acquisition or redistribution."
+            ],
+            "test_results": [
+              {
+                "exit_code": 0,
+                "name": "Context and handoff bindings",
+                "status": "passed"
+              },
+              {
+                "assertions": 61,
+                "exit_code": 0,
+                "name": "Original arithmetic verifier",
+                "sha256": "802756aa52cfd4ffda3752d2ef02f310cfea9d3c524ab95bac65b00632d7adcb",
+                "status": "passed"
+              },
+              {
+                "exit_code": 0,
+                "name": "Report schema/runtime/30-fields/Markdown parity",
+                "status": "passed"
+              },
+              {
+                "exit_code": 0,
+                "name": "Source metadata and precommit four-file scope/diff check",
+                "status": "passed"
+              }
+            ],
+            "tests_executed": [
+              "Approved transition/context/handoff SHA256 binding assertions.",
+              "Embedded arithmetic verifier: endpoints/interior, finite/reversed/infinite/orthographic depth, invalid numeric metadata, viewport reversal, unit/frame distinction, signed/highlight HDR, exposure invariance and invalid/overflow normalization.",
+              "Strict Draft202012 report.schema validation and repository runtime validate_report.",
+              "Exactly 30 authoritative fields and exact Markdown renderer parity.",
+              "Six-source manifest required metadata; precommit four-file registered-scope equality; git diff --check."
+            ],
+            "tools_used": [
+              "Local git and shell read/write commands",
+              "Python standard library and existing read-only root virtualenv for JSON Schema",
+              "Primary-source web search/open/find",
+              "Coordinator and A018 collaboration messages"
+            ]
+          },
+          "sha256": "66bc3e9ba62fd3cc18cc69e56e99073767e9307ef3bb432d22e356049fd390a5"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read all projection/viewport/finite-infinite/reversed-depth equations and independently checked n=1,f=101 endpoints/interior and axial-versus-range example.",
+          "Opened primary Vulkan Depth guide, OpenEXR linear/negative/highlight descriptions and AMD pre-exposure section; no dataset/image acquisition or blanket license claim.",
+          "Independently reran61 scalar assertions including depth inverses, invalid inputs, viewport reversal, units, highlights, signed color and exposure/overflow decisions.",
+          "Strict30field schema, exactreport parity and four-file scope passed.",
+          "A015 previous-view meters and canonical L=I/E semantics reconciled; SDR remains first baseline, HDR and actual float32/backend validation remain deferred."
+        ],
+        "recorded_at": "2026-12-01T21:45:57.907918+00:00",
+        "report_sha256": "66bc3e9ba62fd3cc18cc69e56e99073767e9307ef3bb432d22e356049fd390a5",
+        "reviewed_at": "2026-12-01T21:45:57.830657+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/hdr_depth.md",
         "research/references/hdr_depth.json",
         ".agents/reports/agents/017.json",
         ".agents/reports/agents/017.md"
       ],
-      "status": "pending",
+      "status": "completed",
       "title": "Depth, exposure and HDR mathematics",
       "wave": 2
     },
@@ -7400,9 +8876,40 @@
         "Every artifact has a source, license evidence and allowed-use decision.",
         "Ambiguous or incompatible artifacts stay blocked with documented alternatives."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "018",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T21:41:40.897342+00:00",
+          "execution_evidence": "human_report",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "finished_at": "2026-12-01T21:47:20.404620+00:00",
+          "number": 1,
+          "reports": [
+            "660efb529be931d6bac74ea2887ff2e5243fe808432a0aee7fabeef779b24663"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read per-reference decisions and source catalog, including observed restrictive/unknown rights and separate software/doc/image/weight scopes.",
+                "Root opened primary Swin/Restormer license headers, Distill article, FSR2 license2.2 and OpenEXR license; existing primary source retrievals support sampling/operator/temporal documents.",
+                "Independently reran complete integrated coverage verifier:7manifest hashes,28exactsource ID/URLpairs,21blocked externalcategories,2blocked namedimages,22dependencyboundarypins, context/transitionbindings all passed.",
+                "Strict30field report schema/runtime/render parity and four-file scope passed. Final A017 manifest matches reviewedhash.",
+                "No external asset acquired or approved for download; unresolved rights remainblocked with original alternatives; legal/patent/modelprovenance certification notclaimed."
+              ],
+              "recorded_at": "2026-12-01T21:47:20.407753+00:00",
+              "report_sha256": "660efb529be931d6bac74ea2887ff2e5243fe808432a0aee7fabeef779b24663",
+              "reviewed_at": "2026-12-01T21:47:20.303536+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
+          "started_at": "2026-12-01T21:41:40.900769+00:00",
+          "status": "accepted"
+        }
+      ],
       "dependencies": [
         "A001",
         "A002",
@@ -7417,16 +8924,963 @@
       ],
       "id": "A018",
       "objective": "Review proposed papers, code, datasets and model licenses before incorporation.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "018",
+        "alternatives_considered": [
+          "Original Plain24/Res16x3 from-scratch candidates, original index operators, procedural tensors and analytic motion/depth/exposure fixtures.",
+          "No new external candidate acquired or added for implementation."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "Read AGENTS.md, complete A018 context via structured projections, PROJECT_STATUS.md, HANDOFF.md, closeout and transition review; verify SHA256 handshake.",
+          "Read research/reference manifests and focused research source mentions; inspect existing 22-package inventory and report/scope validators.",
+          "python -B /tmp/a018_build.py; python -B /tmp/a018_finish.py (scoped artifact construction only).",
+          "python -B scripts/report_assignment.py .agents/reports/agents/018.json",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B /tmp/a018_verify.py",
+          "git diff --check; git add the four assigned paths; git commit; python -B scripts/validate_scope.py 018 35f54a2c7b62d921195fb949334bffc8313d07d2 HEAD",
+          "python -B scripts/validate_scope.py A018 35f54a2c7b62d921195fb949334bffc8313d07d2 HEAD (corrected identifier; passed)."
+        ],
+        "commit_references": [
+          {
+            "base_commit": "35f54a2c7b62d921195fb949334bffc8313d07d2"
+          },
+          "Final worker commit is reported separately; coordinator records integration SHA to avoid self-reference."
+        ],
+        "completion_evidence": [
+          {
+            "coverage": {
+              "a017_final_manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+              "a017_present": true,
+              "external_category_records": 21,
+              "manifest_count": 7,
+              "named_asset_records": 2,
+              "reference_records": 28
+            },
+            "register_sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7"
+          },
+          "Embedded verifier and observed passing check output; four assigned files only.",
+          "Primary evidence URLs and retrieval observations preserved without copied figures/source/assets."
+        ],
+        "context_received": [
+          {
+            "path": ".agents/reports/contexts/A018.json",
+            "verified_sha256": "ba17afe2d3e6d333a19cfde14a60fc7cfe9828342b004582f18bceee40699cc2"
+          },
+          {
+            "path": ".agents/reports/handoffs/wave_01_context.json",
+            "verified_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+          },
+          "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, complete embedded concise handoff, wave_01_closeout.md, approved wave_01_audit.json.transition_review.",
+          {
+            "assignment": "A014",
+            "path": "research/references/attention.json",
+            "reference_ids": [
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "reviewed_location": "assigned base checkout",
+            "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9"
+          },
+          {
+            "assignment": "A012",
+            "path": "research/references/cnn_residual.json",
+            "reference_ids": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "reviewed_location": "assigned base checkout",
+            "sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868"
+          },
+          {
+            "assignment": "A016",
+            "path": "research/references/flow_antialiasing.json",
+            "reference_ids": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "reviewed_location": "assigned base checkout",
+            "sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3"
+          },
+          {
+            "assignment": "A011",
+            "path": "research/references/spatial_sampling.json",
+            "reference_ids": [
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "reviewed_location": "assigned base checkout",
+            "sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498"
+          },
+          {
+            "assignment": "A013",
+            "path": "research/references/subpixel_upsampling.json",
+            "reference_ids": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5",
+              "R6"
+            ],
+            "reviewed_location": "assigned base checkout",
+            "sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c"
+          },
+          {
+            "assignment": "A015",
+            "path": "research/references/temporal_reconstruction.json",
+            "reference_ids": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "reviewed_location": "assigned base checkout",
+            "sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b"
+          },
+          {
+            "assignment": "A017",
+            "path": "research/references/hdr_depth.json",
+            "reference_ids": [
+              "D1",
+              "C1",
+              "C2",
+              "E1",
+              "L1",
+              "L2"
+            ],
+            "reviewed_location": "A017 isolated worktree; integration must match hash",
+            "sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b"
+          }
+        ],
+        "decisions": [
+          "All 28 reference records have source/evidence and six distinct allowed-use decisions.",
+          "External acquisition/copying/redistribution remains blocked pending exact asset review; original specifications and synthetic alternatives retained.",
+          "Explicit per-image blocks for OpenEXR BrightRings and WideColorGamut; Vulkan rights unresolved."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial combined context/output display truncated; repeated structured projections and hashes consumed the omitted sections.",
+          "Initial attempt to read scripts/check_scope.py failed because the actual script is scripts/validate_scope.py; no product changes made.",
+          "CVF SENet direct open returned HTTP 403; primary CVF search-indexed notice used with access limitation.",
+          "AAAI article landing gave a short response; primary publisher PDF notice used.",
+          "A017 manifest was absent on first inspection; final coverage must be refreshed before commit.",
+          "Vulkan Guide LICENSE.adoc independently returned DisabledError; primary guide accessible, copying rights unresolved and blocked.",
+          "First scope-validator invocation used numeric 018 and failed Unknown assignment: 018; corrected to the required A018 task ID, then passed all four scoped paths."
+        ],
+        "files_created": [
+          "research/license_register.json",
+          "research/license_review.md",
+          ".agents/reports/agents/018.json",
+          ".agents/reports/agents/018.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Integrate A017 manifest matching 94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b.",
+          "Run embedded verifier in combined tree; keep research-only maturity and zero acquisitions."
+        ],
+        "implementation_details": [
+          "Research records only; no runtime source, campaign state, policy or dependency modifications.",
+          "28 source mappings, 21 blocked category records, two named blocked images, exact input hashes and embedded verification program."
+        ],
+        "initial_repository_state": {
+          "A017": "Final manifest read from isolated worker tree, not integrated in this base.",
+          "accepted_reference_manifests": [
+            "A011",
+            "A012",
+            "A013",
+            "A014",
+            "A015",
+            "A016"
+          ],
+          "base_commit": "35f54a2c7b62d921195fb949334bffc8313d07d2",
+          "branch": "work/a018"
+        },
+        "limitations": [
+          "Mutable license/documentation URLs were inspected on the stated date; no immutable upstream artifact hash acquired.",
+          "No assets downloaded into repository; tool-assisted paper/page inspection is distinct from incorporating or distributing them.",
+          "No legal, patent, trademark, privacy, benchmark-training-data or model-provenance certification.",
+          "All external code/data/model acquisition and copying stays blocked pending exact artifact review even where a permissive paper/software license exists.",
+          "A017 final manifest is outside the base; coordinator must integrate exactly the reviewed hash before accepting combined coverage.",
+          "Source rights may require expert review for a specific commercial distribution; no generic legal clearance provided."
+        ],
+        "next_acceptance_criteria": [
+          "Independent reviewer verifies all 28 source mappings, seven hashes, bounded allowed-use decisions and original alternatives.",
+          "Any proposed new artifact or changed input manifest requires a new rights record/review before incorporation."
+        ],
+        "next_tasks": [
+          "A019 consume reviewed originals-first constraints and exact manifest hashes.",
+          "A020 independently audit scope, source/license decisions and per-asset blocks; coordinator records acceptance and integration."
+        ],
+        "objective": "Review every proposed research source and external asset category before incorporation.",
+        "problems_encountered": [
+          "Initial combined context/output display truncated; repeated structured projections and hashes consumed the omitted sections.",
+          "Initial attempt to read scripts/check_scope.py failed because the actual script is scripts/validate_scope.py; no product changes made.",
+          "CVF SENet direct open returned HTTP 403; primary CVF search-indexed notice used with access limitation.",
+          "AAAI article landing gave a short response; primary publisher PDF notice used.",
+          "A017 manifest was absent on first inspection; final coverage must be refreshed before commit.",
+          "Vulkan Guide LICENSE.adoc independently returned DisabledError; primary guide accessible, copying rights unresolved and blocked.",
+          "Scope validator requires A018 rather than numeric report agent_id 018; initial validation failure preserved."
+        ],
+        "problems_investigated": [
+          "Paper-to-code/data/model permission inheritance; version/website scope; NC/SA and third-party figure exclusions; original alternatives."
+        ],
+        "reasoning": [
+          "Observed licenses are limited to the identified artifact; citation/accessibility is not asset acquisition permission.",
+          "Conservative unresolved-rights blocks allow original research to proceed without inventing legal clearance."
+        ],
+        "research_conducted": [
+          {
+            "evidence_key": "cvf_espcn",
+            "evidence_status": "primary_notice_verified",
+            "license": null,
+            "limits": "Open access is not a general grant for figures, text, code, data or weights.",
+            "observation": "CVF says copyright and rights remain with authors or other rightsholders.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn855142322view0"
+            ],
+            "source_url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Shi_Real-Time_Single_Image_CVPR_2016_paper.html"
+          },
+          {
+            "evidence_key": "cvf_senet",
+            "evidence_status": "primary_search_record_verified",
+            "license": null,
+            "limits": "No full-page or permissive reuse grant claimed.",
+            "observation": "Primary CVF search result supplies its retained-rights notice; direct open returned HTTP 403.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn123228577search0",
+              "turn951567536view3"
+            ],
+            "source_url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html"
+          },
+          {
+            "evidence_key": "edsr_paper",
+            "evidence_status": "primary_header_verified",
+            "license": "arXiv nonexclusive distribution license",
+            "limits": "The author grant to arXiv is not a general downstream paper/code/weight license.",
+            "observation": "Version 1 identifies the arXiv perpetual non-exclusive license.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn980230975view4"
+            ],
+            "source_url": "https://arxiv.org/html/1707.02921v1"
+          },
+          {
+            "evidence_key": "espcn_arxiv",
+            "evidence_status": "primary_link_followed",
+            "license": "arXiv nonexclusive distribution license",
+            "limits": "No permissive downstream paper-asset reuse grant inferred.",
+            "observation": "Version 2 view-license link resolves to arXiv nonexclusive distribution terms.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn980230975view5",
+              "turn123228577view0"
+            ],
+            "source_url": "https://arxiv.org/abs/1609.05158v2"
+          },
+          {
+            "evidence_key": "icnr_paper",
+            "evidence_status": "primary_link_followed",
+            "license": "arXiv nonexclusive distribution license",
+            "limits": "No separate implementation, weight or dataset license established.",
+            "observation": "Paper view-license link resolves to arXiv nonexclusive distribution terms.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn980230975view6",
+              "turn123228577view1"
+            ],
+            "source_url": "https://arxiv.org/abs/1707.02937"
+          },
+          {
+            "evidence_key": "swin_paper",
+            "evidence_status": "primary_header_and_terms_verified",
+            "license": "CC-BY-4.0",
+            "limits": "Only material actually covered by that paper license; no third-party or separate code/data/model rights inferred.",
+            "observation": "This version is labeled CC BY 4.0; the official deed requires attribution, license link and change indication.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn951567536view2",
+              "turn123228577view9"
+            ],
+            "source_url": "https://arxiv.org/html/2103.14030v2"
+          },
+          {
+            "evidence_key": "restormer_paper",
+            "evidence_status": "primary_header_and_terms_verified",
+            "license": "CC-BY-NC-SA-4.0",
+            "limits": "Copying into unrestricted distributable project material remains blocked; no commercial permission or separate model/code license inferred.",
+            "observation": "This version is labeled CC BY-NC-SA 4.0. Official terms include attribution, noncommercial use and share-alike for adaptations.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn980230975view9",
+              "turn123228577view8"
+            ],
+            "source_url": "https://arxiv.org/html/2111.09881v2"
+          },
+          {
+            "evidence_key": "distill",
+            "evidence_status": "primary_notice_verified",
+            "license": "CC-BY-2.0",
+            "limits": "Review each figure caption and attribution before any reuse; linked source repository not reviewed or acquired.",
+            "observation": "Article licenses its diagrams and text under CC BY 2.0 except otherwise noted; reused figures are explicitly excluded.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn361598477view9"
+            ],
+            "source_url": "https://distill.pub/2016/deconv-checkerboard/"
+          },
+          {
+            "evidence_key": "pytorch",
+            "evidence_status": "primary_license_verified",
+            "license": "BSD-style upstream software terms; exact documentation version scope unresolved",
+            "limits": "Not a frozen 2.15 documentation or wheel inventory; package licenses do not authorize external model weights. No documentation blocks or code copied.",
+            "observation": "Mutable upstream LICENSE permits source/binary redistribution with retained notices and conditions; multiple contributor notices appear.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn361598477view10",
+              "turn816825844view0",
+              "turn816825844view1",
+              "turn816825844view2",
+              "turn816825844view3"
+            ],
+            "source_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE"
+          },
+          {
+            "evidence_key": "onnx",
+            "evidence_status": "primary_license_verified",
+            "license": "Apache-2.0",
+            "limits": "Mutable repository license alone does not identify every hosted document/image artifact; exact revision and provenance remain required.",
+            "observation": "Upstream Apache 2.0 terms include license, modified-file notices, retained notices and applicable NOTICE obligations.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn123228577view4",
+              "turn855142322view4",
+              "turn980230975view2"
+            ],
+            "source_url": "https://github.com/onnx/onnx/blob/main/LICENSE"
+          },
+          {
+            "evidence_key": "w3c",
+            "evidence_status": "primary_document_link_and_terms_verified",
+            "license": "W3C Software and Document License 2023",
+            "limits": "Do not substitute the separately titled restrictive document license. Draft/version and per-asset notices still matter.",
+            "observation": "CSS Color 4 permissive-document link resolves to this software/document license; grants copying/modification/distribution subject to full notice, existing notices and change attribution.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn361598477view0",
+              "turn123228577view2",
+              "turn855142322view3"
+            ],
+            "source_url": "https://www.w3.org/copyright/software-license-2023/"
+          },
+          {
+            "evidence_key": "unser",
+            "evidence_status": "primary_pdf_notice_verified",
+            "license": null,
+            "limits": "Author-hosted accessibility is not a permissive copying grant.",
+            "observation": "First page identifies copyright 2000 IEEE.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn855142322view1"
+            ],
+            "source_url": "https://bigwww.epfl.ch/publications/unser0001.pdf"
+          },
+          {
+            "evidence_key": "unflow",
+            "evidence_status": "primary_pdf_notice_verified",
+            "license": null,
+            "limits": "AAAI article landing returned only a short response; PDF notice used. No code/data/weight permission inferred.",
+            "observation": "First page identifies copyright 2018 AAAI and all rights reserved.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn855142322view2",
+              "turn980230975view7"
+            ],
+            "source_url": "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf"
+          },
+          {
+            "evidence_key": "taa_survey",
+            "evidence_status": "primary_landing_inspected_no_grant_verified",
+            "license": null,
+            "limits": "No full-paper rights inference and no full-text claim.",
+            "observation": "Institutional page provides publication metadata and abstract; no permissive asset reuse grant was established.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn361598477view6"
+            ],
+            "source_url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/"
+          },
+          {
+            "evidence_key": "fsr_sdk",
+            "evidence_status": "primary_license_verified",
+            "license": "MIT-form",
+            "limits": "Unpinned SDK page does not prove coverage of every website image, sample dependency or independently downloaded artifact.",
+            "observation": "AMD 2024 SDK license grants software and associated-documentation reuse subject to retaining copyright and permission notice.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn123228577view6"
+            ],
+            "source_url": "https://gpuopen.com/manuals/fidelityfx_sdk/license/"
+          },
+          {
+            "evidence_key": "fsr2_code",
+            "evidence_status": "primary_license_verified",
+            "license": "MIT-form",
+            "limits": "Mutable master was not pinned; this is not blanket clearance for the 2.3.3 website or third-party assets.",
+            "observation": "FSR2 license labels 2.2 and copyright 2022-2023 AMD; source reuse requires copyright and permission notice.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn980230975view8"
+            ],
+            "source_url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+          },
+          {
+            "evidence_key": "vulkan",
+            "evidence_status": "license_retrieval_failed_primary_guide_accessible",
+            "license": null,
+            "limits": "All copied documentation/code/figures blocked; original scalar depth equations and citations only.",
+            "observation": "Primary Vulkan depth guide opened; license URL returned DisabledError. No reuse grant established.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn852570541view1",
+              "turn852570541view2"
+            ],
+            "source_url": "https://github.com/KhronosGroup/Vulkan-Guide/blob/main/LICENSE.adoc"
+          },
+          {
+            "evidence_key": "openexr",
+            "evidence_status": "primary_license_verified",
+            "license": "BSD-3-Clause form for identified software",
+            "limits": "Mutable software license does not establish exact webpage/figure or test-image rights. No source/images acquired.",
+            "observation": "Source redistribution retains copyright, conditions and disclaimer; binary distribution reproduces these; names may not endorse derived products without permission.",
+            "observed_on": "2026-12-01",
+            "retrieval_refs": [
+              "turn852570541view0",
+              "turn852570541view3",
+              "turn852570541view4"
+            ],
+            "source_url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md"
+          }
+        ],
+        "specialization": "Research and baseline artifact licensing",
+        "status": "completed",
+        "technical_debt": [
+          "Immutable upstream asset identities, notices and any future dataset/weight provenance remain pre-acquisition work."
+        ],
+        "test_results": [
+          "PASS: seven manifest hashes and 28 exact source records; 21 blocked external categories and two named blocked images; 22-pin dependency boundary; context and approved handoff hashes.",
+          "PASS: exact 30 report fields, formal schema, runtime validator and generated Markdown parity.",
+          "PASS: whitespace and four-file scope checks; exact commit SHA provided separately to coordinator."
+        ],
+        "tests_executed": [
+          "Embedded A018 verifier extracted to /tmp/a018_verify.py: exact source/hash coverage, per-asset decisions, context binding, exact 30 fields, runtime validation, Draft202012 schema and Markdown parity.",
+          "git diff --check and registered commit scope verification."
+        ],
+        "tools_used": [
+          "exec_command: Python standard-library inspection and artifact authoring; existing jsonschema validation environment.",
+          "Primary-source web open/find/click and domain-focused search; no package installs/downloaded repository assets.",
+          "Direct collaboration with A017."
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:47:20.404620+00:00",
+          "report": {
+            "agent_id": "018",
+            "alternatives_considered": [
+              "Original Plain24/Res16x3 from-scratch candidates, original index operators, procedural tensors and analytic motion/depth/exposure fixtures.",
+              "No new external candidate acquired or added for implementation."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "Read AGENTS.md, complete A018 context via structured projections, PROJECT_STATUS.md, HANDOFF.md, closeout and transition review; verify SHA256 handshake.",
+              "Read research/reference manifests and focused research source mentions; inspect existing 22-package inventory and report/scope validators.",
+              "python -B /tmp/a018_build.py; python -B /tmp/a018_finish.py (scoped artifact construction only).",
+              "python -B scripts/report_assignment.py .agents/reports/agents/018.json",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B /tmp/a018_verify.py",
+              "git diff --check; git add the four assigned paths; git commit; python -B scripts/validate_scope.py 018 35f54a2c7b62d921195fb949334bffc8313d07d2 HEAD",
+              "python -B scripts/validate_scope.py A018 35f54a2c7b62d921195fb949334bffc8313d07d2 HEAD (corrected identifier; passed)."
+            ],
+            "commit_references": [
+              {
+                "base_commit": "35f54a2c7b62d921195fb949334bffc8313d07d2"
+              },
+              "Final worker commit is reported separately; coordinator records integration SHA to avoid self-reference."
+            ],
+            "completion_evidence": [
+              {
+                "coverage": {
+                  "a017_final_manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+                  "a017_present": true,
+                  "external_category_records": 21,
+                  "manifest_count": 7,
+                  "named_asset_records": 2,
+                  "reference_records": 28
+                },
+                "register_sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7"
+              },
+              "Embedded verifier and observed passing check output; four assigned files only.",
+              "Primary evidence URLs and retrieval observations preserved without copied figures/source/assets."
+            ],
+            "context_received": [
+              {
+                "path": ".agents/reports/contexts/A018.json",
+                "verified_sha256": "ba17afe2d3e6d333a19cfde14a60fc7cfe9828342b004582f18bceee40699cc2"
+              },
+              {
+                "path": ".agents/reports/handoffs/wave_01_context.json",
+                "verified_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+              },
+              "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, complete embedded concise handoff, wave_01_closeout.md, approved wave_01_audit.json.transition_review.",
+              {
+                "assignment": "A014",
+                "path": "research/references/attention.json",
+                "reference_ids": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "reviewed_location": "assigned base checkout",
+                "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9"
+              },
+              {
+                "assignment": "A012",
+                "path": "research/references/cnn_residual.json",
+                "reference_ids": [
+                  "R1",
+                  "R2",
+                  "R3",
+                  "R4"
+                ],
+                "reviewed_location": "assigned base checkout",
+                "sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868"
+              },
+              {
+                "assignment": "A016",
+                "path": "research/references/flow_antialiasing.json",
+                "reference_ids": [
+                  "F1",
+                  "F2",
+                  "F3"
+                ],
+                "reviewed_location": "assigned base checkout",
+                "sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3"
+              },
+              {
+                "assignment": "A011",
+                "path": "research/references/spatial_sampling.json",
+                "reference_ids": [
+                  "S1",
+                  "S2",
+                  "S3"
+                ],
+                "reviewed_location": "assigned base checkout",
+                "sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498"
+              },
+              {
+                "assignment": "A013",
+                "path": "research/references/subpixel_upsampling.json",
+                "reference_ids": [
+                  "R1",
+                  "R2",
+                  "R3",
+                  "R4",
+                  "R5",
+                  "R6"
+                ],
+                "reviewed_location": "assigned base checkout",
+                "sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c"
+              },
+              {
+                "assignment": "A015",
+                "path": "research/references/temporal_reconstruction.json",
+                "reference_ids": [
+                  "T1",
+                  "T2",
+                  "T3"
+                ],
+                "reviewed_location": "assigned base checkout",
+                "sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b"
+              },
+              {
+                "assignment": "A017",
+                "path": "research/references/hdr_depth.json",
+                "reference_ids": [
+                  "D1",
+                  "C1",
+                  "C2",
+                  "E1",
+                  "L1",
+                  "L2"
+                ],
+                "reviewed_location": "A017 isolated worktree; integration must match hash",
+                "sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b"
+              }
+            ],
+            "decisions": [
+              "All 28 reference records have source/evidence and six distinct allowed-use decisions.",
+              "External acquisition/copying/redistribution remains blocked pending exact asset review; original specifications and synthetic alternatives retained.",
+              "Explicit per-image blocks for OpenEXR BrightRings and WideColorGamut; Vulkan rights unresolved."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial combined context/output display truncated; repeated structured projections and hashes consumed the omitted sections.",
+              "Initial attempt to read scripts/check_scope.py failed because the actual script is scripts/validate_scope.py; no product changes made.",
+              "CVF SENet direct open returned HTTP 403; primary CVF search-indexed notice used with access limitation.",
+              "AAAI article landing gave a short response; primary publisher PDF notice used.",
+              "A017 manifest was absent on first inspection; final coverage must be refreshed before commit.",
+              "Vulkan Guide LICENSE.adoc independently returned DisabledError; primary guide accessible, copying rights unresolved and blocked.",
+              "First scope-validator invocation used numeric 018 and failed Unknown assignment: 018; corrected to the required A018 task ID, then passed all four scoped paths."
+            ],
+            "files_created": [
+              "research/license_register.json",
+              "research/license_review.md",
+              ".agents/reports/agents/018.json",
+              ".agents/reports/agents/018.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Integrate A017 manifest matching 94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b.",
+              "Run embedded verifier in combined tree; keep research-only maturity and zero acquisitions."
+            ],
+            "implementation_details": [
+              "Research records only; no runtime source, campaign state, policy or dependency modifications.",
+              "28 source mappings, 21 blocked category records, two named blocked images, exact input hashes and embedded verification program."
+            ],
+            "initial_repository_state": {
+              "A017": "Final manifest read from isolated worker tree, not integrated in this base.",
+              "accepted_reference_manifests": [
+                "A011",
+                "A012",
+                "A013",
+                "A014",
+                "A015",
+                "A016"
+              ],
+              "base_commit": "35f54a2c7b62d921195fb949334bffc8313d07d2",
+              "branch": "work/a018"
+            },
+            "limitations": [
+              "Mutable license/documentation URLs were inspected on the stated date; no immutable upstream artifact hash acquired.",
+              "No assets downloaded into repository; tool-assisted paper/page inspection is distinct from incorporating or distributing them.",
+              "No legal, patent, trademark, privacy, benchmark-training-data or model-provenance certification.",
+              "All external code/data/model acquisition and copying stays blocked pending exact artifact review even where a permissive paper/software license exists.",
+              "A017 final manifest is outside the base; coordinator must integrate exactly the reviewed hash before accepting combined coverage.",
+              "Source rights may require expert review for a specific commercial distribution; no generic legal clearance provided."
+            ],
+            "next_acceptance_criteria": [
+              "Independent reviewer verifies all 28 source mappings, seven hashes, bounded allowed-use decisions and original alternatives.",
+              "Any proposed new artifact or changed input manifest requires a new rights record/review before incorporation."
+            ],
+            "next_tasks": [
+              "A019 consume reviewed originals-first constraints and exact manifest hashes.",
+              "A020 independently audit scope, source/license decisions and per-asset blocks; coordinator records acceptance and integration."
+            ],
+            "objective": "Review every proposed research source and external asset category before incorporation.",
+            "problems_encountered": [
+              "Initial combined context/output display truncated; repeated structured projections and hashes consumed the omitted sections.",
+              "Initial attempt to read scripts/check_scope.py failed because the actual script is scripts/validate_scope.py; no product changes made.",
+              "CVF SENet direct open returned HTTP 403; primary CVF search-indexed notice used with access limitation.",
+              "AAAI article landing gave a short response; primary publisher PDF notice used.",
+              "A017 manifest was absent on first inspection; final coverage must be refreshed before commit.",
+              "Vulkan Guide LICENSE.adoc independently returned DisabledError; primary guide accessible, copying rights unresolved and blocked.",
+              "Scope validator requires A018 rather than numeric report agent_id 018; initial validation failure preserved."
+            ],
+            "problems_investigated": [
+              "Paper-to-code/data/model permission inheritance; version/website scope; NC/SA and third-party figure exclusions; original alternatives."
+            ],
+            "reasoning": [
+              "Observed licenses are limited to the identified artifact; citation/accessibility is not asset acquisition permission.",
+              "Conservative unresolved-rights blocks allow original research to proceed without inventing legal clearance."
+            ],
+            "research_conducted": [
+              {
+                "evidence_key": "cvf_espcn",
+                "evidence_status": "primary_notice_verified",
+                "license": null,
+                "limits": "Open access is not a general grant for figures, text, code, data or weights.",
+                "observation": "CVF says copyright and rights remain with authors or other rightsholders.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn855142322view0"
+                ],
+                "source_url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Shi_Real-Time_Single_Image_CVPR_2016_paper.html"
+              },
+              {
+                "evidence_key": "cvf_senet",
+                "evidence_status": "primary_search_record_verified",
+                "license": null,
+                "limits": "No full-page or permissive reuse grant claimed.",
+                "observation": "Primary CVF search result supplies its retained-rights notice; direct open returned HTTP 403.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn123228577search0",
+                  "turn951567536view3"
+                ],
+                "source_url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html"
+              },
+              {
+                "evidence_key": "edsr_paper",
+                "evidence_status": "primary_header_verified",
+                "license": "arXiv nonexclusive distribution license",
+                "limits": "The author grant to arXiv is not a general downstream paper/code/weight license.",
+                "observation": "Version 1 identifies the arXiv perpetual non-exclusive license.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn980230975view4"
+                ],
+                "source_url": "https://arxiv.org/html/1707.02921v1"
+              },
+              {
+                "evidence_key": "espcn_arxiv",
+                "evidence_status": "primary_link_followed",
+                "license": "arXiv nonexclusive distribution license",
+                "limits": "No permissive downstream paper-asset reuse grant inferred.",
+                "observation": "Version 2 view-license link resolves to arXiv nonexclusive distribution terms.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn980230975view5",
+                  "turn123228577view0"
+                ],
+                "source_url": "https://arxiv.org/abs/1609.05158v2"
+              },
+              {
+                "evidence_key": "icnr_paper",
+                "evidence_status": "primary_link_followed",
+                "license": "arXiv nonexclusive distribution license",
+                "limits": "No separate implementation, weight or dataset license established.",
+                "observation": "Paper view-license link resolves to arXiv nonexclusive distribution terms.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn980230975view6",
+                  "turn123228577view1"
+                ],
+                "source_url": "https://arxiv.org/abs/1707.02937"
+              },
+              {
+                "evidence_key": "swin_paper",
+                "evidence_status": "primary_header_and_terms_verified",
+                "license": "CC-BY-4.0",
+                "limits": "Only material actually covered by that paper license; no third-party or separate code/data/model rights inferred.",
+                "observation": "This version is labeled CC BY 4.0; the official deed requires attribution, license link and change indication.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn951567536view2",
+                  "turn123228577view9"
+                ],
+                "source_url": "https://arxiv.org/html/2103.14030v2"
+              },
+              {
+                "evidence_key": "restormer_paper",
+                "evidence_status": "primary_header_and_terms_verified",
+                "license": "CC-BY-NC-SA-4.0",
+                "limits": "Copying into unrestricted distributable project material remains blocked; no commercial permission or separate model/code license inferred.",
+                "observation": "This version is labeled CC BY-NC-SA 4.0. Official terms include attribution, noncommercial use and share-alike for adaptations.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn980230975view9",
+                  "turn123228577view8"
+                ],
+                "source_url": "https://arxiv.org/html/2111.09881v2"
+              },
+              {
+                "evidence_key": "distill",
+                "evidence_status": "primary_notice_verified",
+                "license": "CC-BY-2.0",
+                "limits": "Review each figure caption and attribution before any reuse; linked source repository not reviewed or acquired.",
+                "observation": "Article licenses its diagrams and text under CC BY 2.0 except otherwise noted; reused figures are explicitly excluded.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn361598477view9"
+                ],
+                "source_url": "https://distill.pub/2016/deconv-checkerboard/"
+              },
+              {
+                "evidence_key": "pytorch",
+                "evidence_status": "primary_license_verified",
+                "license": "BSD-style upstream software terms; exact documentation version scope unresolved",
+                "limits": "Not a frozen 2.15 documentation or wheel inventory; package licenses do not authorize external model weights. No documentation blocks or code copied.",
+                "observation": "Mutable upstream LICENSE permits source/binary redistribution with retained notices and conditions; multiple contributor notices appear.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn361598477view10",
+                  "turn816825844view0",
+                  "turn816825844view1",
+                  "turn816825844view2",
+                  "turn816825844view3"
+                ],
+                "source_url": "https://github.com/pytorch/pytorch/blob/main/LICENSE"
+              },
+              {
+                "evidence_key": "onnx",
+                "evidence_status": "primary_license_verified",
+                "license": "Apache-2.0",
+                "limits": "Mutable repository license alone does not identify every hosted document/image artifact; exact revision and provenance remain required.",
+                "observation": "Upstream Apache 2.0 terms include license, modified-file notices, retained notices and applicable NOTICE obligations.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn123228577view4",
+                  "turn855142322view4",
+                  "turn980230975view2"
+                ],
+                "source_url": "https://github.com/onnx/onnx/blob/main/LICENSE"
+              },
+              {
+                "evidence_key": "w3c",
+                "evidence_status": "primary_document_link_and_terms_verified",
+                "license": "W3C Software and Document License 2023",
+                "limits": "Do not substitute the separately titled restrictive document license. Draft/version and per-asset notices still matter.",
+                "observation": "CSS Color 4 permissive-document link resolves to this software/document license; grants copying/modification/distribution subject to full notice, existing notices and change attribution.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn361598477view0",
+                  "turn123228577view2",
+                  "turn855142322view3"
+                ],
+                "source_url": "https://www.w3.org/copyright/software-license-2023/"
+              },
+              {
+                "evidence_key": "unser",
+                "evidence_status": "primary_pdf_notice_verified",
+                "license": null,
+                "limits": "Author-hosted accessibility is not a permissive copying grant.",
+                "observation": "First page identifies copyright 2000 IEEE.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn855142322view1"
+                ],
+                "source_url": "https://bigwww.epfl.ch/publications/unser0001.pdf"
+              },
+              {
+                "evidence_key": "unflow",
+                "evidence_status": "primary_pdf_notice_verified",
+                "license": null,
+                "limits": "AAAI article landing returned only a short response; PDF notice used. No code/data/weight permission inferred.",
+                "observation": "First page identifies copyright 2018 AAAI and all rights reserved.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn855142322view2",
+                  "turn980230975view7"
+                ],
+                "source_url": "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf"
+              },
+              {
+                "evidence_key": "taa_survey",
+                "evidence_status": "primary_landing_inspected_no_grant_verified",
+                "license": null,
+                "limits": "No full-paper rights inference and no full-text claim.",
+                "observation": "Institutional page provides publication metadata and abstract; no permissive asset reuse grant was established.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn361598477view6"
+                ],
+                "source_url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/"
+              },
+              {
+                "evidence_key": "fsr_sdk",
+                "evidence_status": "primary_license_verified",
+                "license": "MIT-form",
+                "limits": "Unpinned SDK page does not prove coverage of every website image, sample dependency or independently downloaded artifact.",
+                "observation": "AMD 2024 SDK license grants software and associated-documentation reuse subject to retaining copyright and permission notice.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn123228577view6"
+                ],
+                "source_url": "https://gpuopen.com/manuals/fidelityfx_sdk/license/"
+              },
+              {
+                "evidence_key": "fsr2_code",
+                "evidence_status": "primary_license_verified",
+                "license": "MIT-form",
+                "limits": "Mutable master was not pinned; this is not blanket clearance for the 2.3.3 website or third-party assets.",
+                "observation": "FSR2 license labels 2.2 and copyright 2022-2023 AMD; source reuse requires copyright and permission notice.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn980230975view8"
+                ],
+                "source_url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+              },
+              {
+                "evidence_key": "vulkan",
+                "evidence_status": "license_retrieval_failed_primary_guide_accessible",
+                "license": null,
+                "limits": "All copied documentation/code/figures blocked; original scalar depth equations and citations only.",
+                "observation": "Primary Vulkan depth guide opened; license URL returned DisabledError. No reuse grant established.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn852570541view1",
+                  "turn852570541view2"
+                ],
+                "source_url": "https://github.com/KhronosGroup/Vulkan-Guide/blob/main/LICENSE.adoc"
+              },
+              {
+                "evidence_key": "openexr",
+                "evidence_status": "primary_license_verified",
+                "license": "BSD-3-Clause form for identified software",
+                "limits": "Mutable software license does not establish exact webpage/figure or test-image rights. No source/images acquired.",
+                "observation": "Source redistribution retains copyright, conditions and disclaimer; binary distribution reproduces these; names may not endorse derived products without permission.",
+                "observed_on": "2026-12-01",
+                "retrieval_refs": [
+                  "turn852570541view0",
+                  "turn852570541view3",
+                  "turn852570541view4"
+                ],
+                "source_url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md"
+              }
+            ],
+            "specialization": "Research and baseline artifact licensing",
+            "status": "completed",
+            "technical_debt": [
+              "Immutable upstream asset identities, notices and any future dataset/weight provenance remain pre-acquisition work."
+            ],
+            "test_results": [
+              "PASS: seven manifest hashes and 28 exact source records; 21 blocked external categories and two named blocked images; 22-pin dependency boundary; context and approved handoff hashes.",
+              "PASS: exact 30 report fields, formal schema, runtime validator and generated Markdown parity.",
+              "PASS: whitespace and four-file scope checks; exact commit SHA provided separately to coordinator."
+            ],
+            "tests_executed": [
+              "Embedded A018 verifier extracted to /tmp/a018_verify.py: exact source/hash coverage, per-asset decisions, context binding, exact 30 fields, runtime validation, Draft202012 schema and Markdown parity.",
+              "git diff --check and registered commit scope verification."
+            ],
+            "tools_used": [
+              "exec_command: Python standard-library inspection and artifact authoring; existing jsonschema validation environment.",
+              "Primary-source web open/find/click and domain-focused search; no package installs/downloaded repository assets.",
+              "Direct collaboration with A017."
+            ]
+          },
+          "sha256": "660efb529be931d6bac74ea2887ff2e5243fe808432a0aee7fabeef779b24663"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read per-reference decisions and source catalog, including observed restrictive/unknown rights and separate software/doc/image/weight scopes.",
+          "Root opened primary Swin/Restormer license headers, Distill article, FSR2 license2.2 and OpenEXR license; existing primary source retrievals support sampling/operator/temporal documents.",
+          "Independently reran complete integrated coverage verifier:7manifest hashes,28exactsource ID/URLpairs,21blocked externalcategories,2blocked namedimages,22dependencyboundarypins, context/transitionbindings all passed.",
+          "Strict30field report schema/runtime/render parity and four-file scope passed. Final A017 manifest matches reviewedhash.",
+          "No external asset acquired or approved for download; unresolved rights remainblocked with original alternatives; legal/patent/modelprovenance certification notclaimed."
+        ],
+        "recorded_at": "2026-12-01T21:47:20.407753+00:00",
+        "report_sha256": "660efb529be931d6bac74ea2887ff2e5243fe808432a0aee7fabeef779b24663",
+        "reviewed_at": "2026-12-01T21:47:20.303536+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/license_register.json",
         "research/license_review.md",
         ".agents/reports/agents/018.json",
         ".agents/reports/agents/018.md"
       ],
-      "status": "pending",
+      "status": "completed",
       "title": "Research and baseline license review",
       "wave": 2
     },
@@ -7437,7 +9891,19 @@
       ],
       "accepted": false,
       "agent_id": "019",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T21:47:41.065026+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T21:47:41.068014+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A001",
         "A002",
@@ -7469,7 +9935,7 @@
         ".agents/reports/agents/019.json",
         ".agents/reports/agents/019.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Research-to-implementation experiment plan",
       "wave": 2
     },

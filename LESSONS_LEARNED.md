@@ -37,3 +37,11 @@ The comprehensive wave archive exceeded the existing context allowance. [ADR0002
 ## Attribute checks to the revision that ran
 
 Worker-branch suites, earlier hosted jobs, and final combined validation answer different questions. A historical native or Python pass does not certify later adapter/security changes. Preserve exact run and commit bindings, report unavailable checks explicitly, and keep canonical acceptance separate from an author's completed report.
+
+## Review numeric examples as well as executable fixtures
+
+[A013 independent review](.agents/reports/audits/A013-integration-corrections.json) found that all original operator checks passed while one far-edge prose example contradicted the correct half-pixel equation. The correction preserved the authored report and added exact tail-coordinate checks at both scales. Review every displayed example and comparison denominator; passing a nearby test does not validate untested prose.
+
+## Acceptance controls successor allocation
+
+The [execution ledger](.agents/reports/execution_log.jsonl) records a capacity rejection after completed runtime workers still occupied canonical slots while awaiting review. Successor workers paused; the coordinator independently accepted the finished reports, then started the successors through the unchanged gate. Future dispatch should check both runtime availability and canonical readiness before spawning. This is a recorded operational lesson; no scheduling limits or protected policy were changed.

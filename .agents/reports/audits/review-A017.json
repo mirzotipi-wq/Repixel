@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "reviewer": "coordinator",
+  "tests_passed": true,
+  "reviewed_at": "2026-12-01T21:45:57.830657+00:00",
+  "evidence": [
+    "Read all projection/viewport/finite-infinite/reversed-depth equations and independently checked n=1,f=101 endpoints/interior and axial-versus-range example.",
+    "Opened primary Vulkan Depth guide, OpenEXR linear/negative/highlight descriptions and AMD pre-exposure section; no dataset/image acquisition or blanket license claim.",
+    "Independently reran61 scalar assertions including depth inverses, invalid inputs, viewport reversal, units, highlights, signed color and exposure/overflow decisions.",
+    "Strict30field schema, exactreport parity and four-file scope passed.",
+    "A015 previous-view meters and canonical L=I/E semantics reconciled; SDR remains first baseline, HDR and actual float32/backend validation remain deferred."
+  ]
+}

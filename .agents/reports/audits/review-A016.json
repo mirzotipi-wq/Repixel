@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "reviewer": "coordinator",
+  "tests_passed": true,
+  "reviewed_at": "2026-12-01T21:41:24.480842+00:00",
+  "evidence": [
+    "Read full specification and independently checked cross-topic UV, direction, raw/output history, jitter and hard-invalid masking conventions against A011 and the companion temporal proposal.",
+    "Opened AMD primary documentation, author TAA abstract and UnFlow primary text (A016); attributed claims stay within inspected sources.",
+    "Independently reran eight scalar groups covering translation, jitter, differing dimensions, occlusion, brightness, alias phases, ghost decay and ambiguity.",
+    "Strict schema, exact30field report, Markdown parity and exact four-file scope passed.",
+    "Historical capacity delay is retained. No runtime, training, measured image quality or latency claim; A017/A019 reconcile HDR/depth and aggregate protocols."
+  ]
+}
