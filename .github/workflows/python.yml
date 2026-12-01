@@ -77,7 +77,7 @@ jobs:
           python -m pip install --no-build-isolation --no-deps -e .
           python -m pip check
       - name: Unit, integration and packaging tests
-        run: python -m pytest -q
+        run: python -m pytest -q -ra
       - name: Static analysis and formatting
         run: |
           python -m ruff check src tests scripts .agents
@@ -128,4 +128,4 @@ jobs:
         if: steps.neural.outputs.present == 'true'
         env:
           CUDA_VISIBLE_DEVICES: ''
-        run: python -m pytest -q
+        run: python -m pytest -q -ra

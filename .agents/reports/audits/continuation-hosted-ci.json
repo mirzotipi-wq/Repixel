@@ -32,6 +32,33 @@
           "skipped_steps": []
         }
       ]
+    },
+    {
+      "head_sha": "6bd4229b8978343920c082d27efbef35fe126386",
+      "workflow_run_id": 46771336513,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46771336513",
+      "jobs": [
+        {
+          "id": 143085329853,
+          "name": "governance",
+          "conclusion": "success"
+        },
+        {
+          "id": 143085330091,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "torch_install_and_test_steps_executed": true,
+          "pytest_summary": "289 passed, 1 skipped, 628 subtests passed in 11.96s",
+          "skip_reason": "Not emitted by original -q invocation; do not infer which optional test skipped from aggregate counts."
+        },
+        {
+          "id": 143085330331,
+          "name": "reference-and-lint",
+          "conclusion": "success"
+        }
+      ],
+      "host": "Ubuntu 24.04.5, Python 3.12.16, CPU Torch 2.15.0+cpu",
+      "limitation": "No GPU execution or reconstruction-quality result."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 ## Continuation in progress — 2026-12-01
 
-**26/100 assignments accepted.** Eight of the requested eighty distinct workers have been dispatched. A021–A026 are implemented, independently tested and accepted: acquisition checks, provenance and split manifests, paired degradation, original synthetic fixtures, aligned dataset loading, and bounded CPU training with real optimizer updates. A027 checkpoint/resumption and A028 experiment records are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The dated checkpoints below are historical.
+**28/100 assignments accepted.** Nine of the requested eighty distinct workers have been dispatched. A021–A028 are independently accepted: source and split validation, exact paired degradation, original synthetic fixtures, aligned loading/augmentation, real bounded CPU training, atomic exact-resume checkpoints, and immutable local experiment history. Seed controls and resource presets are in progress, followed by a clean-checkout integration audit. The reviewed continuation preserves the original campaign history. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The dated checkpoints below are historical.
 
 
 ## Final session checkpoint — 2026-12-01

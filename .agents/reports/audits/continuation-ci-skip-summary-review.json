@@ -1,0 +1,14 @@
+{
+  "reviewer": "028",
+  "execution_kind": "independent_agent",
+  "status": "approved",
+  "scope": "Coordinator change to .github/workflows/python.yml: two pytest commands add -ra",
+  "source_sha256": "71ce2a327d4402186c3d671e70b7e5afb69260e1e63e54e03c5f3ebd5a000797",
+  "base_commit": "a78cebd402c2564ba9086c82986bcf065a5c9f8b",
+  "evidence": [
+    "Worker /root/a028 inspected the exact root diff and full workflow.",
+    "Exactly two pytest invocations add -ra to expose optional skip reasons. Test selection, exit/failure behavior, dependency conditions, Ubuntu24.04 runners, timeouts, permissions and CPU-only checks are unchanged.",
+    "python3 scripts/validate_repository.py workflows passed."
+  ],
+  "policy_limits_changed": false
+}

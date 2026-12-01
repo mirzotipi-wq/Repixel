@@ -64,16 +64,26 @@
       "worker_task": "/root/a027",
       "worktree": "worktrees/a027",
       "base_commit": "effc18ccd5b5ae194a54932c2775859a149a28f9",
-      "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call in continuation session"
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call in continuation session",
+      "worker_commit": "06454db1688059a9551e1ba0eb7bede731bd36f7"
     },
     {
       "assignment": "A028",
       "worker_task": "/root/a028",
       "worktree": "worktrees/a028",
-      "base_commit": "b265ccc",
+      "base_commit": "b265ccc88d412516eff23fb3b46b7a3789a1c03d",
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call in continuation session",
+      "worker_commit": "b09ec0a0084fde81597bfc37ae391b0d2cda22d3"
+    },
+    {
+      "assignment": "A029",
+      "worker_task": "/root/a029",
+      "worktree": "worktrees/a029",
+      "base_commit": "00c8845eaf172e7a0b4afaee63d9edea9f1e0c3c",
       "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call in continuation session"
+      "evidence": "Actual collaboration.spawn_agent call in owner continuation session"
     }
   ],
   "counts_are_not_acceptance": true

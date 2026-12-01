@@ -1,0 +1,16 @@
+{
+  "source_commit": "c78c4cbb51f8ec40d77320b6d15ed56e6ad4ed6d",
+  "accepted_assignments": 28,
+  "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest -q -ra",
+  "result": {
+    "passed": 333,
+    "subtests_passed": 729,
+    "skipped": 1,
+    "seconds": 16.28
+  },
+  "skip_reason": "tests/test_dataset_loader.py:455: sandbox denies Unix sockets required for Torch tensor FD sharing",
+  "lint": "ruff check src tests scripts .agents passed; 105 files already formatted",
+  "repository_validation": "python3 scripts/validate_repository.py all passed",
+  "host": "Linux Debian 13; Python 3.12.16; CPU Torch 2.15.0+cpu",
+  "quality_claim": "CPU correctness, checkpoint integrity, exact same-environment deterministic resumption and evidence plumbing only."
+}

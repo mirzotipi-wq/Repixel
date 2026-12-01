@@ -911,6 +911,55 @@
       "sequence": 108,
       "task_id": "A025",
       "timestamp": "2026-12-01T23:31:18.560598+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 109,
+      "sha256": "ce0764af3a55cbaf5c116a822269065fa33afc93b886c4a1ba82283e4a97640b",
+      "task_id": "A027",
+      "timestamp": "2026-12-01T23:40:37.620099+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 110,
+      "task_id": "A027",
+      "timestamp": "2026-12-01T23:40:37.624172+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 111,
+      "sha256": "ee51d48a351106cf387642a7853a1e38dbf58fbca2a549c95873f3b64dd3179d",
+      "task_id": "A028",
+      "timestamp": "2026-12-01T23:42:45.724194+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 112,
+      "task_id": "A028",
+      "timestamp": "2026-12-01T23:42:45.729343+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 113,
+      "task_id": "A029",
+      "timestamp": "2026-12-01T23:42:46.036795+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 114,
+      "task_id": "A029",
+      "timestamp": "2026-12-01T23:42:46.042310+00:00"
     }
   ],
   "local_execution_budget": {
@@ -1018,7 +1067,7 @@
     "schema_version": 1
   },
   "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
-  "revision": 62,
+  "revision": 65,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -14750,14 +14799,38 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T23:25:56.327748+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T23:40:37.620000+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "ce0764af3a55cbaf5c116a822269065fa33afc93b886c4a1ba82283e4a97640b"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read complete pickle-free serializer, explicit payload/schema, size/parser/allocation bounds, manifest/config/source binding, atomic write recovery and exact CPU resumption implementation.",
+                "Final integrated commit-bound checkpoint plus engine suite: 43 passed, 114 subtests passed in 3.40 seconds.",
+                "Real CPU control/repeat/resume performs 12 updates and exactly preserves model, optimizer, scheduler, RNG, loss sequence and mid-input-batch cursor.",
+                "Genuinely Torch-free system Python: 24 tests in 0.215 seconds, OK with only 3 Torch-dependent tests skipped.",
+                "Ruff lint/format, four-file scope, and report evidence reviewed."
+              ],
+              "limitations": [
+                "Trusted local single-writer POSIX CPU format; checksum is integrity, not authentication.",
+                "Protocol identity and referenced asset bytes require caller validation; no acquired weights or GPU states.",
+                "Caller reconstructs deterministic sample cursor and restores RNG after object/iterator construction; no prefetch or pending-gradient resume."
+              ],
+              "recorded_at": "2026-12-01T23:40:37.624154+00:00",
+              "report_sha256": "ce0764af3a55cbaf5c116a822269065fa33afc93b886c4a1ba82283e4a97640b",
+              "reviewer": "root-coordinator",
+              "source_commit": "06454db1688059a9551e1ba0eb7bede731bd36f7",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T23:25:56.331657+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -14774,16 +14847,290 @@
       ],
       "id": "A027",
       "objective": "Persist model, optimizer, scheduler, RNG and configuration state atomically.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "027",
+        "alternatives_considered": [
+          "Pickle/Torch serialization rejected because explicit safe local parsing is required.",
+          "Source-hashes-only manifest identity rejected by coordinator; dataset identity remains the full approved A022 envelope.",
+          "Implicit restoration and worker-prefetch capture deferred; callers own construction, cursor reconstruction and RNG restoration order."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "git status --short && git rev-parse HEAD",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_checkpoint.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -x -q tests/test_checkpoint.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/training/checkpoint.py tests/test_checkpoint.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/checkpoint.py tests/test_checkpoint.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/checkpoint.py tests/test_checkpoint.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_checkpoint.py::CheckpointTests::test_budget_and_arbitrary_object_rejection_do_not_invoke_pickle_hooks",
+          "git diff --check",
+          "python scripts/report_assignment.py .agents/reports/agents/027.json"
+        ],
+        "commit_references": [
+          "effc18ccd5b5ae194a54932c2775859a149a28f9 initial assignment base",
+          "9bde0bcebc3ca738dd4ced69a7b950cedc6aed95 accepted A026 dependency and scoped comparison base"
+        ],
+        "completion_evidence": [
+          "Both frozen public APIs and documented explicit schema are implemented in checkpoint.py; 24 focused tests cover safe serialization, negative identity/parser cases, interruption and real CPU resumption.",
+          "Captured full run24/66 passed; final metadata correction test1/5 and final lint/format checks passed. Coordinator records final commit-bound acceptance separately."
+        ],
+        "context_received": [
+          "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, wave_02 context/closeout, docs/CONTINUATION_80.md, registry A027, implementation_spec.md and frozen experiment-matrix API.",
+          "Coordinator confirmed reviewed active continuation and bounded original-data CPU authorization; historical pause superseded, no acquisitions/GPU/paid APIs.",
+          "Coordinated exact payload/config/manifest/cursor fields with root and A026; checkpoint digest and parent lineage semantics with A028."
+        ],
+        "decisions": [
+          "Version 1 uses a fixed magic/checksum header and typed JSON/base64 body; save returns SHA256(body), not SHA256(entire file).",
+          "Embed and hash the full config and A022 dataset envelope; require source_hashes to match that envelope exactly.",
+          "Use explicit next-sample cursor {batch_index,sample_offset}; save/load never restore global/model state automatically."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial test expectation failed despite correct rejection; no test or parser gate was weakened."
+        ],
+        "files_created": [
+          "src/repixel/training/checkpoint.py",
+          "tests/test_checkpoint.py",
+          ".agents/reports/agents/027.json",
+          ".agents/reports/agents/027.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "save_checkpoint(path,payload)->digest; load_checkpoint(path,*,expected_config_hash,expected_manifest_hash)->payload. Parent directory must exist; load has no restoration side effects.",
+          "Construct model/optimizer/scheduler, load state dictionaries, reconstruct batches at cursor, then restore random.setstate, np.random.set_state and torch.set_rng_state before train_steps(start_step=completed_steps).",
+          "Pass returned digest as tracker checkpoint_hash and child parent_checkpoint_hash. Save before finish_run; start child with identical config/manifest/source identities and parent actual completed steps.",
+          "Do not use a digest of source_hashes as manifest_hash or a file SHA256 as the returned checkpoint identity. Scope comparison base is9bde0bcebc3ca738dd4ced69a7b950cedc6aed95."
+        ],
+        "implementation_details": [
+          "Required payload keys: checkpoint_version,model,optimizer,scheduler,rng,data_cursor,completed_steps,config,config_hash,protocol_hash,manifest,manifest_hash,source_hashes,lineage.",
+          "rng={python,numpy,torch}; cursor={batch_index,sample_offset}; lineage={run_id,parent_run_id,parent_checkpoint_hash}. Parent fields are both null or identify a distinct parent run and returned checkpoint digest.",
+          "Canonical config/manifest hashing: UTF-8 json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False), no newline.",
+          "Supports builtin scalars/containers, integer optimizer keys, OrderedDict metadata, numeric NumPy arrays/scalars and dense little-endian-host CPU Torch tensors including scalar/bfloat16/complex state.",
+          "Limits: 32 MiB file, 24 MiB aggregate binary state, 32 tree levels, 50000 nodes and 65536-character metadata strings. Structure is checked before JSON parsing; array dtype/shape/length before allocation.",
+          "Unique same-directory temporary file, fsync(file), os.replace, fsync(directory), cleanup on catchable interruption. Links and special files reject."
+        ],
+        "initial_repository_state": {
+          "assignment": "A027",
+          "initial_base_commit": "effc18ccd5b5ae194a54932c2775859a149a28f9",
+          "observed": "Clean detached assignment checkout; coordinator later integrated accepted A026 for real engine verification. Same spawned /root/a027 worker resumed after the continuation message.",
+          "scope_base_commit": "9bde0bcebc3ca738dd4ced69a7b950cedc6aed95",
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a027"
+        },
+        "limitations": [
+          "Trusted local research format, not authenticated downloaded-weight support; protocol_hash is asserted and checksummed, and callers must independently verify approved protocol identity.",
+          "A022 metadata validation does not read referenced arrays/source files. Loaders must validate their content separately against the trusted manifest.",
+          "CPU global Python, legacy NumPy MT19937 and Torch RNG only. No GPU/custom generators, worker-prefetch queues, pending gradients, storage aliases, strides or autograd capture.",
+          "Exact resume requires deterministic same-environment execution at a committed optimizer boundary and correct caller-owned sample reconstruction/RNG order.",
+          "Single-writer local POSIX durability assumptions; uncatchable termination may leave an ignored temp file. Post-rename fsync failure cannot promise power-loss durability or restoration of the old version.",
+          "Tiny original scalar tests establish plumbing, not P0 experiment completion, neural image quality or runtime performance. Local Linux tests do not establish Ubuntu CI for this change."
+        ],
+        "next_acceptance_criteria": [
+          "Final scoped source passes checkpoint/engine tests, Ruff, report rendering and independent review; atomic failure and exact mid-batch CPU resumption evidence remain intact."
+        ],
+        "next_tasks": [
+          "Coordinator rerun final commit-bound checkpoint/engine checks, independently accept and integrate only A027 scope.",
+          "A029 compose checkpoint/tracker lineage and approved original dataset identities before the bounded pipeline run."
+        ],
+        "objective": "Implement the frozen explicit-payload save/load API with bounded pickle-free parsing, identity checks, atomic replacement and demonstrated CPU resumption.",
+        "problems_encountered": [
+          "Initial test regex targeted a later guard; corrected test input to exercise the intended byte bound.",
+          "Final self-review found writer/reader asymmetry for malformed OrderedDict metadata; writer now rejects it before replacing a checkpoint.",
+          "First partial pytest tool output did not retain its session ID; its final outcome is not claimed. Subsequent captured diagnostic/full/final targeted runs provide evidence.",
+          "Installed anyio emits a pytest CallSpec2 deprecation warning; it did not affect outcomes."
+        ],
+        "problems_investigated": [
+          "Persisting real Torch/optimizer/RNG state without arbitrary pickle, partial-file replacement, unbounded parsing or silently changed dataset identity.",
+          "A026 can stop within an original input batch; a consumed-batch count alone cannot reconstruct the next sample."
+        ],
+        "reasoning": [
+          "A single checksummed file avoids cross-file commit windows; explicit numeric storage preserves actual CPU state without evaluating classes or external references.",
+          "Trusted expected config/manifest hashes plus embedded source consistency prevent accidental identity substitution; checksums do not authenticate hostile rewrites."
+        ],
+        "research_conducted": [
+          "Inspected accepted local interfaces, A022 validation and A026 engine; no external research or downloaded assets."
+        ],
+        "specialization": "Atomic CPU checkpoints and exact resumption",
+        "status": "completed",
+        "technical_debt": [
+          "Additional devices, distributed/prefetched samplers, state types or format migrations require a separately reviewed extension."
+        ],
+        "test_results": [
+          "Checksum corruption, truncation, foreign formats, unknown versions/tags, duplicate keys, malformed arrays/RNG/schema, mismatched config/manifest/source hashes, oversized files, links and special files reject.",
+          "Injected KeyboardInterrupt before replace and file-fsync failure preserve previous bytes; replacement boundary sees two valid files; post-replace directory-fsync failure leaves a complete valid new file.",
+          "Real A026 integration performs 12 updates per invocation: uninterrupted4, repeated4, interrupted2+resumed2. Exact parameter/SGD momentum/StepLR/all-three-RNG/loss equality and nonzero update pass; cursor resumes at batch0/sample2.",
+          "Parent checkpoint bytes remain unchanged when writing child lineage. Reference NumPy cases do not require Torch; three Torch tests skip only when the optional dependency is absent."
+        ],
+        "tests_executed": [
+          "Initial -x diagnostic: 1 failed, 4 passed, 36 subtests passed in 0.19s; test expected a byte-budget message while the earlier dimension-budget guard correctly rejected input.",
+          "Focused full suite after correction: 24 passed, 66 subtests passed in 3.38s; all optional CPU Torch cases executed.",
+          "Final added rejection for invalid OrderedDict._metadata: affected test passed with 5 subtests in 0.20s; final Ruff check, format check and whitespace check passed.",
+          "Coordinator independently reported 43 checkpoint/engine tests and 113 subtests passed in 3.46s before the final metadata validation correction; final commit-bound rerun belongs to coordinator review."
+        ],
+        "tools_used": [
+          "functions.exec with exec_command/apply_patch/write_stdin; collaboration messages; Git detached worktree; local Python/NumPy/CPU Torch/pytest/Ruff."
+        ],
+        "worker_instance": "/root/a027"
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T23:40:37.620000+00:00",
+          "report": {
+            "agent_id": "027",
+            "alternatives_considered": [
+              "Pickle/Torch serialization rejected because explicit safe local parsing is required.",
+              "Source-hashes-only manifest identity rejected by coordinator; dataset identity remains the full approved A022 envelope.",
+              "Implicit restoration and worker-prefetch capture deferred; callers own construction, cursor reconstruction and RNG restoration order."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "git status --short && git rev-parse HEAD",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_checkpoint.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -x -q tests/test_checkpoint.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/training/checkpoint.py tests/test_checkpoint.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/checkpoint.py tests/test_checkpoint.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/checkpoint.py tests/test_checkpoint.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_checkpoint.py::CheckpointTests::test_budget_and_arbitrary_object_rejection_do_not_invoke_pickle_hooks",
+              "git diff --check",
+              "python scripts/report_assignment.py .agents/reports/agents/027.json"
+            ],
+            "commit_references": [
+              "effc18ccd5b5ae194a54932c2775859a149a28f9 initial assignment base",
+              "9bde0bcebc3ca738dd4ced69a7b950cedc6aed95 accepted A026 dependency and scoped comparison base"
+            ],
+            "completion_evidence": [
+              "Both frozen public APIs and documented explicit schema are implemented in checkpoint.py; 24 focused tests cover safe serialization, negative identity/parser cases, interruption and real CPU resumption.",
+              "Captured full run24/66 passed; final metadata correction test1/5 and final lint/format checks passed. Coordinator records final commit-bound acceptance separately."
+            ],
+            "context_received": [
+              "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, wave_02 context/closeout, docs/CONTINUATION_80.md, registry A027, implementation_spec.md and frozen experiment-matrix API.",
+              "Coordinator confirmed reviewed active continuation and bounded original-data CPU authorization; historical pause superseded, no acquisitions/GPU/paid APIs.",
+              "Coordinated exact payload/config/manifest/cursor fields with root and A026; checkpoint digest and parent lineage semantics with A028."
+            ],
+            "decisions": [
+              "Version 1 uses a fixed magic/checksum header and typed JSON/base64 body; save returns SHA256(body), not SHA256(entire file).",
+              "Embed and hash the full config and A022 dataset envelope; require source_hashes to match that envelope exactly.",
+              "Use explicit next-sample cursor {batch_index,sample_offset}; save/load never restore global/model state automatically."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial test expectation failed despite correct rejection; no test or parser gate was weakened."
+            ],
+            "files_created": [
+              "src/repixel/training/checkpoint.py",
+              "tests/test_checkpoint.py",
+              ".agents/reports/agents/027.json",
+              ".agents/reports/agents/027.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "save_checkpoint(path,payload)->digest; load_checkpoint(path,*,expected_config_hash,expected_manifest_hash)->payload. Parent directory must exist; load has no restoration side effects.",
+              "Construct model/optimizer/scheduler, load state dictionaries, reconstruct batches at cursor, then restore random.setstate, np.random.set_state and torch.set_rng_state before train_steps(start_step=completed_steps).",
+              "Pass returned digest as tracker checkpoint_hash and child parent_checkpoint_hash. Save before finish_run; start child with identical config/manifest/source identities and parent actual completed steps.",
+              "Do not use a digest of source_hashes as manifest_hash or a file SHA256 as the returned checkpoint identity. Scope comparison base is9bde0bcebc3ca738dd4ced69a7b950cedc6aed95."
+            ],
+            "implementation_details": [
+              "Required payload keys: checkpoint_version,model,optimizer,scheduler,rng,data_cursor,completed_steps,config,config_hash,protocol_hash,manifest,manifest_hash,source_hashes,lineage.",
+              "rng={python,numpy,torch}; cursor={batch_index,sample_offset}; lineage={run_id,parent_run_id,parent_checkpoint_hash}. Parent fields are both null or identify a distinct parent run and returned checkpoint digest.",
+              "Canonical config/manifest hashing: UTF-8 json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False), no newline.",
+              "Supports builtin scalars/containers, integer optimizer keys, OrderedDict metadata, numeric NumPy arrays/scalars and dense little-endian-host CPU Torch tensors including scalar/bfloat16/complex state.",
+              "Limits: 32 MiB file, 24 MiB aggregate binary state, 32 tree levels, 50000 nodes and 65536-character metadata strings. Structure is checked before JSON parsing; array dtype/shape/length before allocation.",
+              "Unique same-directory temporary file, fsync(file), os.replace, fsync(directory), cleanup on catchable interruption. Links and special files reject."
+            ],
+            "initial_repository_state": {
+              "assignment": "A027",
+              "initial_base_commit": "effc18ccd5b5ae194a54932c2775859a149a28f9",
+              "observed": "Clean detached assignment checkout; coordinator later integrated accepted A026 for real engine verification. Same spawned /root/a027 worker resumed after the continuation message.",
+              "scope_base_commit": "9bde0bcebc3ca738dd4ced69a7b950cedc6aed95",
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a027"
+            },
+            "limitations": [
+              "Trusted local research format, not authenticated downloaded-weight support; protocol_hash is asserted and checksummed, and callers must independently verify approved protocol identity.",
+              "A022 metadata validation does not read referenced arrays/source files. Loaders must validate their content separately against the trusted manifest.",
+              "CPU global Python, legacy NumPy MT19937 and Torch RNG only. No GPU/custom generators, worker-prefetch queues, pending gradients, storage aliases, strides or autograd capture.",
+              "Exact resume requires deterministic same-environment execution at a committed optimizer boundary and correct caller-owned sample reconstruction/RNG order.",
+              "Single-writer local POSIX durability assumptions; uncatchable termination may leave an ignored temp file. Post-rename fsync failure cannot promise power-loss durability or restoration of the old version.",
+              "Tiny original scalar tests establish plumbing, not P0 experiment completion, neural image quality or runtime performance. Local Linux tests do not establish Ubuntu CI for this change."
+            ],
+            "next_acceptance_criteria": [
+              "Final scoped source passes checkpoint/engine tests, Ruff, report rendering and independent review; atomic failure and exact mid-batch CPU resumption evidence remain intact."
+            ],
+            "next_tasks": [
+              "Coordinator rerun final commit-bound checkpoint/engine checks, independently accept and integrate only A027 scope.",
+              "A029 compose checkpoint/tracker lineage and approved original dataset identities before the bounded pipeline run."
+            ],
+            "objective": "Implement the frozen explicit-payload save/load API with bounded pickle-free parsing, identity checks, atomic replacement and demonstrated CPU resumption.",
+            "problems_encountered": [
+              "Initial test regex targeted a later guard; corrected test input to exercise the intended byte bound.",
+              "Final self-review found writer/reader asymmetry for malformed OrderedDict metadata; writer now rejects it before replacing a checkpoint.",
+              "First partial pytest tool output did not retain its session ID; its final outcome is not claimed. Subsequent captured diagnostic/full/final targeted runs provide evidence.",
+              "Installed anyio emits a pytest CallSpec2 deprecation warning; it did not affect outcomes."
+            ],
+            "problems_investigated": [
+              "Persisting real Torch/optimizer/RNG state without arbitrary pickle, partial-file replacement, unbounded parsing or silently changed dataset identity.",
+              "A026 can stop within an original input batch; a consumed-batch count alone cannot reconstruct the next sample."
+            ],
+            "reasoning": [
+              "A single checksummed file avoids cross-file commit windows; explicit numeric storage preserves actual CPU state without evaluating classes or external references.",
+              "Trusted expected config/manifest hashes plus embedded source consistency prevent accidental identity substitution; checksums do not authenticate hostile rewrites."
+            ],
+            "research_conducted": [
+              "Inspected accepted local interfaces, A022 validation and A026 engine; no external research or downloaded assets."
+            ],
+            "specialization": "Atomic CPU checkpoints and exact resumption",
+            "status": "completed",
+            "technical_debt": [
+              "Additional devices, distributed/prefetched samplers, state types or format migrations require a separately reviewed extension."
+            ],
+            "test_results": [
+              "Checksum corruption, truncation, foreign formats, unknown versions/tags, duplicate keys, malformed arrays/RNG/schema, mismatched config/manifest/source hashes, oversized files, links and special files reject.",
+              "Injected KeyboardInterrupt before replace and file-fsync failure preserve previous bytes; replacement boundary sees two valid files; post-replace directory-fsync failure leaves a complete valid new file.",
+              "Real A026 integration performs 12 updates per invocation: uninterrupted4, repeated4, interrupted2+resumed2. Exact parameter/SGD momentum/StepLR/all-three-RNG/loss equality and nonzero update pass; cursor resumes at batch0/sample2.",
+              "Parent checkpoint bytes remain unchanged when writing child lineage. Reference NumPy cases do not require Torch; three Torch tests skip only when the optional dependency is absent."
+            ],
+            "tests_executed": [
+              "Initial -x diagnostic: 1 failed, 4 passed, 36 subtests passed in 0.19s; test expected a byte-budget message while the earlier dimension-budget guard correctly rejected input.",
+              "Focused full suite after correction: 24 passed, 66 subtests passed in 3.38s; all optional CPU Torch cases executed.",
+              "Final added rejection for invalid OrderedDict._metadata: affected test passed with 5 subtests in 0.20s; final Ruff check, format check and whitespace check passed.",
+              "Coordinator independently reported 43 checkpoint/engine tests and 113 subtests passed in 3.46s before the final metadata validation correction; final commit-bound rerun belongs to coordinator review."
+            ],
+            "tools_used": [
+              "functions.exec with exec_command/apply_patch/write_stdin; collaboration messages; Git detached worktree; local Python/NumPy/CPU Torch/pytest/Ruff."
+            ],
+            "worker_instance": "/root/a027"
+          },
+          "sha256": "ce0764af3a55cbaf5c116a822269065fa33afc93b886c4a1ba82283e4a97640b"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read complete pickle-free serializer, explicit payload/schema, size/parser/allocation bounds, manifest/config/source binding, atomic write recovery and exact CPU resumption implementation.",
+          "Final integrated commit-bound checkpoint plus engine suite: 43 passed, 114 subtests passed in 3.40 seconds.",
+          "Real CPU control/repeat/resume performs 12 updates and exactly preserves model, optimizer, scheduler, RNG, loss sequence and mid-input-batch cursor.",
+          "Genuinely Torch-free system Python: 24 tests in 0.215 seconds, OK with only 3 Torch-dependent tests skipped.",
+          "Ruff lint/format, four-file scope, and report evidence reviewed."
+        ],
+        "limitations": [
+          "Trusted local single-writer POSIX CPU format; checksum is integrity, not authentication.",
+          "Protocol identity and referenced asset bytes require caller validation; no acquired weights or GPU states.",
+          "Caller reconstructs deterministic sample cursor and restores RNG after object/iterator construction; no prefetch or pending-gradient resume."
+        ],
+        "recorded_at": "2026-12-01T23:40:37.624154+00:00",
+        "report_sha256": "ce0764af3a55cbaf5c116a822269065fa33afc93b886c4a1ba82283e4a97640b",
+        "reviewer": "root-coordinator",
+        "source_commit": "06454db1688059a9551e1ba0eb7bede731bd36f7",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "src/repixel/training/checkpoint.py",
         "tests/test_checkpoint.py",
         ".agents/reports/agents/027.json",
         ".agents/reports/agents/027.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Atomic checkpoints and exact resumption",
       "wave": 3
     },
@@ -14796,14 +15143,38 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T23:30:14.915670+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T23:42:45.724033+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "ee51d48a351106cf387642a7853a1e38dbf58fbca2a549c95873f3b64dd3179d"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read full local tracker, immutable hash-chain storage, descriptor-relative safe paths, bounded locking, status/count/loss checks, clock-domain handling and terminal parent resume validation.",
+                "Final integrated tracking plus engine suite: 39 passed, 81 subtests passed in 3.63 seconds.",
+                "Real engine post-update deadline test records one actual update with no callback; parent histories remain byte-for-byte immutable through resume.",
+                "Final README/API contract, 30-field report parity, exact five-file scope, whitespace and Ruff lint/format passed.",
+                "Independent worker additionally verified genuine standard-library-only execution: 19 passed and one explicit Torch-dependent skip."
+              ],
+              "limitations": [
+                "Trusted local records enforce internal consistency; cannot authenticate an invented but internally consistent caller result.",
+                "Absolute run IDs cannot be relocated, and interrupted-process histories need explicit fact-based completion; no automatic repair/watchdog.",
+                "Unknown RSS, external/session resource usage and changed clock-domain durations remain null with reasons; no graphics-quality or GPU claim."
+              ],
+              "recorded_at": "2026-12-01T23:42:45.729322+00:00",
+              "report_sha256": "ee51d48a351106cf387642a7853a1e38dbf58fbca2a549c95873f3b64dd3179d",
+              "reviewer": "root-coordinator",
+              "source_commit": "b09ec0a0084fde81597bfc37ae391b0d2cda22d3",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T23:30:14.921042+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -14820,9 +15191,387 @@
       ],
       "id": "A028",
       "objective": "Record run config, commits, datasets, timings and metric provenance without paid APIs.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "028",
+        "alternatives_considered": [
+          "Rejected an in-memory run-ID registry because another process must continue using the persisted run ID.",
+          "Rejected mutable summary files, truncating damaged logs, automatic success/reopen and inferring final counts only from callbacks.",
+          "Rejected paid tracking/framework dependencies, untrusted remote stores and misleading whole-process peak RSS as a run-local measurement."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "Read-only git status --short; git rev-parse HEAD; targeted cat/sed/rg and JSON projections for assigned contracts, source and schemas.",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/training/tracking.py tests/test_tracking.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q -ra",
+          "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -S -m unittest discover -s tests -p test_tracking.py -v",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/tracking.py tests/test_tracking.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/tracking.py tests/test_tracking.py",
+          "git diff --check",
+          "Read-only root git diff -- .github/workflows/python.yml and full workflow inspection for coordinator-requested independent review.",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/028.json",
+          "Focused Python report validation: required 30 fields, Draft202012Validator, renderer parity and exact five-file git scope."
+        ],
+        "commit_references": [
+          "base_commit:b265ccc88d412516eff23fb3b46b7a3789a1c03d",
+          "Worker commit is returned after commit creation; coordinator records integration/publication SHA separately to avoid self-reference."
+        ],
+        "completion_evidence": [
+          "Actual final focused run: 20 tests and 34 subtests passed in 2.87s; one real CPU update is retained as interrupted despite no engine callback.",
+          "Standard-library-only run: 19 passed and one explicit optional-Torch skip; new-process use works without the site-packages runtime.",
+          "Earlier measurements remain byte-for-byte unchanged across terminal append and child resume; contradictions, malformed completion and damaged histories reject.",
+          "Only the five assigned source/document/test/report files are created; paired report generated using the repository renderer."
+        ],
+        "context_received": [
+          "Read AGENTS.md, current PROJECT_STATUS.md and HANDOFF.md, latest wave_02_closeout.md and reviewed docs/CONTINUATION_80.md; current continuation preserves the historical budget/pause record.",
+          "Read A028 registry/context scope, complete research/implementation_spec.md, exact A026/A027/A028 matrix interfaces and result_schema; inspected A026 engine and report renderer/formal schema.",
+          "Coordinator agreed persistent absolute local run-directory IDs, exact seven-key semantic engine config after excluding tracking_dir, immutable hash-chained events, unknown usage null and final step preservation despite an omitted callback.",
+          "A027 confirmed canonical config hashing and lineage names; parent_checkpoint_hash is its returned canonical-body checksum, not a whole-file SHA256.",
+          "Coordinator requested independent read-only review of its two pytest -ra workflow changes; that review passed and root reports recording it in f96ee84. No out-of-scope file changed."
+        ],
+        "decisions": [
+          "Preserve start_run(config,provenance), append_event(run_id,event), finish_run(run_id,result); add verified read_run(run_id) helper without changing frozen signatures.",
+          "start_run creates planned only. Running is explicit; terminal events close the run permanently. Engine final counts/losses can advance beyond the last callback without converting interrupted to completed.",
+          "Exact seven-key CPU/fp32/mse semantic config, canonical SHA256, explicit provenance and path-backed persistent run IDs; tracking_dir does not enter semantic hashes.",
+          "One immutable metadata file and numbered checked hash-chain events; private temporary + fsync + atomic no-replace hard link under a bounded Linux flock.",
+          "Exact resume verifies terminal parent count/checkpoint and unchanged config/protocol/source/manifest/license/seed; new child records never alter parent history.",
+          "Unknown target-element metric denominator, run-local RSS, external resource usage, changed-process CPU or changed-clock wall duration remain null with reasons."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [],
+        "files_created": [
+          "src/repixel/training/tracking.py",
+          "experiments/README.md",
+          "tests/test_tracking.py",
+          ".agents/reports/agents/028.json",
+          ".agents/reports/agents/028.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Cherry-pick only this detached scoped commit after review; coordinator owns main integration, state/accounting, review records and authorized publication.",
+          "Pass start_run({**engine_config,tracking_dir:path},provenance); then explicit running event, copied A026 callback mappings and the actual terminal A026 result.",
+          "Save A027 checkpoint before finish_run; add checkpoint_hash=returned body checksum. Resume child provenance supplies parent_run_id,parent_checkpoint_hash,start_step and same exact semantic identities.",
+          "read_run returns checked metadata/events; envelope payload.data preserves raw engine fields and top-level actual_steps is absolute. Keep unknown measurement reasons and all earlier files intact."
+        ],
+        "implementation_details": [
+          "tracking.py validates JSON/type/identity/config/state/progress/metric contracts and existing checksums, predecessor links and duplicated provenance before every append/read.",
+          "Metadata stores actual supplied config, SHA256 and explicit experiment/protocol/source/manifest/license/environment/seed lineage. Events expose the matrix result-schema fields and retain original engine evidence under data.",
+          "Canonical hash encoding is UTF-8 json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False), matching A027.",
+          "Terminal losses have one entry per invocation update and must agree with every recorded callback loss. Completed requires exact absolute max_steps, max_steps reason and no error/uncertain optimizer evidence.",
+          "UTC and monotonic/process CPU samples have boot/process identities. Measured process CPU is interval-wide, not isolated task usage; external_usage and peak_rss_bytes are unmeasured null.",
+          "Descriptor-relative nofollow paths, regular single-link records, 256 KiB record/16 MiB run/4096 event caps, 24 nesting levels/32768 JSON values and five-second lock wait bound storage operations.",
+          "README documents APIs, exact names, record envelopes, checkpoint checksum semantics, state/result adapters, measurement interpretation, local trust and recovery limits."
+        ],
+        "initial_repository_state": {
+          "allocated_assignment": "A028",
+          "authorization_context": "Actual spawned eighth worker of the owner-requested A021-A100 continuation. Reviewed docs/CONTINUATION_80.md supersedes historical pause for bounded authorized local implementation and CPU plumbing checks. No nested worker, branch or push.",
+          "base_commit": "b265ccc88d412516eff23fb3b46b7a3789a1c03d",
+          "clean_at_start": true,
+          "continuation_worker_number": 8,
+          "head_mode": "detached",
+          "runtime_agent_identity": "/root/a028",
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a028"
+        },
+        "limitations": [
+          "Trusted private Linux local-filesystem store only. Hash chains do not authenticate a caller or resist an owner rewriting the entire store; no remote/NFS/multiuser support claim.",
+          "Absolute run IDs cannot be relocated. No automatic watchdog, damaged-history repair or unknown-step reconstruction; interrupted processes may remain explicitly running until facts are known.",
+          "Exact resume requires immutable target/config/source identities and terminal checkpoint registration before child creation. Tracker does not load or authenticate checkpoint artifacts itself.",
+          "Complete chain validation is bounded but linear per operation; all operations together can be quadratic in event count. Caller owns aggregate directory retention/storage budgets.",
+          "Process CPU interval includes unrelated same-process work; run-local RSS, external/session tokens, external compute and billing remain unknown. Local zero values do not establish zero external usage.",
+          "One scalar CPU update demonstrates evidence plumbing only. No P0 integration acceptance, model quality, graphics performance, GPU result or hosted Ubuntu run is claimed.",
+          "Scoped authored completion remains subject to the coordinator independent final-source review and acceptance."
+        ],
+        "next_acceptance_criteria": [
+          "Coordinator reruns final scoped tests/lint/report/schema checks and records an independent source/report-bound review before accepting A028; broader A029/A030 integration remains separate."
+        ],
+        "next_tasks": [
+          "A029 composes accepted A021-A028 under actual seed/resource/provenance controls; A030 independently validates original-data training, checkpoints and immutable lineage."
+        ],
+        "objective": "Implement the frozen local experiment tracking API with immutable evidence, truthful actual progress, explicit timing/unknown usage, and exact resume parentage.",
+        "problems_encountered": [
+          "Initial broad context inspection exceeded display budget; replaced with targeted full specification, status/handoff and exact interface/schema reads.",
+          "One follow-up apply_patch context mismatched formatted text and applied no changes; reread exact lines and applied the scoped patch successfully.",
+          "Installed anyio plugin emits one PytestRemovedIn10Warning; no dependency changes were made."
+        ],
+        "problems_investigated": [
+          "Avoid treating planned intent or a step target as completed execution; preserve post-update interruption and failure counts even without the last callback.",
+          "Preserve prior losses, exact configuration/source/protocol/manifest identity and checkpoint-linked parentage across restart/resume.",
+          "Reject malformed/corrupt history, symlink and nonregular storage, contradictory completion, competing finalizers and unbounded record/lock operations.",
+          "Measure monotonic local timing without converting missing process/boot/external usage to zero."
+        ],
+        "reasoning": [
+          "A tracker can enforce consistent evidence and preserve supplied measurements but cannot prove the truth of a deliberately fabricated, internally consistent engine result. It must reject contradictory completion without inventing additional execution or authorization."
+        ],
+        "research_conducted": [
+          "Local accepted source contracts and standard-library implementation inspection only. No external research, downloads, acquired assets, paid services or GPU execution."
+        ],
+        "specialization": "Experiment tracking engineer",
+        "status": "completed",
+        "technical_debt": [
+          "A future reviewed migration/recovery format would be needed for relocating run directories or recovering damaged histories; current behavior intentionally fails closed."
+        ],
+        "test_results": [
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q",
+            "elapsed_seconds": 2.66,
+            "exit_code": 0,
+            "subtests_passed": 32,
+            "tests_passed": 20,
+            "warning": "Installed anyio pytest plugin uses deprecated CallSpec2 alias; not a tracker failure."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q -ra",
+            "elapsed_seconds": 2.87,
+            "exit_code": 0,
+            "subtests_passed": 34,
+            "tests_passed": 20,
+            "warning": "Same installed anyio pytest deprecation.",
+            "warning_count": 1
+          },
+          {
+            "command": "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -S -m unittest discover -s tests -p test_tracking.py -v",
+            "elapsed_seconds": 0.176,
+            "exit_code": 0,
+            "skip_reason": "optional CPU PyTorch is unavailable with site initialization disabled",
+            "tests_passed": 19,
+            "tests_run": 20,
+            "tests_skipped": 1
+          },
+          {
+            "command": "Scoped Ruff check + Ruff format --check + git diff --check",
+            "exit_code": 0,
+            "result": "All checks passed; two Python files already formatted; no whitespace errors."
+          },
+          {
+            "result": "Root independently ran tracking+engine: 39 tests and 81 subtests passed in 3.80s before the final small contract tightening.",
+            "source": "Coordinator message, not an A028 execution"
+          }
+        ],
+        "tests_executed": [
+          "20 focused unittest fixtures through pytest, including lifecycle/immutable snapshots/resume identities/invalid completion/path safety/corruption/atomic interruption/caps/concurrency/lock timeout/process restart/clock change.",
+          "One optional real CPU SGD scalar update with injected deadline overrun after optimizer.step; zero callbacks, one actual step, interrupted terminal result retained.",
+          "Standard-library-only -S unittest run of the same file with the optional PyTorch test explicitly skipped.",
+          "Scoped Ruff lint/format and whitespace checks; formal paired report/schema/scope validation."
+        ],
+        "tools_used": [
+          "functions.exec",
+          "tools.exec_command",
+          "tools.apply_patch",
+          "tools.write_stdin",
+          "collaboration.send_message",
+          "Git",
+          "Python standard library",
+          "optional CPU PyTorch",
+          "pytest/unittest",
+          "ruff",
+          "scripts/report_assignment.py"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T23:42:45.724033+00:00",
+          "report": {
+            "agent_id": "028",
+            "alternatives_considered": [
+              "Rejected an in-memory run-ID registry because another process must continue using the persisted run ID.",
+              "Rejected mutable summary files, truncating damaged logs, automatic success/reopen and inferring final counts only from callbacks.",
+              "Rejected paid tracking/framework dependencies, untrusted remote stores and misleading whole-process peak RSS as a run-local measurement."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "Read-only git status --short; git rev-parse HEAD; targeted cat/sed/rg and JSON projections for assigned contracts, source and schemas.",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/training/tracking.py tests/test_tracking.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q -ra",
+              "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -S -m unittest discover -s tests -p test_tracking.py -v",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/tracking.py tests/test_tracking.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/tracking.py tests/test_tracking.py",
+              "git diff --check",
+              "Read-only root git diff -- .github/workflows/python.yml and full workflow inspection for coordinator-requested independent review.",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/028.json",
+              "Focused Python report validation: required 30 fields, Draft202012Validator, renderer parity and exact five-file git scope."
+            ],
+            "commit_references": [
+              "base_commit:b265ccc88d412516eff23fb3b46b7a3789a1c03d",
+              "Worker commit is returned after commit creation; coordinator records integration/publication SHA separately to avoid self-reference."
+            ],
+            "completion_evidence": [
+              "Actual final focused run: 20 tests and 34 subtests passed in 2.87s; one real CPU update is retained as interrupted despite no engine callback.",
+              "Standard-library-only run: 19 passed and one explicit optional-Torch skip; new-process use works without the site-packages runtime.",
+              "Earlier measurements remain byte-for-byte unchanged across terminal append and child resume; contradictions, malformed completion and damaged histories reject.",
+              "Only the five assigned source/document/test/report files are created; paired report generated using the repository renderer."
+            ],
+            "context_received": [
+              "Read AGENTS.md, current PROJECT_STATUS.md and HANDOFF.md, latest wave_02_closeout.md and reviewed docs/CONTINUATION_80.md; current continuation preserves the historical budget/pause record.",
+              "Read A028 registry/context scope, complete research/implementation_spec.md, exact A026/A027/A028 matrix interfaces and result_schema; inspected A026 engine and report renderer/formal schema.",
+              "Coordinator agreed persistent absolute local run-directory IDs, exact seven-key semantic engine config after excluding tracking_dir, immutable hash-chained events, unknown usage null and final step preservation despite an omitted callback.",
+              "A027 confirmed canonical config hashing and lineage names; parent_checkpoint_hash is its returned canonical-body checksum, not a whole-file SHA256.",
+              "Coordinator requested independent read-only review of its two pytest -ra workflow changes; that review passed and root reports recording it in f96ee84. No out-of-scope file changed."
+            ],
+            "decisions": [
+              "Preserve start_run(config,provenance), append_event(run_id,event), finish_run(run_id,result); add verified read_run(run_id) helper without changing frozen signatures.",
+              "start_run creates planned only. Running is explicit; terminal events close the run permanently. Engine final counts/losses can advance beyond the last callback without converting interrupted to completed.",
+              "Exact seven-key CPU/fp32/mse semantic config, canonical SHA256, explicit provenance and path-backed persistent run IDs; tracking_dir does not enter semantic hashes.",
+              "One immutable metadata file and numbered checked hash-chain events; private temporary + fsync + atomic no-replace hard link under a bounded Linux flock.",
+              "Exact resume verifies terminal parent count/checkpoint and unchanged config/protocol/source/manifest/license/seed; new child records never alter parent history.",
+              "Unknown target-element metric denominator, run-local RSS, external resource usage, changed-process CPU or changed-clock wall duration remain null with reasons."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [],
+            "files_created": [
+              "src/repixel/training/tracking.py",
+              "experiments/README.md",
+              "tests/test_tracking.py",
+              ".agents/reports/agents/028.json",
+              ".agents/reports/agents/028.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Cherry-pick only this detached scoped commit after review; coordinator owns main integration, state/accounting, review records and authorized publication.",
+              "Pass start_run({**engine_config,tracking_dir:path},provenance); then explicit running event, copied A026 callback mappings and the actual terminal A026 result.",
+              "Save A027 checkpoint before finish_run; add checkpoint_hash=returned body checksum. Resume child provenance supplies parent_run_id,parent_checkpoint_hash,start_step and same exact semantic identities.",
+              "read_run returns checked metadata/events; envelope payload.data preserves raw engine fields and top-level actual_steps is absolute. Keep unknown measurement reasons and all earlier files intact."
+            ],
+            "implementation_details": [
+              "tracking.py validates JSON/type/identity/config/state/progress/metric contracts and existing checksums, predecessor links and duplicated provenance before every append/read.",
+              "Metadata stores actual supplied config, SHA256 and explicit experiment/protocol/source/manifest/license/environment/seed lineage. Events expose the matrix result-schema fields and retain original engine evidence under data.",
+              "Canonical hash encoding is UTF-8 json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False), matching A027.",
+              "Terminal losses have one entry per invocation update and must agree with every recorded callback loss. Completed requires exact absolute max_steps, max_steps reason and no error/uncertain optimizer evidence.",
+              "UTC and monotonic/process CPU samples have boot/process identities. Measured process CPU is interval-wide, not isolated task usage; external_usage and peak_rss_bytes are unmeasured null.",
+              "Descriptor-relative nofollow paths, regular single-link records, 256 KiB record/16 MiB run/4096 event caps, 24 nesting levels/32768 JSON values and five-second lock wait bound storage operations.",
+              "README documents APIs, exact names, record envelopes, checkpoint checksum semantics, state/result adapters, measurement interpretation, local trust and recovery limits."
+            ],
+            "initial_repository_state": {
+              "allocated_assignment": "A028",
+              "authorization_context": "Actual spawned eighth worker of the owner-requested A021-A100 continuation. Reviewed docs/CONTINUATION_80.md supersedes historical pause for bounded authorized local implementation and CPU plumbing checks. No nested worker, branch or push.",
+              "base_commit": "b265ccc88d412516eff23fb3b46b7a3789a1c03d",
+              "clean_at_start": true,
+              "continuation_worker_number": 8,
+              "head_mode": "detached",
+              "runtime_agent_identity": "/root/a028",
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a028"
+            },
+            "limitations": [
+              "Trusted private Linux local-filesystem store only. Hash chains do not authenticate a caller or resist an owner rewriting the entire store; no remote/NFS/multiuser support claim.",
+              "Absolute run IDs cannot be relocated. No automatic watchdog, damaged-history repair or unknown-step reconstruction; interrupted processes may remain explicitly running until facts are known.",
+              "Exact resume requires immutable target/config/source identities and terminal checkpoint registration before child creation. Tracker does not load or authenticate checkpoint artifacts itself.",
+              "Complete chain validation is bounded but linear per operation; all operations together can be quadratic in event count. Caller owns aggregate directory retention/storage budgets.",
+              "Process CPU interval includes unrelated same-process work; run-local RSS, external/session tokens, external compute and billing remain unknown. Local zero values do not establish zero external usage.",
+              "One scalar CPU update demonstrates evidence plumbing only. No P0 integration acceptance, model quality, graphics performance, GPU result or hosted Ubuntu run is claimed.",
+              "Scoped authored completion remains subject to the coordinator independent final-source review and acceptance."
+            ],
+            "next_acceptance_criteria": [
+              "Coordinator reruns final scoped tests/lint/report/schema checks and records an independent source/report-bound review before accepting A028; broader A029/A030 integration remains separate."
+            ],
+            "next_tasks": [
+              "A029 composes accepted A021-A028 under actual seed/resource/provenance controls; A030 independently validates original-data training, checkpoints and immutable lineage."
+            ],
+            "objective": "Implement the frozen local experiment tracking API with immutable evidence, truthful actual progress, explicit timing/unknown usage, and exact resume parentage.",
+            "problems_encountered": [
+              "Initial broad context inspection exceeded display budget; replaced with targeted full specification, status/handoff and exact interface/schema reads.",
+              "One follow-up apply_patch context mismatched formatted text and applied no changes; reread exact lines and applied the scoped patch successfully.",
+              "Installed anyio plugin emits one PytestRemovedIn10Warning; no dependency changes were made."
+            ],
+            "problems_investigated": [
+              "Avoid treating planned intent or a step target as completed execution; preserve post-update interruption and failure counts even without the last callback.",
+              "Preserve prior losses, exact configuration/source/protocol/manifest identity and checkpoint-linked parentage across restart/resume.",
+              "Reject malformed/corrupt history, symlink and nonregular storage, contradictory completion, competing finalizers and unbounded record/lock operations.",
+              "Measure monotonic local timing without converting missing process/boot/external usage to zero."
+            ],
+            "reasoning": [
+              "A tracker can enforce consistent evidence and preserve supplied measurements but cannot prove the truth of a deliberately fabricated, internally consistent engine result. It must reject contradictory completion without inventing additional execution or authorization."
+            ],
+            "research_conducted": [
+              "Local accepted source contracts and standard-library implementation inspection only. No external research, downloads, acquired assets, paid services or GPU execution."
+            ],
+            "specialization": "Experiment tracking engineer",
+            "status": "completed",
+            "technical_debt": [
+              "A future reviewed migration/recovery format would be needed for relocating run directories or recovering damaged histories; current behavior intentionally fails closed."
+            ],
+            "test_results": [
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q",
+                "elapsed_seconds": 2.66,
+                "exit_code": 0,
+                "subtests_passed": 32,
+                "tests_passed": 20,
+                "warning": "Installed anyio pytest plugin uses deprecated CallSpec2 alias; not a tracker failure."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_tracking.py -q -ra",
+                "elapsed_seconds": 2.87,
+                "exit_code": 0,
+                "subtests_passed": 34,
+                "tests_passed": 20,
+                "warning": "Same installed anyio pytest deprecation.",
+                "warning_count": 1
+              },
+              {
+                "command": "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -S -m unittest discover -s tests -p test_tracking.py -v",
+                "elapsed_seconds": 0.176,
+                "exit_code": 0,
+                "skip_reason": "optional CPU PyTorch is unavailable with site initialization disabled",
+                "tests_passed": 19,
+                "tests_run": 20,
+                "tests_skipped": 1
+              },
+              {
+                "command": "Scoped Ruff check + Ruff format --check + git diff --check",
+                "exit_code": 0,
+                "result": "All checks passed; two Python files already formatted; no whitespace errors."
+              },
+              {
+                "result": "Root independently ran tracking+engine: 39 tests and 81 subtests passed in 3.80s before the final small contract tightening.",
+                "source": "Coordinator message, not an A028 execution"
+              }
+            ],
+            "tests_executed": [
+              "20 focused unittest fixtures through pytest, including lifecycle/immutable snapshots/resume identities/invalid completion/path safety/corruption/atomic interruption/caps/concurrency/lock timeout/process restart/clock change.",
+              "One optional real CPU SGD scalar update with injected deadline overrun after optimizer.step; zero callbacks, one actual step, interrupted terminal result retained.",
+              "Standard-library-only -S unittest run of the same file with the optional PyTorch test explicitly skipped.",
+              "Scoped Ruff lint/format and whitespace checks; formal paired report/schema/scope validation."
+            ],
+            "tools_used": [
+              "functions.exec",
+              "tools.exec_command",
+              "tools.apply_patch",
+              "tools.write_stdin",
+              "collaboration.send_message",
+              "Git",
+              "Python standard library",
+              "optional CPU PyTorch",
+              "pytest/unittest",
+              "ruff",
+              "scripts/report_assignment.py"
+            ]
+          },
+          "sha256": "ee51d48a351106cf387642a7853a1e38dbf58fbca2a549c95873f3b64dd3179d"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read full local tracker, immutable hash-chain storage, descriptor-relative safe paths, bounded locking, status/count/loss checks, clock-domain handling and terminal parent resume validation.",
+          "Final integrated tracking plus engine suite: 39 passed, 81 subtests passed in 3.63 seconds.",
+          "Real engine post-update deadline test records one actual update with no callback; parent histories remain byte-for-byte immutable through resume.",
+          "Final README/API contract, 30-field report parity, exact five-file scope, whitespace and Ruff lint/format passed.",
+          "Independent worker additionally verified genuine standard-library-only execution: 19 passed and one explicit Torch-dependent skip."
+        ],
+        "limitations": [
+          "Trusted local records enforce internal consistency; cannot authenticate an invented but internally consistent caller result.",
+          "Absolute run IDs cannot be relocated, and interrupted-process histories need explicit fact-based completion; no automatic repair/watchdog.",
+          "Unknown RSS, external/session resource usage and changed clock-domain durations remain null with reasons; no graphics-quality or GPU claim."
+        ],
+        "recorded_at": "2026-12-01T23:42:45.729322+00:00",
+        "report_sha256": "ee51d48a351106cf387642a7853a1e38dbf58fbca2a549c95873f3b64dd3179d",
+        "reviewer": "root-coordinator",
+        "source_commit": "b09ec0a0084fde81597bfc37ae391b0d2cda22d3",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "src/repixel/training/tracking.py",
         "experiments/README.md",
@@ -14830,7 +15579,7 @@
         ".agents/reports/agents/028.json",
         ".agents/reports/agents/028.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Local experiment evidence and lineage",
       "wave": 3
     },
@@ -14840,7 +15589,19 @@
         "Memory estimates are labeled and expensive GPU training requires authorization."
       ],
       "agent_id": "029",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:42:46.036767+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:42:46.042295+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -14874,7 +15635,7 @@
         ".agents/reports/agents/029.json",
         ".agents/reports/agents/029.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Training seeds and memory presets",
       "wave": 3
     },
@@ -17532,5 +18293,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-01T23:31:18.560598+00:00"
+  "updated_at": "2026-12-01T23:42:46.042310+00:00"
 }

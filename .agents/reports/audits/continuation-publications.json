@@ -121,6 +121,90 @@
           "blob_sha": "97703179357a76062d28d452c3f80f276b4b442f"
         }
       ]
+    },
+    {
+      "assignment": "A024",
+      "local_worker_commit": "660108ac0badf819ebe2f8304614d6e5df1ebedd",
+      "public_source_checkpoint": "6bd4229b8978343920c082d27efbef35fe126386",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/data/synthetic.py",
+          "blob_sha": "0547012966555a691a40535e3be7e3cd8bbaa056"
+        },
+        {
+          "path": "datasets/synthetic/README.md",
+          "blob_sha": "652dc36a292a27aae717a0c348bdbab7516b6001"
+        },
+        {
+          "path": "tests/test_synthetic_data.py",
+          "blob_sha": "d69316ae45e277deaef910ca94cb53e5a88c5c82"
+        },
+        {
+          "path": ".agents/reports/agents/024.json",
+          "blob_sha": "2115f38349f11b4e54ccb198ecec57bd25f81227"
+        },
+        {
+          "path": ".agents/reports/agents/024.md",
+          "blob_sha": "45b1ea56844eb2596ff7c0407c4fd02c1c2bf0ee"
+        }
+      ]
+    },
+    {
+      "assignment": "A025",
+      "local_worker_commit": "c72011c5556765377a4d6bb2ef1e502b80cc5a63",
+      "public_source_checkpoint": "6bd4229b8978343920c082d27efbef35fe126386",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/data/dataset.py",
+          "blob_sha": "fcd5d8488558c41333fba0a8ea418668f92fa0e1"
+        },
+        {
+          "path": "src/repixel/data/augmentation.py",
+          "blob_sha": "1d18393c25e7479868f88eed1de4871f0fe9c578"
+        },
+        {
+          "path": "tests/test_dataset_loader.py",
+          "blob_sha": "0b82859a783c59fbf1e401ec37c5dc8293b38c9d"
+        },
+        {
+          "path": ".agents/reports/agents/025.json",
+          "blob_sha": "94256af9d781f6dbfc9d7a51e850bfc1ee825b1e"
+        },
+        {
+          "path": ".agents/reports/agents/025.md",
+          "blob_sha": "849d97c2ead4258a90a1f577de5fd77136071f13"
+        }
+      ]
+    },
+    {
+      "assignment": "A026",
+      "local_worker_commit": "810763faa895db279ddc3729c98ad673e6a3f52f",
+      "public_source_checkpoint": "6bd4229b8978343920c082d27efbef35fe126386",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/training/engine.py",
+          "blob_sha": "69082ca092c9b6a6aebec70a276faf8e51fc902e"
+        },
+        {
+          "path": "configs/training/base.json",
+          "blob_sha": "29538b62b9622f9a1baf02215a418078120c90b6"
+        },
+        {
+          "path": "tests/test_training_engine.py",
+          "blob_sha": "73fd67ded60438ca3bd3996b582d69a33595c460"
+        },
+        {
+          "path": ".agents/reports/agents/026.json",
+          "blob_sha": "d2a8a270141ad54bbdfbc9714bbf67ea35c6b608"
+        },
+        {
+          "path": ".agents/reports/agents/026.md",
+          "blob_sha": "8c4b0019499b75a603363e2623b2875a069208cb"
+        }
+      ]
     }
   ]
 }
