@@ -271,33 +271,33 @@
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "019",
       "attempts_allocated": 1,
-      "execution_reports_submitted": 0,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A019"
       ],
       "task_statuses": {
-        "A019": "running"
+        "A019": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "020",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A020"
       ],
       "task_statuses": {
-        "A020": "pending"
+        "A020": "completed"
       }
     },
     {
@@ -1505,7 +1505,7 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 40,
-  "source_state_sha256": "38f0be5cd8a5933644a1b51e30248963ec3f8cb5f58ada16f8bb5864431183f3",
+  "source_state_revision": 44,
+  "source_state_sha256": "83f96c5ee7187644263c0ca0168aa2d97f8e8476eb2582216b55e3f3c4ad5ccc",
   "view_kind": "agent_status"
 }

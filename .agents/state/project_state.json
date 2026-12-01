@@ -1,7 +1,7 @@
 {
   "campaign_id": "repixel-campaign-001",
   "created_at": "2026-12-01T20:03:06.097869+00:00",
-  "current_wave": 2,
+  "current_wave": 3,
   "events": [
     {
       "action": "campaign_initialized",
@@ -590,6 +590,63 @@
       "sequence": 69,
       "task_id": "A019",
       "timestamp": "2026-12-01T21:47:41.068025+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 70,
+      "sha256": "1cb9bb669c05b075ffb9b80f937644815c9eba716d06ed7cb072ffa2a8c33ee8",
+      "task_id": "A019",
+      "timestamp": "2026-12-01T21:54:30.296747+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "coordinator",
+      "sequence": 71,
+      "task_id": "A019",
+      "timestamp": "2026-12-01T21:54:30.299777+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 72,
+      "task_id": "A020",
+      "timestamp": "2026-12-01T21:57:14.941874+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 73,
+      "task_id": "A020",
+      "timestamp": "2026-12-01T21:57:14.945359+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 74,
+      "sha256": "23bc43efdd7ea93c31171526d86095f1f45dc4b18fca16833724ab4c7baa1636",
+      "task_id": "A020",
+      "timestamp": "2026-12-01T21:58:29.733368+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "coordinator",
+      "sequence": 75,
+      "task_id": "A020",
+      "timestamp": "2026-12-01T21:58:29.736561+00:00"
+    },
+    {
+      "action": "campaign_paused",
+      "local_cancellation_requests": 0,
+      "note": "Owned local runners poll cancellation; external workers require their owner",
+      "reason": "Research assignments accepted; remaining pinned wall time reserved for preserving reviewed work. No Wave3 dispatch or budget reset.",
+      "sequence": 76,
+      "timestamp": "2026-12-01T21:58:30.068989+00:00"
     }
   ],
   "local_execution_budget": {
@@ -631,9 +688,9 @@
     "schema_version": 1
   },
   "resource_policy_sha256": "7dff9cb5d111f020037987aa062b4dcdf32dad11d1282a2a5ca876e2e202a7b4",
-  "revision": 40,
+  "revision": 44,
   "schema_version": 1,
-  "status": "running",
+  "status": "paused",
   "tasks": {
     "A001": {
       "acceptance_criteria": [
@@ -10504,14 +10561,33 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T21:47:41.065026+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T21:54:30.296643+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "1cb9bb669c05b075ffb9b80f937644815c9eba716d06ed7cb072ffa2a8c33ee8"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read complete integrated specification, common sample/interfaces and individual experiment rows; padding change explicitly names Plain24-R/Res16x3-R and preserves counted parameters.",
+                "Verified backwardUV/raw-versus-output jitter, previous-viewmeters, canonicalL=I/E, SDR-first/HDRdeferred, no silent clamping and exactblockmean agree with accepted source research.",
+                "Independently reran all source/context/license hashes,10moduleinterfaces,6finite proposed/deferred experiment envelopes and parameter/MAC arithmetic.",
+                "P0 uses injected test-only scalar model and prereqs021-029, owned by030; no circular Wave4 or self dependency. A022 bytes/dtype/shape signature clarified on root feedback.",
+                "Strict30field schema/runtime/render parity and four-file scope pass; no execution allocation, cap increase, external acquisition or maturity claim introduced."
+              ],
+              "recorded_at": "2026-12-01T21:54:30.299761+00:00",
+              "report_sha256": "1cb9bb669c05b075ffb9b80f937644815c9eba716d06ed7cb072ffa2a8c33ee8",
+              "reviewed_at": "2026-12-01T21:54:30.187718+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T21:47:41.068014+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -10536,16 +10612,323 @@
       ],
       "id": "A019",
       "objective": "Integrate research into prioritized falsifiable spatial and temporal experiments.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "019",
+        "alternatives_considered": [
+          "Retaining zero-padding CNN while silently adopting replication operator rejected; choose a named protocol revision.",
+          "Combining zero residual head and nonzero ICNR rejected as different initializations.",
+          "Adopting A01332-channel direct head or A01448-channel attention control rejected for first stage; preserved as deferred separate studies.",
+          "Executing full training/research budgets or creating a fresh campaign to fit them rejected; existing pinned clock and authorization remain authoritative."
+        ],
+        "benchmark_methodology": [
+          "No benchmark or training executed. Matrix metrics/timing protocols are prospective and finite; CPU plumbing never establishes visual quality."
+        ],
+        "benchmark_results": [],
+        "commands_executed": [
+          "git rev-parse HEAD; git status --short (read-only initial inspection)",
+          "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, handoff/context/transition files and targeted research excerpts with cat/sed/rg/Python.",
+          "Initial rg included nonexistent scripts/check_scope.py, .agents/config/registry.json and .agents/orchestration/reports.py; corrected to actual paths.",
+          "Python authoring heredoc wrote only specification and matrix, asserting context/concise/license hashes first.",
+          "python -B inline extraction and exec of research/implementation_spec.md A019-VERIFIER block",
+          "python -B scripts/report_assignment.py .agents/reports/agents/019.json",
+          "Python -B formal/runtime/exact-field/Markdown validation and candidate/matrix verifier; see reproducible verifier in specification."
+        ],
+        "commit_references": [
+          "Base c3655bdf38b5228547e72258d1b494facad8ef0a; worker final SHA reported separately to avoid self-reference."
+        ],
+        "completion_evidence": [
+          "research/implementation_spec.md provides named reconciled contract and reproducible verification program.",
+          "configs/research/experiment_matrix.json binds accepted source/review hashes, seven manifest/28-source licensing and complete A021-A030 interfaces.",
+          "Executed embedded verifier passed; exact report/runtime/render/scope verification performed before commit."
+        ],
+        "context_received": [
+          {
+            "complete": true,
+            "path": ".agents/reports/contexts/A019.json",
+            "sha256": "079ff41d904e7fe512156009fb35f242ac93bbf7e7b166fc1cc0fe02092f1c41"
+          },
+          {
+            "complete": true,
+            "path": ".agents/reports/handoffs/wave_01_context.json",
+            "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+          },
+          "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, Wave1 closeout and approved transition; verified exact context and embedded concise hashes.",
+          "Accepted research specs, reference manifests, A018 license register and independent review paths bound by SHA256 in matrix."
+        ],
+        "decisions": [
+          "Select ReplicateResidual-SDR-v1: A012 Plain24/Res16x3 architecture with explicit replication padding, same counts, zero residual heads and A011 half-pixel/exact-block-mean geometry.",
+          "Select only P0 as first prospective stage: injected test-only scalar model, 16 original examples, 12 updates across uninterrupted/resumed/repeat controls, 90 seconds aggregate; no execution authorization.",
+          "Defer S1 spatial comparison, T1 temporal, unadopted larger O1/A1 proposals and H1 signed HDR; all need new live resource and implementation gates.",
+          "Preserve normalized backward UV, separate raw/output jitter equations, previous-view axial meters, L=I/E, per-tap strict validity and exhaustive resets.",
+          "Publish explicit SampleRecord-v1, result fields and public contracts for all A021-A030; dependency injection prevents hidden imports of future modules/models.",
+          "A022 content_digest takes bytes plus explicit dtype/shape, validates payload length and constructs canonical header itself; no hidden NumPy dependency."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Oversized combined read lost readable output; replaced by targeted reads.",
+          "Nonexistent guessed file paths corrected after rg errors."
+        ],
+        "files_created": [
+          "research/implementation_spec.md",
+          "configs/research/experiment_matrix.json",
+          ".agents/reports/agents/019.json",
+          ".agents/reports/agents/019.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Use source hashes in matrix; source changes require a reviewed contract update.",
+          "Do not import unimplemented sibling modules or require a Wave4 model for P0; inject test-only scalar phase model.",
+          "Do not sum deferred ceilings, execute them automatically, reset campaign/clock, increase limits or authorize external assets/GPU/API.",
+          "All source learning/graphics results remain unmeasured; report partial/incomplete runs and actual steps honestly."
+        ],
+        "implementation_details": [
+          "Research/configuration only: source binding manifest, one named sampling/model/color contract, explicit per-owner interfaces and six finite experiment rows.",
+          "P0 known target remains consistent with exact block means; injected theta phase residual starts bilinear and yields nonzero gradient, with no future spatial model dependency.",
+          "Each experiment includes hypothesis, controls, metrics, stopping criteria, acceptance and task/hardware/license prerequisites; budgets are independent unapproved ceilings."
+        ],
+        "initial_repository_state": {
+          "base_commit": "c3655bdf38b5228547e72258d1b494facad8ef0a",
+          "branch": "work/a019",
+          "prior_work": "A011-A018 integrated and independently accepted; no graphics/data/training runtime implemented.",
+          "working_tree_initial": "clean"
+        },
+        "limitations": [
+          "All experimental stages unexecuted; no runtime, training, model checkpoint, quality, latency, GPU or HDR capability claim.",
+          "Future S1/O1/A1 manifests and implemented models remain prerequisites; external assets all blocked.",
+          "Actual independent acceptance of this author report and A020 research audit remain outside worker scope.",
+          "Runtime interface designs require integration verification and may need explicitly versioned owner-coordinated revision.",
+          "No paid API, GPU, download, install, state edit or push performed."
+        ],
+        "next_acceptance_criteria": [
+          "A020 accepts coherent priority contract and exact source/license bindings.",
+          "All ten module owners receive exact signatures and schema; integrated clean-checkout P0 evidence includes true updates, resume equality, checkpoint integrity and lineage.",
+          "Experiment dispatch requires accepted implementation, fixed manifests, separate resource reservation and remaining pinned time; no implied authorization."
+        ],
+        "next_tasks": [
+          "A020 independently challenge matrix/hash/count/interface/color/motion/license consistency and preserve unimplemented maturity.",
+          "Coordinator checks live resources and source-bound Wave2 transition/context before dispatch; leave pending if insufficient.",
+          "A021-A030 implement only declared scopes, use explicit injection and original fixtures, then independently validate P0."
+        ],
+        "objective": "Integrate accepted A011-A018 into one precise prioritized falsifiable contract, source-bound experiment matrix and explicit A021-A030 interfaces.",
+        "problems_encountered": [
+          "Combined long source reads truncated terminal output; targeted sections and structured context fields were reread.",
+          "Initial guessed validation/registry paths were absent; located actual scripts/validate_scope.py, agent_registry.yaml and orchestrator.validate_report.",
+          "Pinned wall deadline leaves insufficient guaranteed time for Wave3 implementation plus acceptance; no extension or state modification performed."
+        ],
+        "problems_investigated": [
+          "A012 zero padding conflicts with A013 replication; A013 ICNR direct head differs from residual zero head.",
+          "SDR/HDR distinction, motion/jitter coordinate mapping, previous-view depth and strict temporal support.",
+          "Parallel Wave3 modules lacked common data/schema/function signatures and could assume nonexistent Wave4 model.",
+          "Large independent proposal budgets cannot be combined or fit automatically inside remaining pinned campaign time."
+        ],
+        "reasoning": [
+          "A small deterministic phase model isolates optimizer/checkpoint/lineage behavior without falsely claiming trained upscaling capability.",
+          "Replicated convolution padding makes one coherent border policy with A013 while preserving separate strict temporal support.",
+          "Explicit interface and provenance schemas allow parallel module development without assuming unaccepted implementations."
+        ],
+        "research_conducted": [
+          "Original synthesis of accepted local sources A011-A018; no new browsing or external claims.",
+          "Read seven research/reference pairs plus license review/register; checked seven exact hashes and 28 reference records.",
+          "Derived named padding revision, explicit original one-scalar phase plumbing fixture and finite budget arithmetic."
+        ],
+        "specialization": "Research-to-implementation contract and bounded experiment synthesis",
+        "status": "completed",
+        "technical_debt": [
+          "Implement and independently accept A021-A030 contracts when live resources permit.",
+          "Freeze original S1/T1 generator manifests and untouched test splits before deferred experiments.",
+          "Implement future spatial/temporal/HDR modules under their separate assignment scopes before any comparison."
+        ],
+        "test_results": [
+          "PASS: source/context/license bindings, 10 interfaces, 6 finite deferred/proposed experiments, budgets and candidate arithmetic; no experiment executed.",
+          "PASS: exact30 fields, runtime validator, Draft202012 formal schema, generated Markdown parity and declared scope.",
+          "PASS: git diff --check; staged paths exactly match four registered A019 files."
+        ],
+        "tests_executed": [
+          "Embedded A019 standard-library verifier: source/context/transition/license bindings, ten interfaces, six experiment requirements, budget and candidate arithmetic.",
+          "Exact 30 report fields, orchestrator.validate_report, Draft202012Validator and renderer parity.",
+          "Scoped Git change check against A019 registered scope."
+        ],
+        "tools_used": [
+          "functions.exec",
+          "Python standard library for JSON/hashes/arithmetic and document creation",
+          "Existing jsonschema package for formal report validation",
+          "Existing report_assignment.py renderer and orchestrator.validate_report",
+          "Git read-only inspection and scoped local commit"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:54:30.296643+00:00",
+          "report": {
+            "agent_id": "019",
+            "alternatives_considered": [
+              "Retaining zero-padding CNN while silently adopting replication operator rejected; choose a named protocol revision.",
+              "Combining zero residual head and nonzero ICNR rejected as different initializations.",
+              "Adopting A01332-channel direct head or A01448-channel attention control rejected for first stage; preserved as deferred separate studies.",
+              "Executing full training/research budgets or creating a fresh campaign to fit them rejected; existing pinned clock and authorization remain authoritative."
+            ],
+            "benchmark_methodology": [
+              "No benchmark or training executed. Matrix metrics/timing protocols are prospective and finite; CPU plumbing never establishes visual quality."
+            ],
+            "benchmark_results": [],
+            "commands_executed": [
+              "git rev-parse HEAD; git status --short (read-only initial inspection)",
+              "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, handoff/context/transition files and targeted research excerpts with cat/sed/rg/Python.",
+              "Initial rg included nonexistent scripts/check_scope.py, .agents/config/registry.json and .agents/orchestration/reports.py; corrected to actual paths.",
+              "Python authoring heredoc wrote only specification and matrix, asserting context/concise/license hashes first.",
+              "python -B inline extraction and exec of research/implementation_spec.md A019-VERIFIER block",
+              "python -B scripts/report_assignment.py .agents/reports/agents/019.json",
+              "Python -B formal/runtime/exact-field/Markdown validation and candidate/matrix verifier; see reproducible verifier in specification."
+            ],
+            "commit_references": [
+              "Base c3655bdf38b5228547e72258d1b494facad8ef0a; worker final SHA reported separately to avoid self-reference."
+            ],
+            "completion_evidence": [
+              "research/implementation_spec.md provides named reconciled contract and reproducible verification program.",
+              "configs/research/experiment_matrix.json binds accepted source/review hashes, seven manifest/28-source licensing and complete A021-A030 interfaces.",
+              "Executed embedded verifier passed; exact report/runtime/render/scope verification performed before commit."
+            ],
+            "context_received": [
+              {
+                "complete": true,
+                "path": ".agents/reports/contexts/A019.json",
+                "sha256": "079ff41d904e7fe512156009fb35f242ac93bbf7e7b166fc1cc0fe02092f1c41"
+              },
+              {
+                "complete": true,
+                "path": ".agents/reports/handoffs/wave_01_context.json",
+                "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+              },
+              "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, Wave1 closeout and approved transition; verified exact context and embedded concise hashes.",
+              "Accepted research specs, reference manifests, A018 license register and independent review paths bound by SHA256 in matrix."
+            ],
+            "decisions": [
+              "Select ReplicateResidual-SDR-v1: A012 Plain24/Res16x3 architecture with explicit replication padding, same counts, zero residual heads and A011 half-pixel/exact-block-mean geometry.",
+              "Select only P0 as first prospective stage: injected test-only scalar model, 16 original examples, 12 updates across uninterrupted/resumed/repeat controls, 90 seconds aggregate; no execution authorization.",
+              "Defer S1 spatial comparison, T1 temporal, unadopted larger O1/A1 proposals and H1 signed HDR; all need new live resource and implementation gates.",
+              "Preserve normalized backward UV, separate raw/output jitter equations, previous-view axial meters, L=I/E, per-tap strict validity and exhaustive resets.",
+              "Publish explicit SampleRecord-v1, result fields and public contracts for all A021-A030; dependency injection prevents hidden imports of future modules/models.",
+              "A022 content_digest takes bytes plus explicit dtype/shape, validates payload length and constructs canonical header itself; no hidden NumPy dependency."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Oversized combined read lost readable output; replaced by targeted reads.",
+              "Nonexistent guessed file paths corrected after rg errors."
+            ],
+            "files_created": [
+              "research/implementation_spec.md",
+              "configs/research/experiment_matrix.json",
+              ".agents/reports/agents/019.json",
+              ".agents/reports/agents/019.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Use source hashes in matrix; source changes require a reviewed contract update.",
+              "Do not import unimplemented sibling modules or require a Wave4 model for P0; inject test-only scalar phase model.",
+              "Do not sum deferred ceilings, execute them automatically, reset campaign/clock, increase limits or authorize external assets/GPU/API.",
+              "All source learning/graphics results remain unmeasured; report partial/incomplete runs and actual steps honestly."
+            ],
+            "implementation_details": [
+              "Research/configuration only: source binding manifest, one named sampling/model/color contract, explicit per-owner interfaces and six finite experiment rows.",
+              "P0 known target remains consistent with exact block means; injected theta phase residual starts bilinear and yields nonzero gradient, with no future spatial model dependency.",
+              "Each experiment includes hypothesis, controls, metrics, stopping criteria, acceptance and task/hardware/license prerequisites; budgets are independent unapproved ceilings."
+            ],
+            "initial_repository_state": {
+              "base_commit": "c3655bdf38b5228547e72258d1b494facad8ef0a",
+              "branch": "work/a019",
+              "prior_work": "A011-A018 integrated and independently accepted; no graphics/data/training runtime implemented.",
+              "working_tree_initial": "clean"
+            },
+            "limitations": [
+              "All experimental stages unexecuted; no runtime, training, model checkpoint, quality, latency, GPU or HDR capability claim.",
+              "Future S1/O1/A1 manifests and implemented models remain prerequisites; external assets all blocked.",
+              "Actual independent acceptance of this author report and A020 research audit remain outside worker scope.",
+              "Runtime interface designs require integration verification and may need explicitly versioned owner-coordinated revision.",
+              "No paid API, GPU, download, install, state edit or push performed."
+            ],
+            "next_acceptance_criteria": [
+              "A020 accepts coherent priority contract and exact source/license bindings.",
+              "All ten module owners receive exact signatures and schema; integrated clean-checkout P0 evidence includes true updates, resume equality, checkpoint integrity and lineage.",
+              "Experiment dispatch requires accepted implementation, fixed manifests, separate resource reservation and remaining pinned time; no implied authorization."
+            ],
+            "next_tasks": [
+              "A020 independently challenge matrix/hash/count/interface/color/motion/license consistency and preserve unimplemented maturity.",
+              "Coordinator checks live resources and source-bound Wave2 transition/context before dispatch; leave pending if insufficient.",
+              "A021-A030 implement only declared scopes, use explicit injection and original fixtures, then independently validate P0."
+            ],
+            "objective": "Integrate accepted A011-A018 into one precise prioritized falsifiable contract, source-bound experiment matrix and explicit A021-A030 interfaces.",
+            "problems_encountered": [
+              "Combined long source reads truncated terminal output; targeted sections and structured context fields were reread.",
+              "Initial guessed validation/registry paths were absent; located actual scripts/validate_scope.py, agent_registry.yaml and orchestrator.validate_report.",
+              "Pinned wall deadline leaves insufficient guaranteed time for Wave3 implementation plus acceptance; no extension or state modification performed."
+            ],
+            "problems_investigated": [
+              "A012 zero padding conflicts with A013 replication; A013 ICNR direct head differs from residual zero head.",
+              "SDR/HDR distinction, motion/jitter coordinate mapping, previous-view depth and strict temporal support.",
+              "Parallel Wave3 modules lacked common data/schema/function signatures and could assume nonexistent Wave4 model.",
+              "Large independent proposal budgets cannot be combined or fit automatically inside remaining pinned campaign time."
+            ],
+            "reasoning": [
+              "A small deterministic phase model isolates optimizer/checkpoint/lineage behavior without falsely claiming trained upscaling capability.",
+              "Replicated convolution padding makes one coherent border policy with A013 while preserving separate strict temporal support.",
+              "Explicit interface and provenance schemas allow parallel module development without assuming unaccepted implementations."
+            ],
+            "research_conducted": [
+              "Original synthesis of accepted local sources A011-A018; no new browsing or external claims.",
+              "Read seven research/reference pairs plus license review/register; checked seven exact hashes and 28 reference records.",
+              "Derived named padding revision, explicit original one-scalar phase plumbing fixture and finite budget arithmetic."
+            ],
+            "specialization": "Research-to-implementation contract and bounded experiment synthesis",
+            "status": "completed",
+            "technical_debt": [
+              "Implement and independently accept A021-A030 contracts when live resources permit.",
+              "Freeze original S1/T1 generator manifests and untouched test splits before deferred experiments.",
+              "Implement future spatial/temporal/HDR modules under their separate assignment scopes before any comparison."
+            ],
+            "test_results": [
+              "PASS: source/context/license bindings, 10 interfaces, 6 finite deferred/proposed experiments, budgets and candidate arithmetic; no experiment executed.",
+              "PASS: exact30 fields, runtime validator, Draft202012 formal schema, generated Markdown parity and declared scope.",
+              "PASS: git diff --check; staged paths exactly match four registered A019 files."
+            ],
+            "tests_executed": [
+              "Embedded A019 standard-library verifier: source/context/transition/license bindings, ten interfaces, six experiment requirements, budget and candidate arithmetic.",
+              "Exact 30 report fields, orchestrator.validate_report, Draft202012Validator and renderer parity.",
+              "Scoped Git change check against A019 registered scope."
+            ],
+            "tools_used": [
+              "functions.exec",
+              "Python standard library for JSON/hashes/arithmetic and document creation",
+              "Existing jsonschema package for formal report validation",
+              "Existing report_assignment.py renderer and orchestrator.validate_report",
+              "Git read-only inspection and scoped local commit"
+            ]
+          },
+          "sha256": "1cb9bb669c05b075ffb9b80f937644815c9eba716d06ed7cb072ffa2a8c33ee8"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read complete integrated specification, common sample/interfaces and individual experiment rows; padding change explicitly names Plain24-R/Res16x3-R and preserves counted parameters.",
+          "Verified backwardUV/raw-versus-output jitter, previous-viewmeters, canonicalL=I/E, SDR-first/HDRdeferred, no silent clamping and exactblockmean agree with accepted source research.",
+          "Independently reran all source/context/license hashes,10moduleinterfaces,6finite proposed/deferred experiment envelopes and parameter/MAC arithmetic.",
+          "P0 uses injected test-only scalar model and prereqs021-029, owned by030; no circular Wave4 or self dependency. A022 bytes/dtype/shape signature clarified on root feedback.",
+          "Strict30field schema/runtime/render parity and four-file scope pass; no execution allocation, cap increase, external acquisition or maturity claim introduced."
+        ],
+        "recorded_at": "2026-12-01T21:54:30.299761+00:00",
+        "report_sha256": "1cb9bb669c05b075ffb9b80f937644815c9eba716d06ed7cb072ffa2a8c33ee8",
+        "reviewed_at": "2026-12-01T21:54:30.187718+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/implementation_spec.md",
         "configs/research/experiment_matrix.json",
         ".agents/reports/agents/019.json",
         ".agents/reports/agents/019.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Research-to-implementation experiment plan",
       "wave": 2
     },
@@ -10555,7 +10938,35 @@
         "Research-only capabilities remain unimplemented and unbenchmarked in maturity records."
       ],
       "agent_id": "020",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T21:57:14.941847+00:00",
+          "execution_evidence": "human_report",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "finished_at": "2026-12-01T21:58:29.733198+00:00",
+          "number": 1,
+          "reports": [
+            "23bc43efdd7ea93c31171526d86095f1f45dc4b18fca16833724ab4c7baa1636"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read full independent audit and cross-topic decisions, examined exact embedded246check program and independently reran successfully.",
+                "Nine source-bound verifier results reproduce accepted research conventions; independent author adds canonical28reference hashes, no research blockers and explicit execution boundaries.",
+                "Reviewed exact source scope, source/review/report hashes, prior-context binding and absence of implementation/quality claims; repository validator checks report schema/parity."
+              ],
+              "recorded_at": "2026-12-01T21:58:29.736544+00:00",
+              "report_sha256": "23bc43efdd7ea93c31171526d86095f1f45dc4b18fca16833724ab4c7baa1636",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
+          "started_at": "2026-12-01T21:57:14.945348+00:00",
+          "status": "accepted"
+        }
+      ],
       "dependencies": [
         "A001",
         "A002",
@@ -10579,16 +10990,512 @@
       ],
       "id": "A020",
       "objective": "Independently review derivations, sources, licenses and actionable requirements.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "020",
+        "alternatives_considered": [
+          "Block research for unimplemented runtime: rejected because implementation is explicitly future work with execution gates.",
+          "Treat primary-source spot checks as full-paper replication: rejected; original access limits preserved."
+        ],
+        "benchmark_methodology": [
+          "No model, graphics or performance benchmark. Recorded subprocess durations describe verification only."
+        ],
+        "benchmark_results": [],
+        "commands_executed": [
+          "Read AGENTS/context/status/handoff, research notes/manifests/matrix and prerequisite reports with bounded Python/cat/rg.",
+          "Existing .venv Python -B extracted each of nine fenced verifiers, inspected code, executed in isolated subprocess with 20-second limit and captured returncode/stdout/stderr.",
+          "Existing .venv Python -B executed independent_verification.program retained in research/review_findings.json.",
+          "Validated exact 30-field/schema/runtime/renderer parity for all A011-A019 reports.",
+          "Primary web open/find for ONNX Resize, AMD FSR2 manual and repository LICENSE.txt."
+        ],
+        "commit_references": [
+          {
+            "base_commit": "dc5b46f1941438b0429c457c1116e48c590916b3"
+          }
+        ],
+        "completion_evidence": [
+          {
+            "path": "research/review_findings.json",
+            "sha256": "2ba5511386c2ee2f6959def061b6366e6c6c2ca203000cace1f0b00c842dfdce"
+          },
+          {
+            "path": ".agents/reports/audits/wave_02_research.md",
+            "sha256": "281cf71de64ee750b6ffb7a9e6376b7236298c9b24426e6c3d7805736bd56d95"
+          }
+        ],
+        "context_received": [
+          {
+            "concise_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+            "path": ".agents/reports/contexts/A020.json",
+            "sha256": "41e60d1c6a36d2a61981a87b322f400e8658a4aed554652361ac2fe8b95e9e6f",
+            "transition_path": ".agents/reports/waves/01_audit.json",
+            "transition_sha256": "ce511b5dd3329918ef0cec37d6b3689b5f302ed6b0fc428904fd63e9122e5949"
+          },
+          "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, Wave1 closeout and full A020 context; verified prior concise and all ten transition context hashes."
+        ],
+        "decisions": [
+          {
+            "assignment": "A011",
+            "decision": "approve",
+            "rationale": "Half-pixel mapping, positive integer 2x/4x extents, replicated current borders and top-left crop agree. Box averaging is a declared synthetic acquisition model; alias examples do not claim inversion. Linear SDR input and unclamped predictions remain distinct."
+          },
+          {
+            "assignment": "A012",
+            "decision": "approve",
+            "rationale": "Both layer sums reproduce parameters and MACs at both scales. Zero padding is valid as historical proposal; the selected A019 ReplicateResidual-SDR-v1 explicitly replaces it and renames candidates Plain24-R/Res16x3-R. Dense counts exclude padding and measured latency."
+          },
+          {
+            "assignment": "A013",
+            "decision": "approve",
+            "rationale": "Independent rerun reproduced 240 permutation values, 240 one-hot cases, inverse shuffle, replicated ICNR equivalence, deliberately unequal phase bias, bicubic overshoot and transpose overlap. Nonzero ICNR belongs to separate direct-output ablation; selected residual heads are zero."
+          },
+          {
+            "assignment": "A014",
+            "decision": "approve",
+            "rationale": "Global spatial score allocation is quadratic, fixed-window arithmetic uses padded token count and channel attention retains Q/K/V maps. Three-resolution formulas and byte units reproduce; 48-channel proposal is deferred and is not substituted for selected CNNs."
+          },
+          {
+            "assignment": "A015",
+            "decision": "approve",
+            "rationale": "Backward jitter-free UV plus sampling-offset definition derives raw previous lookup with J_current-J_previous and unjittered accumulated-history lookup without jitter. All positive-weight taps must be valid; exact last center is accepted. Previous-camera axial depth, not current depth, gates reuse."
+          },
+          {
+            "assignment": "A016",
+            "decision": "approve",
+            "rationale": "Original translation, disocclusion, brightness, phase-alias and ghost-decay fixtures rerun. Photometric/cycle consistency alone cannot prove correspondence. Separate geometry, correspondence, appearance and accepted-history masks avoid self-selected scoring; full survey claims stay abstract-only."
+          },
+          {
+            "assignment": "A017",
+            "decision": "approve",
+            "rationale": "Independently inverted finite/reversed perspective and viewport mappings; positive meter axial depth and previous-view prediction match A015. Canonical L=I/E preserves signed HDR without extra history rescaling; SDR remains separate and rejects out-of-range input. Invalid/infinite values do not establish finite-surface history."
+          },
+          {
+            "assignment": "A018",
+            "decision": "approve",
+            "rationale": "Exact coverage binds seven manifests and 28 source records; 21 unselected categories and two named images remain blocked, with zero acquisitions. Software/paper licenses do not clear unrelated figures/data/weights. Mutable primary links and unresolved Vulkan rights are preserved."
+          },
+          {
+            "assignment": "A019",
+            "decision": "approve",
+            "rationale": "Explicit replication revision, zero residual heads, native 4x shape, CHW-to-NCHW boundary, source-disjoint manifests and canonical exposure resolve topic differences. P0 is a 90-second/12-update proposal with injected scalar model, prerequisites A021-A029, and execution by A030; no A030 self-cycle or Wave4 model dependency. All execution remains gated."
+          }
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Oversized combined document display; switched to bounded excerpts.",
+          "Literal searches previous position and jitter cancellation; unmatched."
+        ],
+        "files_created": [
+          ".agents/reports/audits/wave_02_research.md",
+          "research/review_findings.json",
+          ".agents/reports/agents/020.json",
+          ".agents/reports/agents/020.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Research approval is source-bound; re-review any source change.",
+          "Do not count this report as training, capability promotion or Wave2 transition approval."
+        ],
+        "implementation_details": [
+          "Only four audit/report files created; product source/state/config/policy unchanged.",
+          "Structured decisions bind each topic, manifest/config, report pair and prior review by file SHA256; 28 reference records additionally canonical-hashed."
+        ],
+        "initial_repository_state": {
+          "base_commit": "dc5b46f1941438b0429c457c1116e48c590916b3",
+          "branch": "work/a020",
+          "clean_at_start": true
+        },
+        "limitations": [
+          "Approval is for the nine source-bound research deliverables, not the final Wave2 transition bundle, which does not yet exist in this base.",
+          "All embedded examples are arithmetic or tiny CPU operator checks. No model training, benchmark, renderer, temporal runtime or GPU execution occurred.",
+          "Primary-source reinspection is a targeted spot-check, not a new full-paper review of all 28 references. Abstract-only source limits in A014/A015/A016 remain binding.",
+          "Upstream mutable links are not immutable artifact pins. No acquisition or reuse clearance is issued; external artifact categories remain blocked.",
+          "Full foundation regression/native/hosted CI was not rerun; it is outside this research audit.",
+          "Campaign resources, unknown external worker tokens/billing and hard stop remain unchanged. P0 cannot run until implementations, independent reviews, transition and resource reservation exist."
+        ],
+        "next_acceptance_criteria": [
+          "Coordinator reruns audit findings and validates scoped four-file commit.",
+          "Final transition separately binds full archive, concise context and A021-A030 context hashes under unchanged limits."
+        ],
+        "next_tasks": [
+          "Coordinator independently accept A020 and preserve exact source hashes.",
+          "Generate and independently review final full/concise/context bundle before dispatch.",
+          "Keep later waves pending if hard-stop or live policy prevents completion."
+        ],
+        "objective": "Challenge A011-A019 derivations, sources, licenses and executable evidence without promoting research to implementation.",
+        "problems_encountered": [
+          "Initial oversized combined output was truncated; targeted sections and structured projections were used subsequently.",
+          "Two literal AMD source searches returned no match; not treated as support."
+        ],
+        "problems_investigated": [
+          "Half-pixel mapping, positive integer 2x/4x extents, replicated current borders and top-left crop agree. Box averaging is a declared synthetic acquisition model; alias examples do not claim inversion. Linear SDR input and unclamped predictions remain distinct.",
+          "Both layer sums reproduce parameters and MACs at both scales. Zero padding is valid as historical proposal; the selected A019 ReplicateResidual-SDR-v1 explicitly replaces it and renames candidates Plain24-R/Res16x3-R. Dense counts exclude padding and measured latency.",
+          "Independent rerun reproduced 240 permutation values, 240 one-hot cases, inverse shuffle, replicated ICNR equivalence, deliberately unequal phase bias, bicubic overshoot and transpose overlap. Nonzero ICNR belongs to separate direct-output ablation; selected residual heads are zero.",
+          "Global spatial score allocation is quadratic, fixed-window arithmetic uses padded token count and channel attention retains Q/K/V maps. Three-resolution formulas and byte units reproduce; 48-channel proposal is deferred and is not substituted for selected CNNs.",
+          "Backward jitter-free UV plus sampling-offset definition derives raw previous lookup with J_current-J_previous and unjittered accumulated-history lookup without jitter. All positive-weight taps must be valid; exact last center is accepted. Previous-camera axial depth, not current depth, gates reuse.",
+          "Original translation, disocclusion, brightness, phase-alias and ghost-decay fixtures rerun. Photometric/cycle consistency alone cannot prove correspondence. Separate geometry, correspondence, appearance and accepted-history masks avoid self-selected scoring; full survey claims stay abstract-only.",
+          "Independently inverted finite/reversed perspective and viewport mappings; positive meter axial depth and previous-view prediction match A015. Canonical L=I/E preserves signed HDR without extra history rescaling; SDR remains separate and rejects out-of-range input. Invalid/infinite values do not establish finite-surface history.",
+          "Exact coverage binds seven manifests and 28 source records; 21 unselected categories and two named images remain blocked, with zero acquisitions. Software/paper licenses do not clear unrelated figures/data/weights. Mutable primary links and unresolved Vulkan rights are preserved.",
+          "Explicit replication revision, zero residual heads, native 4x shape, CHW-to-NCHW boundary, source-disjoint manifests and canonical exposure resolve topic differences. P0 is a 90-second/12-update proposal with injected scalar model, prerequisites A021-A029, and execution by A030; no A030 self-cycle or Wave4 model dependency. All execution remains gated."
+        ],
+        "reasoning": "Nine reproducible research specifications agree under the explicitly named A019 revision. Remaining missing implementations and runtime validation are execution blockers, not fabricated achievements.",
+        "research_conducted": [
+          {
+            "date": "2026-12-01",
+            "scope": "half_pixel equation and align_corners distinction, lines1481-1499; matches selected mapping",
+            "url": "https://onnx.ai/onnx/operators/onnx__Resize.html"
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Observed FSR2.2 header, MIT-form software grant and notice retention, lines208-240; does not clear 2.3.3 web assets",
+            "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "2.3.3 page and reprojection discussion; exact phrase searches previous position/jitter cancellation returned no match and were not treated as verification",
+            "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/"
+          }
+        ],
+        "specialization": "Independent research correctness and reproducibility audit",
+        "status": "completed",
+        "technical_debt": [
+          "Future backend/float32/renderer conformance tests and artifact-specific immutable rights records remain required."
+        ],
+        "test_results": [
+          "PASS: rational center/size/constant/impulse/crop/checkerboard checks and float alias/color checks\nBox Nyquist magnitudes: 0.7071067811865476 0.6532814824381883",
+          "Plain24 2 13692 13608 55738368 3194880\nPlain24 4 21504 21384 87588864 5554176\nRes16x3 2 16108 15984 65470464 5029888\nRes16x3 4 21328 21168 86704128 7389184",
+          "{\"device\": \"cpu\", \"index_values\": 240, \"one_hot_cases\": 240, \"scales\": {\"2\": {\"bicubic_step_max\": 1.10546875, \"bicubic_step_min\": -0.10546875, \"bilinear_step\": [0, 0, 0, 0.25, 0.75, 1, 1, 1], \"icnr_max_error\": 0.0, \"phase_gain_spread\": 3.0, \"shape\": [1, 2, 4, 6]}, \"4\": {\"bicubic_step_max\": 1.10986328125, \"bicubic_step_min\": -0.10986328125, \"bilinear_step\": [0, 0, 0, 0, 0, 0, 0.125, 0.375, 0.625, 0.875, 1, 1, 1, 1, 1, 1], \"icnr_max_error\": 0.0, \"phase_gain_spread\": 15.0, \"shape\": [1, 2, 8, 12]}}, \"status\": \"passed\", \"threads\": 1, \"torch\": \"2.15.0+cpu\", \"transpose_interior_values\": [1.0, 2.0, 4.0], \"zero_pad_corner\": 0.4444444477558136}",
+          "PASS: 3 resolutions, independent MAC/head/padding forms and byte arithmetic\nPASS: padded memory, chunk bound, singleton/odd sizes and exact finite budgets",
+          "PASS: 32 exact arithmetic assertions; no runtime or quality benchmark",
+          "PASS: eight original scalar fixture groups; no image/flow/quality benchmark",
+          "PASS: 61 original arithmetic assertions; research only",
+          "PASS: 7 manifest hashes, 28 exact source records, 21 blocked categories, 2 blocked images, 22 dependency boundary pins, context/transition hashes, exact 30-field schema/runtime/Markdown parity",
+          "PASS: source/context/license bindings, 10 interfaces, 6 finite deferred/proposed experiments, budgets and candidate arithmetic; no experiment executed",
+          "PASS: 246 independent rational, candidate, raw/history jitter, depth/exposure, P0 and maturity checks; no training",
+          "Nine prerequisite reports: exact 30 fields, formal schema, runtime validation and exact Markdown parity passed."
+        ],
+        "tests_executed": [
+          {
+            "exit_code": 0,
+            "path": "research/spatial_sampling.md",
+            "verifier_sha256": "90c2bb2d3b50659e814fef815eff3c8cb9c46679b161197ed4cfa74a306c549b"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/cnn_residual.md",
+            "verifier_sha256": "799ce12c0126d1689d3ebcddaae17b223b3de9b6c12768a8984f3b6b802f77b8"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/subpixel_upsampling.md",
+            "verifier_sha256": "ecc1e84cccf93f410f17cc0dc43f9217fd4c8d146c82dc0c70f2c7072fdc6edd"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/attention.md",
+            "verifier_sha256": "abc33ccc96af4679132a191b4d809822c6dd15b48e98d1483a074dc97845c5de"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/temporal_reconstruction.md",
+            "verifier_sha256": "785c0de114e14ea710df79c827ffed5dfc158bb31471b3a44f7d454f9ced1d40"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/flow_antialiasing.md",
+            "verifier_sha256": "501bb41c96bf5aae112ea6c3673da6c5225b2c65dc12740f9f5a447497679a9a"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/hdr_depth.md",
+            "verifier_sha256": "802756aa52cfd4ffda3752d2ef02f310cfea9d3c524ab95bac65b00632d7adcb"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/license_review.md",
+            "verifier_sha256": "5b01370f3f1fb4982ebd8833f37fc102d63f11cb1d9824a8fb89b1279f476826"
+          },
+          {
+            "exit_code": 0,
+            "path": "research/implementation_spec.md",
+            "verifier_sha256": "b2ebfec911c456a3141df9915728a5195b57257fab3d7e83707a358b77fbb667"
+          },
+          {
+            "independent_program_sha256": "e23b6bb3464e3ca834fcc36bab8c7e1f994721dba49a3d36af86cb7fb594d754"
+          }
+        ],
+        "tools_used": [
+          "Read-only Git/Python inspection",
+          "Existing CPU Python/Torch environment",
+          "Primary web open/find",
+          "report_assignment renderer and jsonschema/runtime report validators"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:58:29.733198+00:00",
+          "report": {
+            "agent_id": "020",
+            "alternatives_considered": [
+              "Block research for unimplemented runtime: rejected because implementation is explicitly future work with execution gates.",
+              "Treat primary-source spot checks as full-paper replication: rejected; original access limits preserved."
+            ],
+            "benchmark_methodology": [
+              "No model, graphics or performance benchmark. Recorded subprocess durations describe verification only."
+            ],
+            "benchmark_results": [],
+            "commands_executed": [
+              "Read AGENTS/context/status/handoff, research notes/manifests/matrix and prerequisite reports with bounded Python/cat/rg.",
+              "Existing .venv Python -B extracted each of nine fenced verifiers, inspected code, executed in isolated subprocess with 20-second limit and captured returncode/stdout/stderr.",
+              "Existing .venv Python -B executed independent_verification.program retained in research/review_findings.json.",
+              "Validated exact 30-field/schema/runtime/renderer parity for all A011-A019 reports.",
+              "Primary web open/find for ONNX Resize, AMD FSR2 manual and repository LICENSE.txt."
+            ],
+            "commit_references": [
+              {
+                "base_commit": "dc5b46f1941438b0429c457c1116e48c590916b3"
+              }
+            ],
+            "completion_evidence": [
+              {
+                "path": "research/review_findings.json",
+                "sha256": "2ba5511386c2ee2f6959def061b6366e6c6c2ca203000cace1f0b00c842dfdce"
+              },
+              {
+                "path": ".agents/reports/audits/wave_02_research.md",
+                "sha256": "281cf71de64ee750b6ffb7a9e6376b7236298c9b24426e6c3d7805736bd56d95"
+              }
+            ],
+            "context_received": [
+              {
+                "concise_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+                "path": ".agents/reports/contexts/A020.json",
+                "sha256": "41e60d1c6a36d2a61981a87b322f400e8658a4aed554652361ac2fe8b95e9e6f",
+                "transition_path": ".agents/reports/waves/01_audit.json",
+                "transition_sha256": "ce511b5dd3329918ef0cec37d6b3689b5f302ed6b0fc428904fd63e9122e5949"
+              },
+              "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, Wave1 closeout and full A020 context; verified prior concise and all ten transition context hashes."
+            ],
+            "decisions": [
+              {
+                "assignment": "A011",
+                "decision": "approve",
+                "rationale": "Half-pixel mapping, positive integer 2x/4x extents, replicated current borders and top-left crop agree. Box averaging is a declared synthetic acquisition model; alias examples do not claim inversion. Linear SDR input and unclamped predictions remain distinct."
+              },
+              {
+                "assignment": "A012",
+                "decision": "approve",
+                "rationale": "Both layer sums reproduce parameters and MACs at both scales. Zero padding is valid as historical proposal; the selected A019 ReplicateResidual-SDR-v1 explicitly replaces it and renames candidates Plain24-R/Res16x3-R. Dense counts exclude padding and measured latency."
+              },
+              {
+                "assignment": "A013",
+                "decision": "approve",
+                "rationale": "Independent rerun reproduced 240 permutation values, 240 one-hot cases, inverse shuffle, replicated ICNR equivalence, deliberately unequal phase bias, bicubic overshoot and transpose overlap. Nonzero ICNR belongs to separate direct-output ablation; selected residual heads are zero."
+              },
+              {
+                "assignment": "A014",
+                "decision": "approve",
+                "rationale": "Global spatial score allocation is quadratic, fixed-window arithmetic uses padded token count and channel attention retains Q/K/V maps. Three-resolution formulas and byte units reproduce; 48-channel proposal is deferred and is not substituted for selected CNNs."
+              },
+              {
+                "assignment": "A015",
+                "decision": "approve",
+                "rationale": "Backward jitter-free UV plus sampling-offset definition derives raw previous lookup with J_current-J_previous and unjittered accumulated-history lookup without jitter. All positive-weight taps must be valid; exact last center is accepted. Previous-camera axial depth, not current depth, gates reuse."
+              },
+              {
+                "assignment": "A016",
+                "decision": "approve",
+                "rationale": "Original translation, disocclusion, brightness, phase-alias and ghost-decay fixtures rerun. Photometric/cycle consistency alone cannot prove correspondence. Separate geometry, correspondence, appearance and accepted-history masks avoid self-selected scoring; full survey claims stay abstract-only."
+              },
+              {
+                "assignment": "A017",
+                "decision": "approve",
+                "rationale": "Independently inverted finite/reversed perspective and viewport mappings; positive meter axial depth and previous-view prediction match A015. Canonical L=I/E preserves signed HDR without extra history rescaling; SDR remains separate and rejects out-of-range input. Invalid/infinite values do not establish finite-surface history."
+              },
+              {
+                "assignment": "A018",
+                "decision": "approve",
+                "rationale": "Exact coverage binds seven manifests and 28 source records; 21 unselected categories and two named images remain blocked, with zero acquisitions. Software/paper licenses do not clear unrelated figures/data/weights. Mutable primary links and unresolved Vulkan rights are preserved."
+              },
+              {
+                "assignment": "A019",
+                "decision": "approve",
+                "rationale": "Explicit replication revision, zero residual heads, native 4x shape, CHW-to-NCHW boundary, source-disjoint manifests and canonical exposure resolve topic differences. P0 is a 90-second/12-update proposal with injected scalar model, prerequisites A021-A029, and execution by A030; no A030 self-cycle or Wave4 model dependency. All execution remains gated."
+              }
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Oversized combined document display; switched to bounded excerpts.",
+              "Literal searches previous position and jitter cancellation; unmatched."
+            ],
+            "files_created": [
+              ".agents/reports/audits/wave_02_research.md",
+              "research/review_findings.json",
+              ".agents/reports/agents/020.json",
+              ".agents/reports/agents/020.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Research approval is source-bound; re-review any source change.",
+              "Do not count this report as training, capability promotion or Wave2 transition approval."
+            ],
+            "implementation_details": [
+              "Only four audit/report files created; product source/state/config/policy unchanged.",
+              "Structured decisions bind each topic, manifest/config, report pair and prior review by file SHA256; 28 reference records additionally canonical-hashed."
+            ],
+            "initial_repository_state": {
+              "base_commit": "dc5b46f1941438b0429c457c1116e48c590916b3",
+              "branch": "work/a020",
+              "clean_at_start": true
+            },
+            "limitations": [
+              "Approval is for the nine source-bound research deliverables, not the final Wave2 transition bundle, which does not yet exist in this base.",
+              "All embedded examples are arithmetic or tiny CPU operator checks. No model training, benchmark, renderer, temporal runtime or GPU execution occurred.",
+              "Primary-source reinspection is a targeted spot-check, not a new full-paper review of all 28 references. Abstract-only source limits in A014/A015/A016 remain binding.",
+              "Upstream mutable links are not immutable artifact pins. No acquisition or reuse clearance is issued; external artifact categories remain blocked.",
+              "Full foundation regression/native/hosted CI was not rerun; it is outside this research audit.",
+              "Campaign resources, unknown external worker tokens/billing and hard stop remain unchanged. P0 cannot run until implementations, independent reviews, transition and resource reservation exist."
+            ],
+            "next_acceptance_criteria": [
+              "Coordinator reruns audit findings and validates scoped four-file commit.",
+              "Final transition separately binds full archive, concise context and A021-A030 context hashes under unchanged limits."
+            ],
+            "next_tasks": [
+              "Coordinator independently accept A020 and preserve exact source hashes.",
+              "Generate and independently review final full/concise/context bundle before dispatch.",
+              "Keep later waves pending if hard-stop or live policy prevents completion."
+            ],
+            "objective": "Challenge A011-A019 derivations, sources, licenses and executable evidence without promoting research to implementation.",
+            "problems_encountered": [
+              "Initial oversized combined output was truncated; targeted sections and structured projections were used subsequently.",
+              "Two literal AMD source searches returned no match; not treated as support."
+            ],
+            "problems_investigated": [
+              "Half-pixel mapping, positive integer 2x/4x extents, replicated current borders and top-left crop agree. Box averaging is a declared synthetic acquisition model; alias examples do not claim inversion. Linear SDR input and unclamped predictions remain distinct.",
+              "Both layer sums reproduce parameters and MACs at both scales. Zero padding is valid as historical proposal; the selected A019 ReplicateResidual-SDR-v1 explicitly replaces it and renames candidates Plain24-R/Res16x3-R. Dense counts exclude padding and measured latency.",
+              "Independent rerun reproduced 240 permutation values, 240 one-hot cases, inverse shuffle, replicated ICNR equivalence, deliberately unequal phase bias, bicubic overshoot and transpose overlap. Nonzero ICNR belongs to separate direct-output ablation; selected residual heads are zero.",
+              "Global spatial score allocation is quadratic, fixed-window arithmetic uses padded token count and channel attention retains Q/K/V maps. Three-resolution formulas and byte units reproduce; 48-channel proposal is deferred and is not substituted for selected CNNs.",
+              "Backward jitter-free UV plus sampling-offset definition derives raw previous lookup with J_current-J_previous and unjittered accumulated-history lookup without jitter. All positive-weight taps must be valid; exact last center is accepted. Previous-camera axial depth, not current depth, gates reuse.",
+              "Original translation, disocclusion, brightness, phase-alias and ghost-decay fixtures rerun. Photometric/cycle consistency alone cannot prove correspondence. Separate geometry, correspondence, appearance and accepted-history masks avoid self-selected scoring; full survey claims stay abstract-only.",
+              "Independently inverted finite/reversed perspective and viewport mappings; positive meter axial depth and previous-view prediction match A015. Canonical L=I/E preserves signed HDR without extra history rescaling; SDR remains separate and rejects out-of-range input. Invalid/infinite values do not establish finite-surface history.",
+              "Exact coverage binds seven manifests and 28 source records; 21 unselected categories and two named images remain blocked, with zero acquisitions. Software/paper licenses do not clear unrelated figures/data/weights. Mutable primary links and unresolved Vulkan rights are preserved.",
+              "Explicit replication revision, zero residual heads, native 4x shape, CHW-to-NCHW boundary, source-disjoint manifests and canonical exposure resolve topic differences. P0 is a 90-second/12-update proposal with injected scalar model, prerequisites A021-A029, and execution by A030; no A030 self-cycle or Wave4 model dependency. All execution remains gated."
+            ],
+            "reasoning": "Nine reproducible research specifications agree under the explicitly named A019 revision. Remaining missing implementations and runtime validation are execution blockers, not fabricated achievements.",
+            "research_conducted": [
+              {
+                "date": "2026-12-01",
+                "scope": "half_pixel equation and align_corners distinction, lines1481-1499; matches selected mapping",
+                "url": "https://onnx.ai/onnx/operators/onnx__Resize.html"
+              },
+              {
+                "date": "2026-12-01",
+                "scope": "Observed FSR2.2 header, MIT-form software grant and notice retention, lines208-240; does not clear 2.3.3 web assets",
+                "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt"
+              },
+              {
+                "date": "2026-12-01",
+                "scope": "2.3.3 page and reprojection discussion; exact phrase searches previous position/jitter cancellation returned no match and were not treated as verification",
+                "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/"
+              }
+            ],
+            "specialization": "Independent research correctness and reproducibility audit",
+            "status": "completed",
+            "technical_debt": [
+              "Future backend/float32/renderer conformance tests and artifact-specific immutable rights records remain required."
+            ],
+            "test_results": [
+              "PASS: rational center/size/constant/impulse/crop/checkerboard checks and float alias/color checks\nBox Nyquist magnitudes: 0.7071067811865476 0.6532814824381883",
+              "Plain24 2 13692 13608 55738368 3194880\nPlain24 4 21504 21384 87588864 5554176\nRes16x3 2 16108 15984 65470464 5029888\nRes16x3 4 21328 21168 86704128 7389184",
+              "{\"device\": \"cpu\", \"index_values\": 240, \"one_hot_cases\": 240, \"scales\": {\"2\": {\"bicubic_step_max\": 1.10546875, \"bicubic_step_min\": -0.10546875, \"bilinear_step\": [0, 0, 0, 0.25, 0.75, 1, 1, 1], \"icnr_max_error\": 0.0, \"phase_gain_spread\": 3.0, \"shape\": [1, 2, 4, 6]}, \"4\": {\"bicubic_step_max\": 1.10986328125, \"bicubic_step_min\": -0.10986328125, \"bilinear_step\": [0, 0, 0, 0, 0, 0, 0.125, 0.375, 0.625, 0.875, 1, 1, 1, 1, 1, 1], \"icnr_max_error\": 0.0, \"phase_gain_spread\": 15.0, \"shape\": [1, 2, 8, 12]}}, \"status\": \"passed\", \"threads\": 1, \"torch\": \"2.15.0+cpu\", \"transpose_interior_values\": [1.0, 2.0, 4.0], \"zero_pad_corner\": 0.4444444477558136}",
+              "PASS: 3 resolutions, independent MAC/head/padding forms and byte arithmetic\nPASS: padded memory, chunk bound, singleton/odd sizes and exact finite budgets",
+              "PASS: 32 exact arithmetic assertions; no runtime or quality benchmark",
+              "PASS: eight original scalar fixture groups; no image/flow/quality benchmark",
+              "PASS: 61 original arithmetic assertions; research only",
+              "PASS: 7 manifest hashes, 28 exact source records, 21 blocked categories, 2 blocked images, 22 dependency boundary pins, context/transition hashes, exact 30-field schema/runtime/Markdown parity",
+              "PASS: source/context/license bindings, 10 interfaces, 6 finite deferred/proposed experiments, budgets and candidate arithmetic; no experiment executed",
+              "PASS: 246 independent rational, candidate, raw/history jitter, depth/exposure, P0 and maturity checks; no training",
+              "Nine prerequisite reports: exact 30 fields, formal schema, runtime validation and exact Markdown parity passed."
+            ],
+            "tests_executed": [
+              {
+                "exit_code": 0,
+                "path": "research/spatial_sampling.md",
+                "verifier_sha256": "90c2bb2d3b50659e814fef815eff3c8cb9c46679b161197ed4cfa74a306c549b"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/cnn_residual.md",
+                "verifier_sha256": "799ce12c0126d1689d3ebcddaae17b223b3de9b6c12768a8984f3b6b802f77b8"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/subpixel_upsampling.md",
+                "verifier_sha256": "ecc1e84cccf93f410f17cc0dc43f9217fd4c8d146c82dc0c70f2c7072fdc6edd"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/attention.md",
+                "verifier_sha256": "abc33ccc96af4679132a191b4d809822c6dd15b48e98d1483a074dc97845c5de"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/temporal_reconstruction.md",
+                "verifier_sha256": "785c0de114e14ea710df79c827ffed5dfc158bb31471b3a44f7d454f9ced1d40"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/flow_antialiasing.md",
+                "verifier_sha256": "501bb41c96bf5aae112ea6c3673da6c5225b2c65dc12740f9f5a447497679a9a"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/hdr_depth.md",
+                "verifier_sha256": "802756aa52cfd4ffda3752d2ef02f310cfea9d3c524ab95bac65b00632d7adcb"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/license_review.md",
+                "verifier_sha256": "5b01370f3f1fb4982ebd8833f37fc102d63f11cb1d9824a8fb89b1279f476826"
+              },
+              {
+                "exit_code": 0,
+                "path": "research/implementation_spec.md",
+                "verifier_sha256": "b2ebfec911c456a3141df9915728a5195b57257fab3d7e83707a358b77fbb667"
+              },
+              {
+                "independent_program_sha256": "e23b6bb3464e3ca834fcc36bab8c7e1f994721dba49a3d36af86cb7fb594d754"
+              }
+            ],
+            "tools_used": [
+              "Read-only Git/Python inspection",
+              "Existing CPU Python/Torch environment",
+              "Primary web open/find",
+              "report_assignment renderer and jsonschema/runtime report validators"
+            ]
+          },
+          "sha256": "23bc43efdd7ea93c31171526d86095f1f45dc4b18fca16833724ab4c7baa1636"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read full independent audit and cross-topic decisions, examined exact embedded246check program and independently reran successfully.",
+          "Nine source-bound verifier results reproduce accepted research conventions; independent author adds canonical28reference hashes, no research blockers and explicit execution boundaries.",
+          "Reviewed exact source scope, source/review/report hashes, prior-context binding and absence of implementation/quality claims; repository validator checks report schema/parity."
+        ],
+        "recorded_at": "2026-12-01T21:58:29.736544+00:00",
+        "report_sha256": "23bc43efdd7ea93c31171526d86095f1f45dc4b18fca16833724ab4c7baa1636",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         ".agents/reports/audits/wave_02_research.md",
         "research/review_findings.json",
         ".agents/reports/agents/020.json",
         ".agents/reports/agents/020.md"
       ],
-      "status": "pending",
+      "status": "completed",
       "title": "Research correctness and reproducibility audit",
       "wave": 2
     },
@@ -13569,5 +14476,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-01T21:47:41.068025+00:00"
+  "updated_at": "2026-12-01T21:58:30.068989+00:00"
 }

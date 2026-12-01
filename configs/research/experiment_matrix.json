@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "assignment": "A019",
+  "repository_base_commit": "c3655bdf38b5228547e72258d1b494facad8ef0a",
+  "status": "RESEARCH_PLAN_ONLY_NOT_EXECUTION_AUTHORIZATION",
+  "priority_contract": "ReplicateResidual-SDR-v1",
+  "context_binding": {
+    "path": ".agents/reports/contexts/A019.json",
+    "sha256": "079ff41d904e7fe512156009fb35f242ac93bbf7e7b166fc1cc0fe02092f1c41",
+    "concise_path": ".agents/reports/handoffs/wave_01_context.json",
+    "concise_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+    "transition_path": ".agents/reports/waves/01_audit.json",
+    "transition_sha256": "ce511b5dd3329918ef0cec37d6b3689b5f302ed6b0fc428904fd63e9122e5949",
+    "required_status": "approved"
+  },
+  "source_bindings": [
+    {
+      "assignment": "A011",
+      "spec_path": "research/spatial_sampling.md",
+      "spec_sha256": "ec2235004a6395db7b0c53d699177603e58f3a5b02d3a72f812c78d2b5876123",
+      "references_path": "research/references/spatial_sampling.json",
+      "references_sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498",
+      "report_path": ".agents/reports/agents/011.json",
+      "report_sha256": "bbe07d527157511e533af32ac6a3239a29309476cc1e6f60414576c065515fc4",
+      "review_path": ".agents/reports/audits/review-A011.json",
+      "review_sha256": "26af81fca0347ca5193f5319fee81c261a4e8ef14b71062047758c7fd094a0d3"
+    },
+    {
+      "assignment": "A012",
+      "spec_path": "research/cnn_residual.md",
+      "spec_sha256": "92e77d9ff7f370cd90346e2c43b31acfd088f0944ae6f7ffd0516a7a5ff53fca",
+      "references_path": "research/references/cnn_residual.json",
+      "references_sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+      "report_path": ".agents/reports/agents/012.json",
+      "report_sha256": "ae26d752fb44e2a8ccb1a7bfc610e9d44fc1bacaa6b7dcd745027d878ebe981d",
+      "review_path": ".agents/reports/audits/review-A012.json",
+      "review_sha256": "6b712c3fdbcd6eb0c24f80713385646238263c80363a563a604d9769683121f7"
+    },
+    {
+      "assignment": "A013",
+      "spec_path": "research/subpixel_upsampling.md",
+      "spec_sha256": "1ec80e90f5a4a0918f4fb4adacda5c40b6ffde3577330bf1869fb38375f63eee",
+      "references_path": "research/references/subpixel_upsampling.json",
+      "references_sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "report_path": ".agents/reports/agents/013.json",
+      "report_sha256": "d53ca0a3192e4503b652659ad967f7a49e76d1dd8c72e50ae6dc663468bdf7d3",
+      "review_path": ".agents/reports/audits/review-A013.json",
+      "review_sha256": "2269d3ff9ec8254d367ef3c469dfff589e0c3fce060581ffe0a9bdda891ff0c1"
+    },
+    {
+      "assignment": "A014",
+      "spec_path": "research/attention.md",
+      "spec_sha256": "63dce40ebcb54f6e8bafc79ea68bcc32be6c926f304f65ed2db2cd4f5c572558",
+      "references_path": "research/references/attention.json",
+      "references_sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9",
+      "report_path": ".agents/reports/agents/014.json",
+      "report_sha256": "d95de3adaeeefbac40cd9ccec7714e118757020927c81bddca0f3aba083f7b3f",
+      "review_path": ".agents/reports/audits/review-A014.json",
+      "review_sha256": "c4d13a0ac510ac50806cc96b58d3def974eb0fa54ecd0f7c2482a5516c48bf29"
+    },
+    {
+      "assignment": "A015",
+      "spec_path": "research/temporal_reconstruction.md",
+      "spec_sha256": "8d1df75ad9887ad794d73ebefac0631dd5987bbda2bfe6b1ea331e2c8143d13b",
+      "references_path": "research/references/temporal_reconstruction.json",
+      "references_sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b",
+      "report_path": ".agents/reports/agents/015.json",
+      "report_sha256": "99eedbdb9fab554f9487d2a167de3f87bd70372b07edfb1a995424669eaa64d7",
+      "review_path": ".agents/reports/audits/review-A015.json",
+      "review_sha256": "a9ae6736d173ae77c08f26e19ef1196fa2086fa71769c6c00307c7838dad2dc0"
+    },
+    {
+      "assignment": "A016",
+      "spec_path": "research/flow_antialiasing.md",
+      "spec_sha256": "ce109884ef487dcdcf05405a0b36c226cb25da6e4fe082b6bfd4c7ea033267ed",
+      "references_path": "research/references/flow_antialiasing.json",
+      "references_sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3",
+      "report_path": ".agents/reports/agents/016.json",
+      "report_sha256": "e09fa60f07788ae263a7e23c4096326859146ad9345779b8ddf51970a19f1bf6",
+      "review_path": ".agents/reports/audits/review-A016.json",
+      "review_sha256": "5f6f5c54ce2307f62d7bf70112240a98051b6dfb5f3a1392b2c955ff09dcdb4d"
+    },
+    {
+      "assignment": "A017",
+      "spec_path": "research/hdr_depth.md",
+      "spec_sha256": "f415774b0aae9fa60fa2da49365dd03e4b728da66f4945089b0cd3f7d6d18e17",
+      "references_path": "research/references/hdr_depth.json",
+      "references_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "report_path": ".agents/reports/agents/017.json",
+      "report_sha256": "ac0e9297164b5784c95ec731bc7b49c8a984bcac6c579668b1789fa71da63d9f",
+      "review_path": ".agents/reports/audits/review-A017.json",
+      "review_sha256": "a0ca8c2bacb6942cb694546331dd18347872fbe58f110cf69ec7fc2452751793"
+    },
+    {
+      "assignment": "A018",
+      "spec_path": "research/license_review.md",
+      "spec_sha256": "837a8ccfe2b1e7380695bbcfb4b3f2466041509ec606dca64de444119cb03257",
+      "register_path": "research/license_register.json",
+      "register_sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+      "report_path": ".agents/reports/agents/018.json",
+      "report_sha256": "f0f3adcb735709a22b7be67f25c5429a45656f49d8b80a49f1f3e899268c8c75",
+      "review_path": ".agents/reports/audits/review-A018.json",
+      "review_sha256": "5eb6ebec2caf2fc4cceb9ae3b3de30544b6c87d5ad85398ea94c2a1807c1202a"
+    }
+  ],
+  "resource_gate": {
+    "campaign_id": "repixel-campaign-001",
+    "wall_deadline_utc": "2026-12-01T22:00:00Z",
+    "paid_api_authorized": false,
+    "gpu_authorized": false,
+    "execution_authorized_by_this_plan": false,
+    "active_stage_count": 0,
+    "selected_first_stage": "P0",
+    "budgets_are_independent_unapproved_envelopes_not_additive": true,
+    "requirements": [
+      "Read live pinned wall/compute/token reservations before dispatch and each stage. Reserve startup/cleanup and reviewer/closeout margin.",
+      "If Wave3 implementation plus review cannot fit remaining resources, preserve this plan as pending. No reset, replacement campaign, clock restart or automatic limit increase.",
+      "Only P0 is first eligible proposal after all prerequisites. S1 and later are separate deferred decisions, never an automatic queue.",
+      "Original fixtures only; reject every external acquisition until artifact-specific independent clearance and explicit authorization."
+    ]
+  },
+  "sample_schema": {
+    "id": "SampleRecord-v1",
+    "storage_arrays": "Unbatched CHW little-endian contiguous float32; batch adapter alone adds N. Canonical bytes=sorted compact UTF8 JSON {dtype:<f4,shape:[C,H,W]} + LF + C-order bytes; SHA256 includes header. Masks use |b1; IDs <i8.",
+    "required_fields": {
+      "schema_version": "integer1",
+      "sample_id": "unique string",
+      "source_id": "stable pre-crop/pre-augmentation original scene identity",
+      "split": "train|validation|test",
+      "scale": "integer2|4",
+      "protocol_id": "ReplicateResidual-SDR-v1 or explicitly distinct protocol",
+      "lr": "array reference, shape[3,H,W], SHA256",
+      "hr": "array reference, shape[3,sH,sW], SHA256",
+      "color_profile": "linear_srgb_d65_sdr_v1",
+      "exposure": "1.0 for selected SDR",
+      "seed": "integer",
+      "generator": "original formula ID, code SHA256, version, parameters",
+      "provenance": "origin original_generated, license Apache-2.0, attribution RePixel original synthetic author, no_external_assets true, source_manifest_sha256",
+      "degradation": "exact_box_mean_v1, scale, original HR size, retained size, crop_origin, bottom/right discard",
+      "lineage": "parent IDs and augmentation specification, identity by default"
+    },
+    "temporal_optional_group": "All-or-none FrameRecord-v1: sequence_id,frame_id,timestamp,render/output extents,viewport, jitter_xy,backward_uv[2,H,W],geometry_valid/correspondence_valid/photometric_compatible/reactive masks[1,H,W],z_current_m/z_pred_prev_m[1,H,W],surface_id[1,H,W],projection metadata,reset_reason. Missing group means spatial sample; absent motion is never zero-valid.",
+    "batch": "mapping lr[N,3,H,W],hr[N,3,sH,sW],metadata[N]; same scale/profile/dimensions, separate sequence histories; no implicit cast/resize."
+  },
+  "interfaces": [
+    {
+      "assignment": "A021",
+      "module": "src/repixel/data/acquisition.py",
+      "signature": "validate_acquisition(record) -> normalized record; acquire(record, destination, *, opt_in=False) -> local path",
+      "contract": "Record contains artifact_id, source_uri, license_id, attribution, sha256, byte_size, split_id, allowed_use_decision. Validate before any network; opt_in=False never downloads. All external entries blocked; synthetic local fixtures exercise checksum/path rejection."
+    },
+    {
+      "assignment": "A022",
+      "module": "src/repixel/data/manifests.py",
+      "signature": "validate_manifest(document) -> document; content_digest(payload: bytes, *, dtype: str, shape: tuple[int,...]) -> sha256",
+      "contract": "Own SampleRecord-v1 metadata validation, canonical hashing and disjoint source_id/content checks. Stdlib-only digest receives already canonical array payload bytes plus explicit dtype/shape, validates byte length, constructs the sorted compact JSON header, LF and payload, then hashes. No NumPy array import or array conversion is assumed. Reject absent rights, duplicate content across splits and unknown schema."
+    },
+    {
+      "assignment": "A023",
+      "module": "src/repixel/data/degradation.py",
+      "signature": "make_pair(hr, *, scale, source_id, seed, crop_origin=(0,0)) -> (lr, cropped_hr, degradation_metadata)",
+      "contract": "NumPy CHW float32 input; float64 s-by-s mean, cast float32. Top-left trim bottom/right and record sizes. No blur/noise for selected protocol; any new kernel gets a new protocol ID."
+    },
+    {
+      "assignment": "A024",
+      "module": "src/repixel/data/synthetic.py",
+      "signature": "generate_spatial(spec) -> (hr, provenance); generate_sequence(spec) -> ordered frame records",
+      "contract": "Own original formula/seed generation. Return CHW unbatched arrays and metadata. Emit exact vector/visibility/depth arrays only for declared temporal fixtures; no external asset loading. No manifest module imports assumed."
+    },
+    {
+      "assignment": "A025",
+      "module": "src/repixel/data/dataset.py and augmentation.py",
+      "signature": "PairDataset(records, *, load_array, transform=None); collate_samples(samples) -> batch mapping; transform_sample(sample, transform_spec) -> sample",
+      "contract": "Dependency-injected loading; return lr/hr tensors and metadata. Batch NCHW only identical dimensions/scale/profile; retain one metadata record/member. Default identity augmentation; crop origins scale exactly; temporal flip changes vector x/y signs, transpose swaps axes/dimensions/jitter. Reject unsupported temporal rotations."
+    },
+    {
+      "assignment": "A026",
+      "module": "src/repixel/training/engine.py",
+      "signature": "train_steps(model, optimizer, batches, *, config, start_step=0, stop_requested, on_step) -> result",
+      "contract": "Receive model/optimizer/iterable as arguments; do not import a future model or instantiate A027/A028. CPU FP32 only selected stage; explicit loss and effective batch; check stop/time/nonfinite every step. Return completed_steps, status, stop_reason, losses. Tests inject original one-scalar phase model."
+    },
+    {
+      "assignment": "A027",
+      "module": "src/repixel/training/checkpoint.py",
+      "signature": "save_checkpoint(path, payload) -> digest; load_checkpoint(path, *, expected_config_hash, expected_manifest_hash) -> payload",
+      "contract": "Atomic replace with prior valid file preserved; own explicit version/checksum validation. Payload includes model, optimizer, scheduler or null, Python/NumPy/Torch RNG, data cursor, completed steps, config/protocol/source hashes and parent run/checkpoint. Reject unknown/corrupt data; local trusted files only, no arbitrary acquired checkpoints."
+    },
+    {
+      "assignment": "A028",
+      "module": "src/repixel/training/tracking.py",
+      "signature": "start_run(config, provenance) -> run_id; append_event(run_id, event) -> event_id; finish_run(run_id, result)",
+      "contract": "Append immutable planned/running/completed/failed/interrupted events, UTC and monotonic durations, actual steps, stop reason and all hashes. Preserve resume parentage and earlier events. Tracking never initializes training, downloads, or paid services."
+    },
+    {
+      "assignment": "A029",
+      "module": "src/repixel/training/reproducibility.py",
+      "signature": "configure_cpu(seed, *, threads=1, deterministic=True) -> environment_record",
+      "contract": "Wire accepted modules only after A021-A028 acceptance; set Python/NumPy/Torch seeds, intra/inter threads once before work. GPU presets estimates only and disabled. Two seeded CPU runs and resumed control must meet stated equality."
+    },
+    {
+      "assignment": "A030",
+      "module": "tests/test_training_integration.py",
+      "signature": "Integration adapter composes public contracts above; no assumed hidden imports",
+      "contract": "Clean-checkout audit executes selected stage only after resource gate. Verify manifested originals, actual updates, checkpoint/resume, append-only lineage, optional-dependency failure and no network. Report Debian local separately from Ubuntu24.04 CI; do not promote quality."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "Plain24-R",
+      "params": {
+        "2": 13692,
+        "4": 21504
+      },
+      "conv_macs_per_lr_pixel": {
+        "2": 13608,
+        "4": 21384
+      }
+    },
+    {
+      "id": "Res16x3-R",
+      "params": {
+        "2": 16108,
+        "4": 21328
+      },
+      "conv_macs_per_lr_pixel": {
+        "2": 15984,
+        "4": 21168
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "id": "P0",
+      "priority": 0,
+      "status": "PROPOSED_FIRST_ONLY_NOT_AUTHORIZED",
+      "hypothesis": "Injected synthetic phase model performs finite optimizer updates and exact deterministic save/resume with complete lineage. This tests plumbing only.",
+      "controls": [
+        "uninterrupted four updates",
+        "two updates, atomic checkpoint, then two resumed updates",
+        "independent same-seed four-update repeat",
+        "initial zero-head bilinear output"
+      ],
+      "metrics": [
+        "actual optimizer steps and parameter delta",
+        "per-step MSE",
+        "max absolute final parameter/prediction differences",
+        "checkpoint and manifest SHA256",
+        "event lineage, elapsed wall, process RSS"
+      ],
+      "stopping_criteria": [
+        "12 optimizer updates total across three four-update trajectories; no extra retry or seed",
+        "90 seconds aggregate including startup/cleanup, 1 GiB RSS, 32 MiB retained artifacts",
+        "stop on cancellation, nonfinite values, unsupported dependency, invalid manifest, corrupted checkpoint or exhausted live resources"
+      ],
+      "acceptance": [
+        "exact same-environment CPU parameter and optimizer-state equality for uninterrupted/resumed/repeat; prediction absolute tolerance 1e-7",
+        "nonzero parameter update and finite loss; initial output equals bilinear within 1e-6",
+        "all source/content/hash/split and immutable lineage checks pass; no quality claim"
+      ],
+      "prerequisite_tasks": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029"
+      ],
+      "execution_owner": "A030 integration; A026/A027 unit plumbing precedes it",
+      "protocol": "ReplicateResidual-SDR-v1/P0-phase-plumbing-v1",
+      "scales": [
+        2
+      ],
+      "seeds": [
+        19
+      ],
+      "dataset": {
+        "formula": "HR[c,y,x]=0.20+0.02*k+0.01*c+0.05*((-1)**(x+y)), k=0..15, c=0..2, HR32x32; compute float64 then float32; LR16x16 exact block mean. Train k0..7, validation8..11, test12..15. All arrays distinct; reject cross-split content duplicates.",
+        "train_count": 8,
+        "validation_count": 4,
+        "test_count": 4,
+        "augmentation": "none",
+        "model": "Test-owned scalar theta initialized 0: prediction=bilinear(lr)+theta*P, P[c,y,x]=(-1)**(x+y). This is no upscaler architecture/quality evidence.",
+        "optimizer": "SGD lr=0.1, momentum=0, weight_decay=0; MSE; batch1; first four train examples in ascending order; no tuning."
+      },
+      "budget": {
+        "total_wall_seconds": 90,
+        "parts_seconds": {
+          "fixture_manifest_validation": 15,
+          "three_training_trajectories": 45,
+          "checkpoint_evaluation_lineage": 15,
+          "startup_cleanup": 15
+        },
+        "run_count": 3,
+        "updates_per_run": 4,
+        "max_total_updates": 12,
+        "rss_bytes": 1073741824,
+        "artifact_bytes": 33554432
+      },
+      "prerequisites": {
+        "hardware": "CPU only; existing optional NumPy/PyTorch installation; FP32, one intra-op and one inter-op thread; no install, GPU or paid API. Missing dependency blocks its experiment. Record actual host/runtime; Ubuntu24.04 CI only.",
+        "license": "A018 exact seven manifest hashes and 28 source records; original formula/code/seed/content manifests accepted by A022; no external images, code, datasets, models or weights.",
+        "authorization": "A020 independent acceptance, accepted Wave2 transition, accepted implementation dependencies, coordinator reservation against live pinned resources; this file grants no execution or budget increase."
+      }
+    },
+    {
+      "id": "S1",
+      "priority": 1,
+      "status": "DEFERRED_NOT_AUTHORIZED",
+      "hypothesis": "Plain24 or Res16x3 with the chosen common padding improves held-out original-pattern error over bilinear under a fixed equal-update budget.",
+      "controls": [
+        "bilinear and nearest-exact",
+        "Plain24-R and Res16x3-R",
+        "identical manifests, example order and three seeds per scale"
+      ],
+      "metrics": [
+        "pooled unclipped linear RGB MSE and PSNR peak1",
+        "MAE, maximum error, border MAE, overshoot fraction",
+        "phase diagnostic on constant fields",
+        "actual parameters, conv MACs, time and RSS"
+      ],
+      "stopping_criteria": [
+        "12 runs at 100 updates, 60 seconds per run, 900 seconds aggregate including 60-second timing; 1 GiB RSS",
+        "final checkpoint only; no quality retries, best-seed selection or extension",
+        "nonfinite/shape/determinism/cancellation/live-resource failure stops; incomplete run gives no equal-update preference"
+      ],
+      "acceptance": [
+        "all 12 complete; median gain >=0.10 dB vs bilinear at each claimed scale; no family median regression >0.10 dB",
+        "phase spread <=1/255 on controlled constants after 8-LR border exclusion; pretraining bilinear max error <=1e-6",
+        "quality preference requires >=0.10 dB median advantage over other candidate; otherwise tie; no perceptual/real-scene claim"
+      ],
+      "prerequisite_tasks": [
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030",
+        "accepted future spatial model implementation"
+      ],
+      "execution_owner": "Future spatial-model assignments; Wave3 only supplies plumbing",
+      "protocol": "ReplicateResidual-SDR-v1/S1",
+      "scales": [
+        2,
+        4
+      ],
+      "seeds": [
+        11,
+        23,
+        47
+      ],
+      "dataset": {
+        "required": "Freeze A024 original constant/ramp/edge/impulse/sinusoid/geometric family mix, generator code and train/validation/test content hashes before dispatch. Until this manifest exists, blocked.",
+        "train_count": 48,
+        "validation_count": 12,
+        "test_count": 12,
+        "lr_shape": [
+          16,
+          16
+        ],
+        "source_partition": "Disjoint source_id and content hashes; exactly eight train/two validation/two test per six families, scale-specific arrays from the same source partition.",
+        "optimizer": "A012 Adam lr0.001 betas0.9/0.999 eps1e-8 weight_decay0; L1 batch1 deterministic no augmentation, scheduler or tuning."
+      },
+      "budget": {
+        "total_wall_seconds": 900,
+        "run_count": 12,
+        "per_run_seconds": 60,
+        "max_training_seconds": 720,
+        "overhead_and_evaluation_seconds": 120,
+        "timing_seconds": 60,
+        "updates_per_run": 100,
+        "max_total_updates": 1200,
+        "rss_bytes": 1073741824
+      },
+      "prerequisites": {
+        "hardware": "CPU only; existing optional NumPy/PyTorch installation; FP32, one intra-op and one inter-op thread; no install, GPU or paid API. Missing dependency blocks its experiment. Record actual host/runtime; Ubuntu24.04 CI only.",
+        "license": "A018 exact seven manifest hashes and 28 source records; original formula/code/seed/content manifests accepted by A022; no external images, code, datasets, models or weights.",
+        "authorization": "A020 independent acceptance, accepted Wave2 transition, accepted implementation dependencies, coordinator reservation against live pinned resources; this file grants no execution or budget increase."
+      }
+    },
+    {
+      "id": "T1",
+      "priority": 2,
+      "status": "DEFERRED_NOT_AUTHORIZED",
+      "hypothesis": "Exact motion with strict history validity rejects stale disocclusion/reset history while preserving static and analytically mapped correspondences.",
+      "controls": [
+        "current-only bilinear",
+        "deliberately ungated accumulation",
+        "strict A015 age-capped accumulation",
+        "wrong-sign and invalid-vector negative controls"
+      ],
+      "metrics": [
+        "max mapping error",
+        "oracle-invalid history acceptance fraction and denominator",
+        "full-frame and disocclusion MAE",
+        "fixed-oracle-mask temporal error and coverage",
+        "trailing error and reset leakage"
+      ],
+      "stopping_criteria": [
+        "eight original cases times16 frames times two scales, at most256 frames per control; 60-second whole-stage wall cap, 1 GiB RSS",
+        "stop on first wrong-sign mapping, hard-invalid reuse, nonfinite output or stale reset leakage; no sweep/retry"
+      ],
+      "acceptance": [
+        "zero hard-invalid reuse/reset leakage",
+        "analytic coordinate error <=1e-6; empty scoring masks are N/A",
+        "report ghost/flicker/sharpness jointly without claim beyond these fixtures"
+      ],
+      "prerequisite_tasks": [
+        "A022",
+        "A024",
+        "A028",
+        "A030",
+        "accepted future temporal reconstruction implementation"
+      ],
+      "execution_owner": "Future temporal assignments; Wave3 records fixtures only",
+      "protocol": "TemporalUV-AxialMeters-CanonicalL-v1 (SDR E=1 enabled only after implementation)",
+      "scales": [
+        2,
+        4
+      ],
+      "seeds": [
+        19
+      ],
+      "dataset": {
+        "cases": [
+          "static",
+          "x/y translation",
+          "subpixel+jitter",
+          "moving foreground/disocclusion",
+          "wrong/nonfinite vectors",
+          "camera cut/reset",
+          "size/viewport reset",
+          "depth current4m previous5m"
+        ],
+        "raw_shape": [
+          16,
+          16
+        ],
+        "frames_per_case": 16,
+        "measurement": "Original analytic scene with explicitly recorded point/area acquisition and HR-area truth; never substitute repeated LR means. Jitter alternates +/-0.25 raw pixels; no external flow."
+      },
+      "budget": {
+        "total_wall_seconds": 60,
+        "case_count": 8,
+        "frames_per_case": 16,
+        "scales_count": 2,
+        "frames_per_control": 256,
+        "rss_bytes": 1073741824
+      },
+      "prerequisites": {
+        "hardware": "CPU only; existing optional NumPy/PyTorch installation; FP32, one intra-op and one inter-op thread; no install, GPU or paid API. Missing dependency blocks its experiment. Record actual host/runtime; Ubuntu24.04 CI only.",
+        "license": "A018 exact seven manifest hashes and 28 source records; original formula/code/seed/content manifests accepted by A022; no external images, code, datasets, models or weights.",
+        "authorization": "A020 independent acceptance, accepted Wave2 transition, accepted implementation dependencies, coordinator reservation against live pinned resources; this file grants no execution or budget increase."
+      }
+    },
+    {
+      "id": "O1",
+      "priority": 3,
+      "status": "DEFERRED_UNADOPTED_A013_PROPOSAL",
+      "hypothesis": "A013 direct-output head choices may change phase artifacts and cost under their own named architecture; they do not establish a change to the selected residual contract.",
+      "controls": [
+        "A013 H-SP independent/ICNR, H-RN, H-RL, H-CN; common32-channel trunk",
+        "same ordered48 train/12validation originals at two scales and seeds0,1,2"
+      ],
+      "metrics": [
+        "held-out MSE/PSNR",
+        "phase spread, border error and edge overshoot",
+        "complete operator timing and allocation"
+      ],
+      "stopping_criteria": [
+        "A013 at most30 runs,100 updates each,120 seconds/run; prospective training ceiling3600 seconds plus60 timing requires separate approval and cannot fit automatically",
+        "stop nonfinite/shape/resource failure; missing held-out test manifest or approved envelope blocks dispatch"
+      ],
+      "acceptance": [
+        "No adoption now; later >=1% relative MSE improvement vs H-RN for every seed, no declared artifact regression, measured latency <=1.25x H-RN",
+        "full experiment revision and approved test split required before execution"
+      ],
+      "prerequisite_tasks": [
+        "A030",
+        "accepted operator implementations",
+        "independent revised protocol/resource review"
+      ],
+      "execution_owner": "Future operator study only",
+      "protocol": "A013-direct-output-proposal (not ReplicateResidual-SDR-v1)",
+      "scales": [
+        2,
+        4
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budget": {
+        "total_wall_seconds": 3660,
+        "run_count": 30,
+        "per_run_seconds": 120,
+        "timing_seconds": 60,
+        "updates_per_run": 100,
+        "max_total_updates": 3000
+      },
+      "prerequisites": {
+        "hardware": "CPU only; existing optional NumPy/PyTorch installation; FP32, one intra-op and one inter-op thread; no install, GPU or paid API. Missing dependency blocks its experiment. Record actual host/runtime; Ubuntu24.04 CI only.",
+        "license": "A018 exact seven manifest hashes and 28 source records; original formula/code/seed/content manifests accepted by A022; no external images, code, datasets, models or weights.",
+        "authorization": "A020 independent acceptance, accepted Wave2 transition, accepted implementation dependencies, coordinator reservation against live pinned resources; this file grants no execution or budget increase."
+      }
+    },
+    {
+      "id": "A1",
+      "priority": 4,
+      "status": "DEFERRED_UNADOPTED_A014_PROPOSAL",
+      "hypothesis": "A014 channel/spatial/window/transposed attention may improve its own48-channel common control enough to justify added resources.",
+      "controls": [
+        "A014 B0/B1/G/P/W/T exactly as source-bound proposal; never silently substitute A012 trunk",
+        "paired seeds and fixed manifests"
+      ],
+      "metrics": [
+        "pooled PSNR, border/seam MAE, out-of-range fraction",
+        "p95 latency vs B1, peak RSS and temporary allocation",
+        "initial identity and masked-window correctness"
+      ],
+      "stopping_criteria": [
+        "30 trained runs x128 updates x30-second cap=900 seconds;180 profiling+60 correctness=1140 total",
+        "2 GiB RSS,512 MiB temporary allocations,256 MiB artifacts; stop nonfinite/mask/resource failure",
+        "missing manifests/recounted full costs/resource authorization blocks all runs"
+      ],
+      "acceptance": [
+        "Source A014 thresholds: median gain>=0.05dB, no seed regression>0.10dB, border/seam MAE<=2% increase, out-of-range increase<=0.1percentage point, p95<=1.25x B1",
+        "No adoption now; global attention estimates only; no GPU claim"
+      ],
+      "prerequisite_tasks": [
+        "A030",
+        "accepted attention/model implementations",
+        "independent revised protocol/resource review"
+      ],
+      "execution_owner": "Future attention study only",
+      "protocol": "A014-48channel-proposal (not selected CNN)",
+      "scales": [
+        2,
+        4
+      ],
+      "seeds": [
+        11,
+        23,
+        47
+      ],
+      "budget": {
+        "total_wall_seconds": 1140,
+        "run_count": 30,
+        "per_run_seconds": 30,
+        "correctness_seconds": 60,
+        "profiling_seconds": 180,
+        "updates_per_run": 128,
+        "max_total_updates": 3840
+      },
+      "prerequisites": {
+        "hardware": "CPU only; existing optional NumPy/PyTorch installation; FP32, one intra-op and one inter-op thread; no install, GPU or paid API. Missing dependency blocks its experiment. Record actual host/runtime; Ubuntu24.04 CI only.",
+        "license": "A018 exact seven manifest hashes and 28 source records; original formula/code/seed/content manifests accepted by A022; no external images, code, datasets, models or weights.",
+        "authorization": "A020 independent acceptance, accepted Wave2 transition, accepted implementation dependencies, coordinator reservation against live pinned resources; this file grants no execution or budget increase."
+      }
+    },
+    {
+      "id": "H1",
+      "priority": 5,
+      "status": "DEFERRED_NOT_AUTHORIZED",
+      "hypothesis": "A017 signed HDR/exposure and depth adapters preserve canonical values across valid encodings and reject invalid inputs.",
+      "controls": [
+        "A017 original numerical vectors",
+        "wrong extra exposure ratio",
+        "current-depth substitution and reversed-viewport double inversion negative controls"
+      ],
+      "metrics": [
+        "maximum canonical value/depth error",
+        "invalid-input acceptance count",
+        "reset correctness and finite representability"
+      ],
+      "stopping_criteria": [
+        "at most32 original scalar cases,30-second aggregate CPU wall, no image acquisition/training",
+        "stop any invalid acceptance or nonfinite output"
+      ],
+      "acceptance": [
+        "valid small-vector absolute error<=1e-6; invalid cases rejected; no signed-HDR runtime/quality claim before implementation"
+      ],
+      "prerequisite_tasks": [
+        "A024",
+        "A028",
+        "accepted future HDR/depth adapters"
+      ],
+      "execution_owner": "Future HDR/depth assignments",
+      "protocol": "SignedLinearSRGB-CanonicalL-v1 (disabled)",
+      "scales": [],
+      "seeds": [],
+      "budget": {
+        "total_wall_seconds": 30,
+        "max_cases": 32
+      },
+      "prerequisites": {
+        "hardware": "CPU only; existing optional NumPy/PyTorch installation; FP32, one intra-op and one inter-op thread; no install, GPU or paid API. Missing dependency blocks its experiment. Record actual host/runtime; Ubuntu24.04 CI only.",
+        "license": "A018 exact seven manifest hashes and 28 source records; original formula/code/seed/content manifests accepted by A022; no external images, code, datasets, models or weights.",
+        "authorization": "A020 independent acceptance, accepted Wave2 transition, accepted implementation dependencies, coordinator reservation against live pinned resources; this file grants no execution or budget increase."
+      }
+    }
+  ],
+  "result_schema": {
+    "required": [
+      "experiment_id",
+      "protocol_id",
+      "status",
+      "source_commit",
+      "config_sha256",
+      "manifest_sha256",
+      "license_register_sha256",
+      "environment",
+      "seed",
+      "actual_steps",
+      "started_at",
+      "ended_at",
+      "wall_seconds",
+      "process_cpu_seconds",
+      "peak_rss_bytes",
+      "metrics_with_domains_and_denominators",
+      "checkpoint_sha256",
+      "parent_run_id",
+      "stop_reason"
+    ],
+    "status_enum": [
+      "planned",
+      "running",
+      "completed",
+      "failed",
+      "interrupted",
+      "blocked"
+    ],
+    "missing_measurement": "null plus reason; never zero or invented; infinite PSNR uses string infinity, JSON nonfinite numbers forbidden."
+  }
+}

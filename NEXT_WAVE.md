@@ -1,44 +1,34 @@
-# Next work and wave-entry rules
+# Next implementation wave and entry gates
 
-## Resume from evidence
+## Final session checkpoint — 2026-12-01
 
-Read [Handoff](HANDOFF.md), [Project status](PROJECT_STATUS.md), the latest versioned handoff under `.agents/reports/handoffs/`, and the task's assigned scope before editing. Inspect the canonical state with `status` and `audit`. A registry row is a plan, a worker report is an attestation, and an independently accepted report is a prerequisite for promotion.
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **pending independent acceptance; no Wave3 dispatch permitted**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
 
-While the recovered foundation is under integration, finish its actual remaining tasks before starting wave 2. Do not automatically spawn the next ten identities or repeat already accepted work. The coordinator must use current state to determine what remains.
+## Finish Wave 2 first
 
-## Foundation closeout order
+The foundation is accepted; see its [closeout](.agents/reports/handoffs/wave_01_closeout.md). At documentation source `c3655bdf38b5228547e72258d1b494facad8ef0a` on 2026-12-01, seven research topic studies and license coverage are accepted. A019's integrated experiment plan and A020's independent audit still gate research-wave completion. Consult canonical state for later decisions.
 
-The registry/context tools, improvement proposals, native contract, CI configuration, adversarial findings, dependency-coverage correction, and local execution adapter now have source and scoped evidence. Finish their combined acceptance instead of repeating the initial bootstrap plan:
+Before A021–A030 dispatch, require accepted A019/A020 evidence, a complete Wave 2 archive, a separately reviewed concise context with verified full-archive hash/source revision, unchanged context caps, and sufficient authorized resources. The pinned one-hour wall clock began 21:00:16 UTC; ordinary pause/resume or a new campaign does not renew it. [Handoff](HANDOFF.md) explains the required authorization and reviewed policy migration at exhaustion.
 
-1. Integrate the A008 security/license artifacts and A009 local-execution changes while preserving accepted report snapshots. Check actual dispositions of ADV-005/ADV-006 and K001/K002; an author's fix or passing branch suite is not the final review.
-2. Run the combined applicable checks from [Handoff](HANDOFF.md) and [Development](DEVELOPMENT.md). Include public policy/retry/resource boundaries, real-process failure/cancellation/recovery, reproducible state exports, full report/document/workflow validation, and the advisory completeness guard against the retained raw result.
-3. Have A010 independently inspect the combined head and evidence. Its audit must distinguish implemented local controls from unmeasured external usage, attested identities, and missing neural/GPU/renderer capabilities.
-4. Generate the comprehensive wave archive from canonical state only after required acceptance. Prepare and independently review the concise context handoff described in [ADR0002](.agents/intelligence/architectural_decisions/0002-bounded-handoff-context.md), binding it to the full archive digest and state revision. The complete selected context file must fit existing limits unchanged.
-5. Record final local/published hashes, exact CI/run bindings, actual state counters, outstanding limitations, and the next dependency-ready task. Preserve the authorized review checkpoint; main promotion remains subject to the existing approval boundary.
+## A021–A030: proposed implementation instructions
 
-This sequence does not declare wave 1 complete. If any required review, test, or handoff gate remains blocked, persist the blocker and stop later-wave dispatch. Policy proposals remain proposals until separately reviewed and activated through a versioned change.
+These descriptions follow the checked-in registry. A019/A020 findings may justify reviewed refinements before execution; they do not silently change another worker's scope.
 
-## Proposed wave 2 instructions after foundation acceptance
-
-The registry's approved task definition remains authoritative. Refine these instructions using actual foundation findings before dispatch:
-
-| Assignment | Focused instruction | Acceptance evidence |
+| Assignment | Implement | Acceptance evidence |
 | --- | --- | --- |
-| 011 — Spatial sampling | Specify 2x/4x pixel centers, dimensions, borders, alignment, and color-domain assumptions | Primary-source references and worked deterministic cases, including odd dimensions |
-| 012 — CNN/residual candidates | Define at least two small candidates with complete tensor shapes and counted parameters | Reproducible architecture specification, explicit compute assumptions, and fixed comparison budget |
-| 013 — Upsampling operators | Compare resize-convolution and subpixel designs and enumerate artifact failure cases | Shape derivations, initialization assumptions, and a testable operator comparison plan |
-| 014 — Attention | Assess candidate attention mechanisms under declared resolution and memory limits | Complexity estimates labeled as estimates and a bounded experiment with rejection criteria |
-| 015 — Temporal reconstruction | Define history lifecycle and motion-vector reprojection conventions | Direction/unit/coordinate tests and explicit reset, cut, and disocclusion cases |
-| 016 — Motion and flow | Separate supplied renderer motion from estimated optical flow and state validity limits | Interface requirements, occlusion/invalid-vector handling, and evaluable alignment fixtures |
-| 017 — Depth, exposure, and HDR | Specify depth linearization, scene-linear color, exposure normalization, and invalid-input behavior | Near/far and reversed-depth equations; HDR test vectors covering highlights, negative handling, and exposure changes |
-| 018 — License review | Inspect proposed paper, code, dataset, and model licenses before incorporation | Source/license evidence and allowed-use decisions for every artifact; ambiguous uses remain blocked |
-| 019 — Experiment integration | Turn research into prioritized spatial and temporal experiments | Each hypothesis has controls, metrics, stopping criteria, and dataset/hardware prerequisites mapped to the next wave |
-| 020 — Research integration review | Reconcile conventions across the nine investigations and challenge unsupported claims | Independent issue list, decision records, implementation prerequisites, and the next ten scoped assignments |
+| A021 — Acquisition | Manifest-driven, explicitly requested downloads | Dry-run makes no network call; opt-in acquisition rejects checksum errors, unsafe archives and missing license metadata |
+| A022 — Provenance and splits | Licensed artifact manifests and deterministic train/validation/test partitions | Source, attribution, checksum and split identity recorded; duplicate content and split leakage detected |
+| A023 — Paired degradation | Deterministic HR/LR pair generation under the research conventions | Aligned 2x/4x fixtures with valid dimensions; source, seed and degradation parameters preserved |
+| A024 — Synthetic sequences | Bounded images and motion sequences with known depth/vectors | Seeded edges, textures, occlusions and translating objects reproduce exact ground truth; no real-game equivalence claim |
+| A025 — Loaders and augmentation | Optional PyTorch loaders and aligned paired transforms | HR/LR and vector geometry preserved; CPU tests cover seeds, batches, corrupt data and missing optional dependencies |
+| A026 — Training loop | Bounded optimizer updates, accumulation and explicit precision/device controls | Real CPU updates with finite loss; configurable batches/accumulation; unsupported precision rejected clearly |
+| A027 — Checkpoints | Atomic model/optimizer/scheduler/RNG/configuration saves and resume | Interrupted writes preserve the last valid checkpoint; corrupt inputs rejected; resumed CPU control matches declared tolerance |
+| A028 — Experiment lineage | Local run/config/commit/data/timing/metric records | Planned/running/failed/completed states and actual steps remain distinct; resume preserves immutable prior measurements |
+| A029 — Reproducibility and presets | Deterministic controls and documented memory presets | Two seeded CPU runs agree within stated tolerances; nondeterminism disclosed; memory estimates labeled and GPU expense authorized |
+| A030 — Independent acceptance | Clean-checkout dataset/training/resume audit | Synthetic CPU workflow creates a valid checkpoint and traceable record; license gaps, leakage and unsupported hardware claims block acceptance |
 
-These preparatory instructions were checked against the recovered A003 registry. Recheck them if an accepted registry revision changes responsibilities; never silently reinterpret another worker's assignment.
+## Evidence boundary
 
-## Wave 2 exit criteria
+[Research](RESEARCH.md) supplies the current specifications and license decisions. No acquisition is implied by reading a source, citing a paper, or accepting its research note. Record the exact data/weight license and checksum before an explicitly approved download.
 
-Each completed research assignment needs its own actual report, inspected primary sources, concrete specifications, explicit limitations, and independent acceptance. Cross-cutting conventions must agree before training code is written. Dataset acquisition and trained-quality claims remain blocked until their own license and experimental evidence exist.
-
-The next training wave should receive exact data conventions, baseline choices, experiment budgets, checkpoint requirements, and open risks. A literature summary alone is insufficient as a training handoff.
+Future CPU smoke training would establish bounded plumbing and optimizer behavior, not useful reconstruction quality. Held-out quality, temporal stability, hardware compatibility and latency need their own [training](TRAINING.md) and [benchmark](BENCHMARKS.md) evidence. No implementation or completed Wave 3 assignment is claimed by this plan.

@@ -18,4 +18,4 @@ This introduces one maintained summary and therefore a risk of stale prose. Bind
 
 ## Validation
 
-The coordinator will build real contexts for all ten next-wave definitions using configured bounds, check exact included content and archive hash, and preserve measured serialized sizes. A010 reviews this decision and the first concise handoff before Wave 2 work begins.
+The first transition passed the independent A010 review recorded above. For every later transition, the coordinator builds actual contexts for all ten next-wave definitions under the unchanged configured bounds, verifies exact included content and archive hashes, and preserves measured serialized sizes. The wave auditor independently reviews the actual new full archive, concise handoff and context hashes before dispatch. An earlier transition approval cannot approve new artifacts. Research readiness does not override the live campaign resource gate.

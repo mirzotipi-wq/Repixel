@@ -1,5 +1,9 @@
 # RePixel
 
+## Final session checkpoint — 2026-12-01
+
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **pending independent acceptance; no Wave3 dispatch permitted**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
+
 RePixel is a Linux research project working toward vendor-independent neural graphics reconstruction. The current implementation is an auditable engineering foundation: persistent campaigns, dependency-aware scheduling, bounded local command execution, review gates, context/handoff tools, and a small native image-buffer contract.
 
 **There is no released trained model, validated reconstruction-quality result, temporal reconstruction implementation, real-time Vulkan inference engine, or renderer.** The Python graphics package remains a namespace and package boundary. See [Project status](PROJECT_STATUS.md) for the implemented scope and [Roadmap](ROADMAP.md) for evidence required to advance it.
@@ -13,7 +17,7 @@ RePixel is a Linux research project working toward vendor-independent neural gra
 - Bounded repository context, evidence-based handoff helpers, and workflow-improvement proposals that require separate review before activation.
 - C/C++ CPU buffer-layout validation and Ubuntu 24.04 CI configuration. The native API does not process images or execute a neural model.
 
-The combined foundation still requires its final independent integration audit. A worker's passing branch results do not establish acceptance of the combined head.
+The foundation passed independent implementation and handoff/context review; the [Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) preserves its exact evidence. Seven topic studies and their license review are also accepted and indexed in [Research](RESEARCH.md). A019's integrated experiment specification and A020's independent audit still gate Wave 2 completion; consult live state for subsequent acceptance.
 
 There is **no configured external LLM provider and no automatic recurring execution**. Starting a campaign or claiming a task does not launch an agent. `run-local` observes owned local process time; manual/external worker usage remains unmeasured. Trusted child programs retain their ordinary account permissions: this is not a filesystem, network, GPU, or provider-billing sandbox. [Architecture](ARCHITECTURE.md), [Development](DEVELOPMENT.md), and [Security](SECURITY.md) define these boundaries.
 
@@ -41,7 +45,7 @@ A missing state directory requires investigation before initialization. [Handoff
 | Inspect limits and decisions | [Known issues](KNOWN_ISSUES.md), [Technical debt](TECHNICAL_DEBT.md), [Lessons](LESSONS_LEARNED.md) |
 | Make a scoped contribution | [Contributing](CONTRIBUTING.md), [AGENTS](AGENTS.md), [Campaign requirements](docs/CAMPAIGN_REQUIREMENTS.md) |
 
-The authorized review branch is `work/repixel-campaign`. Main remains unchanged after automatic approval review blocked a direct main push; review-branch publication is not a main merge or release. The coordinator records final integration and publication hashes in the handoff evidence.
+The authorized review branch is `work/repixel-campaign`, with [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) for review. Main remains unchanged after automatic approval review blocked a direct main push. [Handoff](HANDOFF.md) records continuation and the pinned campaign wall-budget boundary; pause/resume or a new campaign must not reset that allowance.
 
 ## License
 

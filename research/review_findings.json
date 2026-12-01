@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "assignment": "A020",
+  "reviewer": "020",
+  "execution_kind": "independent_agent",
+  "reviewed_at": "2026-12-01T21:57:45.843406+00:00",
+  "reviewed_base_commit": "dc5b46f1941438b0429c457c1116e48c590916b3",
+  "decision": "approve_research_only",
+  "context_binding": {
+    "path": ".agents/reports/contexts/A020.json",
+    "sha256": "41e60d1c6a36d2a61981a87b322f400e8658a4aed554652361ac2fe8b95e9e6f",
+    "concise_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+    "transition_path": ".agents/reports/waves/01_audit.json",
+    "transition_sha256": "ce511b5dd3329918ef0cec37d6b3689b5f302ed6b0fc428904fd63e9122e5949"
+  },
+  "decisions": [
+    {
+      "assignment": "A011",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Half-pixel mapping, positive integer 2x/4x extents, replicated current borders and top-left crop agree. Box averaging is a declared synthetic acquisition model; alias examples do not claim inversion. Linear SDR input and unclamped predictions remain distinct.",
+      "source_files": [
+        {
+          "path": "research/spatial_sampling.md",
+          "sha256": "ec2235004a6395db7b0c53d699177603e58f3a5b02d3a72f812c78d2b5876123"
+        },
+        {
+          "path": ".agents/reports/agents/011.json",
+          "sha256": "bbe07d527157511e533af32ac6a3239a29309476cc1e6f60414576c065515fc4"
+        },
+        {
+          "path": ".agents/reports/agents/011.md",
+          "sha256": "775f65ce3db9977739b51149c0654f2d2556d90aeabbb78a8f96ea33b3b0cd4d"
+        },
+        {
+          "path": ".agents/reports/audits/review-A011.json",
+          "sha256": "26af81fca0347ca5193f5319fee81c261a4e8ef14b71062047758c7fd094a0d3"
+        },
+        {
+          "path": "research/references/spatial_sampling.json",
+          "sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/spatial_sampling.md",
+        "source_sha256": "ec2235004a6395db7b0c53d699177603e58f3a5b02d3a72f812c78d2b5876123",
+        "verifier_sha256": "90c2bb2d3b50659e814fef815eff3c8cb9c46679b161197ed4cfa74a306c549b",
+        "exit_code": 0,
+        "stdout": "PASS: rational center/size/constant/impulse/crop/checkerboard checks and float alias/color checks\nBox Nyquist magnitudes: 0.7071067811865476 0.6532814824381883\n",
+        "stderr": "",
+        "elapsed_seconds": 0.0295070840002154
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A012",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Both layer sums reproduce parameters and MACs at both scales. Zero padding is valid as historical proposal; the selected A019 ReplicateResidual-SDR-v1 explicitly replaces it and renames candidates Plain24-R/Res16x3-R. Dense counts exclude padding and measured latency.",
+      "source_files": [
+        {
+          "path": "research/cnn_residual.md",
+          "sha256": "92e77d9ff7f370cd90346e2c43b31acfd088f0944ae6f7ffd0516a7a5ff53fca"
+        },
+        {
+          "path": ".agents/reports/agents/012.json",
+          "sha256": "ae26d752fb44e2a8ccb1a7bfc610e9d44fc1bacaa6b7dcd745027d878ebe981d"
+        },
+        {
+          "path": ".agents/reports/agents/012.md",
+          "sha256": "b1b0ce8583847c1349b1a48681fbd8608f66b9e202b177a7d0438bbf0163751f"
+        },
+        {
+          "path": ".agents/reports/audits/review-A012.json",
+          "sha256": "6b712c3fdbcd6eb0c24f80713385646238263c80363a563a604d9769683121f7"
+        },
+        {
+          "path": "research/references/cnn_residual.json",
+          "sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/cnn_residual.md",
+        "source_sha256": "92e77d9ff7f370cd90346e2c43b31acfd088f0944ae6f7ffd0516a7a5ff53fca",
+        "verifier_sha256": "799ce12c0126d1689d3ebcddaae17b223b3de9b6c12768a8984f3b6b802f77b8",
+        "exit_code": 0,
+        "stdout": "Plain24 2 13692 13608 55738368 3194880\nPlain24 4 21504 21384 87588864 5554176\nRes16x3 2 16108 15984 65470464 5029888\nRes16x3 4 21328 21168 86704128 7389184\n",
+        "stderr": "",
+        "elapsed_seconds": 0.04447582000011607
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A013",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Independent rerun reproduced 240 permutation values, 240 one-hot cases, inverse shuffle, replicated ICNR equivalence, deliberately unequal phase bias, bicubic overshoot and transpose overlap. Nonzero ICNR belongs to separate direct-output ablation; selected residual heads are zero.",
+      "source_files": [
+        {
+          "path": "research/subpixel_upsampling.md",
+          "sha256": "1ec80e90f5a4a0918f4fb4adacda5c40b6ffde3577330bf1869fb38375f63eee"
+        },
+        {
+          "path": ".agents/reports/agents/013.json",
+          "sha256": "d53ca0a3192e4503b652659ad967f7a49e76d1dd8c72e50ae6dc663468bdf7d3"
+        },
+        {
+          "path": ".agents/reports/agents/013.md",
+          "sha256": "745ddb37330b86b423469ef697952e8011202066a16e2aa054d5471ad2699467"
+        },
+        {
+          "path": ".agents/reports/audits/review-A013.json",
+          "sha256": "2269d3ff9ec8254d367ef3c469dfff589e0c3fce060581ffe0a9bdda891ff0c1"
+        },
+        {
+          "path": "research/references/subpixel_upsampling.json",
+          "sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/subpixel_upsampling.md",
+        "source_sha256": "1ec80e90f5a4a0918f4fb4adacda5c40b6ffde3577330bf1869fb38375f63eee",
+        "verifier_sha256": "ecc1e84cccf93f410f17cc0dc43f9217fd4c8d146c82dc0c70f2c7072fdc6edd",
+        "exit_code": 0,
+        "stdout": "{\"device\": \"cpu\", \"index_values\": 240, \"one_hot_cases\": 240, \"scales\": {\"2\": {\"bicubic_step_max\": 1.10546875, \"bicubic_step_min\": -0.10546875, \"bilinear_step\": [0, 0, 0, 0.25, 0.75, 1, 1, 1], \"icnr_max_error\": 0.0, \"phase_gain_spread\": 3.0, \"shape\": [1, 2, 4, 6]}, \"4\": {\"bicubic_step_max\": 1.10986328125, \"bicubic_step_min\": -0.10986328125, \"bilinear_step\": [0, 0, 0, 0, 0, 0, 0.125, 0.375, 0.625, 0.875, 1, 1, 1, 1, 1, 1], \"icnr_max_error\": 0.0, \"phase_gain_spread\": 15.0, \"shape\": [1, 2, 8, 12]}}, \"status\": \"passed\", \"threads\": 1, \"torch\": \"2.15.0+cpu\", \"transpose_interior_values\": [1.0, 2.0, 4.0], \"zero_pad_corner\": 0.4444444477558136}\n",
+        "stderr": "",
+        "elapsed_seconds": 5.92675065200001
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A014",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Global spatial score allocation is quadratic, fixed-window arithmetic uses padded token count and channel attention retains Q/K/V maps. Three-resolution formulas and byte units reproduce; 48-channel proposal is deferred and is not substituted for selected CNNs.",
+      "source_files": [
+        {
+          "path": "research/attention.md",
+          "sha256": "63dce40ebcb54f6e8bafc79ea68bcc32be6c926f304f65ed2db2cd4f5c572558"
+        },
+        {
+          "path": ".agents/reports/agents/014.json",
+          "sha256": "d95de3adaeeefbac40cd9ccec7714e118757020927c81bddca0f3aba083f7b3f"
+        },
+        {
+          "path": ".agents/reports/agents/014.md",
+          "sha256": "a6248dc9152d6be8036c924ce85c733c46165bc60df148af0720137c617b8446"
+        },
+        {
+          "path": ".agents/reports/audits/review-A014.json",
+          "sha256": "c4d13a0ac510ac50806cc96b58d3def974eb0fa54ecd0f7c2482a5516c48bf29"
+        },
+        {
+          "path": "research/references/attention.json",
+          "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/attention.md",
+        "source_sha256": "63dce40ebcb54f6e8bafc79ea68bcc32be6c926f304f65ed2db2cd4f5c572558",
+        "verifier_sha256": "abc33ccc96af4679132a191b4d809822c6dd15b48e98d1483a074dc97845c5de",
+        "exit_code": 0,
+        "stdout": "PASS: 3 resolutions, independent MAC/head/padding forms and byte arithmetic\nPASS: padded memory, chunk bound, singleton/odd sizes and exact finite budgets\n",
+        "stderr": "",
+        "elapsed_seconds": 0.021301523000147427
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A015",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Backward jitter-free UV plus sampling-offset definition derives raw previous lookup with J_current-J_previous and unjittered accumulated-history lookup without jitter. All positive-weight taps must be valid; exact last center is accepted. Previous-camera axial depth, not current depth, gates reuse.",
+      "source_files": [
+        {
+          "path": "research/temporal_reconstruction.md",
+          "sha256": "8d1df75ad9887ad794d73ebefac0631dd5987bbda2bfe6b1ea331e2c8143d13b"
+        },
+        {
+          "path": ".agents/reports/agents/015.json",
+          "sha256": "99eedbdb9fab554f9487d2a167de3f87bd70372b07edfb1a995424669eaa64d7"
+        },
+        {
+          "path": ".agents/reports/agents/015.md",
+          "sha256": "4be5dbff075d089ac54dafa2d8842d71fe208f2ddbe161911173ad6e00bd8d00"
+        },
+        {
+          "path": ".agents/reports/audits/review-A015.json",
+          "sha256": "a9ae6736d173ae77c08f26e19ef1196fa2086fa71769c6c00307c7838dad2dc0"
+        },
+        {
+          "path": "research/references/temporal_reconstruction.json",
+          "sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/temporal_reconstruction.md",
+        "source_sha256": "8d1df75ad9887ad794d73ebefac0631dd5987bbda2bfe6b1ea331e2c8143d13b",
+        "verifier_sha256": "785c0de114e14ea710df79c827ffed5dfc158bb31471b3a44f7d454f9ced1d40",
+        "exit_code": 0,
+        "stdout": "PASS: 32 exact arithmetic assertions; no runtime or quality benchmark\n",
+        "stderr": "",
+        "elapsed_seconds": 0.04581797299942991
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A016",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Original translation, disocclusion, brightness, phase-alias and ghost-decay fixtures rerun. Photometric/cycle consistency alone cannot prove correspondence. Separate geometry, correspondence, appearance and accepted-history masks avoid self-selected scoring; full survey claims stay abstract-only.",
+      "source_files": [
+        {
+          "path": "research/flow_antialiasing.md",
+          "sha256": "ce109884ef487dcdcf05405a0b36c226cb25da6e4fe082b6bfd4c7ea033267ed"
+        },
+        {
+          "path": ".agents/reports/agents/016.json",
+          "sha256": "e09fa60f07788ae263a7e23c4096326859146ad9345779b8ddf51970a19f1bf6"
+        },
+        {
+          "path": ".agents/reports/agents/016.md",
+          "sha256": "dc17d617bfee9deb3af30ad4de5e5b3d023b0b01446df77064ea3c580637405b"
+        },
+        {
+          "path": ".agents/reports/audits/review-A016.json",
+          "sha256": "5f6f5c54ce2307f62d7bf70112240a98051b6dfb5f3a1392b2c955ff09dcdb4d"
+        },
+        {
+          "path": "research/references/flow_antialiasing.json",
+          "sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/flow_antialiasing.md",
+        "source_sha256": "ce109884ef487dcdcf05405a0b36c226cb25da6e4fe082b6bfd4c7ea033267ed",
+        "verifier_sha256": "501bb41c96bf5aae112ea6c3673da6c5225b2c65dc12740f9f5a447497679a9a",
+        "exit_code": 0,
+        "stdout": "PASS: eight original scalar fixture groups; no image/flow/quality benchmark\n",
+        "stderr": "",
+        "elapsed_seconds": 0.043093500999930257
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A017",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Independently inverted finite/reversed perspective and viewport mappings; positive meter axial depth and previous-view prediction match A015. Canonical L=I/E preserves signed HDR without extra history rescaling; SDR remains separate and rejects out-of-range input. Invalid/infinite values do not establish finite-surface history.",
+      "source_files": [
+        {
+          "path": "research/hdr_depth.md",
+          "sha256": "f415774b0aae9fa60fa2da49365dd03e4b728da66f4945089b0cd3f7d6d18e17"
+        },
+        {
+          "path": ".agents/reports/agents/017.json",
+          "sha256": "ac0e9297164b5784c95ec731bc7b49c8a984bcac6c579668b1789fa71da63d9f"
+        },
+        {
+          "path": ".agents/reports/agents/017.md",
+          "sha256": "cf676e06bc0eaee8ac998033cb3c92c3a024e400b61d1c3772e4ab4893465dae"
+        },
+        {
+          "path": ".agents/reports/audits/review-A017.json",
+          "sha256": "a0ca8c2bacb6942cb694546331dd18347872fbe58f110cf69ec7fc2452751793"
+        },
+        {
+          "path": "research/references/hdr_depth.json",
+          "sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/hdr_depth.md",
+        "source_sha256": "f415774b0aae9fa60fa2da49365dd03e4b728da66f4945089b0cd3f7d6d18e17",
+        "verifier_sha256": "802756aa52cfd4ffda3752d2ef02f310cfea9d3c524ab95bac65b00632d7adcb",
+        "exit_code": 0,
+        "stdout": "PASS: 61 original arithmetic assertions; research only\n",
+        "stderr": "",
+        "elapsed_seconds": 0.062311015999512165
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A018",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Exact coverage binds seven manifests and 28 source records; 21 unselected categories and two named images remain blocked, with zero acquisitions. Software/paper licenses do not clear unrelated figures/data/weights. Mutable primary links and unresolved Vulkan rights are preserved.",
+      "source_files": [
+        {
+          "path": "research/license_review.md",
+          "sha256": "837a8ccfe2b1e7380695bbcfb4b3f2466041509ec606dca64de444119cb03257"
+        },
+        {
+          "path": ".agents/reports/agents/018.json",
+          "sha256": "f0f3adcb735709a22b7be67f25c5429a45656f49d8b80a49f1f3e899268c8c75"
+        },
+        {
+          "path": ".agents/reports/agents/018.md",
+          "sha256": "4a352039e6c97f8ae05f4d82ca3bcdd45a02de0a3bfcc6d170cd8170faed94e1"
+        },
+        {
+          "path": ".agents/reports/audits/review-A018.json",
+          "sha256": "5eb6ebec2caf2fc4cceb9ae3b3de30544b6c87d5ad85398ea94c2a1807c1202a"
+        },
+        {
+          "path": "research/license_register.json",
+          "sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/license_review.md",
+        "source_sha256": "837a8ccfe2b1e7380695bbcfb4b3f2466041509ec606dca64de444119cb03257",
+        "verifier_sha256": "5b01370f3f1fb4982ebd8833f37fc102d63f11cb1d9824a8fb89b1279f476826",
+        "exit_code": 0,
+        "stdout": "PASS: 7 manifest hashes, 28 exact source records, 21 blocked categories, 2 blocked images, 22 dependency boundary pins, context/transition hashes, exact 30-field schema/runtime/Markdown parity\n",
+        "stderr": "",
+        "elapsed_seconds": 0.1452997599999435
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    },
+    {
+      "assignment": "A019",
+      "decision": "approve",
+      "scope": "Research specification only; no implementation, acquisition or execution authorization",
+      "rationale": "Explicit replication revision, zero residual heads, native 4x shape, CHW-to-NCHW boundary, source-disjoint manifests and canonical exposure resolve topic differences. P0 is a 90-second/12-update proposal with injected scalar model, prerequisites A021-A029, and execution by A030; no A030 self-cycle or Wave4 model dependency. All execution remains gated.",
+      "source_files": [
+        {
+          "path": "research/implementation_spec.md",
+          "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad"
+        },
+        {
+          "path": ".agents/reports/agents/019.json",
+          "sha256": "2ecc34a9b666f520ba0b97d38fed6fe29954710d7b23c013bf46a1982c906c0f"
+        },
+        {
+          "path": ".agents/reports/agents/019.md",
+          "sha256": "00e6ad058b6e3b8c7df7415c9d6470d6574dc970f9c5551777738bddaac2f13d"
+        },
+        {
+          "path": ".agents/reports/audits/review-A019.json",
+          "sha256": "4ee6b17a1ec1fe88f18b24c022482dabf5d0fc4328d2832ef32785038141b497"
+        },
+        {
+          "path": "configs/research/experiment_matrix.json",
+          "sha256": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d"
+        }
+      ],
+      "reproduced_verifier": {
+        "path": "research/implementation_spec.md",
+        "source_sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+        "verifier_sha256": "b2ebfec911c456a3141df9915728a5195b57257fab3d7e83707a358b77fbb667",
+        "exit_code": 0,
+        "stdout": "PASS: source/context/license bindings, 10 interfaces, 6 finite deferred/proposed experiments, budgets and candidate arithmetic; no experiment executed\n",
+        "stderr": "",
+        "elapsed_seconds": 0.03630550699926971
+      },
+      "report_checks": {
+        "exact_field_count": 30,
+        "formal_schema": "passed",
+        "runtime_validation": "passed",
+        "markdown_render_parity": "passed"
+      }
+    }
+  ],
+  "source_record_coverage": [
+    {
+      "manifest": "research/references/attention.json",
+      "manifest_sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9",
+      "reference_id": "S1",
+      "url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html",
+      "record_canonical_sha256": "fd561ac772444560a8b10728fc003daad424af3205e1f2f5ac4c2afff20057bb"
+    },
+    {
+      "manifest": "research/references/attention.json",
+      "manifest_sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9",
+      "reference_id": "S2",
+      "url": "https://arxiv.org/html/2103.14030v2",
+      "record_canonical_sha256": "0d93406034fd9702bddc0d14eb6958f4f277b6f38cea3c701341169971452ff7"
+    },
+    {
+      "manifest": "research/references/attention.json",
+      "manifest_sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9",
+      "reference_id": "S3",
+      "url": "https://arxiv.org/html/2111.09881v2",
+      "record_canonical_sha256": "333d8b849d4c784b240de2459eb906e6cc7d44af077af8fa88d1d068e47d3f50"
+    },
+    {
+      "manifest": "research/references/cnn_residual.json",
+      "manifest_sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+      "reference_id": "R1",
+      "url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf",
+      "record_canonical_sha256": "a5a874d3450c238fbcc516dc919742767532095f8760dce3b341d4e7053e411a"
+    },
+    {
+      "manifest": "research/references/cnn_residual.json",
+      "manifest_sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+      "reference_id": "R2",
+      "url": "https://arxiv.org/html/1707.02921v1",
+      "record_canonical_sha256": "c81843dcbeef3ab128b0d8cc23e5457e6bd20132ad745da27b9c2a34598d01a2"
+    },
+    {
+      "manifest": "research/references/cnn_residual.json",
+      "manifest_sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+      "reference_id": "R3",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html",
+      "record_canonical_sha256": "cef1a0fb8bfeed1ff30752089a26ba54782677f64f57f73f878bf3853b17e333"
+    },
+    {
+      "manifest": "research/references/cnn_residual.json",
+      "manifest_sha256": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+      "reference_id": "R4",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+      "record_canonical_sha256": "93f7f25c71e4a1d8c9d06de50c5270afa6413fcc61f2ed4924aaf1c5eec47e73"
+    },
+    {
+      "manifest": "research/references/flow_antialiasing.json",
+      "manifest_sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3",
+      "reference_id": "F1",
+      "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "record_canonical_sha256": "bb669b59a36c04493fc1546796bcf97c639c43fcf62f97b918a344d16ca787e3"
+    },
+    {
+      "manifest": "research/references/flow_antialiasing.json",
+      "manifest_sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3",
+      "reference_id": "F2",
+      "url": "https://cdn.aaai.org/ojs/12276/12276-13-15804-1-2-20201228.pdf",
+      "record_canonical_sha256": "4e20ed6d00ea2cdd164086f83d13156286aedf4874cf3492bcdea765f0419826"
+    },
+    {
+      "manifest": "research/references/flow_antialiasing.json",
+      "manifest_sha256": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3",
+      "reference_id": "F3",
+      "url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "record_canonical_sha256": "4332b047240e44bdf9842a5bd480e5a23b7b68e033f7f956a9e92e5b0a59a33d"
+    },
+    {
+      "manifest": "research/references/hdr_depth.json",
+      "manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "reference_id": "D1",
+      "url": "https://docs.vulkan.org/guide/latest/depth.html",
+      "record_canonical_sha256": "3571cee451342b0d0929e75d1761155b79b885ae93163d057f040a284ca90b37"
+    },
+    {
+      "manifest": "research/references/hdr_depth.json",
+      "manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "reference_id": "C1",
+      "url": "https://openexr.com/en/latest/SceneLinear.html",
+      "record_canonical_sha256": "ea25d575788e30239350d2bced39f30b5e253f44bb72272c3643689ecc552918"
+    },
+    {
+      "manifest": "research/references/hdr_depth.json",
+      "manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "reference_id": "C2",
+      "url": "https://openexr.com/en/latest/test_images/index.html",
+      "record_canonical_sha256": "66e14aa7d18457b3c28a5dbbbc9ac6fcde3f1be2130ae9667f29be227c5eecc1"
+    },
+    {
+      "manifest": "research/references/hdr_depth.json",
+      "manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "reference_id": "E1",
+      "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "record_canonical_sha256": "9ee4fc4e95cad9170958aaa0cc20c5b8d9f6d04655142f34276e509281dc7844"
+    },
+    {
+      "manifest": "research/references/hdr_depth.json",
+      "manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "reference_id": "L1",
+      "url": "https://github.com/AcademySoftwareFoundation/openexr/blob/main/LICENSE.md",
+      "record_canonical_sha256": "14101065b0444d8c2737deffe05eff4cac60d4fdb281a1e856712ef0ae263566"
+    },
+    {
+      "manifest": "research/references/hdr_depth.json",
+      "manifest_sha256": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "reference_id": "L2",
+      "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "record_canonical_sha256": "3a1112d82aee173da5d45c7e2fd8ca5af02ffd5418418d4cdb5144b9b48eb859"
+    },
+    {
+      "manifest": "research/references/spatial_sampling.json",
+      "manifest_sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498",
+      "reference_id": "S1",
+      "url": "https://bigwww.epfl.ch/publications/unser0001.pdf",
+      "record_canonical_sha256": "fc8c6e7a8b6048163b489be3fc4ba05bff2be2ceba7e136112143bf66925e6c4"
+    },
+    {
+      "manifest": "research/references/spatial_sampling.json",
+      "manifest_sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498",
+      "reference_id": "S2",
+      "url": "https://onnx.ai/onnx/operators/onnx__Resize.html",
+      "record_canonical_sha256": "164f25818afa221d946f0793be6ac8bd005d31d192595c3f7e3c0517426bf754"
+    },
+    {
+      "manifest": "research/references/spatial_sampling.json",
+      "manifest_sha256": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498",
+      "reference_id": "S3",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261201/",
+      "record_canonical_sha256": "6f8f93372c4eb5ee48e573b00fbb334e86a722089b870e85e6dc9cbad1be67ea"
+    },
+    {
+      "manifest": "research/references/subpixel_upsampling.json",
+      "manifest_sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "reference_id": "R1",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+      "record_canonical_sha256": "0dc2543b56e53ad4f0883ee14d00e5357fa65e0fd52db3893946d17a8e6d5eb7"
+    },
+    {
+      "manifest": "research/references/subpixel_upsampling.json",
+      "manifest_sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "reference_id": "R2",
+      "url": "https://arxiv.org/abs/1609.05158v2",
+      "record_canonical_sha256": "d2f99a6a16eb52dbeec8cea0e9d66b769ba7f2181e692de6b60cc42ddc4b2eed"
+    },
+    {
+      "manifest": "research/references/subpixel_upsampling.json",
+      "manifest_sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "reference_id": "R3",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html",
+      "record_canonical_sha256": "593886f9746b870cbb0de1728e6d29782e3351421e0ab83723e8874b6f7eae8e"
+    },
+    {
+      "manifest": "research/references/subpixel_upsampling.json",
+      "manifest_sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "reference_id": "R4",
+      "url": "https://arxiv.org/pdf/1707.02937",
+      "record_canonical_sha256": "45779e9c8ed4e30a4538cda1f5f25511647a584abfa3f4d1ccc0afe298a54986"
+    },
+    {
+      "manifest": "research/references/subpixel_upsampling.json",
+      "manifest_sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "reference_id": "R5",
+      "url": "https://distill.pub/2016/deconv-checkerboard/",
+      "record_canonical_sha256": "c2e1ba386cfc367a5317aa9c683003720407d3284e944e581d80435833d949fd"
+    },
+    {
+      "manifest": "research/references/subpixel_upsampling.json",
+      "manifest_sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "reference_id": "R6",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html",
+      "record_canonical_sha256": "3e1299b96cc5305a194e54276fa127687393cea54163c8526e3a528e0c83ee65"
+    },
+    {
+      "manifest": "research/references/temporal_reconstruction.json",
+      "manifest_sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b",
+      "reference_id": "T1",
+      "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "record_canonical_sha256": "60e525e941911b3b6d2b91f816f3b25b617f7797b0b8dedab0a04a2bdd4886c0"
+    },
+    {
+      "manifest": "research/references/temporal_reconstruction.json",
+      "manifest_sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b",
+      "reference_id": "T2",
+      "url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "record_canonical_sha256": "feaaaa6bf4832e121532e3f40505ab460887d20ba326b106209d5fef6856fe65"
+    },
+    {
+      "manifest": "research/references/temporal_reconstruction.json",
+      "manifest_sha256": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b",
+      "reference_id": "T3",
+      "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "record_canonical_sha256": "c8c71d4c959e2f63b2af884df422d696983cd9b741b4d9697d7d9f6ef5d34c09"
+    }
+  ],
+  "independent_verification": {
+    "program": "from fractions import Fraction as F\nfrom pathlib import Path\nimport json,hashlib,sys\nr=Path.cwd(); load=lambda p:json.loads((r/p).read_text());sha=lambda p:hashlib.sha256((r/p).read_bytes()).hexdigest()\nc=load('.agents/reports/contexts/A020.json');t=load('.agents/reports/waves/01_audit.json')['transition_review']\nassert t['status']=='approved'\nassert sha(c['prior_handoff']['path'])==hashlib.sha256(c['prior_handoff']['content'].encode()).hexdigest()==t['concise_handoff']['sha256']=='6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23'\nassert sha('.agents/reports/contexts/A020.json')==next(x['file_sha256'] for x in t['contexts'] if x['task_id']=='A020')\nfor x in t['contexts']:assert sha(x['path'])==x['file_sha256']\nassert sha(t['full_evidence']['path'])==t['full_evidence']['sha256']\nchecks=0\ndef ck(x):\n global checks\n assert x\n checks+=1\nfor s in [2,4]:\n for width in [1,3,7]:\n  for p in range(width*s):\n   u=F(2*p+1,2*width*s);x=width*u-F(1,2)\n   ck(x==F(2*p+1,2*s)-F(1,2))\n   # Raw coordinates follow the same physical endpoint; history has no jitter.\n   jc,jp=F(1,4),F(-1,4);d=F(-1,width*s)\n   raw=width*((F(p)+F(1,2)+jc)/width+d)-jp-F(1,2)\n   ck(raw==p+width*d+jc-jp)\n   ck(width*s*(u+d)-F(1,2)==p-1)\n for width,depth in [(24,2),(16,6)]:\n  edges=[(3,width)]+[(width,width)]*depth+[(width,3*s*s)]\n  p=sum((9*a+1)*b for a,b in edges);mac=sum(9*a*b for a,b in edges)\n  expected={(24,2):(13692,13608),(24,4):(21504,21384),(16,2):(16108,15984),(16,4):(21328,21168)}\n  ck((p,mac)==expected[(width,s)])\nfor z in [F(1),F(2),F(5),F(101)]:\n n,f=F(1),F(101);q=f/(f-n)-f*n/((f-n)*z)\n ck(n/(1-q+q*n/f)==z);qr=1-q;ck(n/(qr+(1-qr)*n/f)==z)\n for v0,v1 in [(F(1,5),F(4,5)),(F(4,5),F(1,5))]:ck((v0+(v1-v0)*q-v0)/(v1-v0)==q)\nfor e in [F(1,4),F(2),F(4)]:\n for value in [F(-1,4),F(1,5),F(1000)]:ck(e*value/e==value)\n# Original P0 scalar recurrence is an analytic prediction, not executed training.\ntheta=F(0)\nfor step in range(1,5):\n theta-=F(1,10)*2*(theta-F(1,20));ck(theta==F(1,20)*(1-F(4,5)**step))\nck(theta!=0);ck(theta==F(369,12500))\nm=load('configs/research/experiment_matrix.json');p0=m['experiments'][0]\nck(p0['prerequisite_tasks']==[f'A{i:03d}' for i in range(21,30)])\nck('A030' not in p0['prerequisite_tasks'])\nck(sum(p0['budget']['parts_seconds'].values())==90)\nck(p0['budget']['max_total_updates']==12)\nck(m['resource_gate']['active_stage_count']==0)\nck(m['resource_gate']['execution_authorized_by_this_plan'] is False)\nfor x in load('.agents/state/capability_matrix.json')['subsystems']:\n if x['id'] in ['dataset_pipeline','training_pipeline','spatial_neural_reconstruction','temporal_reconstruction','gpu_and_vulkan_inference','renderer_and_engine_integration']:ck(x['level']==0)\nck([str(p.relative_to(r)) for p in (r/'src/repixel').rglob('*.py')]==['src/repixel/__init__.py'])\nprint(f'PASS: {checks} independent rational, candidate, raw/history jitter, depth/exposure, P0 and maturity checks; no training')\n",
+    "program_sha256": "e23b6bb3464e3ca834fcc36bab8c7e1f994721dba49a3d36af86cb7fb594d754",
+    "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B -c <embedded program>",
+    "exit_code": 0,
+    "stdout": "PASS: 246 independent rational, candidate, raw/history jitter, depth/exposure, P0 and maturity checks; no training\n",
+    "stderr": ""
+  },
+  "primary_source_spotchecks": [
+    {
+      "url": "https://onnx.ai/onnx/operators/onnx__Resize.html",
+      "date": "2026-12-01",
+      "scope": "half_pixel equation and align_corners distinction, lines1481-1499; matches selected mapping"
+    },
+    {
+      "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "date": "2026-12-01",
+      "scope": "Observed FSR2.2 header, MIT-form software grant and notice retention, lines208-240; does not clear 2.3.3 web assets"
+    },
+    {
+      "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "date": "2026-12-01",
+      "scope": "2.3.3 page and reprojection discussion; exact phrase searches previous position/jitter cancellation returned no match and were not treated as verification"
+    }
+  ],
+  "cross_topic_resolutions": [
+    "Half-pixel mapping, positive integer 2x/4x extents, replicated current borders and top-left crop agree. Box averaging is a declared synthetic acquisition model; alias examples do not claim inversion. Linear SDR input and unclamped predictions remain distinct.",
+    "Both layer sums reproduce parameters and MACs at both scales. Zero padding is valid as historical proposal; the selected A019 ReplicateResidual-SDR-v1 explicitly replaces it and renames candidates Plain24-R/Res16x3-R. Dense counts exclude padding and measured latency.",
+    "Independent rerun reproduced 240 permutation values, 240 one-hot cases, inverse shuffle, replicated ICNR equivalence, deliberately unequal phase bias, bicubic overshoot and transpose overlap. Nonzero ICNR belongs to separate direct-output ablation; selected residual heads are zero.",
+    "Global spatial score allocation is quadratic, fixed-window arithmetic uses padded token count and channel attention retains Q/K/V maps. Three-resolution formulas and byte units reproduce; 48-channel proposal is deferred and is not substituted for selected CNNs.",
+    "Backward jitter-free UV plus sampling-offset definition derives raw previous lookup with J_current-J_previous and unjittered accumulated-history lookup without jitter. All positive-weight taps must be valid; exact last center is accepted. Previous-camera axial depth, not current depth, gates reuse.",
+    "Original translation, disocclusion, brightness, phase-alias and ghost-decay fixtures rerun. Photometric/cycle consistency alone cannot prove correspondence. Separate geometry, correspondence, appearance and accepted-history masks avoid self-selected scoring; full survey claims stay abstract-only.",
+    "Independently inverted finite/reversed perspective and viewport mappings; positive meter axial depth and previous-view prediction match A015. Canonical L=I/E preserves signed HDR without extra history rescaling; SDR remains separate and rejects out-of-range input. Invalid/infinite values do not establish finite-surface history.",
+    "Exact coverage binds seven manifests and 28 source records; 21 unselected categories and two named images remain blocked, with zero acquisitions. Software/paper licenses do not clear unrelated figures/data/weights. Mutable primary links and unresolved Vulkan rights are preserved.",
+    "Explicit replication revision, zero residual heads, native 4x shape, CHW-to-NCHW boundary, source-disjoint manifests and canonical exposure resolve topic differences. P0 is a 90-second/12-update proposal with injected scalar model, prerequisites A021-A029, and execution by A030; no A030 self-cycle or Wave4 model dependency. All execution remains gated."
+  ],
+  "unresolved_research_blockers": [],
+  "execution_blockers": [
+    "Wave2 final full/concise/context transition not yet reviewed",
+    "A021-A030 implementations absent",
+    "No resource reservation or experiment authorization",
+    "All external artifact acquisition remains blocked"
+  ],
+  "limitations": [
+    "Approval is for the nine source-bound research deliverables, not the final Wave2 transition bundle, which does not yet exist in this base.",
+    "All embedded examples are arithmetic or tiny CPU operator checks. No model training, benchmark, renderer, temporal runtime or GPU execution occurred.",
+    "Primary-source reinspection is a targeted spot-check, not a new full-paper review of all 28 references. Abstract-only source limits in A014/A015/A016 remain binding.",
+    "Upstream mutable links are not immutable artifact pins. No acquisition or reuse clearance is issued; external artifact categories remain blocked.",
+    "Full foundation regression/native/hosted CI was not rerun; it is outside this research audit.",
+    "Campaign resources, unknown external worker tokens/billing and hard stop remain unchanged. P0 cannot run until implementations, independent reviews, transition and resource reservation exist."
+  ],
+  "maturity": {
+    "source_sha256": "5b311d5af9b1eed30858c41e3991119f3b2da170484820e6951aa21e315a3b70",
+    "graphics_data_training_levels": 0,
+    "source_files": [
+      "src/repixel/__init__.py"
+    ],
+    "training_or_quality_evidence": false
+  },
+  "historical_failures_preserved": [
+    "A013 authored report and integration corrections remain unchanged",
+    "A014 shared-global verifier harness failure remains in source report",
+    "A018 missing-at-author-base A017 manifest is present at exactly reviewed hash in this combined base",
+    "Prior retrieval failures, inaccessible full texts and unresolved license rights remain in author manifests/reports"
+  ],
+  "next_wave_instructions": [
+    {
+      "assignment": "A021",
+      "module": "src/repixel/data/acquisition.py",
+      "signature": "validate_acquisition(record) -> normalized record; acquire(record, destination, *, opt_in=False) -> local path",
+      "contract": "Record contains artifact_id, source_uri, license_id, attribution, sha256, byte_size, split_id, allowed_use_decision. Validate before any network; opt_in=False never downloads. All external entries blocked; synthetic local fixtures exercise checksum/path rejection."
+    },
+    {
+      "assignment": "A022",
+      "module": "src/repixel/data/manifests.py",
+      "signature": "validate_manifest(document) -> document; content_digest(payload: bytes, *, dtype: str, shape: tuple[int,...]) -> sha256",
+      "contract": "Own SampleRecord-v1 metadata validation, canonical hashing and disjoint source_id/content checks. Stdlib-only digest receives already canonical array payload bytes plus explicit dtype/shape, validates byte length, constructs the sorted compact JSON header, LF and payload, then hashes. No NumPy array import or array conversion is assumed. Reject absent rights, duplicate content across splits and unknown schema."
+    },
+    {
+      "assignment": "A023",
+      "module": "src/repixel/data/degradation.py",
+      "signature": "make_pair(hr, *, scale, source_id, seed, crop_origin=(0,0)) -> (lr, cropped_hr, degradation_metadata)",
+      "contract": "NumPy CHW float32 input; float64 s-by-s mean, cast float32. Top-left trim bottom/right and record sizes. No blur/noise for selected protocol; any new kernel gets a new protocol ID."
+    },
+    {
+      "assignment": "A024",
+      "module": "src/repixel/data/synthetic.py",
+      "signature": "generate_spatial(spec) -> (hr, provenance); generate_sequence(spec) -> ordered frame records",
+      "contract": "Own original formula/seed generation. Return CHW unbatched arrays and metadata. Emit exact vector/visibility/depth arrays only for declared temporal fixtures; no external asset loading. No manifest module imports assumed."
+    },
+    {
+      "assignment": "A025",
+      "module": "src/repixel/data/dataset.py and augmentation.py",
+      "signature": "PairDataset(records, *, load_array, transform=None); collate_samples(samples) -> batch mapping; transform_sample(sample, transform_spec) -> sample",
+      "contract": "Dependency-injected loading; return lr/hr tensors and metadata. Batch NCHW only identical dimensions/scale/profile; retain one metadata record/member. Default identity augmentation; crop origins scale exactly; temporal flip changes vector x/y signs, transpose swaps axes/dimensions/jitter. Reject unsupported temporal rotations."
+    },
+    {
+      "assignment": "A026",
+      "module": "src/repixel/training/engine.py",
+      "signature": "train_steps(model, optimizer, batches, *, config, start_step=0, stop_requested, on_step) -> result",
+      "contract": "Receive model/optimizer/iterable as arguments; do not import a future model or instantiate A027/A028. CPU FP32 only selected stage; explicit loss and effective batch; check stop/time/nonfinite every step. Return completed_steps, status, stop_reason, losses. Tests inject original one-scalar phase model."
+    },
+    {
+      "assignment": "A027",
+      "module": "src/repixel/training/checkpoint.py",
+      "signature": "save_checkpoint(path, payload) -> digest; load_checkpoint(path, *, expected_config_hash, expected_manifest_hash) -> payload",
+      "contract": "Atomic replace with prior valid file preserved; own explicit version/checksum validation. Payload includes model, optimizer, scheduler or null, Python/NumPy/Torch RNG, data cursor, completed steps, config/protocol/source hashes and parent run/checkpoint. Reject unknown/corrupt data; local trusted files only, no arbitrary acquired checkpoints."
+    },
+    {
+      "assignment": "A028",
+      "module": "src/repixel/training/tracking.py",
+      "signature": "start_run(config, provenance) -> run_id; append_event(run_id, event) -> event_id; finish_run(run_id, result)",
+      "contract": "Append immutable planned/running/completed/failed/interrupted events, UTC and monotonic durations, actual steps, stop reason and all hashes. Preserve resume parentage and earlier events. Tracking never initializes training, downloads, or paid services."
+    },
+    {
+      "assignment": "A029",
+      "module": "src/repixel/training/reproducibility.py",
+      "signature": "configure_cpu(seed, *, threads=1, deterministic=True) -> environment_record",
+      "contract": "Wire accepted modules only after A021-A028 acceptance; set Python/NumPy/Torch seeds, intra/inter threads once before work. GPU presets estimates only and disabled. Two seeded CPU runs and resumed control must meet stated equality."
+    },
+    {
+      "assignment": "A030",
+      "module": "tests/test_training_integration.py",
+      "signature": "Integration adapter composes public contracts above; no assumed hidden imports",
+      "contract": "Clean-checkout audit executes selected stage only after resource gate. Verify manifested originals, actual updates, checkpoint/resume, append-only lineage, optional-dependency failure and no network. Report Debian local separately from Ubuntu24.04 CI; do not promote quality."
+    }
+  ]
+}

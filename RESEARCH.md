@@ -1,10 +1,29 @@
 # Research agenda and evidence rules
 
-## Current research status
+## Final session checkpoint — 2026-12-01
 
-This foundation does not contain a completed literature review, a selected trained architecture, or a validated neural-quality result. The [campaign requirements](docs/CAMPAIGN_REQUIREMENTS.md) define research objectives; the registered research assignments are plans. This document turns those objectives into questions and decision criteria. It does not present proposed experiments as performed research.
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **pending independent acceptance; no Wave3 dispatch permitted**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
 
-Before beginning the research wave, consume the accepted foundation handoff and verify its blockers. Research may refine later assignments when a discovered requirement changes the original plan. Record such changes with rationale, review, and traceability to the affected task.
+## Accepted research checkpoint — 2026-12-01
+
+At source `c3655bdf38b5228547e72258d1b494facad8ef0a` / state revision 39, A011–A017 topic studies and A018's license coverage are accepted after the independently accepted foundation. They provide sourced specifications and worked checks; they do not provide a trained architecture or validated reconstruction quality. A019 must integrate their experiment and implementation requirements, and A020 must independently audit the combined research before Wave 2 completion. Use canonical state and the later closeout for updated acceptance.
+
+## Research index
+
+| Accepted assignment | Topic note | Supporting register |
+| --- | --- | --- |
+| A011 | [Spatial sampling](research/spatial_sampling.md) | [Primary sources](research/references/spatial_sampling.json) |
+| A012 | [CNN and residual candidates](research/cnn_residual.md) | [Primary sources](research/references/cnn_residual.json) |
+| A013 | [Subpixel and resize operators](research/subpixel_upsampling.md) | [Primary sources](research/references/subpixel_upsampling.json) |
+| A014 | [Attention feasibility](research/attention.md) | [Primary sources](research/references/attention.json) |
+| A015 | [Temporal history and reprojection](research/temporal_reconstruction.md) | [Primary sources](research/references/temporal_reconstruction.json) |
+| A016 | [Flow and antialiasing](research/flow_antialiasing.md) | [Primary sources](research/references/flow_antialiasing.json) |
+| A017 | [Depth, exposure and HDR](research/hdr_depth.md) | [Primary sources](research/references/hdr_depth.json) |
+| A018 | [License review](research/license_review.md) | [Artifact license register](research/license_register.json) |
+
+The topic notes, their source registers, assignment reports and independent reviews define the accepted research scope. Tiny CPU PixelShuffle/indexing checks validate worked tensor conventions only. No model training, dataset acquisition, production reconstruction, Vulkan execution, or useful quality result follows from those checks.
+
+The [Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) preserves the approved foundation context. [Next wave](NEXT_WAVE.md) describes implementation candidates after A019/A020, reviewed Wave 2 handoff hashes, and resource gates. The following questions remain an experiment agenda; the studies constrain them but do not substitute for measurements.
 
 ## Initial questions
 
@@ -41,3 +60,7 @@ For architecture candidates, enumerate every stage's input/output shape, nonline
 The reviewer must be able to answer: What decision does this evidence justify? What remains unknown? Which implementation test can fail if the interpretation is wrong? What resource and license constraints apply?
 
 Close a research assignment only when its specified evidence exists and independent review accepts it. Research completion is subsystem maturity level 1; it does not establish a tested prototype. Subsequent implementation and benchmarks follow [Training](TRAINING.md) and [Benchmarks](BENCHMARKS.md).
+
+## Integrated research and review
+
+[A019 implementation specification](research/implementation_spec.md) and [experiment matrix](configs/research/experiment_matrix.json) define the selected contract and deferred experiments. [A020 independent audit](.agents/reports/audits/wave_02_research.md) and [findings](research/review_findings.json) bind exact reviewed sources.

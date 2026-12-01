@@ -1,50 +1,45 @@
 # Project status
 
-## Accepted foundation milestone
+## Final session checkpoint — 2026-12-01
 
-Wave 1 has passed independent implementation and actual handoff/context review. See the [dated closeout](.agents/reports/handoffs/wave_01_closeout.md) for exact evidence, hashes and limits. Later research execution is recorded in live state; this milestone does not claim later-wave completion.
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **pending independent acceptance; no Wave3 dispatch permitted**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
 
-## Combined foundation and acceptance boundary
+## Dated checkpoint — 2026-12-01
 
-RePixel now implements a local engineering foundation, including persistent campaigns, explicit bounded command execution, report/review gates, context/handoff tools, proposal-only improvement, and native CPU buffer validation. It does not implement a neural upscaler, trained checkpoint, temporal reconstruction, Vulkan inference, or renderer.
+This documentation checkpoint uses source `c3655bdf38b5228547e72258d1b494facad8ef0a` and canonical state revision 39. That snapshot has accepted A001–A018: the independently audited foundation, seven topic studies, and their research-license review. A019's experiment integration and A020's independent research audit are not accepted in that snapshot. This is not a Wave 2 completion claim. Later results must be read from canonical state and the corresponding closeout evidence.
 
-This refresh starts from `2489308fd91aa8060bf668903b1b1b2c649721cd` and documents the A009 local-adapter source at `5ed21b3e57e6950def941f574ed260e6b8ba0bd5` for integration. Worker evidence must remain tied to its tested revision. The coordinator closeout records the subsequent successful combined validation, A010 audit and actual handoff approval. These establish Wave 1 completion within its narrow scope, not production maturity.
+The [accepted Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) records the combined implementation checks, independent audit, full archive, concise handoff, source revision, and verified context hashes. Earlier pending-foundation wording in historical worker reports remains historical. [Research](RESEARCH.md) indexes the accepted topic notes and license register.
 
-## Authoritative progress records
+## Implemented capability
+
+The foundation provides persistent campaign state, dependency/scope scheduling, report/review gates, pinned policy, explicit trusted local command execution, durable reservations/settlement, cancellation, conservative orphan recovery, reproducible state views, bounded context, and proposal-only workflow improvement. Its native C/C++ API validates CPU buffer layouts; it does not process pixels or run a model.
+
+Research now supplies sampling, CNN/residual, upsampling, attention, temporal, flow/antialiasing, depth/HDR, and provenance specifications. These are research outputs. Tiny CPU PixelShuffle/indexing checks support their worked examples only.
+
+There is still no dataset pipeline, trainable RePixel model, training run, trained checkpoint, temporal reconstruction implementation, Vulkan inference, renderer, or graphics quality/performance result. This refresh does not change the capability matrix or any maturity rating. The [CPU environment record](.agents/reports/benchmarks/environment-current-cpu.json) describes Debian 13, Python 3.12.16 and PyTorch 2.15.0+cpu, with no available CUDA/device paths; Ubuntu 24.04 remains the CI target.
+
+## Sources of current progress
 
 | Record | Meaning |
 | --- | --- |
-| `.agents/config/agent_registry.yaml` | Planned identities, scopes, dependencies, and acceptance criteria |
-| `.agents/state/project_state.json` | Canonical task history, reports/reviews, pinned policy, and local execution ledger |
-| `.agents/reports/agents/NNN.json` and `.md` | Preserved author evidence; inspect matching independent reviews |
-| `.agents/reports/audits/` | Findings and accepting reviews tied to actual changes and results |
-| `.agents/reports/handoffs/` | Full wave evidence plus a separately reviewed concise context handoff |
-| `export-state` output | Reproducible, nonauthoritative task/agent/wave views carrying the source revision and digest |
+| `.agents/state/project_state.json` | Canonical attempts, reports/reviews, policy, clock and local execution ledger |
+| `.agents/config/agent_registry.yaml` | Planned scopes, dependencies and acceptance criteria; registration is not execution |
+| `.agents/reports/agents/` and `.agents/reports/audits/` | Actual author evidence and independent decisions for named revisions |
+| `.agents/reports/handoffs/` | Accepted full archives, concise contexts, source snapshots and closeouts |
+| `export-state` output | Derived task/agent/wave views carrying canonical revision and digest |
 
-Use `python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state` for current counters. Registered identities, allocated attempts, observed local commands, submitted independent-worker reports, and accepted assignments are different measures. No static live count is maintained here. State exports do not infer capability or maturity.
+```bash
+python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state
+python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state
+```
 
-## Implemented scope and limits
+Do not treat local-command counts, planned identities, submitted execution reports, and accepted assignments as interchangeable. External/session token usage, worker compute and provider billing remain unknown; zero owned-local ledger charges do not establish zero external usage.
 
-| Subsystem | Current implementation | Acceptance boundary |
-| --- | --- | --- |
-| Campaign, scheduling, reports/reviews | Durable snapshots, dependency/wave/scope gates, preserved reports, independent promotion | Local trusted workflow; identities remain attestations |
-| Local execution and accounting | [Adapter](.agents/orchestration/execution_adapter.py): `run-local`, pinned policy, locked durable reservations/settlement, cancellation and `recover-local` | Owned local process time only; combined independent acceptance is recorded in the Wave 1 closeout |
-| Derived views | [Export implementation](.agents/orchestration/state_views.py): deterministic task, agent, and wave JSON with common source revision/hash | Each file is replaced atomically; consumers must reject mixed-revision bundles |
-| Context and handoffs | Bounded repository sources and full prior-handoff inclusion | ADR0002's actual concise handoff and ten contexts passed independent review under unchanged caps |
-| Improvement tools | Evidence inspection, deterministic proposals and regression comparison | No activation API, provider dispatch, or modification of model weights |
-| Native C/C++ contract | Version/capability queries and image-buffer size/layout validation | No pixel processing, neural inference, or Vulkan execution |
-| Python graphics package | Namespace, version, dependency metadata | No model, data loader, training, export, or reconstruction API |
-| Neural, temporal, GPU and renderer subsystems | Not implemented — maturity level 0 | No quality, performance, or vendor-support claim |
+## Immediate gate and budget
 
-The capability matrix records narrow evidence-based ratings: tested engineering interfaces can reach level4 while all unimplemented graphics remain level0. A complete assignment campaign would still not establish production readiness.
+A019 must reconcile the accepted studies into falsifiable experiments and implementation prerequisites. A020 must independently review that integrated specification. Only then may the coordinator accept the full Wave 2 archive and reviewed concise context, verify source/hash bindings under unchanged limits, and consider A021–A030 within the available budget.
 
-## Validation and environment
-
-The [A009 branch report](.agents/reports/agents/009.md) records 139 pytest tests with 105 subtests, 126 standard-library tests, and passing Ruff checks. These are branch results, not a final combined test total. The [A006 follow-up](.agents/reports/audits/A006-dependency-audit-followup.md) records nine focused tests for exact advisory coverage and the Pillow 13.0.0 MIT-CMU label. The [A008 security review](.agents/reports/audits/foundation_security.md) and [raw advisory result](.agents/reports/audits/dependency-audit.json) record a complete 22-pin scan with no known advisories at its observation time; this does not certify source security or future dependency safety.
-
-Historical hosted Python/native passes and the governance failure caused by a then-missing SECURITY.md remain tied to the named run/commit in the [coordinator integration record](.agents/reports/audits/coordinator-foundation-integration.md). They do not validate later changes. Optional neural/shader jobs without corresponding source do not establish neural or shader execution.
-
-The [current CPU record](.agents/reports/benchmarks/environment-current-cpu.json) identifies Debian 13, Python 3.12.16, PyTorch `2.15.0+cpu`, `cuda_available=false`, and no exposed GPU device paths. Its tensor/interpolation smoke checks are environment evidence only. Ubuntu 24.04 remains the CI target. No neural model was trained and no GPU benchmark was run for that record.
+The pinned 3,600-second wall clock started at 2026-12-01 21:00:16 UTC. Its nominal limit is approximately 22:00:16 UTC; inspect live state before dispatch. Pausing, resuming, restarting, or creating another campaign is not authorization to reset this work's allowance. Exhaustion requires user-authorized, separately reviewed policy migration with history preserved, not ordinary resume. See [Handoff](HANDOFF.md).
 
 ## Maturity definitions
 
@@ -65,8 +60,8 @@ The user mandate names ten levels. The following evidence interpretation governs
 
 These are evidence requirements for RePixel, not assertions that the current code satisfies them.
 
-## Recovery and publication
+## Publication and historical evidence
 
-The earlier workspace loss remains documented in the [incident record](.agents/reports/audits/workspace_recovery.md); its cause is unknown. Historical hashes and measurements must not be silently recast as current evidence.
+The review branch is `work/repixel-campaign`, exposed through [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1). Main remains unchanged after automatic approval review blocked a direct main push. Publication, merge, wave acceptance and production readiness remain distinct claims.
 
-The authorized review branch is `work/repixel-campaign`; `be3c03f8c3ad4ec494dc9358b949445694af3a7e` is a published recovery checkpoint. Main remains unchanged after automatic approval review blocked direct main publication. The coordinator must append final local/published hashes, combined results, accepted review decisions, wave-handoff digests, and the next ready assignment. See [Handoff](HANDOFF.md) and [Next wave](NEXT_WAVE.md).
+The [workspace incident](.agents/reports/audits/workspace_recovery.md), [hosted checkpoints](.agents/reports/audits/hosted-ci-checkpoints.json), and Wave 1 closeout preserve earlier results at their actual revisions. The coordinator must record subsequent integration/closeout hashes rather than reattribute old passes to new source.

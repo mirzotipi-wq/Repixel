@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01T21:36:20.250304+00:00",
+  "checked_at": "2026-12-01T21:50:50.348995+00:00",
   "note": "Exact source-bound hosted workflow observations; subsequent changes require their own applicable verification.",
   "runs": [
     {
@@ -229,6 +229,55 @@
             "Compile and validate existing Vulkan shader sources"
           ],
           "reason": "No shader source; native build/tests ran, shader success is not claimed."
+        }
+      ]
+    },
+    {
+      "run_id": 46753113112,
+      "head_sha": "477c57872f4bfa7af44f6f3c95817c81c6e46d58",
+      "workflow": "Linux Python and governance",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46753113112",
+      "jobs": [
+        {
+          "id": 143021293694,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "skipped_steps": [
+            "Install pinned CPU-only PyTorch profile",
+            "Model, CPU inference, deterministic training and regression tests"
+          ]
+        },
+        {
+          "id": 143021294060,
+          "name": "reference-and-lint",
+          "conclusion": "success",
+          "skipped_steps": []
+        },
+        {
+          "id": 143021294211,
+          "name": "governance",
+          "conclusion": "success",
+          "skipped_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 46753113114,
+      "head_sha": "477c57872f4bfa7af44f6f3c95817c81c6e46d58",
+      "workflow": "Linux native and shader checks",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46753113114",
+      "jobs": [
+        {
+          "id": 143021293794,
+          "name": "native",
+          "conclusion": "success",
+          "skipped_steps": [
+            "Compile and validate existing Vulkan shader sources"
+          ]
         }
       ]
     }
