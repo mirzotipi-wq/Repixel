@@ -647,6 +647,65 @@
       "reason": "Research assignments accepted; remaining pinned wall time reserved for preserving reviewed work. No Wave3 dispatch or budget reset.",
       "sequence": 76,
       "timestamp": "2026-12-01T21:58:30.068989+00:00"
+    },
+    {
+      "action": "continuation_policy_migrated",
+      "migration_id": "owner-continuation-20261201-a021-a100",
+      "new_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+      "previous_policy_sha256": "7dff9cb5d111f020037987aa062b4dcdf32dad11d1282a2a5ca876e2e202a7b4",
+      "sequence": 77,
+      "timestamp": "2026-12-01T23:00:03.921078+00:00"
+    },
+    {
+      "action": "campaign_resumed",
+      "reason": "Owner requested eighty agents to complete A021-A100; reviewed continuation policy activated",
+      "sequence": 78,
+      "timestamp": "2026-12-01T23:00:04.012255+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 79,
+      "task_id": "A021",
+      "timestamp": "2026-12-01T23:00:21.072655+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 80,
+      "task_id": "A021",
+      "timestamp": "2026-12-01T23:00:21.077668+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 81,
+      "task_id": "A022",
+      "timestamp": "2026-12-01T23:00:21.308348+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 82,
+      "task_id": "A022",
+      "timestamp": "2026-12-01T23:00:21.314422+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 83,
+      "task_id": "A023",
+      "timestamp": "2026-12-01T23:00:21.498094+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 84,
+      "task_id": "A023",
+      "timestamp": "2026-12-01T23:00:21.502813+00:00"
     }
   ],
   "local_execution_budget": {
@@ -670,6 +729,72 @@
       "tokens": 0
     }
   },
+  "policy_migrations": [
+    {
+      "clock_and_accounting_preserved": true,
+      "implementation_sha256": "5a2b0c2f8282b0f88e0aecadb4adcedee67e84a05022996369ccdd65b1ab8fa0",
+      "migration_id": "owner-continuation-20261201-a021-a100",
+      "new_policy": {
+        "agent_timeout_seconds": 1800,
+        "max_attempts_per_task": 2,
+        "max_campaign_api_cost_usd": 0,
+        "max_campaign_compute_seconds": 14400,
+        "max_campaign_gpu_cost_usd": 0,
+        "max_campaign_gpu_seconds": 0,
+        "max_campaign_tasks": 100,
+        "max_campaign_tokens": 200000,
+        "max_campaign_wall_seconds": 43200,
+        "max_command_output_bytes": 65536,
+        "max_concurrent_agents": 3,
+        "schema_version": 1
+      },
+      "new_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+      "owner_authorization": "User request on 2026-12-01: 20/100 assignments accepted. spawn 80 agents to work on those 80 that arent accepted yet to get them accepted. This authorizes continuation of A021–A100, not paid API use or GPU training.",
+      "previous_policy": {
+        "agent_timeout_seconds": 1800,
+        "max_attempts_per_task": 2,
+        "max_campaign_api_cost_usd": 0,
+        "max_campaign_compute_seconds": 3600,
+        "max_campaign_gpu_cost_usd": 0,
+        "max_campaign_gpu_seconds": 0,
+        "max_campaign_tasks": 100,
+        "max_campaign_tokens": 200000,
+        "max_campaign_wall_seconds": 3600,
+        "max_command_output_bytes": 65536,
+        "max_concurrent_agents": 3,
+        "schema_version": 1
+      },
+      "previous_policy_sha256": "7dff9cb5d111f020037987aa062b4dcdf32dad11d1282a2a5ca876e2e202a7b4",
+      "proposal_sha256": "950efe429a4e4ceaa847f2e9230d707ff130ecc54902aaaa4752a80f4c35beef",
+      "review": {
+        "base_commit": "385bfdd224e7477113b37fec4b8207458fef1c66",
+        "decision": "Approve this bounded owner-requested continuation only: total wall allowance 43200 seconds on original clock, owned local command allowance 14400 seconds, unchanged concurrency/retry/context/payment/GPU constraints.",
+        "evidence": [
+          "Independently inspected exact proposal, implementation, tests, current revision 44 canonical state and prior pinned policy.",
+          "python3 -m unittest discover -s tests -p test_continuation_policy.py -v: 5 tests passed.",
+          "Independent in-memory adversarial checks: active task, reservation, wall ceiling, compute ceiling, missing owner authorization and missing reviewer all rejected with input snapshot unchanged.",
+          "Independent current-state success check preserves paused status, all tasks, exact original clock/accounting ledger and zero API/GPU caps.",
+          "Inspected CLI: proposal, review and implementation must be Git-tracked and identical to HEAD before transaction; exact file digests and revision lease bind activation.",
+          "Inspected append-only migration record: prior/new policies, hashes, owner authorization, reviewer evidence and source revision are retained; ordinary resume is not changed."
+        ],
+        "findings": [],
+        "implementation_sha256": "5a2b0c2f8282b0f88e0aecadb4adcedee67e84a05022996369ccdd65b1ab8fa0",
+        "limitations": [
+          "Review is an independent worker attestation, not cryptographic authentication of a human identity.",
+          "External/session worker usage remains unmeasured; this review does not represent that usage as zero.",
+          "Activation has not been performed by this reviewer. Coordinator must commit exact reviewed files first and apply against revision 44."
+        ],
+        "proposal_sha256": "950efe429a4e4ceaa847f2e9230d707ff130ecc54902aaaa4752a80f4c35beef",
+        "reviewer": "A021-policy-reviewer",
+        "schema_version": 1,
+        "source_state_revision": 44,
+        "status": "approved",
+        "tests_passed": true,
+        "tests_sha256": "ccae59c910f262e0d3f25f687fbc75e59115fc179b6134a1c6a479b6f71fa82d"
+      },
+      "source_revision": 44
+    }
+  ],
   "registry_current_sha256": "e638da9d0faa7ed44b55868f009a615341182f3ff8393b2e1351fe0f0fedbb7f",
   "registry_sha256": "f4cea2626ea9d855408e84771e483535b6dc8b27dc32a9781cb48c45b4fc8c9d",
   "resource_accounting_coverage": "Owned local commands after policy adoption; earlier and external usage is unmeasured",
@@ -677,20 +802,20 @@
     "agent_timeout_seconds": 1800,
     "max_attempts_per_task": 2,
     "max_campaign_api_cost_usd": 0,
-    "max_campaign_compute_seconds": 3600,
+    "max_campaign_compute_seconds": 14400,
     "max_campaign_gpu_cost_usd": 0,
     "max_campaign_gpu_seconds": 0,
     "max_campaign_tasks": 100,
     "max_campaign_tokens": 200000,
-    "max_campaign_wall_seconds": 3600,
+    "max_campaign_wall_seconds": 43200,
     "max_command_output_bytes": 65536,
     "max_concurrent_agents": 3,
     "schema_version": 1
   },
-  "resource_policy_sha256": "7dff9cb5d111f020037987aa062b4dcdf32dad11d1282a2a5ca876e2e202a7b4",
-  "revision": 44,
+  "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+  "revision": 49,
   "schema_version": 1,
-  "status": "paused",
+  "status": "running",
   "tasks": {
     "A001": {
       "acceptance_criteria": [
@@ -11505,7 +11630,19 @@
         "Tests reject checksum failures, unsafe archive paths and missing license metadata."
       ],
       "agent_id": "021",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:00:21.072632+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:00:21.077656+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -11530,7 +11667,7 @@
         ".agents/reports/agents/021.json",
         ".agents/reports/agents/021.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Manifest-driven dataset acquisition",
       "wave": 3
     },
@@ -11540,7 +11677,19 @@
         "Deterministic tests detect duplicate content and split leakage."
       ],
       "agent_id": "022",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:00:21.308297+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:00:21.314406+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -11565,7 +11714,7 @@
         ".agents/reports/agents/022.json",
         ".agents/reports/agents/022.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Dataset licensing and split manifests",
       "wave": 3
     },
@@ -11575,7 +11724,19 @@
         "Samples record source, seed and degradation parameters."
       ],
       "agent_id": "023",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:00:21.498069+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:00:21.502801+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -11600,7 +11761,7 @@
         ".agents/reports/agents/023.json",
         ".agents/reports/agents/023.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Paired images and degradation models",
       "wave": 3
     },
@@ -14476,5 +14637,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-01T21:58:30.068989+00:00"
+  "updated_at": "2026-12-01T23:00:21.502813+00:00"
 }

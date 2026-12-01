@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "migration_id": "owner-continuation-20261201-a021-a100",
+  "campaign_id": "repixel-campaign-001",
+  "expected_revision": 44,
+  "author": "coordinator",
+  "owner_authorization": "User request on 2026-12-01: 20/100 assignments accepted. spawn 80 agents to work on those 80 that arent accepted yet to get them accepted. This authorizes continuation of A021\u2013A100, not paid API use or GPU training.",
+  "previous_policy_sha256": "7dff9cb5d111f020037987aa062b4dcdf32dad11d1282a2a5ca876e2e202a7b4",
+  "policy": {
+    "agent_timeout_seconds": 1800,
+    "max_attempts_per_task": 2,
+    "max_campaign_api_cost_usd": 0,
+    "max_campaign_compute_seconds": 14400,
+    "max_campaign_gpu_cost_usd": 0,
+    "max_campaign_gpu_seconds": 0,
+    "max_campaign_tasks": 100,
+    "max_campaign_tokens": 200000,
+    "max_campaign_wall_seconds": 43200,
+    "max_command_output_bytes": 65536,
+    "max_concurrent_agents": 3,
+    "schema_version": 1
+  },
+  "scope": "Bounded completion of A021\u2013A100. Original campaign clock, accepted work, attempts, usage and breaches remain unchanged. External/session worker usage remains unmeasured.",
+  "rollback": "Pause the campaign; retain migration history; review a separate inverse policy migration against current usage. Never restore an old state over newer work."
+}
