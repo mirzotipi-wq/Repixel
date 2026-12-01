@@ -1,0 +1,16 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "report_sha256": "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421",
+  "source_commit": "8f03a69105d7a4bc9d152b850359422c251e3ca9",
+  "evidence": [
+    "Inspected exact CHW float32 2x/4x block averaging, top-left crop, float64 accumulation, source-relative crop origin, metadata and input validation against A019.",
+    "Independently reran .venv/bin/python -m pytest -q tests/test_degradation.py in worker checkout: 14 passed and 118 subtests passed in 0.14s.",
+    "Independent scalar-loop oracle and impulse phases cover alignment, odd extents, channels, precision and absence of RNG side effects."
+  ],
+  "limitations": [
+    "Selected P0/S1 box degradation only; no blur/noise or visual quality claims.",
+    "Color encoding/rights must be established by manifest before passing raw arrays."
+  ]
+}

@@ -706,6 +706,70 @@
       "sequence": 84,
       "task_id": "A023",
       "timestamp": "2026-12-01T23:00:21.502813+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 85,
+      "sha256": "827a86a1fba5b464ea8340e3e8bb4384255786fe2c286408cabe805bf60f168b",
+      "task_id": "A021",
+      "timestamp": "2026-12-01T23:03:56.155180+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 86,
+      "task_id": "A021",
+      "timestamp": "2026-12-01T23:03:56.160085+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 87,
+      "task_id": "A024",
+      "timestamp": "2026-12-01T23:03:56.321848+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 88,
+      "task_id": "A024",
+      "timestamp": "2026-12-01T23:03:56.325974+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 89,
+      "sha256": "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421",
+      "task_id": "A023",
+      "timestamp": "2026-12-01T23:06:24.579264+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 90,
+      "task_id": "A023",
+      "timestamp": "2026-12-01T23:06:24.585561+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 91,
+      "task_id": "A025",
+      "timestamp": "2026-12-01T23:06:24.807070+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 92,
+      "task_id": "A025",
+      "timestamp": "2026-12-01T23:06:24.810477+00:00"
     }
   ],
   "local_execution_budget": {
@@ -813,7 +877,7 @@
     "schema_version": 1
   },
   "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
-  "revision": 49,
+  "revision": 53,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -11633,14 +11697,35 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T23:00:21.072632+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T23:03:56.155071+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "827a86a1fba5b464ea8340e3e8bb4384255786fe2c286408cabe805bf60f168b"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Inspected acquisition implementation and all 14 unit tests against A021 acceptance criteria and A019 selected interfaces.",
+                "Independently reran PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p test_data_acquisition.py -v in detached worker checkout: 14 passed in 0.020s.",
+                "Pure validation/opt-in, missing provenance, exact checksum/length, unsafe archive paths, links, bounded expansion, cleanup and no-overwrite behavior verified."
+              ],
+              "limitations": [
+                "Only reviewed original local fixtures are acquired; all external downloads remain blocked under the accepted research contract.",
+                "Archive contents are validated but not extracted; trusted process permissions remain unchanged."
+              ],
+              "recorded_at": "2026-12-01T23:03:56.160066+00:00",
+              "report_sha256": "827a86a1fba5b464ea8340e3e8bb4384255786fe2c286408cabe805bf60f168b",
+              "reviewer": "root-coordinator",
+              "source_commit": "e0acd7471becc5f00c4f83a01279edbaa6de00f3",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T23:00:21.077656+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -11657,9 +11742,300 @@
       ],
       "id": "A021",
       "objective": "Implement explicitly requested downloads using source, license, checksum and size manifests.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "021",
+        "alternatives_considered": [
+          "Implicit remote downloads rejected by accepted A019 external-asset decision.",
+          "Archive extraction deferred because acquisition only needs verified artifact bytes.",
+          "Replacing destination files rejected to preserve prior verified artifacts."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "git status --short",
+          "git rev-parse HEAD",
+          "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p 'test_data_acquisition.py' -v",
+          "python3 scripts/report_assignment.py .agents/reports/agents/021.json"
+        ],
+        "commit_references": [
+          "016911a58918db0cd66d32a3d612b48bcc9771b5"
+        ],
+        "completion_evidence": [
+          "src/repixel/data/acquisition.py implements both frozen public signatures.",
+          "tests/test_data_acquisition.py has 14 passing original-fixture tests covering opt-in/no-network, checksum, unsafe archive paths and missing licensing metadata.",
+          "datasets/README.md documents actual capability, limits, metadata and use."
+        ],
+        "context_received": [
+          "AGENTS.md",
+          "PROJECT_STATUS.md",
+          "HANDOFF.md",
+          ".agents/reports/handoffs/wave_02_closeout.md",
+          "research/implementation_spec.md",
+          "configs/research/experiment_matrix.json A021 interface",
+          "third_party/README.md",
+          "A022 confirmed its SampleRecord manifest and canonical array digest are separate from artifact byte acquisition."
+        ],
+        "decisions": [
+          "Preserved validate_acquisition(record) and acquire(record,destination,*,opt_in=False) interfaces.",
+          "Implemented original local file acquisition only; HTTPS provenance records can be validated but acquisition stays unavailable.",
+          "Declared archives are validated and retained as files, never extracted.",
+          "Use bounded streaming and atomic no-clobber publication in destination directory."
+        ],
+        "environment": {
+          "ci_target": "Ubuntu 24.04; actual host is separately reported",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "python": "3.12.16"
+        },
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial git add rejected src/repixel/data/acquisition.py due to existing data/ ignore rule; corrected with explicit force-add of this assigned source file."
+        ],
+        "files_created": [
+          "src/repixel/data/acquisition.py",
+          "datasets/README.md",
+          "tests/test_data_acquisition.py",
+          ".agents/reports/agents/021.json",
+          ".agents/reports/agents/021.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Use file:// absolute paths and whole-file sha256/byte_size in acquisition records.",
+          "Call validate_acquisition for pure dry-run inspection; call acquire with explicit opt_in=True and a new destination filename.",
+          "Do not use A022 canonical array hashes as whole-file hashes without constructing the matching artifact manifest."
+        ],
+        "implementation_details": [
+          "Pure normalization validates required metadata, SHA256 syntax, exact integer byte bounds, decision, source URI and declared archive type.",
+          "Explicit opt-in and approved_original_synthetic are required before opening source/destination files.",
+          "Copies require regular nonsymlink source files, exact byte length and SHA256; failures remove only their owned temporary file.",
+          "ZIP/uncompressed TAR reject traversal, absolute/Windows names, normalized duplicates, links/special files, oversized expanded content, excessive members and malformed content.",
+          "ZIP member reads verify CRC through the standard library; no extraction function is called."
+        ],
+        "initial_repository_state": {
+          "assignment": "A021",
+          "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
+          "observed": "No acquisition module or dataset tests existed; A001-A020 already accepted. Coordinator activated reviewed continuation before dispatch.",
+          "wave": 3
+        },
+        "limitations": [
+          "External acquisition remains unavailable under A019 even with opt-in.",
+          "Only original local fixtures are supported; metadata is a recorded approval, not automatic license verification.",
+          "Archives are validated but not extracted; compressed TAR is unsupported.",
+          "Parent directories are trusted local paths and this helper is not a filesystem sandbox.",
+          "64 MiB artifact, 256 MiB expanded archive and 4096-member limits are fixed conservative implementation bounds.",
+          "No dataset/model was downloaded and no model training or graphics quality benchmark was performed."
+        ],
+        "next_acceptance_criteria": [
+          "Independent coordinator review confirms the two A021 acceptance criteria and fixed interfaces.",
+          "No external acquisition or quality claim may be inferred from these tests."
+        ],
+        "next_tasks": [
+          "A025/A029 may compose approved fixture metadata and byte acquisition with schema-checked sample loading.",
+          "Coordinator independently review A021 before acceptance and record final integration SHA."
+        ],
+        "objective": "Implement A021 metadata-first, explicitly opted-in acquisition with checksum, license metadata and archive-path rejection under the accepted external-acquisition block.",
+        "problems_encountered": [
+          "Existing .gitignore data/ rule also ignores src/repixel/data; explicitly staging assigned source with git add -f is necessary. No ignore policy changed in this scope."
+        ],
+        "problems_investigated": [
+          "No implemented acquisition boundary existed.",
+          "Dry-run metadata checks must not perform filesystem/network activity.",
+          "Checksum failures, missing provenance and unsafe archive members must leave no published artifact."
+        ],
+        "reasoning": [
+          "The accepted research stage permits original synthetic fixtures while external acquisition remains blocked. Local acquisition makes that allowed workflow executable without representing remote capability as implemented.",
+          "Artifact byte hashes and canonical array dtype/shape hashes serve different contracts and remain distinct."
+        ],
+        "research_conducted": [
+          "Inspected accepted repository acquisition/provenance and research contracts; no external asset retrieval."
+        ],
+        "specialization": "Manifest-driven original-fixture acquisition",
+        "status": "completed",
+        "technical_debt": [
+          "Future asset-specific external downloader and archive extractor require independent implementation/acceptance.",
+          "A022 owns cross-record split leakage and canonical-array schema validation."
+        ],
+        "test_results": [
+          "14 unittest tests passed with original local fixtures only.",
+          "Network and filesystem operations were mocked to fail during pure validation and unapproved acquisition; both paths passed without I/O.",
+          "Checksum/size failures, missing metadata, symlinks/FIFO, archive traversal/link/device members and bounds were rejected without output or owned temporary-file residue.",
+          "Valid plain, ZIP and uncompressed TAR fixture bytes were acquired; archive content was not extracted."
+        ],
+        "tests_executed": [
+          {
+            "command": "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p 'test_data_acquisition.py' -v",
+            "elapsed_test_seconds": 0.019,
+            "outcome": "passed",
+            "tests": 14
+          }
+        ],
+        "tools_used": [
+          "functions.exec tools.exec_command",
+          "functions.exec tools.apply_patch",
+          "collaboration.send_message",
+          "Python standard library unittest",
+          "Git detached worktree"
+        ],
+        "worker_instance": "/root/a021"
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T23:03:56.155071+00:00",
+          "report": {
+            "agent_id": "021",
+            "alternatives_considered": [
+              "Implicit remote downloads rejected by accepted A019 external-asset decision.",
+              "Archive extraction deferred because acquisition only needs verified artifact bytes.",
+              "Replacing destination files rejected to preserve prior verified artifacts."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "git status --short",
+              "git rev-parse HEAD",
+              "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p 'test_data_acquisition.py' -v",
+              "python3 scripts/report_assignment.py .agents/reports/agents/021.json"
+            ],
+            "commit_references": [
+              "016911a58918db0cd66d32a3d612b48bcc9771b5"
+            ],
+            "completion_evidence": [
+              "src/repixel/data/acquisition.py implements both frozen public signatures.",
+              "tests/test_data_acquisition.py has 14 passing original-fixture tests covering opt-in/no-network, checksum, unsafe archive paths and missing licensing metadata.",
+              "datasets/README.md documents actual capability, limits, metadata and use."
+            ],
+            "context_received": [
+              "AGENTS.md",
+              "PROJECT_STATUS.md",
+              "HANDOFF.md",
+              ".agents/reports/handoffs/wave_02_closeout.md",
+              "research/implementation_spec.md",
+              "configs/research/experiment_matrix.json A021 interface",
+              "third_party/README.md",
+              "A022 confirmed its SampleRecord manifest and canonical array digest are separate from artifact byte acquisition."
+            ],
+            "decisions": [
+              "Preserved validate_acquisition(record) and acquire(record,destination,*,opt_in=False) interfaces.",
+              "Implemented original local file acquisition only; HTTPS provenance records can be validated but acquisition stays unavailable.",
+              "Declared archives are validated and retained as files, never extracted.",
+              "Use bounded streaming and atomic no-clobber publication in destination directory."
+            ],
+            "environment": {
+              "ci_target": "Ubuntu 24.04; actual host is separately reported",
+              "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+              "python": "3.12.16"
+            },
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial git add rejected src/repixel/data/acquisition.py due to existing data/ ignore rule; corrected with explicit force-add of this assigned source file."
+            ],
+            "files_created": [
+              "src/repixel/data/acquisition.py",
+              "datasets/README.md",
+              "tests/test_data_acquisition.py",
+              ".agents/reports/agents/021.json",
+              ".agents/reports/agents/021.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Use file:// absolute paths and whole-file sha256/byte_size in acquisition records.",
+              "Call validate_acquisition for pure dry-run inspection; call acquire with explicit opt_in=True and a new destination filename.",
+              "Do not use A022 canonical array hashes as whole-file hashes without constructing the matching artifact manifest."
+            ],
+            "implementation_details": [
+              "Pure normalization validates required metadata, SHA256 syntax, exact integer byte bounds, decision, source URI and declared archive type.",
+              "Explicit opt-in and approved_original_synthetic are required before opening source/destination files.",
+              "Copies require regular nonsymlink source files, exact byte length and SHA256; failures remove only their owned temporary file.",
+              "ZIP/uncompressed TAR reject traversal, absolute/Windows names, normalized duplicates, links/special files, oversized expanded content, excessive members and malformed content.",
+              "ZIP member reads verify CRC through the standard library; no extraction function is called."
+            ],
+            "initial_repository_state": {
+              "assignment": "A021",
+              "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
+              "observed": "No acquisition module or dataset tests existed; A001-A020 already accepted. Coordinator activated reviewed continuation before dispatch.",
+              "wave": 3
+            },
+            "limitations": [
+              "External acquisition remains unavailable under A019 even with opt-in.",
+              "Only original local fixtures are supported; metadata is a recorded approval, not automatic license verification.",
+              "Archives are validated but not extracted; compressed TAR is unsupported.",
+              "Parent directories are trusted local paths and this helper is not a filesystem sandbox.",
+              "64 MiB artifact, 256 MiB expanded archive and 4096-member limits are fixed conservative implementation bounds.",
+              "No dataset/model was downloaded and no model training or graphics quality benchmark was performed."
+            ],
+            "next_acceptance_criteria": [
+              "Independent coordinator review confirms the two A021 acceptance criteria and fixed interfaces.",
+              "No external acquisition or quality claim may be inferred from these tests."
+            ],
+            "next_tasks": [
+              "A025/A029 may compose approved fixture metadata and byte acquisition with schema-checked sample loading.",
+              "Coordinator independently review A021 before acceptance and record final integration SHA."
+            ],
+            "objective": "Implement A021 metadata-first, explicitly opted-in acquisition with checksum, license metadata and archive-path rejection under the accepted external-acquisition block.",
+            "problems_encountered": [
+              "Existing .gitignore data/ rule also ignores src/repixel/data; explicitly staging assigned source with git add -f is necessary. No ignore policy changed in this scope."
+            ],
+            "problems_investigated": [
+              "No implemented acquisition boundary existed.",
+              "Dry-run metadata checks must not perform filesystem/network activity.",
+              "Checksum failures, missing provenance and unsafe archive members must leave no published artifact."
+            ],
+            "reasoning": [
+              "The accepted research stage permits original synthetic fixtures while external acquisition remains blocked. Local acquisition makes that allowed workflow executable without representing remote capability as implemented.",
+              "Artifact byte hashes and canonical array dtype/shape hashes serve different contracts and remain distinct."
+            ],
+            "research_conducted": [
+              "Inspected accepted repository acquisition/provenance and research contracts; no external asset retrieval."
+            ],
+            "specialization": "Manifest-driven original-fixture acquisition",
+            "status": "completed",
+            "technical_debt": [
+              "Future asset-specific external downloader and archive extractor require independent implementation/acceptance.",
+              "A022 owns cross-record split leakage and canonical-array schema validation."
+            ],
+            "test_results": [
+              "14 unittest tests passed with original local fixtures only.",
+              "Network and filesystem operations were mocked to fail during pure validation and unapproved acquisition; both paths passed without I/O.",
+              "Checksum/size failures, missing metadata, symlinks/FIFO, archive traversal/link/device members and bounds were rejected without output or owned temporary-file residue.",
+              "Valid plain, ZIP and uncompressed TAR fixture bytes were acquired; archive content was not extracted."
+            ],
+            "tests_executed": [
+              {
+                "command": "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p 'test_data_acquisition.py' -v",
+                "elapsed_test_seconds": 0.019,
+                "outcome": "passed",
+                "tests": 14
+              }
+            ],
+            "tools_used": [
+              "functions.exec tools.exec_command",
+              "functions.exec tools.apply_patch",
+              "collaboration.send_message",
+              "Python standard library unittest",
+              "Git detached worktree"
+            ],
+            "worker_instance": "/root/a021"
+          },
+          "sha256": "827a86a1fba5b464ea8340e3e8bb4384255786fe2c286408cabe805bf60f168b"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Inspected acquisition implementation and all 14 unit tests against A021 acceptance criteria and A019 selected interfaces.",
+          "Independently reran PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p test_data_acquisition.py -v in detached worker checkout: 14 passed in 0.020s.",
+          "Pure validation/opt-in, missing provenance, exact checksum/length, unsafe archive paths, links, bounded expansion, cleanup and no-overwrite behavior verified."
+        ],
+        "limitations": [
+          "Only reviewed original local fixtures are acquired; all external downloads remain blocked under the accepted research contract.",
+          "Archive contents are validated but not extracted; trusted process permissions remain unchanged."
+        ],
+        "recorded_at": "2026-12-01T23:03:56.160066+00:00",
+        "report_sha256": "827a86a1fba5b464ea8340e3e8bb4384255786fe2c286408cabe805bf60f168b",
+        "reviewer": "root-coordinator",
+        "source_commit": "e0acd7471becc5f00c4f83a01279edbaa6de00f3",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "src/repixel/data/acquisition.py",
         "datasets/README.md",
@@ -11667,7 +12043,7 @@
         ".agents/reports/agents/021.json",
         ".agents/reports/agents/021.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Manifest-driven dataset acquisition",
       "wave": 3
     },
@@ -11727,14 +12103,35 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T23:00:21.498069+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T23:06:24.578812+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Inspected exact CHW float32 2x/4x block averaging, top-left crop, float64 accumulation, source-relative crop origin, metadata and input validation against A019.",
+                "Independently reran .venv/bin/python -m pytest -q tests/test_degradation.py in worker checkout: 14 passed and 118 subtests passed in 0.14s.",
+                "Independent scalar-loop oracle and impulse phases cover alignment, odd extents, channels, precision and absence of RNG side effects."
+              ],
+              "limitations": [
+                "Selected P0/S1 box degradation only; no blur/noise or visual quality claims.",
+                "Color encoding/rights must be established by manifest before passing raw arrays."
+              ],
+              "recorded_at": "2026-12-01T23:06:24.585515+00:00",
+              "report_sha256": "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421",
+              "reviewer": "root-coordinator",
+              "source_commit": "8f03a69105d7a4bc9d152b850359422c251e3ca9",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T23:00:21.502801+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -11751,9 +12148,458 @@
       ],
       "id": "A023",
       "objective": "Generate deterministic HR/LR pairs with documented blur, resampling and noise.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "023",
+        "alternatives_considered": [
+          "Rejected centered crops, padding and offset slicing because they change selected geometry or double-apply source patch origins.",
+          "Rejected implicit dtype/color conversions, clipping and float32 accumulation because they hide contract violations or change target means.",
+          "Deferred blur/noise implementations because no separate frozen/reviewed profile exists; selected P0/S1 remains unchanged.",
+          "Rejected manifest imports or duplicate content hashing here; A022 owns metadata validation and canonical array hashing."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          {
+            "command": "pwd && rg --files -g AGENTS.md -g PROJECT_STATUS.md -g HANDOFF.md -g *wave_02_context.json -g *registry* -g experiment_matrix.json -g implementation_spec.md",
+            "outcome": "Located task context within assigned detached worktree."
+          },
+          {
+            "command": "cat AGENTS.md PROJECT_STATUS.md HANDOFF.md; git status --short; git rev-parse HEAD; cat research/implementation_spec.md",
+            "outcome": "Read authoritative context; clean initial tree; base 016911a58918db0cd66d32a3d612b48bcc9771b5. These reads were issued in bounded separate/combined tool calls."
+          },
+          {
+            "command": "cat .agents/reports/handoffs/wave_02_context.json; sed -n 1,240p scripts/report_assignment.py",
+            "outcome": "Read full latest concise handoff and report renderer."
+          },
+          {
+            "command": "Python json.loads inspection of experiment_matrix interfaces/sample_schema and exact A023 registry agent/task entries",
+            "outcome": "Frozen signature, metadata requirements and five-file scope inspected."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_degradation.py",
+            "outcome": "First run: exit 0, 14 passed, 118 subtests passed in 0.21s; one environment anyio pytest deprecation warning."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/degradation.py tests/test_degradation.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/degradation.py tests/test_degradation.py",
+            "outcome": "Initial lint passed; initial format check exited 1 for test layout only."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/data/degradation.py tests/test_degradation.py",
+            "outcome": "One test file reformatted; module unchanged."
+          },
+          {
+            "command": "git check-ignore -v src/repixel/data/degradation.py configs/data/degradation.json",
+            "outcome": ".gitignore line 14 data/ ignores both new files; scoped force-add required."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_degradation.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/degradation.py tests/test_degradation.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/degradation.py tests/test_degradation.py",
+            "outcome": "Final implementation verification exit 0: 14 passed, 118 subtests passed in 0.15s; lint passed and both files formatted."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/023.json",
+            "outcome": "Exit 0; generated Markdown from authoritative JSON."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+            "outcome": "Exit 0; passed true, errors empty."
+          },
+          {
+            "command": "Python formal JSON Schema/runtime report validation, exact renderer parity, evidence SHA256 and runtime identity assertions",
+            "outcome": "Exit 0; all checks passed."
+          }
+        ],
+        "commit_references": [
+          {
+            "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5"
+          }
+        ],
+        "completion_evidence": [
+          {
+            "path": "src/repixel/data/degradation.py",
+            "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+          },
+          {
+            "path": "configs/data/degradation.json",
+            "sha256": "ff82eeb37e374c79ecf7de1005641ae576e0ff975f7d3eaeedf7c6acaaa36bcb"
+          },
+          {
+            "path": "tests/test_degradation.py",
+            "sha256": "7510e41d256b6488f551bd4906f5456c0d2f3645812eb4cee8fd7c5c7cb4907c"
+          }
+        ],
+        "context_received": [
+          "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and complete .agents/reports/handoffs/wave_02_context.json read before implementation.",
+          "A023 agent/task registry entries in .agents/config/agent_registry.yaml read, including exact five-file permitted scope.",
+          "research/implementation_spec.md and exact SampleRecord-v1/A023 interface from configs/research/experiment_matrix.json read; A022/A024/A025 boundaries inspected.",
+          "research/spatial_sampling.md crop/protocol text inspected to reconcile source-relative crop origin with bottom/right-only trim.",
+          "A022 /root/a022 agreed metadata keys and source-relative HR y/x origin semantics; no schema import or shared file mutation required."
+        ],
+        "decisions": [
+          "Keep the exact frozen signature make_pair(hr, *, scale, source_id, seed, crop_origin=(0,0)) and return (lr, cropped_hr, degradation_metadata).",
+          "Treat crop_origin as the supplied patch origin in original source HR pixels; it is recorded, never applied as an additional slice. Require nonnegative scale-aligned offsets.",
+          "Validate the complete source array before bottom/right trim. Require ordinary NumPy CHW RGB little-endian float32; support strided/read-only inputs by copying retained storage.",
+          "Accumulate each nonoverlapping scale-by-scale block in float64 and narrow once to float32; do not use an image library resampler.",
+          "Require integer seed provenance but consume no RNG state. Negative integers remain valid because the frozen schema says integer and this operator has no RNG.",
+          "Make extra blur/noise explicitly null and unavailable in both metadata/configuration. A different acquisition model requires a separately reviewed distinct protocol.",
+          "Honor existing data/ ignore behavior without changing shared files: explicitly force-add only assigned source/config paths."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [],
+        "files_created": [
+          "src/repixel/data/degradation.py",
+          "configs/data/degradation.json",
+          "tests/test_degradation.py",
+          ".agents/reports/agents/023.json",
+          ".agents/reports/agents/023.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Import make_pair from repixel.data.degradation; call with explicit scale, stable parent source_id and integer seed; use returned cropped_hr as target.",
+          "Supply an already sliced HR patch for cropping and record its source-relative HR origin divisible by scale. Returned original_hr_size is the pre-trim supplied patch size.",
+          "Merge degradation metadata into SampleRecord-v1, retaining protocol/color/scale/source/seed. Canonicalize and hash returned arrays with A022 content_digest.",
+          "Only metadata seed changes for a different seed on the same input; this selected operator is deterministic and does not instantiate an RNG.",
+          "No branches, remote push, worker spawning, external acquisitions, GPU work or shared campaign mutations were performed."
+        ],
+        "implementation_details": [
+          "src/repixel/data/degradation.py exports PROTOCOL_ID, COLOR_PROFILE, METHOD and the exact public make_pair function with detailed color/crop/provenance documentation.",
+          "Metadata includes method/protocol/color/exposure/source/seed/scale, original_hr_size/retained_hr_size/lr_size in H,W, crop_origin in HR y,x, lr_crop_origin, discarded_bottom/right, and frozen kernel/stride/dtype/no-blur/no-noise parameters.",
+          "configs/data/degradation.json records the selected P0/S1 acquisition profile, input/output storage, origin interpretation, validation, RNG behavior and separately reviewed extension boundary.",
+          "tests/test_degradation.py contains 14 tests with 118 subtests, including all impulse phases and channels, independent scalar block means, one-ulp float32 accumulation discriminator and malformed-input cases."
+        ],
+        "initial_repository_state": {
+          "allocated_assignment": "A023",
+          "authorization_context": "Coordinator stated the reviewed continuation resource extension was activated on main and A023 was allocated. No campaign/shared policy or state changed by this worker.",
+          "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
+          "clean_at_start": true,
+          "head_mode": "detached",
+          "runtime_agent_identity": "/root/a023",
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a023"
+        },
+        "limitations": [
+          "Only original synthetic linear SDR exact box degradation is implemented. No blur/noise extension, HDR, encoded color conversion, image acquisition, trained model or visual quality claim.",
+          "Raw arrays cannot identify their color encoding or establish source/license rights. Callers must validate color/provenance manifests through A022 before composition.",
+          "crop_origin is supplied patch source provenance, not a crop request. Full parent dimensions and earlier crop lineage remain the caller responsibility.",
+          "Canonical array hashes and split leakage checks belong to A022, not make_pair.",
+          "No throughput, memory benchmark, GPU job, external dataset/weights or P0/S1 training experiment was executed.",
+          "Independent coordinator acceptance and integrated A022/A024/A025 checks remain separate gates."
+        ],
+        "next_acceptance_criteria": [
+          "Independently rerun tests/test_degradation.py and review the exact scoped diff.",
+          "Verify A022 accepts returned degradation metadata and canonical array refs in integrated original fixture records.",
+          "Coordinator records acceptance/integration SHA separately; this report does not self-claim campaign acceptance."
+        ],
+        "next_tasks": [
+          "Coordinator independently review and integrate the detached scoped commit.",
+          "A025/A029/A030 compose accepted generator, make_pair and manifest validation without changing frozen geometry or color semantics."
+        ],
+        "objective": "Implement deterministic original HR/LR pairs for the frozen ReplicateResidual-SDR-v1 2x/4x geometry, with explicit source, seed, crop and parameters.",
+        "problems_encountered": [
+          "Existing .gitignore data/ pattern also matches code/config directories; explicit scoped force-add is necessary.",
+          "Initial test formatting check failed and was corrected before final verification."
+        ],
+        "problems_investigated": [
+          "Exact mean precision from stored float32 HR targets, top-left trimming, scale-specific phase and empty retained extents.",
+          "Provenance-only crop origins for already supplied patches, preserving source identity and corresponding LR origin.",
+          "Wrong dtype/layout, bool-as-integer, nonfinite/out-of-range values including discarded borders, masked arrays and misaligned origins.",
+          "Global RNG state, deterministic pixels versus provenance seed, input ownership and independent contiguous output storage."
+        ],
+        "reasoning": [
+          "This implements the reviewed acquisition equation directly while exposing the information needed to audit alignment and reproduce a pair.",
+          "Source-relative patch origin plus bottom/right-only local trim supports aligned crops without inventing unknown parent dimensions.",
+          "Returning fresh storage makes saved pairs stable if callers reuse or mutate their source buffers."
+        ],
+        "research_conducted": [
+          "Local accepted research contract and source-bound handoff only; no external search or third-party implementation copied.",
+          "Independent scalar loop oracle and analytically exact constant/impulse/checkerboard/precision fixtures authored."
+        ],
+        "specialization": "Image degradation scientist",
+        "status": "completed",
+        "technical_debt": [
+          "Optional degradation profiles require an explicit contract revision and new protocol ID before implementation.",
+          "Main integration may centrally refine the broad data/ ignore pattern; this worker did not edit shared configuration."
+        ],
+        "test_results": [
+          "14 tests and 118 subtests passed on both executed runs; final pytest duration 0.15 seconds.",
+          "2x/4x constants, all impulse phases/RGB channels, checkerboards, exact top-left odd-size trims and singleton LR dimensions passed.",
+          "Float64 accumulation discriminator, source-relative patch alignment and scalar-loop block-mean oracle passed.",
+          "Determinism, no RNG state mutation, seed/source retention, JSON serialization, no aliasing and independent metadata passed.",
+          "Invalid scale/seed/origin/dtype/layout/range/finiteness/retained-extent cases rejected as expected.",
+          "One external anyio pytest plugin PytestRemovedIn10Warning occurred; no test failure or product warning.",
+          "Formal report schema/runtime validation, exact Markdown parity, all three source evidence hashes, actual worker identity and repository report checks passed."
+        ],
+        "tests_executed": [
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_degradation.py",
+            "runs": 2,
+            "scope": "CPU unit fixtures only; final run after formatting."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/degradation.py tests/test_degradation.py",
+            "outcome": "Passed."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/degradation.py tests/test_degradation.py",
+            "outcome": "Passed after applying formatter."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+            "outcome": "Exit 0; passed true, errors empty."
+          },
+          {
+            "command": "Python formal JSON Schema/runtime report validation, exact renderer parity, evidence SHA256 and runtime identity assertions",
+            "outcome": "Exit 0; all checks passed."
+          }
+        ],
+        "tools_used": [
+          "functions.exec",
+          "tools.exec_command",
+          "tools.apply_patch",
+          "collaboration.send_message",
+          "Git",
+          "NumPy",
+          "pytest/unittest",
+          "ruff",
+          "scripts/report_assignment.py"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T23:06:24.578812+00:00",
+          "report": {
+            "agent_id": "023",
+            "alternatives_considered": [
+              "Rejected centered crops, padding and offset slicing because they change selected geometry or double-apply source patch origins.",
+              "Rejected implicit dtype/color conversions, clipping and float32 accumulation because they hide contract violations or change target means.",
+              "Deferred blur/noise implementations because no separate frozen/reviewed profile exists; selected P0/S1 remains unchanged.",
+              "Rejected manifest imports or duplicate content hashing here; A022 owns metadata validation and canonical array hashing."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              {
+                "command": "pwd && rg --files -g AGENTS.md -g PROJECT_STATUS.md -g HANDOFF.md -g *wave_02_context.json -g *registry* -g experiment_matrix.json -g implementation_spec.md",
+                "outcome": "Located task context within assigned detached worktree."
+              },
+              {
+                "command": "cat AGENTS.md PROJECT_STATUS.md HANDOFF.md; git status --short; git rev-parse HEAD; cat research/implementation_spec.md",
+                "outcome": "Read authoritative context; clean initial tree; base 016911a58918db0cd66d32a3d612b48bcc9771b5. These reads were issued in bounded separate/combined tool calls."
+              },
+              {
+                "command": "cat .agents/reports/handoffs/wave_02_context.json; sed -n 1,240p scripts/report_assignment.py",
+                "outcome": "Read full latest concise handoff and report renderer."
+              },
+              {
+                "command": "Python json.loads inspection of experiment_matrix interfaces/sample_schema and exact A023 registry agent/task entries",
+                "outcome": "Frozen signature, metadata requirements and five-file scope inspected."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_degradation.py",
+                "outcome": "First run: exit 0, 14 passed, 118 subtests passed in 0.21s; one environment anyio pytest deprecation warning."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/degradation.py tests/test_degradation.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/degradation.py tests/test_degradation.py",
+                "outcome": "Initial lint passed; initial format check exited 1 for test layout only."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/data/degradation.py tests/test_degradation.py",
+                "outcome": "One test file reformatted; module unchanged."
+              },
+              {
+                "command": "git check-ignore -v src/repixel/data/degradation.py configs/data/degradation.json",
+                "outcome": ".gitignore line 14 data/ ignores both new files; scoped force-add required."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_degradation.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/degradation.py tests/test_degradation.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/degradation.py tests/test_degradation.py",
+                "outcome": "Final implementation verification exit 0: 14 passed, 118 subtests passed in 0.15s; lint passed and both files formatted."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/023.json",
+                "outcome": "Exit 0; generated Markdown from authoritative JSON."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+                "outcome": "Exit 0; passed true, errors empty."
+              },
+              {
+                "command": "Python formal JSON Schema/runtime report validation, exact renderer parity, evidence SHA256 and runtime identity assertions",
+                "outcome": "Exit 0; all checks passed."
+              }
+            ],
+            "commit_references": [
+              {
+                "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5"
+              }
+            ],
+            "completion_evidence": [
+              {
+                "path": "src/repixel/data/degradation.py",
+                "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+              },
+              {
+                "path": "configs/data/degradation.json",
+                "sha256": "ff82eeb37e374c79ecf7de1005641ae576e0ff975f7d3eaeedf7c6acaaa36bcb"
+              },
+              {
+                "path": "tests/test_degradation.py",
+                "sha256": "7510e41d256b6488f551bd4906f5456c0d2f3645812eb4cee8fd7c5c7cb4907c"
+              }
+            ],
+            "context_received": [
+              "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and complete .agents/reports/handoffs/wave_02_context.json read before implementation.",
+              "A023 agent/task registry entries in .agents/config/agent_registry.yaml read, including exact five-file permitted scope.",
+              "research/implementation_spec.md and exact SampleRecord-v1/A023 interface from configs/research/experiment_matrix.json read; A022/A024/A025 boundaries inspected.",
+              "research/spatial_sampling.md crop/protocol text inspected to reconcile source-relative crop origin with bottom/right-only trim.",
+              "A022 /root/a022 agreed metadata keys and source-relative HR y/x origin semantics; no schema import or shared file mutation required."
+            ],
+            "decisions": [
+              "Keep the exact frozen signature make_pair(hr, *, scale, source_id, seed, crop_origin=(0,0)) and return (lr, cropped_hr, degradation_metadata).",
+              "Treat crop_origin as the supplied patch origin in original source HR pixels; it is recorded, never applied as an additional slice. Require nonnegative scale-aligned offsets.",
+              "Validate the complete source array before bottom/right trim. Require ordinary NumPy CHW RGB little-endian float32; support strided/read-only inputs by copying retained storage.",
+              "Accumulate each nonoverlapping scale-by-scale block in float64 and narrow once to float32; do not use an image library resampler.",
+              "Require integer seed provenance but consume no RNG state. Negative integers remain valid because the frozen schema says integer and this operator has no RNG.",
+              "Make extra blur/noise explicitly null and unavailable in both metadata/configuration. A different acquisition model requires a separately reviewed distinct protocol.",
+              "Honor existing data/ ignore behavior without changing shared files: explicitly force-add only assigned source/config paths."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [],
+            "files_created": [
+              "src/repixel/data/degradation.py",
+              "configs/data/degradation.json",
+              "tests/test_degradation.py",
+              ".agents/reports/agents/023.json",
+              ".agents/reports/agents/023.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Import make_pair from repixel.data.degradation; call with explicit scale, stable parent source_id and integer seed; use returned cropped_hr as target.",
+              "Supply an already sliced HR patch for cropping and record its source-relative HR origin divisible by scale. Returned original_hr_size is the pre-trim supplied patch size.",
+              "Merge degradation metadata into SampleRecord-v1, retaining protocol/color/scale/source/seed. Canonicalize and hash returned arrays with A022 content_digest.",
+              "Only metadata seed changes for a different seed on the same input; this selected operator is deterministic and does not instantiate an RNG.",
+              "No branches, remote push, worker spawning, external acquisitions, GPU work or shared campaign mutations were performed."
+            ],
+            "implementation_details": [
+              "src/repixel/data/degradation.py exports PROTOCOL_ID, COLOR_PROFILE, METHOD and the exact public make_pair function with detailed color/crop/provenance documentation.",
+              "Metadata includes method/protocol/color/exposure/source/seed/scale, original_hr_size/retained_hr_size/lr_size in H,W, crop_origin in HR y,x, lr_crop_origin, discarded_bottom/right, and frozen kernel/stride/dtype/no-blur/no-noise parameters.",
+              "configs/data/degradation.json records the selected P0/S1 acquisition profile, input/output storage, origin interpretation, validation, RNG behavior and separately reviewed extension boundary.",
+              "tests/test_degradation.py contains 14 tests with 118 subtests, including all impulse phases and channels, independent scalar block means, one-ulp float32 accumulation discriminator and malformed-input cases."
+            ],
+            "initial_repository_state": {
+              "allocated_assignment": "A023",
+              "authorization_context": "Coordinator stated the reviewed continuation resource extension was activated on main and A023 was allocated. No campaign/shared policy or state changed by this worker.",
+              "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
+              "clean_at_start": true,
+              "head_mode": "detached",
+              "runtime_agent_identity": "/root/a023",
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a023"
+            },
+            "limitations": [
+              "Only original synthetic linear SDR exact box degradation is implemented. No blur/noise extension, HDR, encoded color conversion, image acquisition, trained model or visual quality claim.",
+              "Raw arrays cannot identify their color encoding or establish source/license rights. Callers must validate color/provenance manifests through A022 before composition.",
+              "crop_origin is supplied patch source provenance, not a crop request. Full parent dimensions and earlier crop lineage remain the caller responsibility.",
+              "Canonical array hashes and split leakage checks belong to A022, not make_pair.",
+              "No throughput, memory benchmark, GPU job, external dataset/weights or P0/S1 training experiment was executed.",
+              "Independent coordinator acceptance and integrated A022/A024/A025 checks remain separate gates."
+            ],
+            "next_acceptance_criteria": [
+              "Independently rerun tests/test_degradation.py and review the exact scoped diff.",
+              "Verify A022 accepts returned degradation metadata and canonical array refs in integrated original fixture records.",
+              "Coordinator records acceptance/integration SHA separately; this report does not self-claim campaign acceptance."
+            ],
+            "next_tasks": [
+              "Coordinator independently review and integrate the detached scoped commit.",
+              "A025/A029/A030 compose accepted generator, make_pair and manifest validation without changing frozen geometry or color semantics."
+            ],
+            "objective": "Implement deterministic original HR/LR pairs for the frozen ReplicateResidual-SDR-v1 2x/4x geometry, with explicit source, seed, crop and parameters.",
+            "problems_encountered": [
+              "Existing .gitignore data/ pattern also matches code/config directories; explicit scoped force-add is necessary.",
+              "Initial test formatting check failed and was corrected before final verification."
+            ],
+            "problems_investigated": [
+              "Exact mean precision from stored float32 HR targets, top-left trimming, scale-specific phase and empty retained extents.",
+              "Provenance-only crop origins for already supplied patches, preserving source identity and corresponding LR origin.",
+              "Wrong dtype/layout, bool-as-integer, nonfinite/out-of-range values including discarded borders, masked arrays and misaligned origins.",
+              "Global RNG state, deterministic pixels versus provenance seed, input ownership and independent contiguous output storage."
+            ],
+            "reasoning": [
+              "This implements the reviewed acquisition equation directly while exposing the information needed to audit alignment and reproduce a pair.",
+              "Source-relative patch origin plus bottom/right-only local trim supports aligned crops without inventing unknown parent dimensions.",
+              "Returning fresh storage makes saved pairs stable if callers reuse or mutate their source buffers."
+            ],
+            "research_conducted": [
+              "Local accepted research contract and source-bound handoff only; no external search or third-party implementation copied.",
+              "Independent scalar loop oracle and analytically exact constant/impulse/checkerboard/precision fixtures authored."
+            ],
+            "specialization": "Image degradation scientist",
+            "status": "completed",
+            "technical_debt": [
+              "Optional degradation profiles require an explicit contract revision and new protocol ID before implementation.",
+              "Main integration may centrally refine the broad data/ ignore pattern; this worker did not edit shared configuration."
+            ],
+            "test_results": [
+              "14 tests and 118 subtests passed on both executed runs; final pytest duration 0.15 seconds.",
+              "2x/4x constants, all impulse phases/RGB channels, checkerboards, exact top-left odd-size trims and singleton LR dimensions passed.",
+              "Float64 accumulation discriminator, source-relative patch alignment and scalar-loop block-mean oracle passed.",
+              "Determinism, no RNG state mutation, seed/source retention, JSON serialization, no aliasing and independent metadata passed.",
+              "Invalid scale/seed/origin/dtype/layout/range/finiteness/retained-extent cases rejected as expected.",
+              "One external anyio pytest plugin PytestRemovedIn10Warning occurred; no test failure or product warning.",
+              "Formal report schema/runtime validation, exact Markdown parity, all three source evidence hashes, actual worker identity and repository report checks passed."
+            ],
+            "tests_executed": [
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_degradation.py",
+                "runs": 2,
+                "scope": "CPU unit fixtures only; final run after formatting."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/degradation.py tests/test_degradation.py",
+                "outcome": "Passed."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/degradation.py tests/test_degradation.py",
+                "outcome": "Passed after applying formatter."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+                "outcome": "Exit 0; passed true, errors empty."
+              },
+              {
+                "command": "Python formal JSON Schema/runtime report validation, exact renderer parity, evidence SHA256 and runtime identity assertions",
+                "outcome": "Exit 0; all checks passed."
+              }
+            ],
+            "tools_used": [
+              "functions.exec",
+              "tools.exec_command",
+              "tools.apply_patch",
+              "collaboration.send_message",
+              "Git",
+              "NumPy",
+              "pytest/unittest",
+              "ruff",
+              "scripts/report_assignment.py"
+            ]
+          },
+          "sha256": "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Inspected exact CHW float32 2x/4x block averaging, top-left crop, float64 accumulation, source-relative crop origin, metadata and input validation against A019.",
+          "Independently reran .venv/bin/python -m pytest -q tests/test_degradation.py in worker checkout: 14 passed and 118 subtests passed in 0.14s.",
+          "Independent scalar-loop oracle and impulse phases cover alignment, odd extents, channels, precision and absence of RNG side effects."
+        ],
+        "limitations": [
+          "Selected P0/S1 box degradation only; no blur/noise or visual quality claims.",
+          "Color encoding/rights must be established by manifest before passing raw arrays."
+        ],
+        "recorded_at": "2026-12-01T23:06:24.585515+00:00",
+        "report_sha256": "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421",
+        "reviewer": "root-coordinator",
+        "source_commit": "8f03a69105d7a4bc9d152b850359422c251e3ca9",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "src/repixel/data/degradation.py",
         "configs/data/degradation.json",
@@ -11761,7 +12607,7 @@
         ".agents/reports/agents/023.json",
         ".agents/reports/agents/023.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Paired images and degradation models",
       "wave": 3
     },
@@ -11771,7 +12617,19 @@
         "Seeded generation is reproducible and makes no equivalence claim to real game footage."
       ],
       "agent_id": "024",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:03:56.321822+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:03:56.325961+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -11796,7 +12654,7 @@
         ".agents/reports/agents/024.json",
         ".agents/reports/agents/024.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Synthetic spatial and motion sequences",
       "wave": 3
     },
@@ -11806,7 +12664,19 @@
         "CPU tests cover worker seeds, batches, corrupt inputs and missing optional dependencies."
       ],
       "agent_id": "025",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:06:24.807049+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:06:24.810465+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -11831,7 +12701,7 @@
         ".agents/reports/agents/025.json",
         ".agents/reports/agents/025.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Aligned augmentation and PyTorch loaders",
       "wave": 3
     },
@@ -14637,5 +15507,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-01T23:00:21.502813+00:00"
+  "updated_at": "2026-12-01T23:06:24.810477+00:00"
 }

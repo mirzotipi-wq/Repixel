@@ -1,5 +1,10 @@
 # Project status
 
+## Continuation in progress — 2026-12-01
+
+**22/100 assignments accepted.** The owner requested eighty workers for A021–A100. A021 acquisition and A023 exact paired degradation are implemented, independently tested and accepted; provenance, synthetic fixtures and loaders are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The following previous-session checkpoint is historical.
+
+
 ## Final session checkpoint — 2026-12-01
 
 **20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).

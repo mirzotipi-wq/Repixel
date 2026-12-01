@@ -11,7 +11,7 @@ dist/
 *.pth
 *.onnx
 outputs/
-data/
+/data/
 .agents/runs/
 .agents/state/*.lock
 .agents/state/.*.lock

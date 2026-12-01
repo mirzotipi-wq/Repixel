@@ -1,0 +1,135 @@
+{
+  "agent_id": "021",
+  "worker_instance": "/root/a021",
+  "specialization": "Manifest-driven original-fixture acquisition",
+  "objective": "Implement A021 metadata-first, explicitly opted-in acquisition with checksum, license metadata and archive-path rejection under the accepted external-acquisition block.",
+  "initial_repository_state": {
+    "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
+    "assignment": "A021",
+    "wave": 3,
+    "observed": "No acquisition module or dataset tests existed; A001-A020 already accepted. Coordinator activated reviewed continuation before dispatch."
+  },
+  "context_received": [
+    "AGENTS.md",
+    "PROJECT_STATUS.md",
+    "HANDOFF.md",
+    ".agents/reports/handoffs/wave_02_closeout.md",
+    "research/implementation_spec.md",
+    "configs/research/experiment_matrix.json A021 interface",
+    "third_party/README.md",
+    "A022 confirmed its SampleRecord manifest and canonical array digest are separate from artifact byte acquisition."
+  ],
+  "problems_investigated": [
+    "No implemented acquisition boundary existed.",
+    "Dry-run metadata checks must not perform filesystem/network activity.",
+    "Checksum failures, missing provenance and unsafe archive members must leave no published artifact."
+  ],
+  "research_conducted": [
+    "Inspected accepted repository acquisition/provenance and research contracts; no external asset retrieval."
+  ],
+  "decisions": [
+    "Preserved validate_acquisition(record) and acquire(record,destination,*,opt_in=False) interfaces.",
+    "Implemented original local file acquisition only; HTTPS provenance records can be validated but acquisition stays unavailable.",
+    "Declared archives are validated and retained as files, never extracted.",
+    "Use bounded streaming and atomic no-clobber publication in destination directory."
+  ],
+  "alternatives_considered": [
+    "Implicit remote downloads rejected by accepted A019 external-asset decision.",
+    "Archive extraction deferred because acquisition only needs verified artifact bytes.",
+    "Replacing destination files rejected to preserve prior verified artifacts."
+  ],
+  "tools_used": [
+    "functions.exec tools.exec_command",
+    "functions.exec tools.apply_patch",
+    "collaboration.send_message",
+    "Python standard library unittest",
+    "Git detached worktree"
+  ],
+  "files_created": [
+    "src/repixel/data/acquisition.py",
+    "datasets/README.md",
+    "tests/test_data_acquisition.py",
+    ".agents/reports/agents/021.json",
+    ".agents/reports/agents/021.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "Pure normalization validates required metadata, SHA256 syntax, exact integer byte bounds, decision, source URI and declared archive type.",
+    "Explicit opt-in and approved_original_synthetic are required before opening source/destination files.",
+    "Copies require regular nonsymlink source files, exact byte length and SHA256; failures remove only their owned temporary file.",
+    "ZIP/uncompressed TAR reject traversal, absolute/Windows names, normalized duplicates, links/special files, oversized expanded content, excessive members and malformed content.",
+    "ZIP member reads verify CRC through the standard library; no extraction function is called."
+  ],
+  "reasoning": [
+    "The accepted research stage permits original synthetic fixtures while external acquisition remains blocked. Local acquisition makes that allowed workflow executable without representing remote capability as implemented.",
+    "Artifact byte hashes and canonical array dtype/shape hashes serve different contracts and remain distinct."
+  ],
+  "commands_executed": [
+    "git status --short",
+    "git rev-parse HEAD",
+    "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p 'test_data_acquisition.py' -v",
+    "python3 scripts/report_assignment.py .agents/reports/agents/021.json"
+  ],
+  "tests_executed": [
+    {
+      "command": "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m unittest discover -s tests -p 'test_data_acquisition.py' -v",
+      "tests": 14,
+      "outcome": "passed",
+      "elapsed_test_seconds": 0.019
+    }
+  ],
+  "test_results": [
+    "14 unittest tests passed with original local fixtures only.",
+    "Network and filesystem operations were mocked to fail during pure validation and unapproved acquisition; both paths passed without I/O.",
+    "Checksum/size failures, missing metadata, symlinks/FIFO, archive traversal/link/device members and bounds were rejected without output or owned temporary-file residue.",
+    "Valid plain, ZIP and uncompressed TAR fixture bytes were acquired; archive content was not extracted."
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "Existing .gitignore data/ rule also ignores src/repixel/data; explicitly staging assigned source with git add -f is necessary. No ignore policy changed in this scope."
+  ],
+  "failed_approaches": [
+    "Initial git add rejected src/repixel/data/acquisition.py due to existing data/ ignore rule; corrected with explicit force-add of this assigned source file."
+  ],
+  "limitations": [
+    "External acquisition remains unavailable under A019 even with opt-in.",
+    "Only original local fixtures are supported; metadata is a recorded approval, not automatic license verification.",
+    "Archives are validated but not extracted; compressed TAR is unsupported.",
+    "Parent directories are trusted local paths and this helper is not a filesystem sandbox.",
+    "64 MiB artifact, 256 MiB expanded archive and 4096-member limits are fixed conservative implementation bounds.",
+    "No dataset/model was downloaded and no model training or graphics quality benchmark was performed."
+  ],
+  "technical_debt": [
+    "Future asset-specific external downloader and archive extractor require independent implementation/acceptance.",
+    "A022 owns cross-record split leakage and canonical-array schema validation."
+  ],
+  "next_tasks": [
+    "A025/A029 may compose approved fixture metadata and byte acquisition with schema-checked sample loading.",
+    "Coordinator independently review A021 before acceptance and record final integration SHA."
+  ],
+  "handoff_instructions": [
+    "Use file:// absolute paths and whole-file sha256/byte_size in acquisition records.",
+    "Call validate_acquisition for pure dry-run inspection; call acquire with explicit opt_in=True and a new destination filename.",
+    "Do not use A022 canonical array hashes as whole-file hashes without constructing the matching artifact manifest."
+  ],
+  "next_acceptance_criteria": [
+    "Independent coordinator review confirms the two A021 acceptance criteria and fixed interfaces.",
+    "No external acquisition or quality claim may be inferred from these tests."
+  ],
+  "commit_references": [
+    "016911a58918db0cd66d32a3d612b48bcc9771b5"
+  ],
+  "completion_evidence": [
+    "src/repixel/data/acquisition.py implements both frozen public signatures.",
+    "tests/test_data_acquisition.py has 14 passing original-fixture tests covering opt-in/no-network, checksum, unsafe archive paths and missing licensing metadata.",
+    "datasets/README.md documents actual capability, limits, metadata and use."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "ci_target": "Ubuntu 24.04; actual host is separately reported"
+  }
+}

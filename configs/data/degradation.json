@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ReplicateResidual-SDR-v1",
+  "method": "exact_box_mean_v1",
+  "selected_stages": ["P0", "S1"],
+  "scales": [2, 4],
+  "color_profile": "linear_srgb_d65_sdr_v1",
+  "exposure": 1.0,
+  "input": {
+    "layout": "CHW",
+    "channels": 3,
+    "dtype": "<f4",
+    "range": [0.0, 1.0],
+    "finite_required": true,
+    "color_conversion": null,
+    "invalid_input": "reject; never cast, clip, decode or tone-map"
+  },
+  "crop": {
+    "anchor": "top_left",
+    "retained_extent": "scale * floor(input_extent / scale)",
+    "discard": "bottom_and_right_only",
+    "empty_retained_extent": "reject",
+    "origin_units": "hr_pixels_yx",
+    "origin_semantics": "source-relative origin of supplied patch; not an additional slice",
+    "origin_alignment": "each coordinate is nonnegative and divisible by scale",
+    "original_hr_size_semantics": "supplied patch height and width before bottom/right trim"
+  },
+  "parameters": {
+    "kernel": "box",
+    "kernel_size": "[scale, scale]",
+    "stride": "[scale, scale]",
+    "accumulation_dtype": "float64",
+    "output_dtype": "float32",
+    "blur": null,
+    "noise": null
+  },
+  "seed": {
+    "required": true,
+    "type": "integer_not_bool",
+    "use": "recorded provenance only; no randomness or RNG state consumption"
+  },
+  "output": {
+    "layout": "CHW",
+    "dtype": "<f4",
+    "contiguous": true,
+    "aliases_input": false,
+    "metadata": "source, seed, scale, protocol, color, original/retained/LR sizes, HR/LR origins, bottom/right discard, all parameters"
+  },
+  "additional_profiles": [],
+  "extension_policy": "Additional blur, noise or different kernels require a separately reviewed protocol ID and explicit implementation; they are unavailable in make_pair. This configuration does not authorize an experiment."
+}
