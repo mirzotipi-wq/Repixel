@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "reviewer": "coordinator",
+  "tests_passed": true,
+  "reviewed_at": "2026-12-01T21:47:20.303536+00:00",
+  "evidence": [
+    "Read per-reference decisions and source catalog, including observed restrictive/unknown rights and separate software/doc/image/weight scopes.",
+    "Root opened primary Swin/Restormer license headers, Distill article, FSR2 license2.2 and OpenEXR license; existing primary source retrievals support sampling/operator/temporal documents.",
+    "Independently reran complete integrated coverage verifier:7manifest hashes,28exactsource ID/URLpairs,21blocked externalcategories,2blocked namedimages,22dependencyboundarypins, context/transitionbindings all passed.",
+    "Strict30field report schema/runtime/render parity and four-file scope passed. Final A017 manifest matches reviewedhash.",
+    "No external asset acquired or approved for download; unresolved rights remainblocked with original alternatives; legal/patent/modelprovenance certification notclaimed."
+  ]
+}

@@ -1,0 +1,5237 @@
+{
+  "schema_version": 1,
+  "definition_kind": "planned_assignments",
+  "agents": [
+    {
+      "id": "001",
+      "specialization": "Durable workflow engineer",
+      "responsibilities": [
+        "Implement atomic resumable state and bounded init/start/inspect/pause/resume/audit commands."
+      ],
+      "permitted_scope": [
+        ".agents/orchestration/orchestrator.py",
+        ".agents/orchestration/state_store.py",
+        ".agents/state",
+        ".agents/tests/test_state_cli.py",
+        ".agents/reports/agents/001.json",
+        ".agents/reports/agents/001.md"
+      ],
+      "measurable_objectives": [
+        "Interrupted writes preserve the last valid checkpoint; restart and recovery tests pass.",
+        "Dependencies advance only after evidence-backed reports and distinct approved review."
+      ],
+      "task_id": "A001"
+    },
+    {
+      "id": "002",
+      "specialization": "Scheduling and resource engineer",
+      "responsibilities": [
+        "Schedule dependency-ready nonconflicting tasks and reserve bounded resources before dispatch."
+      ],
+      "permitted_scope": [
+        ".agents/orchestration/scheduler.py",
+        ".agents/orchestration/dispatcher.py",
+        ".agents/orchestration/dependency_graph.py",
+        ".agents/orchestration/conflict_resolver.py",
+        ".agents/orchestration/budget_manager.py",
+        ".agents/tests/test_scheduling.py",
+        ".agents/reports/agents/002.json",
+        ".agents/reports/agents/002.md"
+      ],
+      "measurable_objectives": [
+        "Tests reject cycles, scope collisions, exhausted budgets and excess retries.",
+        "Cancellation and settlement preserve cumulative resource accounting and actual capability status."
+      ],
+      "task_id": "A002"
+    },
+    {
+      "id": "003",
+      "specialization": "Campaign schema and agent-design engineer",
+      "responsibilities": [
+        "Define 100 pending assignments and implement bounded context and evidence-based handoffs."
+      ],
+      "permitted_scope": [
+        ".agents/config",
+        ".agents/schemas",
+        ".agents/prompts",
+        ".agents/orchestration/context_builder.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/tests/test_context_waves.py",
+        ".agents/reports/agents/003.json",
+        ".agents/reports/agents/003.md"
+      ],
+      "measurable_objectives": [
+        "Exactly 100 unique definitions cover ten waves with scopes, criteria and dependency barriers.",
+        "Tests reject traversal and escaping symlinks, enforce context limits and block unresolved handoffs."
+      ],
+      "task_id": "A003"
+    },
+    {
+      "id": "004",
+      "specialization": "Engineering methodology researcher",
+      "responsibilities": [
+        "Evaluate actual reports and propose reversible improvements from measured failures and successes."
+      ],
+      "permitted_scope": [
+        ".agents/improvement",
+        ".agents/intelligence",
+        ".agents/tests/test_improvement.py",
+        ".agents/reports/agents/004.json",
+        ".agents/reports/agents/004.md"
+      ],
+      "measurable_objectives": [
+        "Missing evidence is distinguished from failure; no execution or benchmark results are invented.",
+        "Policy activation requires passing tests, independent review and preserved rollback data."
+      ],
+      "task_id": "A004"
+    },
+    {
+      "id": "005",
+      "specialization": "Adversarial orchestration QA engineer",
+      "responsibilities": [
+        "Probe malformed state, interrupted dispatch, forged evidence and unsafe recovery."
+      ],
+      "permitted_scope": [
+        ".agents/tests/test_adversarial.py",
+        ".agents/reports/audits/orchestration_adversarial.md",
+        ".agents/reports/agents/005.json",
+        ".agents/reports/agents/005.md",
+        ".agents/orchestration/state_store.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/orchestration/scheduler.py",
+        "scripts/validate_repository.py"
+      ],
+      "measurable_objectives": [
+        "Tests reproduce unauthorized completion, budget bypass and stale-lock edge cases.",
+        "Each defect has an exact reproduction and resolved or explicitly blocking disposition."
+      ],
+      "task_id": "A005"
+    },
+    {
+      "id": "006",
+      "specialization": "Linux infrastructure engineer",
+      "responsibilities": [
+        "Provide bounded Ubuntu 24.04 checks, dependency management and release packaging."
+      ],
+      "permitted_scope": [
+        ".github/workflows",
+        "pyproject.toml",
+        "CMakeLists.txt",
+        "scripts/check_repository.py",
+        "tests/test_packaging.py",
+        ".agents/reports/agents/006.json",
+        ".agents/reports/agents/006.md",
+        "requirements",
+        "runtime",
+        "sdk",
+        "tests/native",
+        "tests/test_repository_validation.py",
+        "scripts/validate_repository.py",
+        ".agents/reports/benchmarks/environment-a006.json",
+        "scripts/check_dependency_audit.py",
+        "tests/test_dependency_audit.py",
+        ".agents/reports/audits/A006-dependency-audit-followup.md"
+      ],
+      "measurable_objectives": [
+        "All CI runners are Ubuntu with timeouts, concurrency controls and relevant path filters.",
+        "CPU tests and package builds run; expensive GPU work requires explicit authorization."
+      ],
+      "task_id": "A006"
+    },
+    {
+      "id": "007",
+      "specialization": "Principal software architect",
+      "responsibilities": [
+        "Document implemented boundaries, reproducible Linux commands and evidence-based maturity."
+      ],
+      "permitted_scope": [
+        "ARCHITECTURE.md",
+        "DEVELOPMENT.md",
+        "ROADMAP.md",
+        "README.md",
+        "CONTRIBUTING.md",
+        "docs/adr",
+        ".agents/reports/agents/007.json",
+        ".agents/reports/agents/007.md",
+        "PROJECT_STATUS.md",
+        "CHANGELOG.md",
+        "RESEARCH.md",
+        "BENCHMARKS.md",
+        "TRAINING.md",
+        "KNOWN_ISSUES.md",
+        "TECHNICAL_DEBT.md",
+        "LESSONS_LEARNED.md",
+        "NEXT_WAVE.md",
+        "HANDOFF.md",
+        ".agents/reports/audits/docs-foundation-refresh.md"
+      ],
+      "measurable_objectives": [
+        "Documented commands run against integrated code and design records explain consequential decisions.",
+        "Unimplemented neural, temporal and GPU features are distinguished from verified functionality."
+      ],
+      "task_id": "A007"
+    },
+    {
+      "id": "008",
+      "specialization": "Security engineer",
+      "responsibilities": [
+        "Independently audit command boundaries, paths, credentials, dependencies and provenance."
+      ],
+      "permitted_scope": [
+        "SECURITY.md",
+        "third_party/README.md",
+        ".agents/reports/audits/foundation_security.md",
+        "tests/test_security_contracts.py",
+        ".agents/reports/agents/008.json",
+        ".agents/reports/agents/008.md",
+        "third_party/licenses.json",
+        ".agents/reports/audits/dependency-audit.json"
+      ],
+      "measurable_objectives": [
+        "Findings identify code, severity, reproduction and mitigation or unresolved blocker.",
+        "No secrets or unlicensed downloads are introduced and permission boundaries have adversarial coverage."
+      ],
+      "task_id": "A008"
+    },
+    {
+      "id": "009",
+      "specialization": "Integration validation engineer",
+      "responsibilities": [
+        "Close observed configuration and durable execution gaps before final foundation audit."
+      ],
+      "permitted_scope": [
+        "tests/test_foundation_integration.py",
+        ".agents/reports/audits/foundation_integration.md",
+        ".agents/reports/agents/009.json",
+        ".agents/reports/agents/009.md",
+        ".agents/orchestration/orchestrator.py",
+        ".agents/orchestration/execution_adapter.py",
+        ".agents/orchestration/state_views.py",
+        ".agents/orchestration/dispatcher.py",
+        ".agents/orchestration/budget_manager.py",
+        ".agents/tests/test_execution_adapter.py",
+        ".agents/tests/test_state_cli.py",
+        "DEVELOPMENT.md",
+        "ARCHITECTURE.md",
+        "KNOWN_ISSUES.md"
+      ],
+      "measurable_objectives": [
+        "Configured concurrency, attempts, timeout and local compute budgets cannot be silently bypassed by CLI defaults; reservations and usage survive restart.",
+        "An explicit local command runs with bounded output/time and preserves actual exit/interrupt evidence without auto-approving an engineering assignment.",
+        "Independent review identities normalize consistently and task suggestions reject corrupt completed evidence; schema-valid derived state exports are reproducible.",
+        "Integration tests verify failure, pause/termination, crash-recovery policy and all existing core workflows; limitations of local commands and external billing stay explicit."
+      ],
+      "task_id": "A009"
+    },
+    {
+      "id": "010",
+      "specialization": "Independent foundation auditor",
+      "responsibilities": [
+        "Review all foundation evidence and identify blockers for the research wave."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_01_independent.md",
+        ".agents/reports/waves/01_audit.json",
+        ".agents/reports/agents/010.json",
+        ".agents/reports/agents/010.md"
+      ],
+      "measurable_objectives": [
+        "All ten assignments are classified from actual state, reports, commits and reviews.",
+        "Infrastructure completion is separated from unresolved defects and unimplemented graphics features."
+      ],
+      "task_id": "A010"
+    },
+    {
+      "id": "011",
+      "specialization": "Principal super-resolution researcher",
+      "responsibilities": [
+        "Derive sampling, aliasing and reconstruction constraints for 2x and 4x super-resolution."
+      ],
+      "permitted_scope": [
+        "research/spatial_sampling.md",
+        "research/references/spatial_sampling.json",
+        ".agents/reports/agents/011.json",
+        ".agents/reports/agents/011.md"
+      ],
+      "measurable_objectives": [
+        "Pixel centers, borders, scale and color domains have equations and worked examples.",
+        "External claims cite primary sources and record license or incorporation restrictions."
+      ],
+      "task_id": "A011"
+    },
+    {
+      "id": "012",
+      "specialization": "Convolutional network researcher",
+      "responsibilities": [
+        "Specify small reproducible convolutional and residual architecture candidates."
+      ],
+      "permitted_scope": [
+        "research/cnn_residual.md",
+        "research/references/cnn_residual.json",
+        ".agents/reports/agents/012.json",
+        ".agents/reports/agents/012.md"
+      ],
+      "measurable_objectives": [
+        "At least two candidates have tensor shapes, parameter counts and explicit compute assumptions.",
+        "Paper results are distinguished from measurements not yet performed in this repository."
+      ],
+      "task_id": "A012"
+    },
+    {
+      "id": "013",
+      "specialization": "Neural upsampling specialist",
+      "responsibilities": [
+        "Specify pixel shuffle and resize-convolution initialization and artifact risks."
+      ],
+      "permitted_scope": [
+        "research/subpixel_upsampling.md",
+        "research/references/subpixel_upsampling.json",
+        ".agents/reports/agents/013.json",
+        ".agents/reports/agents/013.md"
+      ],
+      "measurable_objectives": [
+        "2x and 4x shape derivations and checkerboard-risk fixtures are included.",
+        "Operator comparisons name baselines, latency assumptions and reproducible protocols."
+      ],
+      "task_id": "A013"
+    },
+    {
+      "id": "014",
+      "specialization": "Attention architecture researcher",
+      "responsibilities": [
+        "Assess channel, spatial and window attention under memory and latency constraints."
+      ],
+      "permitted_scope": [
+        "research/attention.md",
+        "research/references/attention.json",
+        ".agents/reports/agents/014.json",
+        ".agents/reports/agents/014.md"
+      ],
+      "measurable_objectives": [
+        "Complexity estimates cover at least three image resolutions.",
+        "Experiments define fixed budgets, baselines and disqualifying regressions."
+      ],
+      "task_id": "A014"
+    },
+    {
+      "id": "015",
+      "specialization": "Temporal reconstruction researcher",
+      "responsibilities": [
+        "Specify history accumulation, reprojection and disocclusion requirements."
+      ],
+      "permitted_scope": [
+        "research/temporal_reconstruction.md",
+        "research/references/temporal_reconstruction.json",
+        ".agents/reports/agents/015.json",
+        ".agents/reports/agents/015.md"
+      ],
+      "measurable_objectives": [
+        "Motion-vector direction, units, coordinate spaces and jitter are unambiguous.",
+        "Tests are specified for static scenes, camera motion, objects and invalid history."
+      ],
+      "task_id": "A015"
+    },
+    {
+      "id": "016",
+      "specialization": "Computer vision motion researcher",
+      "responsibilities": [
+        "Compare optical flow and engine vectors and document temporal anti-aliasing failures."
+      ],
+      "permitted_scope": [
+        "research/flow_antialiasing.md",
+        "research/references/flow_antialiasing.json",
+        ".agents/reports/agents/016.json",
+        ".agents/reports/agents/016.md"
+      ],
+      "measurable_objectives": [
+        "Confidence failures include occlusion and brightness changes.",
+        "Aliasing, flicker and ghosting protocols avoid claims of unmeasured results."
+      ],
+      "task_id": "A016"
+    },
+    {
+      "id": "017",
+      "specialization": "HDR numerical imaging researcher",
+      "responsibilities": [
+        "Specify depth linearization, scene-linear color and exposure normalization."
+      ],
+      "permitted_scope": [
+        "research/hdr_depth.md",
+        "research/references/hdr_depth.json",
+        ".agents/reports/agents/017.json",
+        ".agents/reports/agents/017.md"
+      ],
+      "measurable_objectives": [
+        "Equations cover near/far conventions, reversed depth and invalid inputs.",
+        "HDR test vectors cover highlights, negative handling and exposure changes."
+      ],
+      "task_id": "A017"
+    },
+    {
+      "id": "018",
+      "specialization": "Research provenance analyst",
+      "responsibilities": [
+        "Review proposed papers, code, datasets and model licenses before incorporation."
+      ],
+      "permitted_scope": [
+        "research/license_register.json",
+        "research/license_review.md",
+        ".agents/reports/agents/018.json",
+        ".agents/reports/agents/018.md"
+      ],
+      "measurable_objectives": [
+        "Every artifact has a source, license evidence and allowed-use decision.",
+        "Ambiguous or incompatible artifacts stay blocked with documented alternatives."
+      ],
+      "task_id": "A018"
+    },
+    {
+      "id": "019",
+      "specialization": "ML specification engineer",
+      "responsibilities": [
+        "Integrate research into prioritized falsifiable spatial and temporal experiments."
+      ],
+      "permitted_scope": [
+        "research/implementation_spec.md",
+        "configs/research/experiment_matrix.json",
+        ".agents/reports/agents/019.json",
+        ".agents/reports/agents/019.md"
+      ],
+      "measurable_objectives": [
+        "Each experiment identifies hypothesis, controls, metrics and stopping criteria.",
+        "Dataset and hardware prerequisites map to concrete next-wave assignments."
+      ],
+      "task_id": "A019"
+    },
+    {
+      "id": "020",
+      "specialization": "Independent research reviewer",
+      "responsibilities": [
+        "Independently review derivations, sources, licenses and actionable requirements."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_02_research.md",
+        "research/review_findings.json",
+        ".agents/reports/agents/020.json",
+        ".agents/reports/agents/020.md"
+      ],
+      "measurable_objectives": [
+        "Every wave-two specification receives a traceable approval, revision request or blocker.",
+        "Research-only capabilities remain unimplemented and unbenchmarked in maturity records."
+      ],
+      "task_id": "A020"
+    },
+    {
+      "id": "021",
+      "specialization": "Dataset acquisition engineer",
+      "responsibilities": [
+        "Implement explicitly requested downloads using source, license, checksum and size manifests."
+      ],
+      "permitted_scope": [
+        "src/repixel/data/acquisition.py",
+        "datasets/README.md",
+        "tests/test_data_acquisition.py",
+        ".agents/reports/agents/021.json",
+        ".agents/reports/agents/021.md"
+      ],
+      "measurable_objectives": [
+        "Dry-run validation performs no network activity and downloads require opt-in.",
+        "Tests reject checksum failures, unsafe archive paths and missing license metadata."
+      ],
+      "task_id": "A021"
+    },
+    {
+      "id": "022",
+      "specialization": "Dataset governance engineer",
+      "responsibilities": [
+        "Maintain provenance and nonoverlapping train, validation and test partitions."
+      ],
+      "permitted_scope": [
+        "datasets/manifests",
+        "src/repixel/data/manifests.py",
+        "tests/test_data_manifests.py",
+        ".agents/reports/agents/022.json",
+        ".agents/reports/agents/022.md"
+      ],
+      "measurable_objectives": [
+        "Every artifact requires source, license, attribution, checksum and split identity.",
+        "Deterministic tests detect duplicate content and split leakage."
+      ],
+      "task_id": "A022"
+    },
+    {
+      "id": "023",
+      "specialization": "Image degradation scientist",
+      "responsibilities": [
+        "Generate deterministic HR/LR pairs with documented blur, resampling and noise."
+      ],
+      "permitted_scope": [
+        "src/repixel/data/degradation.py",
+        "configs/data/degradation.json",
+        "tests/test_degradation.py",
+        ".agents/reports/agents/023.json",
+        ".agents/reports/agents/023.md"
+      ],
+      "measurable_objectives": [
+        "2x and 4x fixtures preserve alignment and valid dimensions under explicit seeds.",
+        "Samples record source, seed and degradation parameters."
+      ],
+      "task_id": "A023"
+    },
+    {
+      "id": "024",
+      "specialization": "Synthetic rendering dataset engineer",
+      "responsibilities": [
+        "Generate bounded synthetic images and motion sequences with known depth and vectors."
+      ],
+      "permitted_scope": [
+        "src/repixel/data/synthetic.py",
+        "datasets/synthetic/README.md",
+        "tests/test_synthetic_data.py",
+        ".agents/reports/agents/024.json",
+        ".agents/reports/agents/024.md"
+      ],
+      "measurable_objectives": [
+        "Fixtures cover textures, edges, occlusions and translating objects with exact ground truth.",
+        "Seeded generation is reproducible and makes no equivalence claim to real game footage."
+      ],
+      "task_id": "A024"
+    },
+    {
+      "id": "025",
+      "specialization": "Data augmentation engineer",
+      "responsibilities": [
+        "Implement optional PyTorch loaders and geometry-preserving paired augmentations."
+      ],
+      "permitted_scope": [
+        "src/repixel/data/dataset.py",
+        "src/repixel/data/augmentation.py",
+        "tests/test_dataset_loader.py",
+        ".agents/reports/agents/025.json",
+        ".agents/reports/agents/025.md"
+      ],
+      "measurable_objectives": [
+        "Transforms maintain HR/LR alignment and correctly transform motion vectors.",
+        "CPU tests cover worker seeds, batches, corrupt inputs and missing optional dependencies."
+      ],
+      "task_id": "A025"
+    },
+    {
+      "id": "026",
+      "specialization": "Training systems engineer",
+      "responsibilities": [
+        "Implement bounded training with device capability, accumulation and precision controls."
+      ],
+      "permitted_scope": [
+        "src/repixel/training/engine.py",
+        "configs/training/base.json",
+        "tests/test_training_engine.py",
+        ".agents/reports/agents/026.json",
+        ".agents/reports/agents/026.md"
+      ],
+      "measurable_objectives": [
+        "CPU smoke training performs real optimizer updates with finite loss.",
+        "Batch and accumulation sizes are configurable and unsupported precision fails clearly."
+      ],
+      "task_id": "A026"
+    },
+    {
+      "id": "027",
+      "specialization": "Checkpoint recovery engineer",
+      "responsibilities": [
+        "Persist model, optimizer, scheduler, RNG and configuration state atomically."
+      ],
+      "permitted_scope": [
+        "src/repixel/training/checkpoint.py",
+        "tests/test_checkpoint.py",
+        ".agents/reports/agents/027.json",
+        ".agents/reports/agents/027.md"
+      ],
+      "measurable_objectives": [
+        "Interrupted writes retain the last valid checkpoint and corrupted files are rejected.",
+        "Resumed CPU training matches an uninterrupted deterministic control within declared tolerance."
+      ],
+      "task_id": "A027"
+    },
+    {
+      "id": "028",
+      "specialization": "Experiment tracking engineer",
+      "responsibilities": [
+        "Record run config, commits, datasets, timings and metric provenance without paid APIs."
+      ],
+      "permitted_scope": [
+        "src/repixel/training/tracking.py",
+        "experiments/README.md",
+        "tests/test_tracking.py",
+        ".agents/reports/agents/028.json",
+        ".agents/reports/agents/028.md"
+      ],
+      "measurable_objectives": [
+        "Records separate planned, running, failed and completed runs with actual step counts.",
+        "Resume preserves lineage and immutable earlier measurements."
+      ],
+      "task_id": "A028"
+    },
+    {
+      "id": "029",
+      "specialization": "Reproducibility engineer",
+      "responsibilities": [
+        "Integrate deterministic controls and document presets for different GPU memory capacities."
+      ],
+      "permitted_scope": [
+        "src/repixel/training/reproducibility.py",
+        "configs/training/resource_presets.json",
+        "tests/test_reproducibility.py",
+        "TRAINING.md",
+        ".agents/reports/agents/029.json",
+        ".agents/reports/agents/029.md"
+      ],
+      "measurable_objectives": [
+        "Two seeded CPU runs agree within declared tolerances and nondeterminism is disclosed.",
+        "Memory estimates are labeled and expensive GPU training requires authorization."
+      ],
+      "task_id": "A029"
+    },
+    {
+      "id": "030",
+      "specialization": "Independent training auditor",
+      "responsibilities": [
+        "Audit provenance and actual training, tracking and resumption from a clean checkout."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_03_data_training.md",
+        "tests/test_training_integration.py",
+        ".agents/reports/agents/030.json",
+        ".agents/reports/agents/030.md"
+      ],
+      "measurable_objectives": [
+        "Synthetic end-to-end CPU training creates a valid checkpoint and traceable run record.",
+        "License gaps, leakage and unverified hardware claims block acceptance."
+      ],
+      "task_id": "A030"
+    },
+    {
+      "id": "031",
+      "specialization": "Spatial neural architecture engineer",
+      "responsibilities": [
+        "Implement small trainable CNN models with explicit scale and shape contracts."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/spatial/cnn.py",
+        "configs/models/spatial_cnn.json",
+        "tests/test_spatial_cnn.py",
+        ".agents/reports/agents/031.json",
+        ".agents/reports/agents/031.md"
+      ],
+      "measurable_objectives": [
+        "Forward/backward passes are finite at both scales including odd-sized inputs.",
+        "Tests verify real parameters, output dimensions and serialized configuration."
+      ],
+      "task_id": "A031"
+    },
+    {
+      "id": "032",
+      "specialization": "Residual network engineer",
+      "responsibilities": [
+        "Implement configurable residual features and reconstruction heads."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/spatial/residual.py",
+        "configs/models/spatial_residual.json",
+        "tests/test_spatial_residual.py",
+        ".agents/reports/agents/032.json",
+        ".agents/reports/agents/032.md"
+      ],
+      "measurable_objectives": [
+        "Blocks preserve tensor shapes and propagate gradients.",
+        "Tested configurations record architecture settings and parameter counts."
+      ],
+      "task_id": "A032"
+    },
+    {
+      "id": "033",
+      "specialization": "Upsampling operator engineer",
+      "responsibilities": [
+        "Implement 2x and 4x upsampling with initialization and border contracts."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/spatial/upsampling.py",
+        "tests/test_upsampling.py",
+        ".agents/reports/agents/033.json",
+        ".agents/reports/agents/033.md"
+      ],
+      "measurable_objectives": [
+        "Known fixtures verify pixel-shuffle shape and element order.",
+        "Benchmarks contain actual CPU results and explicitly unavailable GPU results."
+      ],
+      "task_id": "A033"
+    },
+    {
+      "id": "034",
+      "specialization": "Interpolation engineer",
+      "responsibilities": [
+        "Implement reproducible interpolation with matching color and border conventions."
+      ],
+      "permitted_scope": [
+        "src/repixel/baselines.py",
+        "tests/test_baselines.py",
+        "evaluation/baselines.md",
+        ".agents/reports/agents/034.json",
+        ".agents/reports/agents/034.md"
+      ],
+      "measurable_objectives": [
+        "2x and 4x outputs match documented reference settings on fixed inputs.",
+        "Evaluation records versions, resampling mode and preprocessing."
+      ],
+      "task_id": "A034"
+    },
+    {
+      "id": "035",
+      "specialization": "Image quality scientist",
+      "responsibilities": [
+        "Implement image metrics with explicit data ranges, crop and color domains."
+      ],
+      "permitted_scope": [
+        "src/repixel/evaluation/spatial_metrics.py",
+        "tests/test_spatial_metrics.py",
+        "evaluation/spatial_protocol.md",
+        ".agents/reports/agents/035.json",
+        ".agents/reports/agents/035.md"
+      ],
+      "measurable_objectives": [
+        "Identity and perturbation fixtures verify numerical behavior and edge cases.",
+        "Records preserve preprocessing and reject shape or range mismatches."
+      ],
+      "task_id": "A035"
+    },
+    {
+      "id": "036",
+      "specialization": "Perceptual evaluation researcher",
+      "responsibilities": [
+        "Integrate optional licensed perceptual evaluation with provenance and availability reporting."
+      ],
+      "permitted_scope": [
+        "src/repixel/evaluation/perceptual.py",
+        "tests/test_perceptual_metrics.py",
+        "evaluation/perceptual_protocol.md",
+        ".agents/reports/agents/036.json",
+        ".agents/reports/agents/036.md"
+      ],
+      "measurable_objectives": [
+        "Weights never download implicitly and missing dependencies report unavailable.",
+        "Reference tests document metric version, normalization and interpretation limits."
+      ],
+      "task_id": "A036"
+    },
+    {
+      "id": "037",
+      "specialization": "Spatial training engineer",
+      "responsibilities": [
+        "Connect approved data, models, loss and checkpoints into a reproducible command."
+      ],
+      "permitted_scope": [
+        "training/train_spatial.py",
+        "configs/training/spatial.json",
+        "tests/test_spatial_training.py",
+        ".agents/reports/agents/037.json",
+        ".agents/reports/agents/037.md"
+      ],
+      "measurable_objectives": [
+        "A bounded CPU run updates weights and resumes with actual training evidence.",
+        "Long runs are opt-in and smoke evidence is separated from useful visual quality."
+      ],
+      "task_id": "A037"
+    },
+    {
+      "id": "038",
+      "specialization": "Spatial inference engineer",
+      "responsibilities": [
+        "Load compatible checkpoints and reconstruct images under declared device and color contracts."
+      ],
+      "permitted_scope": [
+        "inference/spatial.py",
+        "src/repixel/inference/spatial.py",
+        "tests/test_spatial_inference.py",
+        ".agents/reports/agents/038.json",
+        ".agents/reports/agents/038.md"
+      ],
+      "measurable_objectives": [
+        "Tests cover real checkpoint inference, unsupported scales, corrupt weights and tiling.",
+        "Outputs record shape, checkpoint identity and fallback without silent model substitution."
+      ],
+      "task_id": "A038"
+    },
+    {
+      "id": "039",
+      "specialization": "Spatial benchmark engineer",
+      "responsibilities": [
+        "Compare neural and interpolation outputs on fixed inputs with reproducible measurements."
+      ],
+      "permitted_scope": [
+        "benchmarks/spatial.py",
+        "benchmarks/protocols/spatial.json",
+        "tests/test_spatial_benchmark.py",
+        ".agents/reports/agents/039.json",
+        ".agents/reports/agents/039.md"
+      ],
+      "measurable_objectives": [
+        "Results record split, checkpoint hash, PSNR, SSIM, latency and parameter count where available.",
+        "Unequal settings and synthetic smoke training cannot support superiority claims."
+      ],
+      "task_id": "A039"
+    },
+    {
+      "id": "040",
+      "specialization": "Independent spatial reviewer",
+      "responsibilities": [
+        "Independently validate training, inference, metrics and baselines at 2x and 4x."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_04_spatial.md",
+        "tests/test_spatial_end_to_end.py",
+        ".agents/reports/agents/040.json",
+        ".agents/reports/agents/040.md"
+      ],
+      "measurable_objectives": [
+        "A clean CPU end-to-end path yields verifiable output and gate results.",
+        "Maturity ratings disclose gaps before quality or real-time claims."
+      ],
+      "task_id": "A040"
+    },
+    {
+      "id": "041",
+      "specialization": "Residual dense researcher",
+      "responsibilities": [
+        "Implement a residual-dense candidate under the common experiment contract."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/experimental/residual_dense.py",
+        "configs/experiments/residual_dense.json",
+        "tests/test_residual_dense.py",
+        ".agents/reports/agents/041.json",
+        ".agents/reports/agents/041.md"
+      ],
+      "measurable_objectives": [
+        "Both scales pass forward/backward and checkpoint tests.",
+        "Experiments declare parameter and training budgets before comparison."
+      ],
+      "task_id": "A041"
+    },
+    {
+      "id": "042",
+      "specialization": "Attention network engineer",
+      "responsibilities": [
+        "Implement attention with documented compute and memory costs."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/experimental/attention.py",
+        "configs/experiments/attention.json",
+        "tests/test_attention_model.py",
+        ".agents/reports/agents/042.json",
+        ".agents/reports/agents/042.md"
+      ],
+      "measurable_objectives": [
+        "Tests cover shape, gradients and a no-attention ablation.",
+        "Measured overhead is distinct from theoretical operation estimates."
+      ],
+      "task_id": "A042"
+    },
+    {
+      "id": "043",
+      "specialization": "Efficient transformer researcher",
+      "responsibilities": [
+        "Implement bounded window attention with explicit padding and memory limits."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/experimental/window_transformer.py",
+        "configs/experiments/window_transformer.json",
+        "tests/test_window_transformer.py",
+        ".agents/reports/agents/043.json",
+        ".agents/reports/agents/043.md"
+      ],
+      "measurable_objectives": [
+        "Odd image sizes and window boundaries pass gradient tests.",
+        "Promotion requires comparative evidence under fixed training and parameter budgets."
+      ],
+      "task_id": "A043"
+    },
+    {
+      "id": "044",
+      "specialization": "Multiscale representation researcher",
+      "responsibilities": [
+        "Implement aligned multiscale features and reconstruction fusion."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/experimental/multiscale.py",
+        "configs/experiments/multiscale.json",
+        "tests/test_multiscale.py",
+        ".agents/reports/agents/044.json",
+        ".agents/reports/agents/044.md"
+      ],
+      "measurable_objectives": [
+        "Both output scales preserve shape and pixel alignment at merges.",
+        "Ablation configs isolate each branch contribution."
+      ],
+      "task_id": "A044"
+    },
+    {
+      "id": "045",
+      "specialization": "Perceptual objective researcher",
+      "responsibilities": [
+        "Implement licensed optional perceptual losses with reproducible weights."
+      ],
+      "permitted_scope": [
+        "src/repixel/training/losses/perceptual.py",
+        "configs/experiments/loss_ablation.json",
+        "tests/test_perceptual_loss.py",
+        ".agents/reports/agents/045.json",
+        ".agents/reports/agents/045.md"
+      ],
+      "measurable_objectives": [
+        "Losses have finite gradients and explicit normalization contracts.",
+        "Fixed-budget ablations report perceptual and distortion tradeoffs."
+      ],
+      "task_id": "A045"
+    },
+    {
+      "id": "046",
+      "specialization": "Edge-preservation researcher",
+      "responsibilities": [
+        "Implement edge losses and measurable edge-preservation evaluation."
+      ],
+      "permitted_scope": [
+        "src/repixel/training/losses/edge.py",
+        "evaluation/edge_preservation.py",
+        "tests/test_edge_loss.py",
+        ".agents/reports/agents/046.json",
+        ".agents/reports/agents/046.md"
+      ],
+      "measurable_objectives": [
+        "Analytic fixtures verify edge magnitude, direction and border behavior.",
+        "Quality gains are compared with distortion and artifact costs on identical data."
+      ],
+      "task_id": "A046"
+    },
+    {
+      "id": "047",
+      "specialization": "Artifact suppression engineer",
+      "responsibilities": [
+        "Measure ringing, checkerboards and smoothing and test targeted mitigations."
+      ],
+      "permitted_scope": [
+        "src/repixel/evaluation/artifacts.py",
+        "configs/experiments/artifact_suppression.json",
+        "tests/test_artifacts.py",
+        ".agents/reports/agents/047.json",
+        ".agents/reports/agents/047.md"
+      ],
+      "measurable_objectives": [
+        "Positive and negative synthetic fixtures validate each detector.",
+        "Mitigation reports retain source images and disclose quality losses."
+      ],
+      "task_id": "A047"
+    },
+    {
+      "id": "048",
+      "specialization": "Architecture optimization engineer",
+      "responsibilities": [
+        "Compare architectures under explicit compute and quality constraints."
+      ],
+      "permitted_scope": [
+        "research/architecture_search.py",
+        "configs/experiments/search_space.json",
+        "tests/test_architecture_search.py",
+        ".agents/reports/agents/048.json",
+        ".agents/reports/agents/048.md"
+      ],
+      "measurable_objectives": [
+        "Search has hard candidate and compute limits and records failed trials.",
+        "Promotion requires measured quality and latency gate evidence."
+      ],
+      "task_id": "A048"
+    },
+    {
+      "id": "049",
+      "specialization": "Controlled experiment analyst",
+      "responsibilities": [
+        "Compare candidates with consistent splits, seeds, budgets and hardware accounting."
+      ],
+      "permitted_scope": [
+        "benchmarks/architecture_comparison.py",
+        "evaluation/architecture_promotion.md",
+        "tests/test_architecture_comparison.py",
+        ".agents/reports/agents/049.json",
+        ".agents/reports/agents/049.md"
+      ],
+      "measurable_objectives": [
+        "Results disclose uncertainty and reject comparisons with budget or data mismatches.",
+        "Promotion references reproducible evidence and preserves the previous model configuration."
+      ],
+      "task_id": "A049"
+    },
+    {
+      "id": "050",
+      "specialization": "Independent model research auditor",
+      "responsibilities": [
+        "Independently review architecture claims and evidence-supported recommendations."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_05_architectures.md",
+        "research/architecture_audit.json",
+        ".agents/reports/agents/050.json",
+        ".agents/reports/agents/050.md"
+      ],
+      "measurable_objectives": [
+        "Candidates are classified as measured, unmeasured, rejected or recommended with reasons.",
+        "Unsupported gains remain blocked and missing hardware/data prerequisites are explicit."
+      ],
+      "task_id": "A050"
+    },
+    {
+      "id": "051",
+      "specialization": "Temporal model architect",
+      "responsibilities": [
+        "Implement temporal state lifecycle and previous-frame accumulation."
+      ],
+      "permitted_scope": [
+        "src/repixel/temporal/state.py",
+        "src/repixel/temporal/accumulation.py",
+        "tests/test_temporal_state.py",
+        ".agents/reports/agents/051.json",
+        ".agents/reports/agents/051.md"
+      ],
+      "measurable_objectives": [
+        "Tests cover initialization, reset, resize, cuts and invalid history.",
+        "Confidence is recorded and incompatible frame history cannot be reused silently."
+      ],
+      "task_id": "A051"
+    },
+    {
+      "id": "052",
+      "specialization": "Motion reprojection engineer",
+      "responsibilities": [
+        "Implement reprojection with documented units, direction and sample coordinates."
+      ],
+      "permitted_scope": [
+        "src/repixel/temporal/reprojection.py",
+        "tests/test_reprojection.py",
+        ".agents/reports/agents/052.json",
+        ".agents/reports/agents/052.md"
+      ],
+      "measurable_objectives": [
+        "Known integer and subpixel translations verify outputs.",
+        "Invalid vectors, borders and out-of-bounds history have tests."
+      ],
+      "task_id": "A052"
+    },
+    {
+      "id": "053",
+      "specialization": "Optical flow integration engineer",
+      "responsibilities": [
+        "Provide licensed optional flow and confidence when engine vectors are absent."
+      ],
+      "permitted_scope": [
+        "src/repixel/temporal/optical_flow.py",
+        "tests/test_optical_flow.py",
+        "research/flow_integration.md",
+        ".agents/reports/agents/053.json",
+        ".agents/reports/agents/053.md"
+      ],
+      "measurable_objectives": [
+        "Synthetic translation tests measure error or explicitly report unavailable capability.",
+        "No implicit weight downloads occur and low-confidence flow is rejected."
+      ],
+      "task_id": "A053"
+    },
+    {
+      "id": "054",
+      "specialization": "Disocclusion researcher",
+      "responsibilities": [
+        "Implement motion/depth rejection for newly visible surfaces."
+      ],
+      "permitted_scope": [
+        "src/repixel/temporal/rejection.py",
+        "tests/test_history_rejection.py",
+        ".agents/reports/agents/054.json",
+        ".agents/reports/agents/054.md"
+      ],
+      "measurable_objectives": [
+        "Occlusion fixtures verify accepted and rejected history masks.",
+        "Thresholds state units and missing or invalid depth behavior."
+      ],
+      "task_id": "A054"
+    },
+    {
+      "id": "055",
+      "specialization": "Temporal artifact researcher",
+      "responsibilities": [
+        "Implement history clipping or confidence weighting against stale trails."
+      ],
+      "permitted_scope": [
+        "src/repixel/temporal/ghosting.py",
+        "tests/test_ghosting.py",
+        ".agents/reports/agents/055.json",
+        ".agents/reports/agents/055.md"
+      ],
+      "measurable_objectives": [
+        "Moving contrast fixtures quantify ghosting changes with fixed settings.",
+        "Tests disclose detail-loss and flicker tradeoffs."
+      ],
+      "task_id": "A055"
+    },
+    {
+      "id": "056",
+      "specialization": "Camera sampling engineer",
+      "responsibilities": [
+        "Implement deterministic jitter and jitter-aware temporal anti-aliasing."
+      ],
+      "permitted_scope": [
+        "src/repixel/temporal/jitter.py",
+        "src/repixel/temporal/antialiasing.py",
+        "tests/test_temporal_jitter.py",
+        ".agents/reports/agents/056.json",
+        ".agents/reports/agents/056.md"
+      ],
+      "measurable_objectives": [
+        "Tests verify bounds, repeatability and correct jitter removal from reprojection.",
+        "Static and moving edge cases measure aliasing and stability."
+      ],
+      "task_id": "A056"
+    },
+    {
+      "id": "057",
+      "specialization": "Depth-aware reconstruction engineer",
+      "responsibilities": [
+        "Fuse current features, valid history and depth in a trainable prototype."
+      ],
+      "permitted_scope": [
+        "src/repixel/models/temporal/reconstruction.py",
+        "configs/models/temporal.json",
+        "tests/test_temporal_model.py",
+        ".agents/reports/agents/057.json",
+        ".agents/reports/agents/057.md"
+      ],
+      "measurable_objectives": [
+        "2x forward/backward tests cover no history, disocclusion and finite output.",
+        "Training/inference state contracts are documented without production claims."
+      ],
+      "task_id": "A057"
+    },
+    {
+      "id": "058",
+      "specialization": "Temporal evaluation engineer",
+      "responsibilities": [
+        "Build sequence fixtures and flicker, ghosting and stability metrics."
+      ],
+      "permitted_scope": [
+        "src/repixel/evaluation/temporal_metrics.py",
+        "benchmarks/temporal_sequences.py",
+        "tests/test_temporal_metrics.py",
+        ".agents/reports/agents/058.json",
+        ".agents/reports/agents/058.md"
+      ],
+      "measurable_objectives": [
+        "Metrics detect injected flicker/trails and preserve stable controls.",
+        "Protocols record masks, motion, frame rate and preprocessing."
+      ],
+      "task_id": "A058"
+    },
+    {
+      "id": "059",
+      "specialization": "Temporal integration engineer",
+      "responsibilities": [
+        "Integrate sequence training and inference using approved temporal components."
+      ],
+      "permitted_scope": [
+        "training/train_temporal.py",
+        "inference/temporal.py",
+        "tests/test_temporal_integration.py",
+        ".agents/reports/agents/059.json",
+        ".agents/reports/agents/059.md"
+      ],
+      "measurable_objectives": [
+        "CPU smoke runs perform actual updates and checkpoint resumption.",
+        "Scene cuts, resize and invalid history trigger tested resets."
+      ],
+      "task_id": "A059"
+    },
+    {
+      "id": "060",
+      "specialization": "Independent temporal auditor",
+      "responsibilities": [
+        "Review temporal artifacts and unresolved reconstruction limitations independently."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_06_temporal.md",
+        "evaluation/temporal_limitations.md",
+        ".agents/reports/agents/060.json",
+        ".agents/reports/agents/060.md"
+      ],
+      "measurable_objectives": [
+        "Actual tests cover motion, disocclusion, jitter and exposure failures.",
+        "Production readiness remains blocked without representative quality/stability evidence."
+      ],
+      "task_id": "A060"
+    },
+    {
+      "id": "061",
+      "specialization": "C++ inference engineer",
+      "responsibilities": [
+        "Implement C++17 inference contracts and supported CPU reference operators."
+      ],
+      "permitted_scope": [
+        "runtime/include/repixel/runtime.hpp",
+        "runtime/src/runtime.cpp",
+        "runtime/tests/test_runtime.cpp",
+        "runtime/CMakeLists.txt",
+        ".agents/reports/agents/061.json",
+        ".agents/reports/agents/061.md"
+      ],
+      "measurable_objectives": [
+        "Ubuntu CMake builds and tests verify shapes, ownership and numeric outputs.",
+        "Unsupported operators and malformed tensors return explicit errors."
+      ],
+      "task_id": "A061"
+    },
+    {
+      "id": "062",
+      "specialization": "ONNX interoperability engineer",
+      "responsibilities": [
+        "Export approved models and validate optional ONNX parity."
+      ],
+      "permitted_scope": [
+        "src/repixel/export/onnx.py",
+        "runtime/onnx_contract.md",
+        "tests/test_onnx_export.py",
+        ".agents/reports/agents/062.json",
+        ".agents/reports/agents/062.md"
+      ],
+      "measurable_objectives": [
+        "Metadata records opset, model hash, shape policy and preprocessing.",
+        "Supported outputs meet declared reference tolerances or remain blocked."
+      ],
+      "task_id": "A062"
+    },
+    {
+      "id": "063",
+      "specialization": "Vulkan capability engineer",
+      "responsibilities": [
+        "Detect Vulkan features and expose reliable CPU fallback."
+      ],
+      "permitted_scope": [
+        "runtime/include/repixel/vulkan_capabilities.hpp",
+        "runtime/src/vulkan_capabilities.cpp",
+        "runtime/tests/test_vulkan_capabilities.cpp",
+        ".agents/reports/agents/063.json",
+        ".agents/reports/agents/063.md"
+      ],
+      "measurable_objectives": [
+        "Tests distinguish absent loader, no device, missing features and usable compute.",
+        "No proprietary NVIDIA dependency is required and unavailable hardware is reported."
+      ],
+      "task_id": "A063"
+    },
+    {
+      "id": "064",
+      "specialization": "GPU memory engineer",
+      "responsibilities": [
+        "Implement bounded buffers, transfers and tensor ownership."
+      ],
+      "permitted_scope": [
+        "runtime/include/repixel/gpu_memory.hpp",
+        "runtime/src/gpu_memory.cpp",
+        "runtime/tests/test_gpu_memory.cpp",
+        ".agents/reports/agents/064.json",
+        ".agents/reports/agents/064.md"
+      ],
+      "measurable_objectives": [
+        "Allocation/cleanup tests cover failure, bounds and repeated lifecycles.",
+        "Memory claims use actual available-device measurements only."
+      ],
+      "task_id": "A064"
+    },
+    {
+      "id": "065",
+      "specialization": "Vulkan kernel engineer",
+      "responsibilities": [
+        "Implement vendor-independent initial compute kernels with CPU parity."
+      ],
+      "permitted_scope": [
+        "shaders/convolution_fp32.comp",
+        "shaders/tensor_ops.comp",
+        "runtime/tests/test_compute_fp32.cpp",
+        ".agents/reports/agents/065.json",
+        ".agents/reports/agents/065.md"
+      ],
+      "measurable_objectives": [
+        "Shaders compile and available-device outputs meet declared tolerances.",
+        "Nonmultiple dispatch sizes cannot access out-of-range memory."
+      ],
+      "task_id": "A065"
+    },
+    {
+      "id": "066",
+      "specialization": "Numerical precision engineer",
+      "responsibilities": [
+        "Add capability-gated precision choices and measure quantization errors."
+      ],
+      "permitted_scope": [
+        "shaders/convolution_fp16.comp",
+        "src/repixel/export/quantization.py",
+        "tests/test_precision_export.py",
+        "runtime/precision.md",
+        ".agents/reports/agents/066.json",
+        ".agents/reports/agents/066.md"
+      ],
+      "measurable_objectives": [
+        "Unsupported FP16 fails or falls back explicitly.",
+        "Accuracy, storage and latency measurements remain separate from estimates."
+      ],
+      "task_id": "A066"
+    },
+    {
+      "id": "067",
+      "specialization": "Operator fusion engineer",
+      "responsibilities": [
+        "Fuse supported operators while preserving semantics and error bounds."
+      ],
+      "permitted_scope": [
+        "runtime/src/fusion.cpp",
+        "runtime/include/repixel/fusion.hpp",
+        "runtime/tests/test_fusion.cpp",
+        "shaders/fused_conv_activation.comp",
+        ".agents/reports/agents/067.json",
+        ".agents/reports/agents/067.md"
+      ],
+      "measurable_objectives": [
+        "Fused/unfused outputs meet tolerances across shapes and activations.",
+        "Only supported graphs fuse and claimed speed gains require measurements."
+      ],
+      "task_id": "A067"
+    },
+    {
+      "id": "068",
+      "specialization": "Asynchronous execution engineer",
+      "responsibilities": [
+        "Implement bounded asynchronous execution with explicit fences and ownership."
+      ],
+      "permitted_scope": [
+        "runtime/include/repixel/executor.hpp",
+        "runtime/src/executor.cpp",
+        "runtime/tests/test_executor.cpp",
+        ".agents/reports/agents/068.json",
+        ".agents/reports/agents/068.md"
+      ],
+      "measurable_objectives": [
+        "Tests cover inflight limits, cancellation, lifetimes and completion order.",
+        "Resources are never reused before synchronization permits it."
+      ],
+      "task_id": "A068"
+    },
+    {
+      "id": "069",
+      "specialization": "GPU integration engineer",
+      "responsibilities": [
+        "Integrate supported paths and collect repeatable parity and timing evidence."
+      ],
+      "permitted_scope": [
+        "benchmarks/runtime.cpp",
+        "benchmarks/protocols/runtime.json",
+        "runtime/tests/test_runtime_integration.cpp",
+        ".agents/reports/agents/069.json",
+        ".agents/reports/agents/069.md"
+      ],
+      "measurable_objectives": [
+        "Results record device, driver, warmup, synchronization, precision and sample counts.",
+        "Absent GPUs produce unavailable results, never simulated hardware benchmarks."
+      ],
+      "task_id": "A069"
+    },
+    {
+      "id": "070",
+      "specialization": "Independent runtime auditor",
+      "responsibilities": [
+        "Review C++ ownership, capabilities, parity and portability independently."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_07_runtime.md",
+        "runtime/LIMITATIONS.md",
+        ".agents/reports/agents/070.json",
+        ".agents/reports/agents/070.md"
+      ],
+      "measurable_objectives": [
+        "Each advertised backend maps to real operators and actual tests.",
+        "Vendor claims are limited to tested devices and synchronization defects block promotion."
+      ],
+      "task_id": "A070"
+    },
+    {
+      "id": "071",
+      "specialization": "Vulkan rendering engineer",
+      "responsibilities": [
+        "Implement a bounded demo exposing supported presentation/reconstruction paths."
+      ],
+      "permitted_scope": [
+        "renderer/src/main.cpp",
+        "renderer/CMakeLists.txt",
+        "renderer/README.md",
+        ".agents/reports/agents/071.json",
+        ".agents/reports/agents/071.md"
+      ],
+      "measurable_objectives": [
+        "Documented builds work and missing display/GPU capability is explicit.",
+        "Actual modes are distinguished from unavailable neural or temporal backends."
+      ],
+      "task_id": "A071"
+    },
+    {
+      "id": "072",
+      "specialization": "C SDK engineer",
+      "responsibilities": [
+        "Provide a versioned C API with explicit lifetimes and errors."
+      ],
+      "permitted_scope": [
+        "sdk/include/repixel.h",
+        "sdk/src/repixel_c.cpp",
+        "sdk/tests/test_c_api.c",
+        ".agents/reports/agents/072.json",
+        ".agents/reports/agents/072.md"
+      ],
+      "measurable_objectives": [
+        "A C client tests allocation, reconstruction errors and destruction.",
+        "ABI structures document sizes, versions, ownership and valid ranges."
+      ],
+      "task_id": "A072"
+    },
+    {
+      "id": "073",
+      "specialization": "C++ SDK engineer",
+      "responsibilities": [
+        "Wrap the C interface with exception-safe C++17 ownership."
+      ],
+      "permitted_scope": [
+        "sdk/include/repixel.hpp",
+        "sdk/tests/test_cpp_api.cpp",
+        "sdk/CMakeLists.txt",
+        ".agents/reports/agents/073.json",
+        ".agents/reports/agents/073.md"
+      ],
+      "measurable_objectives": [
+        "Tests verify move semantics, errors and cleanup.",
+        "Wrapper features match the actual supported C API."
+      ],
+      "task_id": "A073"
+    },
+    {
+      "id": "074",
+      "specialization": "Render-target engineer",
+      "responsibilities": [
+        "Implement supported image format, layout, dimension and ownership contracts."
+      ],
+      "permitted_scope": [
+        "sdk/include/repixel_render_targets.h",
+        "renderer/src/render_targets.cpp",
+        "sdk/tests/test_render_targets.cpp",
+        ".agents/reports/agents/074.json",
+        ".agents/reports/agents/074.md"
+      ],
+      "measurable_objectives": [
+        "Tests reject incompatible formats, sizes and invalid handles.",
+        "Transitions and producer/consumer ownership are documented per supported path."
+      ],
+      "task_id": "A074"
+    },
+    {
+      "id": "075",
+      "specialization": "Graphics input-contract engineer",
+      "responsibilities": [
+        "Encode motion, depth, jitter and camera conventions in validated descriptors."
+      ],
+      "permitted_scope": [
+        "sdk/include/repixel_auxiliary_inputs.h",
+        "sdk/tests/test_auxiliary_inputs.cpp",
+        "docs/integration/motion_depth.md",
+        ".agents/reports/agents/075.json",
+        ".agents/reports/agents/075.md"
+      ],
+      "measurable_objectives": [
+        "Known fixtures verify signs, units and coordinate transformations.",
+        "Missing inputs trigger explicit fallback and invalid descriptors fail."
+      ],
+      "task_id": "A075"
+    },
+    {
+      "id": "076",
+      "specialization": "HDR integration engineer",
+      "responsibilities": [
+        "Validate exposure and scene-linear color through reconstruction."
+      ],
+      "permitted_scope": [
+        "renderer/src/hdr.cpp",
+        "sdk/tests/test_hdr_contract.cpp",
+        "docs/integration/hdr.md",
+        ".agents/reports/agents/076.json",
+        ".agents/reports/agents/076.md"
+      ],
+      "measurable_objectives": [
+        "Tests cover exposure changes, highlights, finite output and tone-mapping order.",
+        "Claims state supported formats and separate display mapping from reconstruction."
+      ],
+      "task_id": "A076"
+    },
+    {
+      "id": "077",
+      "specialization": "Frame scheduling engineer",
+      "responsibilities": [
+        "Coordinate frame resources and resolution changes with reset rules."
+      ],
+      "permitted_scope": [
+        "renderer/src/frame_scheduler.cpp",
+        "renderer/src/dynamic_resolution.cpp",
+        "renderer/tests/test_frame_scheduler.cpp",
+        ".agents/reports/agents/077.json",
+        ".agents/reports/agents/077.md"
+      ],
+      "measurable_objectives": [
+        "Tests cover inflight limits, resize, cuts and invalidation.",
+        "Dynamic resolution honors configured bounds and reports actual timing inputs."
+      ],
+      "task_id": "A077"
+    },
+    {
+      "id": "078",
+      "specialization": "Graphics debugging engineer",
+      "responsibilities": [
+        "Expose useful diagnostics and honest supported quality modes."
+      ],
+      "permitted_scope": [
+        "renderer/src/debug_views.cpp",
+        "renderer/src/quality_modes.cpp",
+        "configs/renderer/quality_modes.json",
+        "renderer/tests/test_quality_modes.cpp",
+        ".agents/reports/agents/078.json",
+        ".agents/reports/agents/078.md"
+      ],
+      "measurable_objectives": [
+        "Views identify motion, depth, history rejection, backend and unavailable inputs.",
+        "Modes map to real documented parameters with validated resource bounds."
+      ],
+      "task_id": "A078"
+    },
+    {
+      "id": "079",
+      "specialization": "Demo integration engineer",
+      "responsibilities": [
+        "Integrate native, conventional and RePixel comparison in a Linux example."
+      ],
+      "permitted_scope": [
+        "examples/linux_sdk_demo",
+        "docs/integration/quickstart.md",
+        "renderer/tests/test_demo_integration.cpp",
+        ".agents/reports/agents/079.json",
+        ".agents/reports/agents/079.md"
+      ],
+      "measurable_objectives": [
+        "Build and actual execution evidence disclose device/display limitations.",
+        "Modes share scene/camera/output settings and unavailable modes are labeled."
+      ],
+      "task_id": "A079"
+    },
+    {
+      "id": "080",
+      "specialization": "Independent graphics auditor",
+      "responsibilities": [
+        "Audit contracts, synchronization, demo evidence and integration docs."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_08_integration.md",
+        "sdk/COMPATIBILITY.md",
+        ".agents/reports/agents/080.json",
+        ".agents/reports/agents/080.md"
+      ],
+      "measurable_objectives": [
+        "Representative C and C++ clients compile and advertised paths are verified.",
+        "Interactivity and visual correctness require observed rendering evidence."
+      ],
+      "task_id": "A080"
+    },
+    {
+      "id": "081",
+      "specialization": "Inference latency engineer",
+      "responsibilities": [
+        "Profile supported inference using controlled warmup and synchronization."
+      ],
+      "permitted_scope": [
+        "benchmarks/latency.py",
+        "benchmarks/protocols/latency.json",
+        "tests/test_latency_protocol.py",
+        ".agents/reports/agents/081.json",
+        ".agents/reports/agents/081.md"
+      ],
+      "measurable_objectives": [
+        "Results include median/tail latency, throughput, samples and hardware identity.",
+        "Measurements, theoretical estimates and unavailable metrics are separate fields."
+      ],
+      "task_id": "A081"
+    },
+    {
+      "id": "082",
+      "specialization": "GPU bandwidth engineer",
+      "responsibilities": [
+        "Measure available GPU counters and identify allocation/bandwidth bottlenecks."
+      ],
+      "permitted_scope": [
+        "benchmarks/gpu_resources.py",
+        "benchmarks/protocols/gpu_resources.json",
+        "tests/test_gpu_resource_reporting.py",
+        ".agents/reports/agents/082.json",
+        ".agents/reports/agents/082.md"
+      ],
+      "measurable_objectives": [
+        "Collection names counter sources and records missing devices or permissions.",
+        "VRAM and utilization claims link to samples and repeatable workloads."
+      ],
+      "task_id": "A082"
+    },
+    {
+      "id": "083",
+      "specialization": "Quality regression engineer",
+      "responsibilities": [
+        "Compare immutable quality histories and reject unexplained degradation."
+      ],
+      "permitted_scope": [
+        "evaluation/regression.py",
+        "configs/evaluation/regression_limits.json",
+        "tests/test_quality_regression.py",
+        ".agents/reports/agents/083.json",
+        ".agents/reports/agents/083.md"
+      ],
+      "measurable_objectives": [
+        "Tests detect injected PSNR/SSIM regressions and incomparable evidence.",
+        "Baseline changes require review and cannot silently weaken thresholds."
+      ],
+      "task_id": "A083"
+    },
+    {
+      "id": "084",
+      "specialization": "Temporal robustness engineer",
+      "responsibilities": [
+        "Stress motion, occlusion, cuts and exposure changes."
+      ],
+      "permitted_scope": [
+        "evaluation/temporal_stress.py",
+        "tests/test_temporal_stress.py",
+        "benchmarks/protocols/temporal_stress.json",
+        ".agents/reports/agents/084.json",
+        ".agents/reports/agents/084.md"
+      ],
+      "measurable_objectives": [
+        "Fixtures expose known flicker and ghosting regressions.",
+        "Reports separate metrics from visual judgment and list untested real scenes."
+      ],
+      "task_id": "A084"
+    },
+    {
+      "id": "085",
+      "specialization": "Synchronization QA engineer",
+      "responsibilities": [
+        "Exercise asynchronous reuse and cleanup under available sanitizers/validation."
+      ],
+      "permitted_scope": [
+        "runtime/tests/test_resource_stress.cpp",
+        "scripts/run_runtime_sanitizers.sh",
+        "runtime/synchronization_audit.md",
+        ".agents/reports/agents/085.json",
+        ".agents/reports/agents/085.md"
+      ],
+      "measurable_objectives": [
+        "Bounded CPU sanitizer runs are real and GPU validation requires available capability.",
+        "Race/leak/lifetime findings include reproductions and dispositions."
+      ],
+      "task_id": "A085"
+    },
+    {
+      "id": "086",
+      "specialization": "Numerical robustness engineer",
+      "responsibilities": [
+        "Quantify extreme-range and cross-precision errors in supported paths."
+      ],
+      "permitted_scope": [
+        "evaluation/numerical_stress.py",
+        "tests/test_numerical_stress.py",
+        "runtime/tests/test_precision_stress.cpp",
+        ".agents/reports/agents/086.json",
+        ".agents/reports/agents/086.md"
+      ],
+      "measurable_objectives": [
+        "Tests cover zero, HDR, NaN/Inf rejection and precision boundaries.",
+        "Tolerances are evidence-justified and cannot be widened merely to pass."
+      ],
+      "task_id": "A086"
+    },
+    {
+      "id": "087",
+      "specialization": "Shader optimization engineer",
+      "responsibilities": [
+        "Optimize measured bottlenecks while preserving parity and vendor-independent fallbacks."
+      ],
+      "permitted_scope": [
+        "shaders/optimized",
+        "benchmarks/shader_comparison.cpp",
+        "runtime/tests/test_shader_optimization.cpp",
+        ".agents/reports/agents/087.json",
+        ".agents/reports/agents/087.md"
+      ],
+      "measurable_objectives": [
+        "Each claimed improvement has comparable before/after device measurements.",
+        "Unsupported optimizations stay disabled and parity/resource gates still pass."
+      ],
+      "task_id": "A087"
+    },
+    {
+      "id": "088",
+      "specialization": "CPU robustness engineer",
+      "responsibilities": [
+        "Reduce measured CPU overhead and test tiny, oversized and malformed inputs."
+      ],
+      "permitted_scope": [
+        "benchmarks/cpu_overhead.py",
+        "tests/test_inference_edge_cases.py",
+        "runtime/tests/test_input_edges.cpp",
+        ".agents/reports/agents/088.json",
+        ".agents/reports/agents/088.md"
+      ],
+      "measurable_objectives": [
+        "Inputs fail safely without crashes or unbounded allocation.",
+        "Optimizations include timing evidence and preserve numeric/lifecycle correctness."
+      ],
+      "task_id": "A088"
+    },
+    {
+      "id": "089",
+      "specialization": "Performance evidence analyst",
+      "responsibilities": [
+        "Consolidate quality, latency, memory, training duration and model-size evidence."
+      ],
+      "permitted_scope": [
+        "benchmarks/history/README.md",
+        "benchmarks/aggregate.py",
+        "BENCHMARKS.md",
+        "tests/test_benchmark_aggregation.py",
+        ".agents/reports/agents/089.json",
+        ".agents/reports/agents/089.md"
+      ],
+      "measurable_objectives": [
+        "Records retain raw evidence, hardware, dataset and code identities.",
+        "Unequal protocols and unmeasured DLSS/FSR/XeSS superiority claims are rejected."
+      ],
+      "task_id": "A089"
+    },
+    {
+      "id": "090",
+      "specialization": "Independent performance auditor",
+      "responsibilities": [
+        "Audit performance evidence, regressions and remaining robustness failures."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/wave_09_performance.md",
+        "evaluation/optimization_audit.json",
+        ".agents/reports/agents/090.json",
+        ".agents/reports/agents/090.md"
+      ],
+      "measurable_objectives": [
+        "Claims are classified as supported, estimated, untested or invalid.",
+        "Unresolved correctness regressions block promotion despite speed gains."
+      ],
+      "task_id": "A090"
+    },
+    {
+      "id": "091",
+      "specialization": "Independent architecture auditor",
+      "responsibilities": [
+        "Review boundaries, extensibility and design assumptions across implemented systems."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/architecture_final.md",
+        "docs/audits/architecture_findings.json",
+        ".agents/reports/agents/091.json",
+        ".agents/reports/agents/091.md"
+      ],
+      "measurable_objectives": [
+        "Findings cite code/decisions and state impact and repair scope.",
+        "Design intent is distinguished from observed implementation behavior."
+      ],
+      "task_id": "A091"
+    },
+    {
+      "id": "092",
+      "specialization": "Independent ML auditor",
+      "responsibilities": [
+        "Review model provenance, experiment fairness and reproducible quality."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/ml_quality_final.md",
+        "evaluation/model_evidence_audit.json",
+        ".agents/reports/agents/092.json",
+        ".agents/reports/agents/092.md"
+      ],
+      "measurable_objectives": [
+        "Claims link to checkpoints, approved splits and real evaluation records.",
+        "Missing training, baseline or quality evidence blocks the corresponding claim."
+      ],
+      "task_id": "A092"
+    },
+    {
+      "id": "093",
+      "specialization": "Independent runtime auditor",
+      "responsibilities": [
+        "Review operators, fallback, portability, precision and memory safety."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/runtime_final.md",
+        "runtime/final_audit.json",
+        ".agents/reports/agents/093.json",
+        ".agents/reports/agents/093.md"
+      ],
+      "measurable_objectives": [
+        "Backends have explicit tested feature/device matrices and limitations.",
+        "Unsupported hardware and operators are excluded from capabilities."
+      ],
+      "task_id": "A093"
+    },
+    {
+      "id": "094",
+      "specialization": "Independent graphics auditor",
+      "responsibilities": [
+        "Review artifact handling, conventions, synchronization and examples."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/graphics_final.md",
+        "docs/audits/graphics_findings.json",
+        ".agents/reports/agents/094.json",
+        ".agents/reports/agents/094.md"
+      ],
+      "measurable_objectives": [
+        "Audit includes actual cut, disocclusion and resize evidence where implemented.",
+        "SDK/renderer claims are bounded by observed runs and contract tests."
+      ],
+      "task_id": "A094"
+    },
+    {
+      "id": "095",
+      "specialization": "Independent security auditor",
+      "responsibilities": [
+        "Inspect credentials, command boundaries, dependencies and artifact licenses."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/security_final.md",
+        "third_party/final_license_audit.json",
+        ".agents/reports/agents/095.json",
+        ".agents/reports/agents/095.md"
+      ],
+      "measurable_objectives": [
+        "Findings state severity, evidence, assets and remediation/disposition.",
+        "Unlicensed artifacts, exposed secrets and unresolved exploitable defects block releases."
+      ],
+      "task_id": "A095"
+    },
+    {
+      "id": "096",
+      "specialization": "Independent reproducibility auditor",
+      "responsibilities": [
+        "Reproduce documented builds, CPU checks and available experiments."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/reproducibility_final.md",
+        "scripts/audit_reproducibility.py",
+        "tests/test_reproducibility_audit.py",
+        ".agents/reports/agents/096.json",
+        ".agents/reports/agents/096.md"
+      ],
+      "measurable_objectives": [
+        "Record exact commands, versions, checksums and documentation departures.",
+        "Unavailable hardware experiments remain explicitly unverified."
+      ],
+      "task_id": "A096"
+    },
+    {
+      "id": "097",
+      "specialization": "Maturity and technical-debt analyst",
+      "responsibilities": [
+        "Rate each subsystem from audit evidence and prioritize remaining debt."
+      ],
+      "permitted_scope": [
+        "TECHNICAL_DEBT.md",
+        "KNOWN_ISSUES.md",
+        "docs/audits/maturity_assessment.json",
+        ".agents/reports/agents/097.json",
+        ".agents/reports/agents/097.md"
+      ],
+      "measurable_objectives": [
+        "Every 0-9 maturity rating cites verified capability and the next unmet gate.",
+        "Debt entries identify impact, dependencies and measurable resolution criteria."
+      ],
+      "task_id": "A097"
+    },
+    {
+      "id": "098",
+      "specialization": "Engineering improvement auditor",
+      "responsibilities": [
+        "Assess actual execution, reviewer independence, resource use and workflow proposals."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/methodology_final.md",
+        ".agents/improvement/campaign_evaluation.json",
+        ".agents/reports/agents/098.json",
+        ".agents/reports/agents/098.md"
+      ],
+      "measurable_objectives": [
+        "Statistics count evidenced attempts rather than registered agents.",
+        "Policy changes preserve provenance, tests, review and rollback before activation."
+      ],
+      "task_id": "A098"
+    },
+    {
+      "id": "099",
+      "specialization": "Next-campaign architect",
+      "responsibilities": [
+        "Propose the next campaign from unresolved findings and verified opportunities."
+      ],
+      "permitted_scope": [
+        ".agents/config/next_campaign_proposal.yaml",
+        "NEXT_WAVE.md",
+        "ROADMAP_NEXT.md",
+        ".agents/reports/agents/099.json",
+        ".agents/reports/agents/099.md"
+      ],
+      "measurable_objectives": [
+        "Proposal has 100 scoped tasks with dependencies, criteria and finding references.",
+        "All tasks remain proposed/pending and require independent approval."
+      ],
+      "task_id": "A099"
+    },
+    {
+      "id": "100",
+      "specialization": "Independent acceptance chair",
+      "responsibilities": [
+        "Consolidate independent findings into an honest outcome and continuation gates."
+      ],
+      "permitted_scope": [
+        ".agents/reports/audits/campaign_final.md",
+        ".agents/reports/waves/10_audit.json",
+        "docs/audits/continuation_acceptance.md",
+        ".agents/reports/agents/100.json",
+        ".agents/reports/agents/100.md"
+      ],
+      "measurable_objectives": [
+        "All 100 original assignments are classified from state, reports and reviews.",
+        "Outcome states blockers and maturity limits without equating campaign completion with production readiness."
+      ],
+      "task_id": "A100"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A001",
+      "agent_id": "001",
+      "wave": 1,
+      "title": "Persistent campaign CLI and state",
+      "objective": "Implement atomic resumable state and bounded init/start/inspect/pause/resume/audit commands.",
+      "dependencies": [],
+      "scope": [
+        ".agents/orchestration/orchestrator.py",
+        ".agents/orchestration/state_store.py",
+        ".agents/state",
+        ".agents/tests/test_state_cli.py",
+        ".agents/reports/agents/001.json",
+        ".agents/reports/agents/001.md"
+      ],
+      "acceptance_criteria": [
+        "Interrupted writes preserve the last valid checkpoint; restart and recovery tests pass.",
+        "Dependencies advance only after evidence-backed reports and distinct approved review."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A002",
+      "agent_id": "002",
+      "wave": 1,
+      "title": "Dependency scheduling, dispatch and budgets",
+      "objective": "Schedule dependency-ready nonconflicting tasks and reserve bounded resources before dispatch.",
+      "dependencies": [],
+      "scope": [
+        ".agents/orchestration/scheduler.py",
+        ".agents/orchestration/dispatcher.py",
+        ".agents/orchestration/dependency_graph.py",
+        ".agents/orchestration/conflict_resolver.py",
+        ".agents/orchestration/budget_manager.py",
+        ".agents/tests/test_scheduling.py",
+        ".agents/reports/agents/002.json",
+        ".agents/reports/agents/002.md"
+      ],
+      "acceptance_criteria": [
+        "Tests reject cycles, scope collisions, exhausted budgets and excess retries.",
+        "Cancellation and settlement preserve cumulative resource accounting and actual capability status."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A003",
+      "agent_id": "003",
+      "wave": 1,
+      "title": "Registry, focused context and wave handoffs",
+      "objective": "Define 100 pending assignments and implement bounded context and evidence-based handoffs.",
+      "dependencies": [],
+      "scope": [
+        ".agents/config",
+        ".agents/schemas",
+        ".agents/prompts",
+        ".agents/orchestration/context_builder.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/tests/test_context_waves.py",
+        ".agents/reports/agents/003.json",
+        ".agents/reports/agents/003.md"
+      ],
+      "acceptance_criteria": [
+        "Exactly 100 unique definitions cover ten waves with scopes, criteria and dependency barriers.",
+        "Tests reject traversal and escaping symlinks, enforce context limits and block unresolved handoffs."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A004",
+      "agent_id": "004",
+      "wave": 1,
+      "title": "Evidence-based improvement proposals",
+      "objective": "Evaluate actual reports and propose reversible improvements from measured failures and successes.",
+      "dependencies": [
+        "A001",
+        "A003"
+      ],
+      "scope": [
+        ".agents/improvement",
+        ".agents/intelligence",
+        ".agents/tests/test_improvement.py",
+        ".agents/reports/agents/004.json",
+        ".agents/reports/agents/004.md"
+      ],
+      "acceptance_criteria": [
+        "Missing evidence is distinguished from failure; no execution or benchmark results are invented.",
+        "Policy activation requires passing tests, independent review and preserved rollback data."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A005",
+      "agent_id": "005",
+      "wave": 1,
+      "title": "Orchestration failure and recovery tests",
+      "objective": "Probe malformed state, interrupted dispatch, forged evidence and unsafe recovery.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003"
+      ],
+      "scope": [
+        ".agents/tests/test_adversarial.py",
+        ".agents/reports/audits/orchestration_adversarial.md",
+        ".agents/reports/agents/005.json",
+        ".agents/reports/agents/005.md",
+        ".agents/orchestration/state_store.py",
+        ".agents/orchestration/wave_manager.py",
+        ".agents/orchestration/scheduler.py",
+        "scripts/validate_repository.py"
+      ],
+      "acceptance_criteria": [
+        "Tests reproduce unauthorized completion, budget bypass and stale-lock edge cases.",
+        "Each defect has an exact reproduction and resolved or explicitly blocking disposition."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A006",
+      "agent_id": "006",
+      "wave": 1,
+      "title": "Ubuntu CI, dependencies and packaging",
+      "objective": "Provide bounded Ubuntu 24.04 checks, dependency management and release packaging.",
+      "dependencies": [],
+      "scope": [
+        ".github/workflows",
+        "pyproject.toml",
+        "CMakeLists.txt",
+        "scripts/check_repository.py",
+        "tests/test_packaging.py",
+        ".agents/reports/agents/006.json",
+        ".agents/reports/agents/006.md",
+        "requirements",
+        "runtime",
+        "sdk",
+        "tests/native",
+        "tests/test_repository_validation.py",
+        "scripts/validate_repository.py",
+        ".agents/reports/benchmarks/environment-a006.json",
+        "scripts/check_dependency_audit.py",
+        "tests/test_dependency_audit.py",
+        ".agents/reports/audits/A006-dependency-audit-followup.md"
+      ],
+      "acceptance_criteria": [
+        "All CI runners are Ubuntu with timeouts, concurrency controls and relevant path filters.",
+        "CPU tests and package builds run; expensive GPU work requires explicit authorization."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A007",
+      "agent_id": "007",
+      "wave": 1,
+      "title": "Architecture, objectives and project memory",
+      "objective": "Document implemented boundaries, reproducible Linux commands and evidence-based maturity.",
+      "dependencies": [],
+      "scope": [
+        "ARCHITECTURE.md",
+        "DEVELOPMENT.md",
+        "ROADMAP.md",
+        "README.md",
+        "CONTRIBUTING.md",
+        "docs/adr",
+        ".agents/reports/agents/007.json",
+        ".agents/reports/agents/007.md",
+        "PROJECT_STATUS.md",
+        "CHANGELOG.md",
+        "RESEARCH.md",
+        "BENCHMARKS.md",
+        "TRAINING.md",
+        "KNOWN_ISSUES.md",
+        "TECHNICAL_DEBT.md",
+        "LESSONS_LEARNED.md",
+        "NEXT_WAVE.md",
+        "HANDOFF.md",
+        ".agents/reports/audits/docs-foundation-refresh.md"
+      ],
+      "acceptance_criteria": [
+        "Documented commands run against integrated code and design records explain consequential decisions.",
+        "Unimplemented neural, temporal and GPU features are distinguished from verified functionality."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A008",
+      "agent_id": "008",
+      "wave": 1,
+      "title": "Foundation security and licensing audit",
+      "objective": "Independently audit command boundaries, paths, credentials, dependencies and provenance.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007"
+      ],
+      "scope": [
+        "SECURITY.md",
+        "third_party/README.md",
+        ".agents/reports/audits/foundation_security.md",
+        "tests/test_security_contracts.py",
+        ".agents/reports/agents/008.json",
+        ".agents/reports/agents/008.md",
+        "third_party/licenses.json",
+        ".agents/reports/audits/dependency-audit.json"
+      ],
+      "acceptance_criteria": [
+        "Findings identify code, severity, reproduction and mitigation or unresolved blocker.",
+        "No secrets or unlicensed downloads are introduced and permission boundaries have adversarial coverage."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A009",
+      "agent_id": "009",
+      "wave": 1,
+      "title": "Integrated policy enforcement and bounded local execution",
+      "objective": "Close observed configuration and durable execution gaps before final foundation audit.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A006",
+        "A007"
+      ],
+      "scope": [
+        "tests/test_foundation_integration.py",
+        ".agents/reports/audits/foundation_integration.md",
+        ".agents/reports/agents/009.json",
+        ".agents/reports/agents/009.md",
+        ".agents/orchestration/orchestrator.py",
+        ".agents/orchestration/execution_adapter.py",
+        ".agents/orchestration/state_views.py",
+        ".agents/orchestration/dispatcher.py",
+        ".agents/orchestration/budget_manager.py",
+        ".agents/tests/test_execution_adapter.py",
+        ".agents/tests/test_state_cli.py",
+        "DEVELOPMENT.md",
+        "ARCHITECTURE.md",
+        "KNOWN_ISSUES.md"
+      ],
+      "acceptance_criteria": [
+        "Configured concurrency, attempts, timeout and local compute budgets cannot be silently bypassed by CLI defaults; reservations and usage survive restart.",
+        "An explicit local command runs with bounded output/time and preserves actual exit/interrupt evidence without auto-approving an engineering assignment.",
+        "Independent review identities normalize consistently and task suggestions reject corrupt completed evidence; schema-valid derived state exports are reproducible.",
+        "Integration tests verify failure, pause/termination, crash-recovery policy and all existing core workflows; limitations of local commands and external billing stay explicit."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A010",
+      "agent_id": "010",
+      "wave": 1,
+      "title": "Wave-one independent acceptance",
+      "objective": "Review all foundation evidence and identify blockers for the research wave.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_01_independent.md",
+        ".agents/reports/waves/01_audit.json",
+        ".agents/reports/agents/010.json",
+        ".agents/reports/agents/010.md"
+      ],
+      "acceptance_criteria": [
+        "All ten assignments are classified from actual state, reports, commits and reviews.",
+        "Infrastructure completion is separated from unresolved defects and unimplemented graphics features."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A011",
+      "agent_id": "011",
+      "wave": 2,
+      "title": "Sampling and spatial reconstruction foundations",
+      "objective": "Derive sampling, aliasing and reconstruction constraints for 2x and 4x super-resolution.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/spatial_sampling.md",
+        "research/references/spatial_sampling.json",
+        ".agents/reports/agents/011.json",
+        ".agents/reports/agents/011.md"
+      ],
+      "acceptance_criteria": [
+        "Pixel centers, borders, scale and color domains have equations and worked examples.",
+        "External claims cite primary sources and record license or incorporation restrictions."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A012",
+      "agent_id": "012",
+      "wave": 2,
+      "title": "CNN and residual-network specifications",
+      "objective": "Specify small reproducible convolutional and residual architecture candidates.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/cnn_residual.md",
+        "research/references/cnn_residual.json",
+        ".agents/reports/agents/012.json",
+        ".agents/reports/agents/012.md"
+      ],
+      "acceptance_criteria": [
+        "At least two candidates have tensor shapes, parameter counts and explicit compute assumptions.",
+        "Paper results are distinguished from measurements not yet performed in this repository."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A013",
+      "agent_id": "013",
+      "wave": 2,
+      "title": "Subpixel convolution and reconstruction operators",
+      "objective": "Specify pixel shuffle and resize-convolution initialization and artifact risks.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/subpixel_upsampling.md",
+        "research/references/subpixel_upsampling.json",
+        ".agents/reports/agents/013.json",
+        ".agents/reports/agents/013.md"
+      ],
+      "acceptance_criteria": [
+        "2x and 4x shape derivations and checkerboard-risk fixtures are included.",
+        "Operator comparisons name baselines, latency assumptions and reproducible protocols."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A014",
+      "agent_id": "014",
+      "wave": 2,
+      "title": "Attention and efficient transformer feasibility",
+      "objective": "Assess channel, spatial and window attention under memory and latency constraints.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/attention.md",
+        "research/references/attention.json",
+        ".agents/reports/agents/014.json",
+        ".agents/reports/agents/014.md"
+      ],
+      "acceptance_criteria": [
+        "Complexity estimates cover at least three image resolutions.",
+        "Experiments define fixed budgets, baselines and disqualifying regressions."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A015",
+      "agent_id": "015",
+      "wave": 2,
+      "title": "Motion reprojection and history specifications",
+      "objective": "Specify history accumulation, reprojection and disocclusion requirements.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/temporal_reconstruction.md",
+        "research/references/temporal_reconstruction.json",
+        ".agents/reports/agents/015.json",
+        ".agents/reports/agents/015.md"
+      ],
+      "acceptance_criteria": [
+        "Motion-vector direction, units, coordinate spaces and jitter are unambiguous.",
+        "Tests are specified for static scenes, camera motion, objects and invalid history."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A016",
+      "agent_id": "016",
+      "wave": 2,
+      "title": "Optical flow and anti-aliasing foundations",
+      "objective": "Compare optical flow and engine vectors and document temporal anti-aliasing failures.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/flow_antialiasing.md",
+        "research/references/flow_antialiasing.json",
+        ".agents/reports/agents/016.json",
+        ".agents/reports/agents/016.md"
+      ],
+      "acceptance_criteria": [
+        "Confidence failures include occlusion and brightness changes.",
+        "Aliasing, flicker and ghosting protocols avoid claims of unmeasured results."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A017",
+      "agent_id": "017",
+      "wave": 2,
+      "title": "Depth, exposure and HDR mathematics",
+      "objective": "Specify depth linearization, scene-linear color and exposure normalization.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/hdr_depth.md",
+        "research/references/hdr_depth.json",
+        ".agents/reports/agents/017.json",
+        ".agents/reports/agents/017.md"
+      ],
+      "acceptance_criteria": [
+        "Equations cover near/far conventions, reversed depth and invalid inputs.",
+        "HDR test vectors cover highlights, negative handling and exposure changes."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A018",
+      "agent_id": "018",
+      "wave": 2,
+      "title": "Research and baseline license review",
+      "objective": "Review proposed papers, code, datasets and model licenses before incorporation.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010"
+      ],
+      "scope": [
+        "research/license_register.json",
+        "research/license_review.md",
+        ".agents/reports/agents/018.json",
+        ".agents/reports/agents/018.md"
+      ],
+      "acceptance_criteria": [
+        "Every artifact has a source, license evidence and allowed-use decision.",
+        "Ambiguous or incompatible artifacts stay blocked with documented alternatives."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A019",
+      "agent_id": "019",
+      "wave": 2,
+      "title": "Research-to-implementation experiment plan",
+      "objective": "Integrate research into prioritized falsifiable spatial and temporal experiments.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010",
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018"
+      ],
+      "scope": [
+        "research/implementation_spec.md",
+        "configs/research/experiment_matrix.json",
+        ".agents/reports/agents/019.json",
+        ".agents/reports/agents/019.md"
+      ],
+      "acceptance_criteria": [
+        "Each experiment identifies hypothesis, controls, metrics and stopping criteria.",
+        "Dataset and hardware prerequisites map to concrete next-wave assignments."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A020",
+      "agent_id": "020",
+      "wave": 2,
+      "title": "Research correctness and reproducibility audit",
+      "objective": "Independently review derivations, sources, licenses and actionable requirements.",
+      "dependencies": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010",
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_02_research.md",
+        "research/review_findings.json",
+        ".agents/reports/agents/020.json",
+        ".agents/reports/agents/020.md"
+      ],
+      "acceptance_criteria": [
+        "Every wave-two specification receives a traceable approval, revision request or blocker.",
+        "Research-only capabilities remain unimplemented and unbenchmarked in maturity records."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A021",
+      "agent_id": "021",
+      "wave": 3,
+      "title": "Manifest-driven dataset acquisition",
+      "objective": "Implement explicitly requested downloads using source, license, checksum and size manifests.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "src/repixel/data/acquisition.py",
+        "datasets/README.md",
+        "tests/test_data_acquisition.py",
+        ".agents/reports/agents/021.json",
+        ".agents/reports/agents/021.md"
+      ],
+      "acceptance_criteria": [
+        "Dry-run validation performs no network activity and downloads require opt-in.",
+        "Tests reject checksum failures, unsafe archive paths and missing license metadata."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A022",
+      "agent_id": "022",
+      "wave": 3,
+      "title": "Dataset licensing and split manifests",
+      "objective": "Maintain provenance and nonoverlapping train, validation and test partitions.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "datasets/manifests",
+        "src/repixel/data/manifests.py",
+        "tests/test_data_manifests.py",
+        ".agents/reports/agents/022.json",
+        ".agents/reports/agents/022.md"
+      ],
+      "acceptance_criteria": [
+        "Every artifact requires source, license, attribution, checksum and split identity.",
+        "Deterministic tests detect duplicate content and split leakage."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A023",
+      "agent_id": "023",
+      "wave": 3,
+      "title": "Paired images and degradation models",
+      "objective": "Generate deterministic HR/LR pairs with documented blur, resampling and noise.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "src/repixel/data/degradation.py",
+        "configs/data/degradation.json",
+        "tests/test_degradation.py",
+        ".agents/reports/agents/023.json",
+        ".agents/reports/agents/023.md"
+      ],
+      "acceptance_criteria": [
+        "2x and 4x fixtures preserve alignment and valid dimensions under explicit seeds.",
+        "Samples record source, seed and degradation parameters."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A024",
+      "agent_id": "024",
+      "wave": 3,
+      "title": "Synthetic spatial and motion sequences",
+      "objective": "Generate bounded synthetic images and motion sequences with known depth and vectors.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "src/repixel/data/synthetic.py",
+        "datasets/synthetic/README.md",
+        "tests/test_synthetic_data.py",
+        ".agents/reports/agents/024.json",
+        ".agents/reports/agents/024.md"
+      ],
+      "acceptance_criteria": [
+        "Fixtures cover textures, edges, occlusions and translating objects with exact ground truth.",
+        "Seeded generation is reproducible and makes no equivalence claim to real game footage."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A025",
+      "agent_id": "025",
+      "wave": 3,
+      "title": "Aligned augmentation and PyTorch loaders",
+      "objective": "Implement optional PyTorch loaders and geometry-preserving paired augmentations.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "src/repixel/data/dataset.py",
+        "src/repixel/data/augmentation.py",
+        "tests/test_dataset_loader.py",
+        ".agents/reports/agents/025.json",
+        ".agents/reports/agents/025.md"
+      ],
+      "acceptance_criteria": [
+        "Transforms maintain HR/LR alignment and correctly transform motion vectors.",
+        "CPU tests cover worker seeds, batches, corrupt inputs and missing optional dependencies."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A026",
+      "agent_id": "026",
+      "wave": 3,
+      "title": "Training loop and precision modes",
+      "objective": "Implement bounded training with device capability, accumulation and precision controls.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "src/repixel/training/engine.py",
+        "configs/training/base.json",
+        "tests/test_training_engine.py",
+        ".agents/reports/agents/026.json",
+        ".agents/reports/agents/026.md"
+      ],
+      "acceptance_criteria": [
+        "CPU smoke training performs real optimizer updates with finite loss.",
+        "Batch and accumulation sizes are configurable and unsupported precision fails clearly."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A027",
+      "agent_id": "027",
+      "wave": 3,
+      "title": "Atomic checkpoints and exact resumption",
+      "objective": "Persist model, optimizer, scheduler, RNG and configuration state atomically.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "src/repixel/training/checkpoint.py",
+        "tests/test_checkpoint.py",
+        ".agents/reports/agents/027.json",
+        ".agents/reports/agents/027.md"
+      ],
+      "acceptance_criteria": [
+        "Interrupted writes retain the last valid checkpoint and corrupted files are rejected.",
+        "Resumed CPU training matches an uninterrupted deterministic control within declared tolerance."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A028",
+      "agent_id": "028",
+      "wave": 3,
+      "title": "Local experiment evidence and lineage",
+      "objective": "Record run config, commits, datasets, timings and metric provenance without paid APIs.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020"
+      ],
+      "scope": [
+        "src/repixel/training/tracking.py",
+        "experiments/README.md",
+        "tests/test_tracking.py",
+        ".agents/reports/agents/028.json",
+        ".agents/reports/agents/028.md"
+      ],
+      "acceptance_criteria": [
+        "Records separate planned, running, failed and completed runs with actual step counts.",
+        "Resume preserves lineage and immutable earlier measurements."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A029",
+      "agent_id": "029",
+      "wave": 3,
+      "title": "Training seeds and memory presets",
+      "objective": "Integrate deterministic controls and document presets for different GPU memory capacities.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020",
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028"
+      ],
+      "scope": [
+        "src/repixel/training/reproducibility.py",
+        "configs/training/resource_presets.json",
+        "tests/test_reproducibility.py",
+        "TRAINING.md",
+        ".agents/reports/agents/029.json",
+        ".agents/reports/agents/029.md"
+      ],
+      "acceptance_criteria": [
+        "Two seeded CPU runs agree within declared tolerances and nondeterminism is disclosed.",
+        "Memory estimates are labeled and expensive GPU training requires authorization."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A030",
+      "agent_id": "030",
+      "wave": 3,
+      "title": "Dataset and training acceptance audit",
+      "objective": "Audit provenance and actual training, tracking and resumption from a clean checkout.",
+      "dependencies": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "A016",
+        "A017",
+        "A018",
+        "A019",
+        "A020",
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_03_data_training.md",
+        "tests/test_training_integration.py",
+        ".agents/reports/agents/030.json",
+        ".agents/reports/agents/030.md"
+      ],
+      "acceptance_criteria": [
+        "Synthetic end-to-end CPU training creates a valid checkpoint and traceable run record.",
+        "License gaps, leakage and unverified hardware claims block acceptance."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A031",
+      "agent_id": "031",
+      "wave": 4,
+      "title": "Lightweight 2x and 4x CNNs",
+      "objective": "Implement small trainable CNN models with explicit scale and shape contracts.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "src/repixel/models/spatial/cnn.py",
+        "configs/models/spatial_cnn.json",
+        "tests/test_spatial_cnn.py",
+        ".agents/reports/agents/031.json",
+        ".agents/reports/agents/031.md"
+      ],
+      "acceptance_criteria": [
+        "Forward/backward passes are finite at both scales including odd-sized inputs.",
+        "Tests verify real parameters, output dimensions and serialized configuration."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A032",
+      "agent_id": "032",
+      "wave": 4,
+      "title": "Residual feature extraction model",
+      "objective": "Implement configurable residual features and reconstruction heads.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "src/repixel/models/spatial/residual.py",
+        "configs/models/spatial_residual.json",
+        "tests/test_spatial_residual.py",
+        ".agents/reports/agents/032.json",
+        ".agents/reports/agents/032.md"
+      ],
+      "acceptance_criteria": [
+        "Blocks preserve tensor shapes and propagate gradients.",
+        "Tested configurations record architecture settings and parameter counts."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A033",
+      "agent_id": "033",
+      "wave": 4,
+      "title": "Pixel shuffle and reconstruction layers",
+      "objective": "Implement 2x and 4x upsampling with initialization and border contracts.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "src/repixel/models/spatial/upsampling.py",
+        "tests/test_upsampling.py",
+        ".agents/reports/agents/033.json",
+        ".agents/reports/agents/033.md"
+      ],
+      "acceptance_criteria": [
+        "Known fixtures verify pixel-shuffle shape and element order.",
+        "Benchmarks contain actual CPU results and explicitly unavailable GPU results."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A034",
+      "agent_id": "034",
+      "wave": 4,
+      "title": "Bicubic and Lanczos baselines",
+      "objective": "Implement reproducible interpolation with matching color and border conventions.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "src/repixel/baselines.py",
+        "tests/test_baselines.py",
+        "evaluation/baselines.md",
+        ".agents/reports/agents/034.json",
+        ".agents/reports/agents/034.md"
+      ],
+      "acceptance_criteria": [
+        "2x and 4x outputs match documented reference settings on fixed inputs.",
+        "Evaluation records versions, resampling mode and preprocessing."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A035",
+      "agent_id": "035",
+      "wave": 4,
+      "title": "PSNR and SSIM measurement",
+      "objective": "Implement image metrics with explicit data ranges, crop and color domains.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "src/repixel/evaluation/spatial_metrics.py",
+        "tests/test_spatial_metrics.py",
+        "evaluation/spatial_protocol.md",
+        ".agents/reports/agents/035.json",
+        ".agents/reports/agents/035.md"
+      ],
+      "acceptance_criteria": [
+        "Identity and perturbation fixtures verify numerical behavior and edge cases.",
+        "Records preserve preprocessing and reject shape or range mismatches."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A036",
+      "agent_id": "036",
+      "wave": 4,
+      "title": "Optional perceptual metrics",
+      "objective": "Integrate optional licensed perceptual evaluation with provenance and availability reporting.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "src/repixel/evaluation/perceptual.py",
+        "tests/test_perceptual_metrics.py",
+        "evaluation/perceptual_protocol.md",
+        ".agents/reports/agents/036.json",
+        ".agents/reports/agents/036.md"
+      ],
+      "acceptance_criteria": [
+        "Weights never download implicitly and missing dependencies report unavailable.",
+        "Reference tests document metric version, normalization and interpretation limits."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A037",
+      "agent_id": "037",
+      "wave": 4,
+      "title": "Real spatial training recipe",
+      "objective": "Connect approved data, models, loss and checkpoints into a reproducible command.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "training/train_spatial.py",
+        "configs/training/spatial.json",
+        "tests/test_spatial_training.py",
+        ".agents/reports/agents/037.json",
+        ".agents/reports/agents/037.md"
+      ],
+      "acceptance_criteria": [
+        "A bounded CPU run updates weights and resumes with actual training evidence.",
+        "Long runs are opt-in and smoke evidence is separated from useful visual quality."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A038",
+      "agent_id": "038",
+      "wave": 4,
+      "title": "Checkpoint image inference pipeline",
+      "objective": "Load compatible checkpoints and reconstruct images under declared device and color contracts.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "scope": [
+        "inference/spatial.py",
+        "src/repixel/inference/spatial.py",
+        "tests/test_spatial_inference.py",
+        ".agents/reports/agents/038.json",
+        ".agents/reports/agents/038.md"
+      ],
+      "acceptance_criteria": [
+        "Tests cover real checkpoint inference, unsupported scales, corrupt weights and tiling.",
+        "Outputs record shape, checkpoint identity and fallback without silent model substitution."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A039",
+      "agent_id": "039",
+      "wave": 4,
+      "title": "Controlled baseline and model evaluation",
+      "objective": "Compare neural and interpolation outputs on fixed inputs with reproducible measurements.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030",
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038"
+      ],
+      "scope": [
+        "benchmarks/spatial.py",
+        "benchmarks/protocols/spatial.json",
+        "tests/test_spatial_benchmark.py",
+        ".agents/reports/agents/039.json",
+        ".agents/reports/agents/039.md"
+      ],
+      "acceptance_criteria": [
+        "Results record split, checkpoint hash, PSNR, SSIM, latency and parameter count where available.",
+        "Unequal settings and synthetic smoke training cannot support superiority claims."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A040",
+      "agent_id": "040",
+      "wave": 4,
+      "title": "Spatial pipeline acceptance",
+      "objective": "Independently validate training, inference, metrics and baselines at 2x and 4x.",
+      "dependencies": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030",
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_04_spatial.md",
+        "tests/test_spatial_end_to_end.py",
+        ".agents/reports/agents/040.json",
+        ".agents/reports/agents/040.md"
+      ],
+      "acceptance_criteria": [
+        "A clean CPU end-to-end path yields verifiable output and gate results.",
+        "Maturity ratings disclose gaps before quality or real-time claims."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A041",
+      "agent_id": "041",
+      "wave": 5,
+      "title": "Residual dense SR candidate",
+      "objective": "Implement a residual-dense candidate under the common experiment contract.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "src/repixel/models/experimental/residual_dense.py",
+        "configs/experiments/residual_dense.json",
+        "tests/test_residual_dense.py",
+        ".agents/reports/agents/041.json",
+        ".agents/reports/agents/041.md"
+      ],
+      "acceptance_criteria": [
+        "Both scales pass forward/backward and checkpoint tests.",
+        "Experiments declare parameter and training budgets before comparison."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A042",
+      "agent_id": "042",
+      "wave": 5,
+      "title": "Lightweight attention candidate",
+      "objective": "Implement attention with documented compute and memory costs.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "src/repixel/models/experimental/attention.py",
+        "configs/experiments/attention.json",
+        "tests/test_attention_model.py",
+        ".agents/reports/agents/042.json",
+        ".agents/reports/agents/042.md"
+      ],
+      "acceptance_criteria": [
+        "Tests cover shape, gradients and a no-attention ablation.",
+        "Measured overhead is distinct from theoretical operation estimates."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A043",
+      "agent_id": "043",
+      "wave": 5,
+      "title": "Windowed transformer candidate",
+      "objective": "Implement bounded window attention with explicit padding and memory limits.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "src/repixel/models/experimental/window_transformer.py",
+        "configs/experiments/window_transformer.json",
+        "tests/test_window_transformer.py",
+        ".agents/reports/agents/043.json",
+        ".agents/reports/agents/043.md"
+      ],
+      "acceptance_criteria": [
+        "Odd image sizes and window boundaries pass gradient tests.",
+        "Promotion requires comparative evidence under fixed training and parameter budgets."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A044",
+      "agent_id": "044",
+      "wave": 5,
+      "title": "Multiscale feature fusion",
+      "objective": "Implement aligned multiscale features and reconstruction fusion.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "src/repixel/models/experimental/multiscale.py",
+        "configs/experiments/multiscale.json",
+        "tests/test_multiscale.py",
+        ".agents/reports/agents/044.json",
+        ".agents/reports/agents/044.md"
+      ],
+      "acceptance_criteria": [
+        "Both output scales preserve shape and pixel alignment at merges.",
+        "Ablation configs isolate each branch contribution."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A045",
+      "agent_id": "045",
+      "wave": 5,
+      "title": "Perceptual loss ablations",
+      "objective": "Implement licensed optional perceptual losses with reproducible weights.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "src/repixel/training/losses/perceptual.py",
+        "configs/experiments/loss_ablation.json",
+        "tests/test_perceptual_loss.py",
+        ".agents/reports/agents/045.json",
+        ".agents/reports/agents/045.md"
+      ],
+      "acceptance_criteria": [
+        "Losses have finite gradients and explicit normalization contracts.",
+        "Fixed-budget ablations report perceptual and distortion tradeoffs."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A046",
+      "agent_id": "046",
+      "wave": 5,
+      "title": "Edge-aware objectives and evaluation",
+      "objective": "Implement edge losses and measurable edge-preservation evaluation.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "src/repixel/training/losses/edge.py",
+        "evaluation/edge_preservation.py",
+        "tests/test_edge_loss.py",
+        ".agents/reports/agents/046.json",
+        ".agents/reports/agents/046.md"
+      ],
+      "acceptance_criteria": [
+        "Analytic fixtures verify edge magnitude, direction and border behavior.",
+        "Quality gains are compared with distortion and artifact costs on identical data."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A047",
+      "agent_id": "047",
+      "wave": 5,
+      "title": "Artifact detection and mitigation",
+      "objective": "Measure ringing, checkerboards and smoothing and test targeted mitigations.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "src/repixel/evaluation/artifacts.py",
+        "configs/experiments/artifact_suppression.json",
+        "tests/test_artifacts.py",
+        ".agents/reports/agents/047.json",
+        ".agents/reports/agents/047.md"
+      ],
+      "acceptance_criteria": [
+        "Positive and negative synthetic fixtures validate each detector.",
+        "Mitigation reports retain source images and disclose quality losses."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A048",
+      "agent_id": "048",
+      "wave": 5,
+      "title": "Bounded architecture search",
+      "objective": "Compare architectures under explicit compute and quality constraints.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "scope": [
+        "research/architecture_search.py",
+        "configs/experiments/search_space.json",
+        "tests/test_architecture_search.py",
+        ".agents/reports/agents/048.json",
+        ".agents/reports/agents/048.md"
+      ],
+      "acceptance_criteria": [
+        "Search has hard candidate and compute limits and records failed trials.",
+        "Promotion requires measured quality and latency gate evidence."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A049",
+      "agent_id": "049",
+      "wave": 5,
+      "title": "Architecture comparison and promotion",
+      "objective": "Compare candidates with consistent splits, seeds, budgets and hardware accounting.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040",
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048"
+      ],
+      "scope": [
+        "benchmarks/architecture_comparison.py",
+        "evaluation/architecture_promotion.md",
+        "tests/test_architecture_comparison.py",
+        ".agents/reports/agents/049.json",
+        ".agents/reports/agents/049.md"
+      ],
+      "acceptance_criteria": [
+        "Results disclose uncertainty and reject comparisons with budget or data mismatches.",
+        "Promotion references reproducible evidence and preserves the previous model configuration."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A050",
+      "agent_id": "050",
+      "wave": 5,
+      "title": "Advanced architecture evidence audit",
+      "objective": "Independently review architecture claims and evidence-supported recommendations.",
+      "dependencies": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040",
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_05_architectures.md",
+        "research/architecture_audit.json",
+        ".agents/reports/agents/050.json",
+        ".agents/reports/agents/050.md"
+      ],
+      "acceptance_criteria": [
+        "Candidates are classified as measured, unmeasured, rejected or recommended with reasons.",
+        "Unsupported gains remain blocked and missing hardware/data prerequisites are explicit."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A051",
+      "agent_id": "051",
+      "wave": 6,
+      "title": "Temporal state and accumulation",
+      "objective": "Implement temporal state lifecycle and previous-frame accumulation.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/temporal/state.py",
+        "src/repixel/temporal/accumulation.py",
+        "tests/test_temporal_state.py",
+        ".agents/reports/agents/051.json",
+        ".agents/reports/agents/051.md"
+      ],
+      "acceptance_criteria": [
+        "Tests cover initialization, reset, resize, cuts and invalid history.",
+        "Confidence is recorded and incompatible frame history cannot be reused silently."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A052",
+      "agent_id": "052",
+      "wave": 6,
+      "title": "Motion-vector reprojection",
+      "objective": "Implement reprojection with documented units, direction and sample coordinates.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/temporal/reprojection.py",
+        "tests/test_reprojection.py",
+        ".agents/reports/agents/052.json",
+        ".agents/reports/agents/052.md"
+      ],
+      "acceptance_criteria": [
+        "Known integer and subpixel translations verify outputs.",
+        "Invalid vectors, borders and out-of-bounds history have tests."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A053",
+      "agent_id": "053",
+      "wave": 6,
+      "title": "Optional flow adapter",
+      "objective": "Provide licensed optional flow and confidence when engine vectors are absent.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/temporal/optical_flow.py",
+        "tests/test_optical_flow.py",
+        "research/flow_integration.md",
+        ".agents/reports/agents/053.json",
+        ".agents/reports/agents/053.md"
+      ],
+      "acceptance_criteria": [
+        "Synthetic translation tests measure error or explicitly report unavailable capability.",
+        "No implicit weight downloads occur and low-confidence flow is rejected."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A054",
+      "agent_id": "054",
+      "wave": 6,
+      "title": "Depth-aware history rejection",
+      "objective": "Implement motion/depth rejection for newly visible surfaces.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/temporal/rejection.py",
+        "tests/test_history_rejection.py",
+        ".agents/reports/agents/054.json",
+        ".agents/reports/agents/054.md"
+      ],
+      "acceptance_criteria": [
+        "Occlusion fixtures verify accepted and rejected history masks.",
+        "Thresholds state units and missing or invalid depth behavior."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A055",
+      "agent_id": "055",
+      "wave": 6,
+      "title": "Ghosting suppression and clipping",
+      "objective": "Implement history clipping or confidence weighting against stale trails.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/temporal/ghosting.py",
+        "tests/test_ghosting.py",
+        ".agents/reports/agents/055.json",
+        ".agents/reports/agents/055.md"
+      ],
+      "acceptance_criteria": [
+        "Moving contrast fixtures quantify ghosting changes with fixed settings.",
+        "Tests disclose detail-loss and flicker tradeoffs."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A056",
+      "agent_id": "056",
+      "wave": 6,
+      "title": "Jitter and temporal anti-aliasing",
+      "objective": "Implement deterministic jitter and jitter-aware temporal anti-aliasing.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/temporal/jitter.py",
+        "src/repixel/temporal/antialiasing.py",
+        "tests/test_temporal_jitter.py",
+        ".agents/reports/agents/056.json",
+        ".agents/reports/agents/056.md"
+      ],
+      "acceptance_criteria": [
+        "Tests verify bounds, repeatability and correct jitter removal from reprojection.",
+        "Static and moving edge cases measure aliasing and stability."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A057",
+      "agent_id": "057",
+      "wave": 6,
+      "title": "Temporal neural prototype",
+      "objective": "Fuse current features, valid history and depth in a trainable prototype.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/models/temporal/reconstruction.py",
+        "configs/models/temporal.json",
+        "tests/test_temporal_model.py",
+        ".agents/reports/agents/057.json",
+        ".agents/reports/agents/057.md"
+      ],
+      "acceptance_criteria": [
+        "2x forward/backward tests cover no history, disocclusion and finite output.",
+        "Training/inference state contracts are documented without production claims."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A058",
+      "agent_id": "058",
+      "wave": 6,
+      "title": "Motion sequences and artifact metrics",
+      "objective": "Build sequence fixtures and flicker, ghosting and stability metrics.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050"
+      ],
+      "scope": [
+        "src/repixel/evaluation/temporal_metrics.py",
+        "benchmarks/temporal_sequences.py",
+        "tests/test_temporal_metrics.py",
+        ".agents/reports/agents/058.json",
+        ".agents/reports/agents/058.md"
+      ],
+      "acceptance_criteria": [
+        "Metrics detect injected flicker/trails and preserve stable controls.",
+        "Protocols record masks, motion, frame rate and preprocessing."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A059",
+      "agent_id": "059",
+      "wave": 6,
+      "title": "Bounded temporal training and inference",
+      "objective": "Integrate sequence training and inference using approved temporal components.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050",
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058"
+      ],
+      "scope": [
+        "training/train_temporal.py",
+        "inference/temporal.py",
+        "tests/test_temporal_integration.py",
+        ".agents/reports/agents/059.json",
+        ".agents/reports/agents/059.md"
+      ],
+      "acceptance_criteria": [
+        "CPU smoke runs perform actual updates and checkpoint resumption.",
+        "Scene cuts, resize and invalid history trigger tested resets."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A060",
+      "agent_id": "060",
+      "wave": 6,
+      "title": "Temporal correctness and maturity audit",
+      "objective": "Review temporal artifacts and unresolved reconstruction limitations independently.",
+      "dependencies": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049",
+        "A050",
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_06_temporal.md",
+        "evaluation/temporal_limitations.md",
+        ".agents/reports/agents/060.json",
+        ".agents/reports/agents/060.md"
+      ],
+      "acceptance_criteria": [
+        "Actual tests cover motion, disocclusion, jitter and exposure failures.",
+        "Production readiness remains blocked without representative quality/stability evidence."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A061",
+      "agent_id": "061",
+      "wave": 7,
+      "title": "C++ tensor and CPU runtime",
+      "objective": "Implement C++17 inference contracts and supported CPU reference operators.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "runtime/include/repixel/runtime.hpp",
+        "runtime/src/runtime.cpp",
+        "runtime/tests/test_runtime.cpp",
+        "runtime/CMakeLists.txt",
+        ".agents/reports/agents/061.json",
+        ".agents/reports/agents/061.md"
+      ],
+      "acceptance_criteria": [
+        "Ubuntu CMake builds and tests verify shapes, ownership and numeric outputs.",
+        "Unsupported operators and malformed tensors return explicit errors."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A062",
+      "agent_id": "062",
+      "wave": 7,
+      "title": "ONNX export and import",
+      "objective": "Export approved models and validate optional ONNX parity.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "src/repixel/export/onnx.py",
+        "runtime/onnx_contract.md",
+        "tests/test_onnx_export.py",
+        ".agents/reports/agents/062.json",
+        ".agents/reports/agents/062.md"
+      ],
+      "acceptance_criteria": [
+        "Metadata records opset, model hash, shape policy and preprocessing.",
+        "Supported outputs meet declared reference tolerances or remain blocked."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A063",
+      "agent_id": "063",
+      "wave": 7,
+      "title": "Vendor-independent capability detection",
+      "objective": "Detect Vulkan features and expose reliable CPU fallback.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "runtime/include/repixel/vulkan_capabilities.hpp",
+        "runtime/src/vulkan_capabilities.cpp",
+        "runtime/tests/test_vulkan_capabilities.cpp",
+        ".agents/reports/agents/063.json",
+        ".agents/reports/agents/063.md"
+      ],
+      "acceptance_criteria": [
+        "Tests distinguish absent loader, no device, missing features and usable compute.",
+        "No proprietary NVIDIA dependency is required and unavailable hardware is reported."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A064",
+      "agent_id": "064",
+      "wave": 7,
+      "title": "Vulkan tensor resource management",
+      "objective": "Implement bounded buffers, transfers and tensor ownership.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "runtime/include/repixel/gpu_memory.hpp",
+        "runtime/src/gpu_memory.cpp",
+        "runtime/tests/test_gpu_memory.cpp",
+        ".agents/reports/agents/064.json",
+        ".agents/reports/agents/064.md"
+      ],
+      "acceptance_criteria": [
+        "Allocation/cleanup tests cover failure, bounds and repeated lifecycles.",
+        "Memory claims use actual available-device measurements only."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A065",
+      "agent_id": "065",
+      "wave": 7,
+      "title": "FP32 convolution and tensor compute",
+      "objective": "Implement vendor-independent initial compute kernels with CPU parity.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "shaders/convolution_fp32.comp",
+        "shaders/tensor_ops.comp",
+        "runtime/tests/test_compute_fp32.cpp",
+        ".agents/reports/agents/065.json",
+        ".agents/reports/agents/065.md"
+      ],
+      "acceptance_criteria": [
+        "Shaders compile and available-device outputs meet declared tolerances.",
+        "Nonmultiple dispatch sizes cannot access out-of-range memory."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A066",
+      "agent_id": "066",
+      "wave": 7,
+      "title": "FP16 and quantization feasibility",
+      "objective": "Add capability-gated precision choices and measure quantization errors.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "shaders/convolution_fp16.comp",
+        "src/repixel/export/quantization.py",
+        "tests/test_precision_export.py",
+        "runtime/precision.md",
+        ".agents/reports/agents/066.json",
+        ".agents/reports/agents/066.md"
+      ],
+      "acceptance_criteria": [
+        "Unsupported FP16 fails or falls back explicitly.",
+        "Accuracy, storage and latency measurements remain separate from estimates."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A067",
+      "agent_id": "067",
+      "wave": 7,
+      "title": "Fused inference operators",
+      "objective": "Fuse supported operators while preserving semantics and error bounds.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "runtime/src/fusion.cpp",
+        "runtime/include/repixel/fusion.hpp",
+        "runtime/tests/test_fusion.cpp",
+        "shaders/fused_conv_activation.comp",
+        ".agents/reports/agents/067.json",
+        ".agents/reports/agents/067.md"
+      ],
+      "acceptance_criteria": [
+        "Fused/unfused outputs meet tolerances across shapes and activations.",
+        "Only supported graphs fuse and claimed speed gains require measurements."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A068",
+      "agent_id": "068",
+      "wave": 7,
+      "title": "Queues, synchronization and shutdown",
+      "objective": "Implement bounded asynchronous execution with explicit fences and ownership.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060"
+      ],
+      "scope": [
+        "runtime/include/repixel/executor.hpp",
+        "runtime/src/executor.cpp",
+        "runtime/tests/test_executor.cpp",
+        ".agents/reports/agents/068.json",
+        ".agents/reports/agents/068.md"
+      ],
+      "acceptance_criteria": [
+        "Tests cover inflight limits, cancellation, lifetimes and completion order.",
+        "Resources are never reused before synchronization permits it."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A069",
+      "agent_id": "069",
+      "wave": 7,
+      "title": "Runtime parity and shader benchmarks",
+      "objective": "Integrate supported paths and collect repeatable parity and timing evidence.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060",
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068"
+      ],
+      "scope": [
+        "benchmarks/runtime.cpp",
+        "benchmarks/protocols/runtime.json",
+        "runtime/tests/test_runtime_integration.cpp",
+        ".agents/reports/agents/069.json",
+        ".agents/reports/agents/069.md"
+      ],
+      "acceptance_criteria": [
+        "Results record device, driver, warmup, synchronization, precision and sample counts.",
+        "Absent GPUs produce unavailable results, never simulated hardware benchmarks."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A070",
+      "agent_id": "070",
+      "wave": 7,
+      "title": "Inference correctness and portability audit",
+      "objective": "Review C++ ownership, capabilities, parity and portability independently.",
+      "dependencies": [
+        "A051",
+        "A052",
+        "A053",
+        "A054",
+        "A055",
+        "A056",
+        "A057",
+        "A058",
+        "A059",
+        "A060",
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_07_runtime.md",
+        "runtime/LIMITATIONS.md",
+        ".agents/reports/agents/070.json",
+        ".agents/reports/agents/070.md"
+      ],
+      "acceptance_criteria": [
+        "Each advertised backend maps to real operators and actual tests.",
+        "Vendor claims are limited to tested devices and synchronization defects block promotion."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A071",
+      "agent_id": "071",
+      "wave": 8,
+      "title": "Linux demonstration renderer",
+      "objective": "Implement a bounded demo exposing supported presentation/reconstruction paths.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "renderer/src/main.cpp",
+        "renderer/CMakeLists.txt",
+        "renderer/README.md",
+        ".agents/reports/agents/071.json",
+        ".agents/reports/agents/071.md"
+      ],
+      "acceptance_criteria": [
+        "Documented builds work and missing display/GPU capability is explicit.",
+        "Actual modes are distinguished from unavailable neural or temporal backends."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A072",
+      "agent_id": "072",
+      "wave": 8,
+      "title": "Stable C integration interface",
+      "objective": "Provide a versioned C API with explicit lifetimes and errors.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "sdk/include/repixel.h",
+        "sdk/src/repixel_c.cpp",
+        "sdk/tests/test_c_api.c",
+        ".agents/reports/agents/072.json",
+        ".agents/reports/agents/072.md"
+      ],
+      "acceptance_criteria": [
+        "A C client tests allocation, reconstruction errors and destruction.",
+        "ABI structures document sizes, versions, ownership and valid ranges."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A073",
+      "agent_id": "073",
+      "wave": 8,
+      "title": "RAII integration wrapper",
+      "objective": "Wrap the C interface with exception-safe C++17 ownership.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "sdk/include/repixel.hpp",
+        "sdk/tests/test_cpp_api.cpp",
+        "sdk/CMakeLists.txt",
+        ".agents/reports/agents/073.json",
+        ".agents/reports/agents/073.md"
+      ],
+      "acceptance_criteria": [
+        "Tests verify move semantics, errors and cleanup.",
+        "Wrapper features match the actual supported C API."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A074",
+      "agent_id": "074",
+      "wave": 8,
+      "title": "Image and render-target contracts",
+      "objective": "Implement supported image format, layout, dimension and ownership contracts.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "sdk/include/repixel_render_targets.h",
+        "renderer/src/render_targets.cpp",
+        "sdk/tests/test_render_targets.cpp",
+        ".agents/reports/agents/074.json",
+        ".agents/reports/agents/074.md"
+      ],
+      "acceptance_criteria": [
+        "Tests reject incompatible formats, sizes and invalid handles.",
+        "Transitions and producer/consumer ownership are documented per supported path."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A075",
+      "agent_id": "075",
+      "wave": 8,
+      "title": "Motion and depth SDK descriptors",
+      "objective": "Encode motion, depth, jitter and camera conventions in validated descriptors.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "sdk/include/repixel_auxiliary_inputs.h",
+        "sdk/tests/test_auxiliary_inputs.cpp",
+        "docs/integration/motion_depth.md",
+        ".agents/reports/agents/075.json",
+        ".agents/reports/agents/075.md"
+      ],
+      "acceptance_criteria": [
+        "Known fixtures verify signs, units and coordinate transformations.",
+        "Missing inputs trigger explicit fallback and invalid descriptors fail."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A076",
+      "agent_id": "076",
+      "wave": 8,
+      "title": "Exposure and HDR rendering",
+      "objective": "Validate exposure and scene-linear color through reconstruction.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "renderer/src/hdr.cpp",
+        "sdk/tests/test_hdr_contract.cpp",
+        "docs/integration/hdr.md",
+        ".agents/reports/agents/076.json",
+        ".agents/reports/agents/076.md"
+      ],
+      "acceptance_criteria": [
+        "Tests cover exposure changes, highlights, finite output and tone-mapping order.",
+        "Claims state supported formats and separate display mapping from reconstruction."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A077",
+      "agent_id": "077",
+      "wave": 8,
+      "title": "Frame synchronization and dynamic resolution",
+      "objective": "Coordinate frame resources and resolution changes with reset rules.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "renderer/src/frame_scheduler.cpp",
+        "renderer/src/dynamic_resolution.cpp",
+        "renderer/tests/test_frame_scheduler.cpp",
+        ".agents/reports/agents/077.json",
+        ".agents/reports/agents/077.md"
+      ],
+      "acceptance_criteria": [
+        "Tests cover inflight limits, resize, cuts and invalidation.",
+        "Dynamic resolution honors configured bounds and reports actual timing inputs."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A078",
+      "agent_id": "078",
+      "wave": 8,
+      "title": "Debug overlays and quality modes",
+      "objective": "Expose useful diagnostics and honest supported quality modes.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070"
+      ],
+      "scope": [
+        "renderer/src/debug_views.cpp",
+        "renderer/src/quality_modes.cpp",
+        "configs/renderer/quality_modes.json",
+        "renderer/tests/test_quality_modes.cpp",
+        ".agents/reports/agents/078.json",
+        ".agents/reports/agents/078.md"
+      ],
+      "acceptance_criteria": [
+        "Views identify motion, depth, history rejection, backend and unavailable inputs.",
+        "Modes map to real documented parameters with validated resource bounds."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A079",
+      "agent_id": "079",
+      "wave": 8,
+      "title": "Interactive comparison and SDK examples",
+      "objective": "Integrate native, conventional and RePixel comparison in a Linux example.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070",
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078"
+      ],
+      "scope": [
+        "examples/linux_sdk_demo",
+        "docs/integration/quickstart.md",
+        "renderer/tests/test_demo_integration.cpp",
+        ".agents/reports/agents/079.json",
+        ".agents/reports/agents/079.md"
+      ],
+      "acceptance_criteria": [
+        "Build and actual execution evidence disclose device/display limitations.",
+        "Modes share scene/camera/output settings and unavailable modes are labeled."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A080",
+      "agent_id": "080",
+      "wave": 8,
+      "title": "Renderer and SDK acceptance",
+      "objective": "Audit contracts, synchronization, demo evidence and integration docs.",
+      "dependencies": [
+        "A061",
+        "A062",
+        "A063",
+        "A064",
+        "A065",
+        "A066",
+        "A067",
+        "A068",
+        "A069",
+        "A070",
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_08_integration.md",
+        "sdk/COMPATIBILITY.md",
+        ".agents/reports/agents/080.json",
+        ".agents/reports/agents/080.md"
+      ],
+      "acceptance_criteria": [
+        "Representative C and C++ clients compile and advertised paths are verified.",
+        "Interactivity and visual correctness require observed rendering evidence."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A081",
+      "agent_id": "081",
+      "wave": 9,
+      "title": "Latency and throughput profiling",
+      "objective": "Profile supported inference using controlled warmup and synchronization.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "benchmarks/latency.py",
+        "benchmarks/protocols/latency.json",
+        "tests/test_latency_protocol.py",
+        ".agents/reports/agents/081.json",
+        ".agents/reports/agents/081.md"
+      ],
+      "acceptance_criteria": [
+        "Results include median/tail latency, throughput, samples and hardware identity.",
+        "Measurements, theoretical estimates and unavailable metrics are separate fields."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A082",
+      "agent_id": "082",
+      "wave": 9,
+      "title": "Utilization, VRAM and bandwidth",
+      "objective": "Measure available GPU counters and identify allocation/bandwidth bottlenecks.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "benchmarks/gpu_resources.py",
+        "benchmarks/protocols/gpu_resources.json",
+        "tests/test_gpu_resource_reporting.py",
+        ".agents/reports/agents/082.json",
+        ".agents/reports/agents/082.md"
+      ],
+      "acceptance_criteria": [
+        "Collection names counter sources and records missing devices or permissions.",
+        "VRAM and utilization claims link to samples and repeatable workloads."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A083",
+      "agent_id": "083",
+      "wave": 9,
+      "title": "Spatial quality regression gates",
+      "objective": "Compare immutable quality histories and reject unexplained degradation.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "evaluation/regression.py",
+        "configs/evaluation/regression_limits.json",
+        "tests/test_quality_regression.py",
+        ".agents/reports/agents/083.json",
+        ".agents/reports/agents/083.md"
+      ],
+      "acceptance_criteria": [
+        "Tests detect injected PSNR/SSIM regressions and incomparable evidence.",
+        "Baseline changes require review and cannot silently weaken thresholds."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A084",
+      "agent_id": "084",
+      "wave": 9,
+      "title": "Temporal artifact stress suite",
+      "objective": "Stress motion, occlusion, cuts and exposure changes.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "evaluation/temporal_stress.py",
+        "tests/test_temporal_stress.py",
+        "benchmarks/protocols/temporal_stress.json",
+        ".agents/reports/agents/084.json",
+        ".agents/reports/agents/084.md"
+      ],
+      "acceptance_criteria": [
+        "Fixtures expose known flicker and ghosting regressions.",
+        "Reports separate metrics from visual judgment and list untested real scenes."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A085",
+      "agent_id": "085",
+      "wave": 9,
+      "title": "Synchronization and memory-safety stress",
+      "objective": "Exercise asynchronous reuse and cleanup under available sanitizers/validation.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "runtime/tests/test_resource_stress.cpp",
+        "scripts/run_runtime_sanitizers.sh",
+        "runtime/synchronization_audit.md",
+        ".agents/reports/agents/085.json",
+        ".agents/reports/agents/085.md"
+      ],
+      "acceptance_criteria": [
+        "Bounded CPU sanitizer runs are real and GPU validation requires available capability.",
+        "Race/leak/lifetime findings include reproductions and dispositions."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A086",
+      "agent_id": "086",
+      "wave": 9,
+      "title": "Precision and extreme-value stress",
+      "objective": "Quantify extreme-range and cross-precision errors in supported paths.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "evaluation/numerical_stress.py",
+        "tests/test_numerical_stress.py",
+        "runtime/tests/test_precision_stress.cpp",
+        ".agents/reports/agents/086.json",
+        ".agents/reports/agents/086.md"
+      ],
+      "acceptance_criteria": [
+        "Tests cover zero, HDR, NaN/Inf rejection and precision boundaries.",
+        "Tolerances are evidence-justified and cannot be widened merely to pass."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A087",
+      "agent_id": "087",
+      "wave": 9,
+      "title": "Measured shader bottleneck improvements",
+      "objective": "Optimize measured bottlenecks while preserving parity and vendor-independent fallbacks.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "shaders/optimized",
+        "benchmarks/shader_comparison.cpp",
+        "runtime/tests/test_shader_optimization.cpp",
+        ".agents/reports/agents/087.json",
+        ".agents/reports/agents/087.md"
+      ],
+      "acceptance_criteria": [
+        "Each claimed improvement has comparable before/after device measurements.",
+        "Unsupported optimizations stay disabled and parity/resource gates still pass."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A088",
+      "agent_id": "088",
+      "wave": 9,
+      "title": "CPU overhead and edge cases",
+      "objective": "Reduce measured CPU overhead and test tiny, oversized and malformed inputs.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080"
+      ],
+      "scope": [
+        "benchmarks/cpu_overhead.py",
+        "tests/test_inference_edge_cases.py",
+        "runtime/tests/test_input_edges.cpp",
+        ".agents/reports/agents/088.json",
+        ".agents/reports/agents/088.md"
+      ],
+      "acceptance_criteria": [
+        "Inputs fail safely without crashes or unbounded allocation.",
+        "Optimizations include timing evidence and preserve numeric/lifecycle correctness."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A089",
+      "agent_id": "089",
+      "wave": 9,
+      "title": "Benchmark histories and tradeoffs",
+      "objective": "Consolidate quality, latency, memory, training duration and model-size evidence.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080",
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088"
+      ],
+      "scope": [
+        "benchmarks/history/README.md",
+        "benchmarks/aggregate.py",
+        "BENCHMARKS.md",
+        "tests/test_benchmark_aggregation.py",
+        ".agents/reports/agents/089.json",
+        ".agents/reports/agents/089.md"
+      ],
+      "acceptance_criteria": [
+        "Records retain raw evidence, hardware, dataset and code identities.",
+        "Unequal protocols and unmeasured DLSS/FSR/XeSS superiority claims are rejected."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A090",
+      "agent_id": "090",
+      "wave": 9,
+      "title": "Optimization and robustness acceptance",
+      "objective": "Audit performance evidence, regressions and remaining robustness failures.",
+      "dependencies": [
+        "A071",
+        "A072",
+        "A073",
+        "A074",
+        "A075",
+        "A076",
+        "A077",
+        "A078",
+        "A079",
+        "A080",
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089"
+      ],
+      "scope": [
+        ".agents/reports/audits/wave_09_performance.md",
+        "evaluation/optimization_audit.json",
+        ".agents/reports/agents/090.json",
+        ".agents/reports/agents/090.md"
+      ],
+      "acceptance_criteria": [
+        "Claims are classified as supported, estimated, untested or invalid.",
+        "Unresolved correctness regressions block promotion despite speed gains."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A091",
+      "agent_id": "091",
+      "wave": 10,
+      "title": "Cross-subsystem architecture audit",
+      "objective": "Review boundaries, extensibility and design assumptions across implemented systems.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        ".agents/reports/audits/architecture_final.md",
+        "docs/audits/architecture_findings.json",
+        ".agents/reports/agents/091.json",
+        ".agents/reports/agents/091.md"
+      ],
+      "acceptance_criteria": [
+        "Findings cite code/decisions and state impact and repair scope.",
+        "Design intent is distinguished from observed implementation behavior."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A092",
+      "agent_id": "092",
+      "wave": 10,
+      "title": "Model and training evidence audit",
+      "objective": "Review model provenance, experiment fairness and reproducible quality.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        ".agents/reports/audits/ml_quality_final.md",
+        "evaluation/model_evidence_audit.json",
+        ".agents/reports/agents/092.json",
+        ".agents/reports/agents/092.md"
+      ],
+      "acceptance_criteria": [
+        "Claims link to checkpoints, approved splits and real evaluation records.",
+        "Missing training, baseline or quality evidence blocks the corresponding claim."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A093",
+      "agent_id": "093",
+      "wave": 10,
+      "title": "C++ and Vulkan execution audit",
+      "objective": "Review operators, fallback, portability, precision and memory safety.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        ".agents/reports/audits/runtime_final.md",
+        "runtime/final_audit.json",
+        ".agents/reports/agents/093.json",
+        ".agents/reports/agents/093.md"
+      ],
+      "acceptance_criteria": [
+        "Backends have explicit tested feature/device matrices and limitations.",
+        "Unsupported hardware and operators are excluded from capabilities."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A094",
+      "agent_id": "094",
+      "wave": 10,
+      "title": "Temporal graphics and SDK audit",
+      "objective": "Review artifact handling, conventions, synchronization and examples.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        ".agents/reports/audits/graphics_final.md",
+        "docs/audits/graphics_findings.json",
+        ".agents/reports/agents/094.json",
+        ".agents/reports/agents/094.md"
+      ],
+      "acceptance_criteria": [
+        "Audit includes actual cut, disocclusion and resize evidence where implemented.",
+        "SDK/renderer claims are bounded by observed runs and contract tests."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A095",
+      "agent_id": "095",
+      "wave": 10,
+      "title": "Final security and provenance audit",
+      "objective": "Inspect credentials, command boundaries, dependencies and artifact licenses.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        ".agents/reports/audits/security_final.md",
+        "third_party/final_license_audit.json",
+        ".agents/reports/agents/095.json",
+        ".agents/reports/agents/095.md"
+      ],
+      "acceptance_criteria": [
+        "Findings state severity, evidence, assets and remediation/disposition.",
+        "Unlicensed artifacts, exposed secrets and unresolved exploitable defects block releases."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A096",
+      "agent_id": "096",
+      "wave": 10,
+      "title": "Clean-room build and reproduction",
+      "objective": "Reproduce documented builds, CPU checks and available experiments.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        ".agents/reports/audits/reproducibility_final.md",
+        "scripts/audit_reproducibility.py",
+        "tests/test_reproducibility_audit.py",
+        ".agents/reports/agents/096.json",
+        ".agents/reports/agents/096.md"
+      ],
+      "acceptance_criteria": [
+        "Record exact commands, versions, checksums and documentation departures.",
+        "Unavailable hardware experiments remain explicitly unverified."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A097",
+      "agent_id": "097",
+      "wave": 10,
+      "title": "Evidence-based maturity and debt",
+      "objective": "Rate each subsystem from audit evidence and prioritize remaining debt.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        "TECHNICAL_DEBT.md",
+        "KNOWN_ISSUES.md",
+        "docs/audits/maturity_assessment.json",
+        ".agents/reports/agents/097.json",
+        ".agents/reports/agents/097.md"
+      ],
+      "acceptance_criteria": [
+        "Every 0-9 maturity rating cites verified capability and the next unmet gate.",
+        "Debt entries identify impact, dependencies and measurable resolution criteria."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A098",
+      "agent_id": "098",
+      "wave": 10,
+      "title": "Methodology and policy audit",
+      "objective": "Assess actual execution, reviewer independence, resource use and workflow proposals.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090"
+      ],
+      "scope": [
+        ".agents/reports/audits/methodology_final.md",
+        ".agents/improvement/campaign_evaluation.json",
+        ".agents/reports/agents/098.json",
+        ".agents/reports/agents/098.md"
+      ],
+      "acceptance_criteria": [
+        "Statistics count evidenced attempts rather than registered agents.",
+        "Policy changes preserve provenance, tests, review and rollback before activation."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A099",
+      "agent_id": "099",
+      "wave": 10,
+      "title": "Evidence-driven next 100 assignments",
+      "objective": "Propose the next campaign from unresolved findings and verified opportunities.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090",
+        "A091",
+        "A092",
+        "A093",
+        "A094",
+        "A095",
+        "A096",
+        "A097",
+        "A098"
+      ],
+      "scope": [
+        ".agents/config/next_campaign_proposal.yaml",
+        "NEXT_WAVE.md",
+        "ROADMAP_NEXT.md",
+        ".agents/reports/agents/099.json",
+        ".agents/reports/agents/099.md"
+      ],
+      "acceptance_criteria": [
+        "Proposal has 100 scoped tasks with dependencies, criteria and finding references.",
+        "All tasks remain proposed/pending and require independent approval."
+      ],
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "A100",
+      "agent_id": "100",
+      "wave": 10,
+      "title": "Final audit and continuation handoff",
+      "objective": "Consolidate independent findings into an honest outcome and continuation gates.",
+      "dependencies": [
+        "A081",
+        "A082",
+        "A083",
+        "A084",
+        "A085",
+        "A086",
+        "A087",
+        "A088",
+        "A089",
+        "A090",
+        "A091",
+        "A092",
+        "A093",
+        "A094",
+        "A095",
+        "A096",
+        "A097",
+        "A098",
+        "A099"
+      ],
+      "scope": [
+        ".agents/reports/audits/campaign_final.md",
+        ".agents/reports/waves/10_audit.json",
+        "docs/audits/continuation_acceptance.md",
+        ".agents/reports/agents/100.json",
+        ".agents/reports/agents/100.md"
+      ],
+      "acceptance_criteria": [
+        "All 100 original assignments are classified from state, reports and reviews.",
+        "Outcome states blockers and maturity limits without equating campaign completion with production readiness."
+      ],
+      "status": "pending",
+      "attempts": 0
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "assignment": "A011",
+  "retrieved_at": "2026-12-01",
+  "purpose": "Research-only sources; no external code/data/weights acquisition or incorporation approval",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Sampling—50 Years After Shannon",
+      "authors": [
+        "Michael Unser"
+      ],
+      "organization": "EPFL / IEEE",
+      "publication_date": "2000-04",
+      "version": "Proceedings of the IEEE 88(4), pp. 569–587",
+      "url": "https://bigwww.epfl.ch/publications/unser0001.pdf",
+      "landing_url": "https://bigwww.epfl.ch/publications/unser0001.html",
+      "retrieved_at": "2026-12-01",
+      "source_type": "author-hosted primary paper",
+      "inspected_sections": [
+        "Section I, pp. 569–570; sampling theorem and idealization limits"
+      ],
+      "claims_used": [
+        "Uniform bandlimited sampling and sinc reconstruction require an idealized signal/filter model."
+      ],
+      "license_evidence_url": "https://bigwww.epfl.ch/publications/unser0001.pdf",
+      "license_observation": "Page 569 bears copyright 2000 IEEE; no permissive asset-reuse license established.",
+      "incorporation": "Citation and original mathematical reasoning only; no paper text, figures, implementation, dataset or weights copied.",
+      "allowed_use_decision": "Read/cite and independently derive fixtures; incorporation or redistribution of paper assets remains blocked pending rights review.",
+      "limitations": [
+        "No paper experiment reproduced. Author-hosted availability does not license paper assets or code."
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "ONNX Resize operator documentation",
+      "authors": [
+        "ONNX contributors"
+      ],
+      "organization": "ONNX",
+      "publication_date": null,
+      "version": "Documentation header 1.24.0; inspected Resize-13 and current shared coordinate definitions",
+      "url": "https://onnx.ai/onnx/operators/onnx__Resize.html",
+      "retrieved_at": "2026-12-01",
+      "source_type": "official operator specification",
+      "inspected_sections": [
+        "coordinate_transformation_mode",
+        "sizes",
+        "Resize-13"
+      ],
+      "claims_used": [
+        "Half-pixel and corners-aligned coordinate equations differ; sizes can specify integer output shape."
+      ],
+      "license_evidence_url": "https://github.com/onnx/onnx/blob/main/LICENSE",
+      "license_observation": "Official repository LICENSE inspected: Apache License 2.0; repository evidence alone is not an inventory of all website assets.",
+      "incorporation": "Cited equation semantics; independently derived examples; no ONNX code or documentation blocks copied.",
+      "allowed_use_decision": "Read/cite; later code incorporation requires exact revision, notices and artifact-specific review.",
+      "limitations": [
+        "Rolling documentation; no runtime/backend equivalence test, dependency acquisition or export performed."
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "CSS Color Module Level 4",
+      "authors": [
+        "Tab Atkins Jr.",
+        "Chris Lilley",
+        "Lea Verou"
+      ],
+      "organization": "W3C CSS Working Group",
+      "publication_date": "2026-12-01",
+      "version": "Candidate Recommendation Draft",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261201/",
+      "accessed_url": "https://www.w3.org/TR/css-color-4/",
+      "retrieved_at": "2026-12-01",
+      "source_type": "official standards draft",
+      "inspected_sections": [
+        "10.2 sRGB",
+        "10.3 Linear-Light sRGB",
+        "Sample code transfer equations",
+        "Copyright license link"
+      ],
+      "claims_used": [
+        "sRGB and linear-light sRGB differ by the stated piecewise transfer function."
+      ],
+      "license_evidence_url": "https://www.w3.org/copyright/software-license-2023/",
+      "license_observation": "Followed document permissive-license link; W3C Software and Document License (2023) requires notices and modification attribution for copied/modified material.",
+      "incorporation": "Transfer mathematics cited; original formulas/checks and commentary; no W3C sample code, figures or prose copied.",
+      "allowed_use_decision": "Read/cite and independently express standard mathematics; review notice requirements before any future copying.",
+      "limitations": [
+        "Draft subject to change. Does not establish renderer radiance, HDR/exposure or negative-color policy."
+      ]
+    }
+  ]
+}

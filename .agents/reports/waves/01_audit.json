@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "wave": 1,
+  "auditor": "010",
+  "execution_kind": "independent_agent",
+  "audit_date": "2026-12-01",
+  "source_commit": "2f714db157230b7057bb03a4d0b321aa4095e277",
+  "source_state_revision": 18,
+  "source_state_sha256": "8715fc5f25c2ee15c3ff87595a8e1455d1146b49da7c16093a8282324737caf7",
+  "status": "initial_independent_audit_complete",
+  "wave_ready_for_dispatch": false,
+  "decision": "No remaining blocking execution/security defect established. Initial foundation audit is complete, AUD-010-001 is fixed and the seven-document refresh independently checked. Wave 2 dispatch remains conditional on coordinator acceptance, actual source-bound concise/full handoffs and all ten bounded contexts.",
+  "assignments": [
+    {
+      "task_id": "A001",
+      "agent_id": "001",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Durable campaign state, immutable accepted report snapshots, locked transitions and explicit review lifecycle; atomic writes and crash/recovery tests pass.",
+      "source_commit": "0de0b25",
+      "evidence": [
+        ".agents/orchestration/state_store.py",
+        ".agents/reports/agents/001.json",
+        ".agents/reports/audits/review-A001.json"
+      ]
+    },
+    {
+      "task_id": "A002",
+      "agent_id": "002",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Dependency/scope scheduler and bounded local utilities are present; A009 now supplies persistent integration. Process groups and trusted-code limits remain explicit.",
+      "source_commit": "0de0b25",
+      "evidence": [
+        ".agents/orchestration/dispatcher.py",
+        ".agents/reports/agents/002.json",
+        ".agents/reports/audits/review-A002.json"
+      ]
+    },
+    {
+      "task_id": "A003",
+      "agent_id": "003",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "100 unique planned definitions, context source confinement and byte/token-estimate bounds, evidence handoffs. Full real handoff is too large for worker context and requires the reviewed concise artifact.",
+      "source_commit": "d7b4db0",
+      "evidence": [
+        ".agents/orchestration/context_builder.py",
+        ".agents/reports/agents/003.json",
+        ".agents/reports/audits/review-A003.json"
+      ]
+    },
+    {
+      "task_id": "A004",
+      "agent_id": "004",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Evidence-based proposal generation, preserved protected policy bytes, deterministic history, and numeric regression comparisons. No automatic policy activation or model-weight change.",
+      "source_commit": "b660321",
+      "evidence": [
+        ".agents/improvement/strategy_optimizer.py",
+        ".agents/reports/agents/004.json",
+        ".agents/reports/audits/review-A004.json"
+      ]
+    },
+    {
+      "task_id": "A005",
+      "agent_id": "005",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Four scoped adversarial fixes present; historical ADV-005/006 correctly retained in original audit and closed by actual A009 core changes and passing regressions.",
+      "source_commit": "be3c03f",
+      "evidence": [
+        ".agents/tests/test_adversarial.py",
+        ".agents/reports/agents/005.json",
+        ".agents/reports/audits/review-A005.json"
+      ]
+    },
+    {
+      "task_id": "A006",
+      "agent_id": "006",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Ubuntu-only bounded workflows, packaging and narrow C/C++ buffer SDK. SEC-001/002 corrected in e3de793; AUD-010-001 schema compatibility resolved at 6c03c12 and independently verified.",
+      "source_commit": "b660321",
+      "evidence": [
+        "runtime/src/image_buffer.cpp",
+        ".agents/reports/agents/006.json",
+        ".agents/reports/audits/review-A006.json"
+      ]
+    },
+    {
+      "task_id": "A007",
+      "agent_id": "007",
+      "classification": "accepted_documentation_refreshed",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Accepted baseline preserved; seven-document refresh integrated at d7a1de7. Independently checked content, 52 local links and four bash syntax blocks. Exact final state/CI/handoff closeout remains coordinator-owned.",
+      "source_commit": "b660321",
+      "evidence": [
+        "PROJECT_STATUS.md",
+        ".agents/reports/agents/007.json",
+        ".agents/reports/audits/review-A007.json"
+      ]
+    },
+    {
+      "task_id": "A008",
+      "agent_id": "008",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Security/trusted-execution policy, source-specific 22-package license inventory and point-in-time 22-row advisory evidence; no security/legal certification.",
+      "source_commit": "d5c2d4a",
+      "evidence": [
+        "SECURITY.md",
+        ".agents/reports/agents/008.json",
+        ".agents/reports/audits/review-A008.json"
+      ]
+    },
+    {
+      "task_id": "A009",
+      "agent_id": "009",
+      "classification": "accepted",
+      "canonical_status": "completed",
+      "review_status": "approved_by_coordinator",
+      "execution_kind": "independent_agent",
+      "assessment": "Pinned policy, transactional reservations/settlements, bounded owned commands, cancellation, explicit orphan recovery, reviewer/prerequisite fixes and reproducible source-bound state views.",
+      "source_commit": "3ee64a2",
+      "evidence": [
+        ".agents/orchestration/execution_adapter.py",
+        ".agents/reports/agents/009.json",
+        ".agents/reports/audits/review-A009.json"
+      ]
+    },
+    {
+      "task_id": "A010",
+      "agent_id": "010",
+      "classification": "audit_completed_awaiting_independent_acceptance",
+      "canonical_status": "running_in_supplemental_revision_19",
+      "review_status": "not_yet_reviewed",
+      "execution_kind": "independent_agent",
+      "assessment": "This genuinely spawned independent worker inspected source/evidence and reran local Python/native checks. Coordinator alone may accept this report; final handoff/context verification remains a follow-up.",
+      "source_commit": "2f714db",
+      "evidence": [
+        ".agents/reports/audits/wave_01_independent.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Independent combined Python regression",
+      "command": "TMPDIR=/workspace/scratch/6f1f22639403/tmp PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest tests .agents/tests -q",
+      "exit_code": 0,
+      "tests_passed": 173,
+      "subtests_passed": 221,
+      "elapsed_seconds": 11.91
+    },
+    {
+      "name": "Independent standard-library orchestration",
+      "command": "TMPDIR=/workspace/scratch/6f1f22639403/tmp python3 -S -m unittest discover -s .agents/tests -q",
+      "exit_code": 0,
+      "tests_passed": 145,
+      "elapsed_seconds": 9.812
+    },
+    {
+      "name": "Ruff lint",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check src tests scripts .agents",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "name": "Ruff format",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff format --check src tests scripts .agents",
+      "exit_code": 0,
+      "files_checked": 55
+    },
+    {
+      "name": "Repository gates",
+      "command": "python3 -S scripts/validate_repository.py all",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "name": "Saved dependency advisory coverage",
+      "command": "python3 -S scripts/check_dependency_audit.py .agents/reports/audits/dependency-audit.json -r requirements/dev.txt -r requirements/torch-support.txt -r requirements/torch-cpu.txt -r requirements/audit.txt",
+      "exit_code": 0,
+      "expected_count": 22,
+      "reported_count": 22,
+      "matched_count": 22,
+      "missing": [],
+      "errors": [],
+      "fresh_online_scan": false
+    },
+    {
+      "name": "Independent native configure",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake -S . -B /workspace/scratch/6f1f22639403/tmp/a010-native -G Ninja -DCMAKE_MAKE_PROGRAM=/workspace/scratch/6f1f22639403/Repixel/.venv/bin/ninja -DCMAKE_BUILD_TYPE=Release",
+      "exit_code": 0,
+      "compiler": "GNU C/C++ 14.2.0"
+    },
+    {
+      "name": "Independent native build",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/cmake --build /workspace/scratch/6f1f22639403/tmp/a010-native -j 2",
+      "exit_code": 0
+    },
+    {
+      "name": "Independent native CTest",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/ctest --test-dir /workspace/scratch/6f1f22639403/tmp/a010-native --output-on-failure",
+      "exit_code": 0,
+      "tests_passed": 2,
+      "tests_total": 2,
+      "targets": [
+        "native_buffer_contract",
+        "native_c_api"
+      ]
+    },
+    {
+      "name": "Explicit native contract count",
+      "command": "/workspace/scratch/6f1f22639403/tmp/a010-native/repixel_native_tests",
+      "exit_code": 0,
+      "contract_checks": 41,
+      "failures": 0
+    },
+    {
+      "name": "Canonical state and derived exports",
+      "command": "Read-only Python inspection using orchestrator.audit, accepted, digest, state_views.derive_state, and wave_manager.build_handoff against actual checked-in canonical state",
+      "exit_code": 0,
+      "canonical_audit_ok": true,
+      "source_revision": 18,
+      "source_sha256": "8715fc5f25c2ee15c3ff87595a8e1455d1146b49da7c16093a8282324737caf7",
+      "exact_export_matches": 3,
+      "registered": 100,
+      "reported": 9,
+      "accepted": 9,
+      "wave_ready": false,
+      "wave_blocker_task_ids": [
+        "A010"
+      ],
+      "full_handoff_pretty_utf8_bytes": 175860
+    },
+    {
+      "name": "Supplemental strict report-schema compatibility",
+      "command": "Read-only /workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B heredoc: Draft202012Validator.check_schema and validate nine root reports plus A010; four valid numeric aliases; assert errors for three invalid aliases and three empty initial-state forms",
+      "exit_code": 0,
+      "source_commit": "6c03c12",
+      "actual_reports_passed": 9,
+      "A010_draft_passed": true,
+      "positive_alias_cases": 4,
+      "negative_alias_cases": 3,
+      "negative_initial_state_cases": 3,
+      "schema_sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027"
+    },
+    {
+      "name": "Supplemental documentation refresh inspection",
+      "command": "Read-only Python -B inspection of seven refreshed coordinator documents: content, balanced fences, all local links and subprocess.run([bash,-n]) on shell blocks",
+      "exit_code": 0,
+      "source_commit": "d7a1de7",
+      "documents": 7,
+      "local_links": 52,
+      "shell_blocks_parsed": 4,
+      "errors": []
+    },
+    {
+      "name": "Supplemental canonical export consistency",
+      "command": "Read-only Python -B: derive_state(coordinator revision 19) compared for exact equality with all three checked-in derived JSON views; verify common canonical digest and revision",
+      "exit_code": 0,
+      "source_state_revision": 19,
+      "source_state_sha256": "f6497aa3ef27d31686499012c30d8d8a5e2c31805a0e515233b13582ca817efc",
+      "exact_export_matches": 3,
+      "accepted_assignments": 9,
+      "reported_executions": 9,
+      "running_assignments": 1,
+      "pending_assignments": 90
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "ADV-005",
+      "basis": "Core identity() uppercases and normalizes numeric aliases; accepted()/review and public scheduling regressions pass."
+    },
+    {
+      "id": "ADV-006",
+      "basis": "ready() rejects completed prerequisites without valid accepted report/review evidence; claim retains promotion_blockers; malformed-prerequisite and integrated lifecycle tests pass."
+    },
+    {
+      "id": "SEC-001",
+      "basis": "Strict exact-pin recursion/completeness checker and workflow include base/build profiles; current saved scan matched 22/22, and missing/skipped/error/duplicate/version/advisory rejection tests pass."
+    },
+    {
+      "id": "SEC-002",
+      "basis": "Pillow MIT-CMU source-specific inventory and requirements documentation corrected; audited inventory preserves bundled-license qualifications."
+    }
+  ],
+  "new_findings": [
+    {
+      "id": "AUD-010-001",
+      "severity": "medium_contract_consistency",
+      "status": "resolved_in_supplemental_review",
+      "owner": "coordinator",
+      "source": ".agents/schemas/report.schema.json",
+      "reproduction": "Validate .agents/reports/agents/006.json with Draft202012Validator and the checked-in report schema: agent_id A006 fails the three-digit-only pattern; initial_repository_state is a list but the schema only permits string/object.",
+      "impact": "Eight other reports conform. The ordinary repository gate uses a smaller custom contract and passes; accepted A006 runtime identity aliases are intentional and preserve historical evidence. This is a formal contract inconsistency, not a demonstrated unauthorized-promotion or security bypass.",
+      "disposition": "Align the documented schema with intentionally supported identity aliases and nonempty initial-state lists, preserving accepted report snapshots; add a regression against actual reports, or explicitly document a migration policy before strict consumers rely on the schema.",
+      "resolution_source": "6c03c12",
+      "resolution": "Published schema aligned with already-supported numeric aliases and nonempty string/object initial-state lists. Independently checked nine actual reports, the A010 draft, four alias positives, three invalid aliases and three empty initial-state negatives. Runtime acceptance/review gates and historical reports unchanged."
+    }
+  ],
+  "architectural_decision_review": {
+    "id": "0002",
+    "verdict": "supported_in_principle_conditional_on_actual_artifacts",
+    "reason": "The full generated evidence is 175860 pretty-printed UTF-8 bytes before A010, exceeding the unchanged context cap. A separate complete concise handoff linked by archive hash and source revision preserves the evidence archive and enables bounded task context without silently truncating it.",
+    "required_followup": [
+      "Generate the full Wave 1 evidence archive only after all ten reports are accepted; preserve it intact and bind the concise context handoff to its repository path, SHA256, and source state revision.",
+      "Independently verify the concise handoff contains every required category, current blocker, material limitation, and A011–A020 instructions/tests/acceptance. Pass its explicit path to build_context.",
+      "Build all ten actual next-wave contexts under existing 32768-byte and 8000-estimated-token limits; verify complete unchanged handoff content and digest, with no automatic limit increase or silent truncation."
+    ]
+  },
+  "maturity_assessment": "Retain the manual conservative matrix: tested narrow state/scheduling/proposal/native-buffer functions, prototype context/local execution/CI integration; every graphics/data/training/GPU product subsystem remains level 0.",
+  "limitations": [
+    "Independent execution/reviewer identities are session and repository attestations, not cryptographically authenticated identities. Nine prior distinct workers are evidenced in the execution ledger; resumptions are not extra workers. A010 is this tenth worker, not an already accepted tenth report.",
+    "Canonical revision 18 has 100 registered assignments, 9 reported independent executions and 9 accepted assignments; 91 tasks remain pending including A010. No later-wave worker execution or 100-assignment completion is claimed. Supplemental read-only root inspection at revision 19 records A010 running, nine accepted/reported assignments and 90 pending tasks; the three exports exactly reproduce that revision.",
+    "All A010 runtime checks used Python 3.12.16/GNU 14.2.0 on the provided Debian 13 Linux host, not an Ubuntu 24.04 local environment. Ubuntu 24.04 is the CI target; exact-current combined hosted CI is not independently rerun by A010.",
+    "Local command control is trusted execution with cooperative state locking and owned process groups. Ancestor directories, arbitrary child behavior, escaped descendants, kernel/storage stalls, external workers, credentials and external spending are outside its containment guarantee.",
+    "Persistent compute counters measure summed elapsed owned-command time including cleanup, not CPU utilization, GPU use or session/provider billing. Prior/manual/external usage remains unmeasured despite zero recorded local counters.",
+    "Crash recovery refuses live leases/owners/direct children, never signals saved PIDs, requires an explicit stopped-descendant attestation, and preserves an unknown outcome with a conservative charge. It cannot prove all detached descendants stopped.",
+    "Context token use is a UTF-8 byte/4 estimate. State and evidence remain size bounded; full-snapshot growth, finite history limits and independently written export/handoff pairs require explicit archival/recovery decisions.",
+    "Saved dependency advisory evidence is point-in-time and covers 22 declared pins, not every native binary or audit-tool transitive dependency. A010 reran its strict completeness guard, not a fresh online vulnerability service query. License provenance is source-specific and not legal approval.",
+    "The installed CPU PyTorch environment does not establish a training pipeline or model quality. No dataset pipeline, trained neural upscaler, temporal reconstruction, GPU/Vulkan inference, renderer, frame generation or engine integration exists.",
+    "No PSNR, SSIM, perceptual quality, temporal consistency, ghosting, flicker, inference latency, throughput, GPU memory, training duration, or vendor compatibility benchmark was run by A010.",
+    "The final real concise handoff and all ten next-wave contexts do not exist at this audited base. ADR 0002 is acceptable in principle only subject to the listed source-binding/content verification; this report does not assert Wave 2 readiness."
+  ],
+  "required_closeout_conditions": [
+    "Coordinator independently accepts A010 without treating this self-authored audit as its own acceptance; regenerate source-bound task/agent/wave views from the resulting canonical revision.",
+    "Retain verified schema fix 6c03c12, A007 documentation refresh d7a1de7 and preserved accepted report snapshots in the final integration; append exact final counts/checks/publication bindings without relabeling historical results.",
+    "Generate the full Wave 1 evidence archive only after all ten reports are accepted; preserve it intact and bind the concise context handoff to its repository path, SHA256, and source state revision.",
+    "Independently verify the concise handoff contains every required category, current blocker, material limitation, and A011–A020 instructions/tests/acceptance. Pass its explicit path to build_context.",
+    "Build all ten actual next-wave contexts under existing 32768-byte and 8000-estimated-token limits; verify complete unchanged handoff content and digest, with no automatic limit increase or silent truncation.",
+    "Publish the reviewed source, reports, accepted state and both handoffs to the authorized durable review branch and record exact hosted CI outcomes for that source. Do not describe a historical CI pass or review-branch checkpoint as an exact-current main merge."
+  ],
+  "historical_failed_approaches": [
+    "Initial native configure could not find Ninja because only CMake's absolute venv executable was supplied. Corrected with explicit CMAKE_MAKE_PROGRAM; configure/build/CTest then passed.",
+    "First broad inspection printed nested canonical report history and truncated output; replaced it with exact field projections, source reads and independent digest/view comparisons.",
+    "A concise state-summary inspection encountered A010's expected null review; corrected the read-only projection. No canonical state was mutated.",
+    "Earlier A002 timeout readiness, recovered workspace loss, A008 incomplete 15-row audit, and A009 missing-SECURITY gate failures remain historical in their original records; this audit does not erase or recast them as current failures.",
+    "Initial strict formal schema inspection found A006 agent_id/initial_repository_state mismatches; preserved as AUD-010-001 and resolved by coordinator schema commit 6c03c12. Supplemental independent strict checks now pass; no historical report bytes were rewritten."
+  ],
+  "supplemental_review": {
+    "coordinator_checkout_head_observed": "cb1303b5c5aa84f5b043b5905c0f6bd8ca38b692",
+    "schema_fix_commit": "6c03c12",
+    "documentation_refresh_commit": "d7a1de7",
+    "schema_sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027",
+    "schema_compatibility_audit_sha256": "515edd1aad8aaf83175539a5d37cbabb2ec7177478d993b5b0b756da33d77072",
+    "source_state_revision": 19,
+    "source_state_sha256": "f6497aa3ef27d31686499012c30d8d8a5e2c31805a0e515233b13582ca817efc",
+    "counts": {
+      "accepted": 9,
+      "reported": 9,
+      "running": 1,
+      "pending": 90,
+      "running_task": "A010"
+    },
+    "published_implementation_checkpoint_coordinator_attestation": "0926b522166272ee331b3d0cd47f84b6c8ce6433",
+    "verification": "Read-only inspection; no out-of-scope source or state cherry-pick/mutation. All three derived views exactly match revision 19. Final publication remains coordinator-owned."
+  },
+  "counts_at_base": {
+    "registered_assignments": 100,
+    "canonical_reported_executions": 9,
+    "canonical_accepted_assignments": 9,
+    "canonical_pending_assignments": 91,
+    "prior_unique_worker_attestations": 9,
+    "current_independent_worker": "010",
+    "later_wave_executions_claimed": 0
+  },
+  "transition_review": {
+    "status": "approved",
+    "reviewer": "010",
+    "execution_kind": "independent_agent",
+    "continuation_of_assignment": "A010",
+    "reviewed_at": "2026-12-01",
+    "reviewed_commit": "427026931040b670526c89a1c8d1a75ac54eba31",
+    "wave_2_ready": true,
+    "decision": "Approve the source-bound Wave 1 to Wave 2 research transition. Coordinator must integrate this review before dispatch; ordinary task dependencies, write scopes, remaining campaign resources and max concurrency 3 continue to apply. This does not dispatch workers, waive exhausted limits or assert later-wave execution.",
+    "source_state": {
+      "path": ".agents/reports/handoffs/wave_01_state.json",
+      "revision": 22,
+      "canonical_sha256": "879bb8f70c9862b6fce84044d705f50de24e80a574f88cf07e6c0ff3487bb4c5",
+      "file_sha256": "cb9474e93727e05d9938a531338a5af4cd7e592a981f6fd383d77850cddf6074"
+    },
+    "full_evidence": {
+      "path": ".agents/reports/handoffs/wave_01.json",
+      "sha256": "bdbec99b299d86baada0d51ca34a753b96ec5b6c2bf015ef2659edf20fe61bc6",
+      "bytes": 207522
+    },
+    "concise_handoff": {
+      "path": ".agents/reports/handoffs/wave_01_context.json",
+      "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+      "bytes": 22122
+    },
+    "context_validation_record": {
+      "path": ".agents/reports/handoffs/wave_01_context_validation.json",
+      "sha256": "c4384058b601e12da25c40a9c91e944ffbf7e7f0e78d3c5402389c0d21c2016c"
+    },
+    "registry_file_sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+    "contexts": [
+      {
+        "task_id": "A011",
+        "path": ".agents/reports/contexts/A011.json",
+        "file_sha256": "97064fc4038e0e236b0a40e358a3909487c271ef02f882ac0211690c56a7e673",
+        "serialized_bytes": 28031,
+        "estimated_tokens": 7008,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A012",
+        "path": ".agents/reports/contexts/A012.json",
+        "file_sha256": "36d93c2b2e46d0eb073005147ffdd352fa05fc63e52c6666618879eede9984a0",
+        "serialized_bytes": 28017,
+        "estimated_tokens": 7005,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A013",
+        "path": ".agents/reports/contexts/A013.json",
+        "file_sha256": "1447372382788734b421177ac058902bca6df1678c5d5ccbc5ae035d9864dd8c",
+        "serialized_bytes": 28017,
+        "estimated_tokens": 7005,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A014",
+        "path": ".agents/reports/contexts/A014.json",
+        "file_sha256": "48e18eebf0eef6434fad9c4882cd27c1cc20ef87a0e369b237640235aa6e4c34",
+        "serialized_bytes": 27976,
+        "estimated_tokens": 6994,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A015",
+        "path": ".agents/reports/contexts/A015.json",
+        "file_sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194",
+        "serialized_bytes": 28019,
+        "estimated_tokens": 7005,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A016",
+        "path": ".agents/reports/contexts/A016.json",
+        "file_sha256": "f755402c44f8ba9294de3ed8d26dc506138ea4a89942c9370b9cb515ec6e1bc2",
+        "serialized_bytes": 27993,
+        "estimated_tokens": 6999,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A017",
+        "path": ".agents/reports/contexts/A017.json",
+        "file_sha256": "d1b749cdd6719802bfdf51448acb668df289c4ae817b706c60a270cf4f4630cc",
+        "serialized_bytes": 27969,
+        "estimated_tokens": 6993,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A018",
+        "path": ".agents/reports/contexts/A018.json",
+        "file_sha256": "ba17afe2d3e6d333a19cfde14a60fc7cfe9828342b004582f18bceee40699cc2",
+        "serialized_bytes": 27978,
+        "estimated_tokens": 6995,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A019",
+        "path": ".agents/reports/contexts/A019.json",
+        "file_sha256": "079ff41d904e7fe512156009fb35f242ac93bbf7e7b166fc1cc0fe02092f1c41",
+        "serialized_bytes": 28059,
+        "estimated_tokens": 7015,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      },
+      {
+        "task_id": "A020",
+        "path": ".agents/reports/contexts/A020.json",
+        "file_sha256": "41e60d1c6a36d2a61981a87b322f400e8658a4aed554652361ac2fe8b95e9e6f",
+        "serialized_bytes": 28092,
+        "estimated_tokens": 7023,
+        "files_truncated": false,
+        "omitted_file_count": 0
+      }
+    ],
+    "checks": [
+      {
+        "name": "Frozen source and canonical acceptance",
+        "passed": true,
+        "accepted_assignments": 10,
+        "prior_wave_blockers": [],
+        "later_wave_assignments": "All 90 pending with zero attempts; source snapshot equals current revision 22"
+      },
+      {
+        "name": "Full archive and Markdown twins",
+        "passed": true,
+        "full_handoff_rebuilt_exactly_except_timestamp": true,
+        "full_and_concise_markdown_renderer_match": true
+      },
+      {
+        "name": "Strict schemas with local references",
+        "passed": true,
+        "handoffs": 2,
+        "source_state": 1,
+        "accepted_reports": 10
+      },
+      {
+        "name": "Exact next-wave definitions and instructions",
+        "passed": true,
+        "assignments": 10,
+        "exact_fields": [
+          "id",
+          "agent_id",
+          "title",
+          "scope",
+          "acceptance_criteria"
+        ],
+        "dependencies": "Common A001-A010 plus each additional_dependencies exactly matches registry. A019 requires A011-A018; A020 requires A011-A019. Full archive and contexts preserve exact objectives and complete definitions."
+      },
+      {
+        "name": "Context regeneration and unchanged budget",
+        "passed": true,
+        "exact_context_regenerations": 10,
+        "complete_concise_and_AGENTS": true,
+        "file_hashes_match_validation_record": true,
+        "min_serialized_bytes": 27969,
+        "max_serialized_bytes": 28092,
+        "max_estimated_tokens": 7023,
+        "byte_cap": 32768,
+        "estimated_token_cap": 8000,
+        "omitted_files": 0,
+        "truncated_files": 0,
+        "resource_policy_and_system_configuration_unchanged": true
+      },
+      {
+        "name": "Material category and limitation review",
+        "passed": true,
+        "categories": [
+          "completed",
+          "partially_completed",
+          "failed_current_assignments",
+          "attempted_unsuccessfully",
+          "current_architecture",
+          "repository_structure",
+          "build_and_test_status",
+          "project_maturity",
+          "new_engineering_requirements",
+          "resolved_defects",
+          "unresolved_defects",
+          "performance_and_resource_limits",
+          "dependency_relationships",
+          "risks_and_technical_debt",
+          "lessons_learned",
+          "recommended_architectural_changes",
+          "prioritized_next_assignments",
+          "carry_forward_instructions"
+        ],
+        "assessment": "Completed/partial/failed history, architecture/tree/build/test state, narrow maturity, discoveries and resolved findings, performance/resources, dependencies, risks/debt, lessons, architecture recommendations and every next-ten instruction/test/acceptance remain present. Deduplicated objectives/common prerequisites remain complete in registry, full archive and each actual context."
+      },
+      {
+        "name": "CI attribution",
+        "passed": true,
+        "python_governance_source": "0926b522166272ee331b3d0cd47f84b6c8ce6433",
+        "native_source": "be3c03f8c3ad4ec494dc9358b949445694af3a7e",
+        "native_paths_unchanged": true,
+        "source": ".agents/reports/audits/hosted-ci-checkpoints.json",
+        "limit": "Retained hosted evidence reviewed; no new hosted run or remote status query. Optional neural/shader stages remain skipped."
+      }
+    ],
+    "commands_executed": [
+      "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B /workspace/scratch/6f1f22639403/tmp/a010_transition_verify.py",
+      "Read-only Python -B: compare render_handoff(concise) with wave_01_context.md, compare maturity entries and run git diff --quiet 2f714db..4270269 -- .agents/config/resource_limits.yaml .agents/config/system.yaml",
+      "git diff --quiet be3c03f8c3ad4ec494dc9358b949445694af3a7e HEAD -- runtime sdk tests/native CMakeLists.txt .github/workflows/native.yml (coordinator checkout)",
+      "Read-only inspection of complete concise handoff, all next-ten instructions, frozen source/archive metadata and retained hosted CI record"
+    ],
+    "verification_program_sha256": "9d0f9b6f4e6bf1764b410d1e0e8bd15d21c2ad2622027d60480280cf30802f61",
+    "verification_program": "import pathlib,json,hashlib,math,sys,subprocess\nimport jsonschema\nfrom referencing import Registry,Resource\nr=pathlib.Path('/workspace/scratch/6f1f22639403/Repixel')\nsys.path.insert(0,str(r/'.agents/orchestration'))\nfrom orchestrator import accepted,audit,digest\nfrom wave_manager import build_handoff,render_handoff\nfrom context_builder import build_context\nraw=lambda p:(r/p).read_bytes()\nsha=lambda b:hashlib.sha256(b).hexdigest()\nload=lambda p:json.loads(raw(p))\nschemas=[json.loads(p.read_text()) for p in (r/'.agents/schemas').glob('*.json')]\nschema_registry=Registry().with_resources((s['$id'],Resource.from_contents(s)) for s in schemas if '$id' in s)\ndef validate(document,name):\n jsonschema.Draft202012Validator(load('.agents/schemas/'+name),registry=schema_registry,format_checker=jsonschema.FormatChecker()).validate(document)\nfp='.agents/reports/handoffs/wave_01.json';sp='.agents/reports/handoffs/wave_01_state.json';cp='.agents/reports/handoffs/wave_01_context.json';vp='.agents/reports/handoffs/wave_01_context_validation.json'\nf,s,c,v=map(load,[fp,sp,cp,vp]);reg=load('.agents/config/agent_registry.yaml');live=load('.agents/state/project_state.json')\nassert s==live and s['revision']==22\nassert sha(raw(fp))==c['full_evidence']['sha256']==v['full_evidence_sha256']=='bdbec99b299d86baada0d51ca34a753b96ec5b6c2bf015ef2659edf20fe61bc6'\nassert len(raw(fp))==c['full_evidence']['bytes']==207522\nassert sha(raw(cp))==v['concise_handoff_sha256']=='6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23'\nassert len(raw(cp))==v['concise_bytes']==22122\nassert sha(raw(sp))==c['source_state']['file_sha256']\nassert digest(s)==c['source_state']['canonical_sha256']=='879bb8f70c9862b6fce84044d705f50de24e80a574f88cf07e6c0ff3487bb4c5'\nassert c['source_state']['revision']==f['source_state_revision']==c['source_state_revision']==22\nassert audit(s)['ok']\nwave1=[t for t in s['tasks'].values() if t['wave']==1]\nassert len(wave1)==10 and all(accepted(t) for t in wave1)\nassert len([t for t in s['tasks'].values() if accepted(t)])==10\nassert all(t['status']=='pending' and not t['attempts'] for t in s['tasks'].values() if t['wave']>1)\nfor h in [f,c]:\n assert h['ready_for_completion'] is True and h['status']=='ready_for_review' and h['blockers']==[]\n validate(h,'handoff.schema.json')\nvalidate(s,'state.schema.json')\nfor t in wave1:\n validate(t['report'],'report.schema.json')\n entry=next(x for x in c['tasks'] if x['id']==t['id']);assert entry['report_sha256']==digest(t['report'])\n assert t['report']==load(f\".agents/reports/agents/{t['agent_id']}.json\")\nrebuilt=build_handoff(r,1,state=s,registry=reg)\ncomparison={k:(f.get(k),rebuilt.get(k)) for k in set(f)|set(rebuilt) if k!='generated_at' and f.get(k)!=rebuilt.get(k)}\nassert not comparison, list(comparison)\nassert (r/'.agents/reports/handoffs/wave_01.md').read_text().strip()==render_handoff(f).strip()\ncommon=c['dependency_relationships']['common_wave2_dependencies']; assert common==[f'A{i:03d}' for i in range(1,11)]\nplans=c['prioritized_next_assignments'];definitions=[t for t in reg['tasks'] if t['wave']==2]\nassert [t['id'] for t in plans]==[t['id'] for t in definitions]==[f'A{i:03d}' for i in range(11,21)]\nresults=[]\nfor task,plan in zip(definitions,plans):\n for key in ['id','agent_id','title','scope','acceptance_criteria']:assert task[key]==plan[key],(task['id'],key)\n assert common+plan['additional_dependencies']==task['dependencies'],task['id']\n assert plan['instructions'].strip() and plan['required_verification'].strip()\n archived=next(x for x in f['prioritized_next_assignments'] if x['id']==task['id'])\n for key in ['id','agent_id','title','objective','scope','dependencies','acceptance_criteria']:assert archived[key]==task[key]\n path=f\".agents/reports/contexts/{task['id']}.json\";p=load(path)\n expected=build_context(r,task,files=['AGENTS.md'],prior_handoff=cp,max_bytes=32768,max_tokens=8000)\n assert p==expected,task['id']\n record=next(x for x in v['contexts'] if x['task_id']==task['id'])\n assert record['path']==path and record['file_sha256']==sha(raw(path))\n assert record['budget']==p['budget'] and record['omitted_file_count']==0\n assert p['prior_handoff']['content'].encode()==raw(cp) and p['prior_handoff']['sha256']==sha(raw(cp)) and p['prior_handoff']['truncated'] is False\n assert p['prior_handoff']['included_bytes']==len(raw(cp))\n assert len(p['files'])==1 and p['files'][0]['path']=='AGENTS.md' and p['files'][0]['content'].encode()==raw('AGENTS.md')\n assert not p['files'][0]['truncated'] and p['omitted_file_count']==0\n serialized=len(json.dumps(p,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())\n assert p['budget']['serialized_bytes']==serialized<=32768\n assert p['budget']['estimated_tokens']==math.ceil(serialized/4)<=8000\n assert p['budget']['max_bytes']==32768 and p['budget']['max_estimated_tokens']==8000\n results.append({'task_id':task['id'],'path':path,'file_sha256':sha(raw(path)),'serialized_bytes':serialized,'estimated_tokens':p['budget']['estimated_tokens'],'files_truncated':False,'omitted_file_count':0})\nrequired=['completed','partially_completed','failed_current_assignments','attempted_unsuccessfully','current_architecture','repository_structure','build_and_test_status','project_maturity','new_engineering_requirements','resolved_defects','unresolved_defects','performance_and_resource_limits','dependency_relationships','risks_and_technical_debt','lessons_learned','recommended_architectural_changes','prioritized_next_assignments','carry_forward_instructions']\nassert all(k in c for k in required)\nassert c['transition_review_requirement']['path']=='.agents/reports/waves/01_audit.json' and c['transition_review_requirement']['required_status']=='approved'\nsubprocess.run(['git','-C',str(r),'diff','--quiet','be3c03f8c3ad4ec494dc9358b949445694af3a7e','HEAD','--','runtime','sdk','tests/native','CMakeLists.txt','.github/workflows/native.yml'],check=True,timeout=10)\nci=load('.agents/reports/audits/hosted-ci-checkpoints.json');assert any(x['head']=='0926b522166272ee331b3d0cd47f84b6c8ce6433' and x['conclusion']=='success' for x in ci['runs'])\nresult={'status':'passed','reviewed_commit':subprocess.check_output(['git','-C',str(r),'rev-parse','HEAD'],text=True).strip(),'source_state_revision':22,'source_state_canonical_sha256':digest(s),'source_state_file_sha256':sha(raw(sp)),'full_evidence_sha256':sha(raw(fp)),'concise_handoff_sha256':sha(raw(cp)),'full_bytes':len(raw(fp)),'concise_bytes':len(raw(cp)),'registry_file_sha256':sha(raw('.agents/config/agent_registry.yaml')),'validation_file_sha256':sha(raw(vp)),'accepted_assignments':10,'prior_wave_blockers':[],'contexts':results,'strict_schema_checks':{'handoffs':2,'state':1,'accepted_reports':10},'full_handoff_rebuilt_exactly_except_timestamp':True,'full_markdown_renderer_match':True,'all_contexts_rebuilt_exactly':True,'material_category_keys':required,'hosted_evidence_note':'Verified retained source-bound job record and unchanged native paths; no new hosted job or remote status query was performed.'}\nout=pathlib.Path('/workspace/scratch/6f1f22639403/tmp/a010-transition-verification.json');out.write_text(json.dumps(result,indent=2)+'\\n');print(json.dumps(result,indent=2))\nfor path in sorted((r/'.agents/reports/handoffs').glob('wave_01*.md')):print('MARKDOWN',path.name,path.stat().st_size,path.read_text()[:350])\n",
+    "failed_approaches": [
+      "First generic state-schema validation omitted local $ref registration, attempted repixel.local and received HTTP 403. The verification harness then registered all checked-in schemas locally; strict validation passed without changing product artifacts."
+    ],
+    "limits_preserved": [
+      "Reviewer/worker identities remain attestations; local argv/scopes are trusted execution, not OS/network/GPU containment or authenticated billing.",
+      "External/session tokens, provider costs and historical manual usage remain unmeasured; zero authorization/counters do not prove zero external usage.",
+      "Escaped descendants, host/kernel/storage stalls and orphan stop attestations remain documented; preserve reservations, unknown outcomes and conservative charges.",
+      "No datasets/weights acquired or neural/temporal/GPU/renderer functionality or quality/performance benchmark exists; all those capability levels stay zero.",
+      "Advisory and license results retain point-in-time and artifact/transitive scope limits; no security/legal certification.",
+      "Research requires primary technical sources, artifact-specific license review, precise conventions, independent verification and reports; no implementation, paid API/GPU work or model-quality inference is authorized by this transition.",
+      "Policy wall time is not reset by pause/restart; dispatch must stop if live limits expire. Publication and main-branch approval boundaries remain unchanged."
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "agent_id": "008",
+  "specialization": "Security and dependency provenance engineer",
+  "objective": "Independently audit the trusted local execution foundation, record concrete security and acquisition policy, verify current license/advisory evidence, and preserve unresolved integration findings.",
+  "initial_repository_state": "Isolated work/a008 at f3fc238032a4d43f517e2802c9fbea048b35488b; seven accepted assignments in the base state; ADV-005/ADV-006 open; no wave handoff. Supplied durable predecessor b66032141ed5a821d178679fa24cd2aad06cb1fa on work/repixel-campaign. No A008 policy or license inventory existed.",
+  "context_received": [
+    "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, registry A008 scope and project-state summary.",
+    "Existing A001-A007 review records, A005 adversarial audit, source/tests/configuration/workflows, dependency pins, native header/implementation.",
+    "Coordinator instructions to preserve A009-owned review-identity, acceptance, durable budget/policy/cancellation issues for final A010 integration review.",
+    "A006 follow-up communication and coordinator verification of complete 22-package advisory evidence; A006 correction commit ac98004e0111f0129fc7e6c4c850f915c6d05a49."
+  ],
+  "problems_investigated": [
+    "Trusted command boundary, environment and descriptor inheritance, raw logs and private file modes.",
+    "Bounded regular-file JSON reads, path confinement, strict serialization, proposal-only policy changes, and external execution limits.",
+    "Zero paid API/GPU defaults, Linux-only CI runners, action commit pins, permissions, checkout credentials, and publication behavior.",
+    "Native overflow/stride/alignment/capacity validation and explicit absent neural/Vulkan capabilities.",
+    "Exact requirements license provenance, bundled notices, advisory coverage, and future data/model acquisition policy."
+  ],
+  "research_conducted": [
+    "Fetched official version-specific PyPI JSON metadata for all 22 exact declarations; recorded URLs and hashes in third_party/licenses.json.",
+    "Fetched tagged upstream license texts for NumPy, Jinja2, mpmath, SymPy, pip-audit, and PyTorch; inspected installed metadata without importing dependency code.",
+    "Fetched exact official CPU Torch wheel metadata and verified its SHA-256 against the CPU index; no wheel or pretrained weights downloaded.",
+    "Opened all three pinned GitHub Action commits in their official repositories and reviewed the official pip-audit release documentation."
+  ],
+  "decisions": [
+    "State the repository and local executable trust boundary explicitly; do not claim sandboxing, authenticated reviewers, provider spending containment, or a production release.",
+    "Preserve ADV-005/ADV-006 and pending A009 adapter review as integration blockers at the inspected base.",
+    "Treat the first zero-exit advisory result as incomplete after comparing its 15 rows to 22 declared pins; escalate SEC-001 and rerun with explicit base/build profiles.",
+    "Retain raw final pip-audit JSON and source metadata digests, with distinct CPU wheel and upstream advisory identities.",
+    "Use MIT-CMU for Pillow 13.0.0 and preserve bundled NumPy/Torch license qualifications rather than flattening package terms.",
+    "Require asset source/license/hash/split review before acquisition; defer automated data-pipeline enforcement to wave three."
+  ],
+  "alternatives_considered": [
+    "An advisory exit code alone was rejected as insufficient coverage evidence.",
+    "Shared-venv audit installation was avoided in favor of an isolated locally ignored environment to prevent concurrent mutations.",
+    "CMake configuration was attempted but unavailable; existing native sources were compiled directly under UBSan without changing them.",
+    "No additional implementation fixes were made outside A008 scope; A006 owns workflow/documentation corrections and A009 owns the core adapter."
+  ],
+  "tools_used": [
+    "functions.exec with bounded shell/Python subprocesses and apply_patch.",
+    "Python standard library, existing pytest/Ruff environment, pip-audit 2.10.1 in isolated .audit-venv.",
+    "Official web retrieval and bounded urllib metadata/license fetches.",
+    "GCC/g++ 14.2.0 with undefined-behavior sanitizer.",
+    "Git worktree/status/diff/scope checks and scripts/report_assignment.py."
+  ],
+  "files_created": [
+    "SECURITY.md",
+    "third_party/README.md",
+    "third_party/licenses.json",
+    ".agents/reports/audits/foundation_security.md",
+    ".agents/reports/audits/dependency-audit.json",
+    "tests/test_security_contracts.py",
+    ".agents/reports/agents/008.json",
+    ".agents/reports/agents/008.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "Added SECURITY.md with current controls, trusted execution limitations, secrets/log policy, dependency/CI rules, native API limits, and concrete reporting procedure without inventing contact channels.",
+    "Added third_party/README.md and licenses.json covering 22 exact package pins, primary source hashes, legacy license evidence, bundled-license notes, and data/model acquisition requirements.",
+    "Saved unmodified complete advisory output and a detailed foundation_security.md audit including initial incomplete coverage and CMake failure history.",
+    "Added six offline contract tests for owner-only logs/state/locks, descriptor isolation, complete exact dependency/license evidence, and current CI permissions/action pins; no online test dependency."
+  ],
+  "reasoning": [
+    "The security boundary is the trusted launcher and repository: argument-list dispatch and path gates prevent specific mistakes but cannot contain arbitrary host code.",
+    "Matching returned package identities to exact declarations prevents a falsely complete advisory result caused by omitted nested includes.",
+    "Package metadata is release-specific and artifact licenses can include bundled components; data and model rights need separate review.",
+    "Focused regressions cover observed security-relevant behavior; existing path, proposal, and buffer tests support inspection without duplicating their implementations."
+  ],
+  "commands_executed": [
+    "git worktree add -b work/a008 /workspace/scratch/6f1f22639403/worktrees/a008 f3fc238032a4d43f517e2802c9fbea048b35488b",
+    "python3 -m venv .audit-venv",
+    ".audit-venv/bin/python -m pip --isolated install --no-cache-dir --disable-pip-version-check --timeout 12 --retries 1 --index-url https://pypi.org/simple -r requirements/audit.txt",
+    ".audit-venv/bin/python -m pip_audit --strict --disable-pip --no-deps --timeout 20 --progress-spinner off -r requirements/dev.txt -r requirements/torch-support.txt -r .agents/runs/a008-torch-advisory-version.txt -r requirements/audit.txt --format json --output .agents/reports/audits/dependency-audit.json [initial run: exit 0, 15 rows, incomplete coverage; 5.485 seconds]",
+    ".audit-venv/bin/python -m pip_audit --strict --disable-pip --no-deps --timeout 20 --progress-spinner off -r requirements/base.txt -r requirements/build.txt -r requirements/dev.txt -r requirements/torch-support.txt -r .agents/runs/a008-torch-advisory-version.txt -r requirements/audit.txt --format json --output .agents/reports/audits/dependency-audit.json",
+    "Bounded official metadata/license fetches and a selected-token-pattern scan of 113 tracked files; no values or real environment credentials printed.",
+    "cmake -S . -B .agents/runs/a008-native-ubsan -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-fsanitize=undefined -DCMAKE_C_FLAGS=-fsanitize=undefined -DCMAKE_EXE_LINKER_FLAGS=-fsanitize=undefined: exit 127; cmake unavailable.",
+    "Exact five direct GCC/g++ UBSan compile/run commands are recorded in .agents/reports/audits/foundation_security.md; each used a 40-second watchdog.",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest -q tests/test_security_contracts.py --tb=short",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S -m unittest discover -s tests -p test_security_contracts.py -v",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check tests/test_security_contracts.py",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff format --check tests/test_security_contracts.py",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S scripts/report_assignment.py .agents/reports/agents/008.json",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S scripts/validate_repository.py all",
+    "git diff --check; git diff --cached --check; exact changed-path/registry-scope comparison",
+    "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -S scripts/validate_scope.py A008 f3fc238032a4d43f517e2802c9fbea048b35488b HEAD"
+  ],
+  "tests_executed": [
+    "Six focused security tests through pytest and standard-library unittest.",
+    "Existing C++ native contract tests and C ABI smoke, directly compiled with -fsanitize=undefined -fno-sanitize-recover=all.",
+    "Online strict pip-audit scan followed by exact name/version coverage verification.",
+    "Ruff lint and format checks for the new test file."
+  ],
+  "test_results": [
+    {
+      "check": "focused pytest security suite",
+      "exit_code": 0,
+      "tests": 6,
+      "subtests": 50,
+      "seconds": 0.08,
+      "warnings": 1
+    },
+    {
+      "check": "standard-library-only security suite",
+      "exit_code": 0,
+      "tests": 6,
+      "seconds": 0.036
+    },
+    {
+      "check": "native C++ UBSan contract executable",
+      "exit_code": 0,
+      "contract_checks": 41,
+      "failures": 0,
+      "sanitizer_diagnostics": 0
+    },
+    {
+      "check": "native C ABI UBSan smoke executable",
+      "exit_code": 0,
+      "sanitizer_diagnostics": 0
+    },
+    {
+      "check": "complete online advisory scan",
+      "exit_code": 0,
+      "expected_packages": 22,
+      "reported_packages": 22,
+      "missing_packages": 0,
+      "known_advisories": 0,
+      "seconds": 5.732
+    },
+    {
+      "check": "Ruff lint and formatting",
+      "exit_code": 0
+    },
+    {
+      "check": "repository reports/docs/workflows validation",
+      "exit_code": 0,
+      "errors": 0
+    },
+    {
+      "check": "Git diff scope gate and report integrity",
+      "exit_code": 0,
+      "scoped_paths": 8,
+      "scope_violations": 0,
+      "report_fields": 30,
+      "renderer_match": true
+    }
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "SEC-001: first advisory run exited 0 in 5.485 seconds but omitted seven nested-profile packages; A006 follow-up owns CI correction.",
+    "SEC-002: Pillow 13.0.0 uses MIT-CMU in official metadata, unlike the stale HPND base README label; A006 owns that existing-file correction.",
+    "cmake was absent (exit 127); a direct compiler fallback verified native contracts but did not run CMake/CTest.",
+    "The installed AnyIO pytest plugin emitted a deprecated CallSpec2 import warning.",
+    "Web-tool opens of some tagged GitHub license pages failed; bounded raw upstream license retrieval succeeded.",
+    "The first scope-validator invocation used agent number 008 and was rejected as Unknown assignment; rerunning with task ID A008 passed all eight paths."
+  ],
+  "failed_approaches": [
+    "Treating nested requirement inclusion as complete in the first pip-audit invocation was disproved by the actual returned rows; full coverage required explicit profiles.",
+    "The initial CMake sanitizer configure command could not execute because cmake was unavailable."
+  ],
+  "limitations": [
+    "A009 changes are not present at the inspected base; ADV-005/ADV-006 and durable policy/budget/cancellation integration require A010 review after merge.",
+    "Trusted local execution only: no OS sandbox, authenticated reviewer identity, secret redaction engine, or provider billing containment.",
+    "Public advisory metadata is point-in-time and package-level; no complete native-binary SBOM, artifact-hash lock, or audit-tool transitive advisory guarantee.",
+    "License records identify primary evidence and bundled qualifications; no complete distribution notice bundle or legal compatibility/compliance approval.",
+    "Narrow secret-pattern scan covers current tracked contents only, not history, environment, or all secret formats.",
+    "No hosted workflow run, CMake/CTest run, model loading, dataset acquisition, training quality, GPU benchmark, or real-time graphics was performed by A008."
+  ],
+  "technical_debt": [
+    "Integrate and independently verify the A006 coverage correction and A009 core adapter before closing foundation gates.",
+    "Add reviewed artifact locks and release-specific bundled notices/source obligations before distributing dependencies.",
+    "Implement wave-three asset acquisition manifests and bounded loaders before any dataset or weight download.",
+    "Maintain explicit review of credentials, context contents, and external worker stopping when execution adapters expand."
+  ],
+  "next_tasks": [
+    "Coordinator reviews and integrates this scoped commit with A006 follow-up and A009 implementation.",
+    "A010 independently checks integrated acceptance identities, prerequisite filtering, durable budget/policy/cancellation behavior, and all foundation gates.",
+    "Retain unresolved findings and the actual advisory coverage history in the wave handoff."
+  ],
+  "handoff_instructions": [
+    "Do not push the worker branch independently; coordinator owns publication and campaign-state integration.",
+    "Keep raw dependency-audit.json intact and rerun a real online audit after changing pins; tests verify evidence coverage, not current service data.",
+    "Do not convert this completed scoped review into a claim that security findings are all closed or the product is production-ready.",
+    "Commit identifiers for final integration and independent acceptance must be recorded separately from this report to avoid self-reference."
+  ],
+  "next_acceptance_criteria": [
+    "All eight new tracked paths are within A008 registry scope; report JSON has all 30 fields and four evidence fields are lists; Markdown matches renderer.",
+    "Independent reviewer confirms documented trust boundaries and exact 22-pin metadata/advisory evidence.",
+    "A006 follow-up rejects the preserved incomplete result and accepts the complete result after integration.",
+    "A010 verifies the final A009 adapter and closes or preserves each unresolved finding with specific evidence."
+  ],
+  "commit_references": [
+    "Base f3fc238032a4d43f517e2802c9fbea048b35488b.",
+    "Supplied durable predecessor b66032141ed5a821d178679fa24cd2aad06cb1fa on work/repixel-campaign.",
+    "Related A006 follow-up ac98004e0111f0129fc7e6c4c850f915c6d05a49; reviewed by coordinator, not part of A008 base."
+  ],
+  "completion_evidence": [
+    "SECURITY.md and third_party/README.md describe actual implemented controls and pre-acquisition requirements.",
+    "third_party/licenses.json records all 22 exact declarations with official metadata and license-source hashes.",
+    ".agents/reports/audits/dependency-audit.json is raw actual output: 22 complete rows, no known advisories at the check date.",
+    ".agents/reports/audits/foundation_security.md preserves findings, source inspection, commands, initial incomplete audit, and unavailable CMake.",
+    "tests/test_security_contracts.py passes six tests and 50 pytest subtests; standard-library run and native UBSan checks also passed."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

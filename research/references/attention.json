@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "assignment": "A014",
+  "retrieved_on": "2026-12-01",
+  "scope": "Primary-source conceptual research and original arithmetic only; no code, assets, weights or datasets acquired.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Squeeze-and-Excitation Networks",
+      "authors": [
+        "Jie Hu",
+        "Li Shen",
+        "Gang Sun"
+      ],
+      "venue": "CVPR 2018",
+      "pages": "7132-7141",
+      "url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html",
+      "retrieved_on": "2026-12-01",
+      "primary": true,
+      "inspected": "Search-service primary CVF record, abstract and copyright notice; direct later HTML/PDF fetch returned HTTP 403. No full-text inspection claim.",
+      "supported_claims": [
+        "Channel response recalibration models channel relationships; classification results are not RePixel super-resolution measurements."
+      ],
+      "license": {
+        "status": "Copyright retained by authors or other rightsholders, per CVF record; no permissive paper license verified",
+        "evidence_url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.html"
+      },
+      "incorporation_decision": "Read/cite and original analysis only. No external text, figures or source code incorporated. Code/weights/dataset licenses not inspected and acquisition/incorporation blocked pending A018."
+    },
+    {
+      "id": "S2",
+      "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+      "authors": [
+        "Ze Liu",
+        "Yutong Lin",
+        "Yue Cao",
+        "Han Hu",
+        "Yixuan Wei",
+        "Zheng Zhang",
+        "Stephen Lin",
+        "Baining Guo"
+      ],
+      "version": "arXiv:2103.14030v2, 2021-08-17",
+      "url": "https://arxiv.org/html/2103.14030v2",
+      "publication_url": "https://openaccess.thecvf.com/content/ICCV2021/html/Liu_Swin_Transformer_Hierarchical_Vision_Transformer_Using_Shifted_Windows_ICCV_2021_paper.html",
+      "retrieved_on": "2026-12-01",
+      "primary": true,
+      "inspected": "Author-submitted arXiv HTML section 3.2, equations 1-2, shifted-window discussion and license header. CVF direct PDF returned HTTP 403.",
+      "supported_claims": [
+        "Global attention matrix work grows quadratically with token count; fixed window size gives linear token scaling.",
+        "Alternating shifted partitions permit cross-window connections."
+      ],
+      "license": {
+        "status": "CC BY 4.0 on this arXiv version",
+        "evidence_url": "https://arxiv.org/html/2103.14030v2",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "incorporation_decision": "Original explanations and arithmetic only. No figures, copied text, repository code or weights incorporated. Paper license does not establish code/weight/data/patent rights; any artifact incorporation requires independent A018 review."
+    },
+    {
+      "id": "S3",
+      "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "authors": [
+        "Syed Waqas Zamir",
+        "Aditya Arora",
+        "Salman Khan",
+        "Munawar Hayat",
+        "Fahad Shahbaz Khan",
+        "Ming-Hsuan Yang"
+      ],
+      "version": "arXiv:2111.09881v2, 2022-03-11",
+      "url": "https://arxiv.org/html/2111.09881v2",
+      "record_url": "https://arxiv.org/abs/2111.09881",
+      "publication_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Zamir_Restormer_Efficient_Transformer_for_High-Resolution_Image_Restoration_CVPR_2022_paper.html",
+      "retrieved_on": "2026-12-01",
+      "primary": true,
+      "inspected": "Author-submitted arXiv HTML section 3.1, shapes/projection description and license header; linked Creative Commons deed opened. Direct CVF PDF returned HTTP 403.",
+      "supported_claims": [
+        "MDTA forms channel correlations over spatial positions, using pointwise and depthwise projections.",
+        "Small channel-correlation storage does not remove the Q/K/V feature-map storage requirement (latter is A014 original inference)."
+      ],
+      "license": {
+        "status": "CC BY-NC-SA 4.0 on this arXiv version",
+        "evidence_url": "https://arxiv.org/html/2111.09881v2",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "incorporation_decision": "Reading/citation and original arithmetic only. No paper text/figures copied; no commercial artifact permission inferred. Repository code, pretrained weights, datasets and patents were not reviewed; acquisition/incorporation remains blocked pending A018."
+    }
+  ],
+  "external_artifacts": {
+    "code": "not acquired; licenses unverified",
+    "weights": "not acquired; licenses unverified",
+    "datasets": "not acquired; licenses unverified",
+    "figures": "not acquired or copied"
+  },
+  "measured_results": [],
+  "estimates": {
+    "source": "Original integer arithmetic embedded in research/attention.md",
+    "feature_channels": 48,
+    "heads": 4,
+    "window_side": 8,
+    "batch": 1,
+    "feature_resolutions_hw": [
+      [
+        360,
+        640
+      ],
+      [
+        540,
+        960
+      ],
+      [
+        1080,
+        1920
+      ]
+    ],
+    "storage_bytes_per_element": [
+      2,
+      4
+    ],
+    "mac_convention": "one multiplication plus accumulation = one MAC; not elapsed time",
+    "limitations": [
+      "One attention module, excludes backbone/feed-forward/normalization/softmax/workspace/backward.",
+      "FP16 is hypothetical storage accounting; actual proposed CPU comparisons use FP32."
+    ]
+  },
+  "failed_retrievals": [
+    "CVF direct paper PDFs for S1/S2/S3 returned HTTP 403; alternate primary arXiv HTML succeeded for S2/S3.",
+    "S1 arXiv HTML 1709.01507v4 returned DisabledError; primary CVF search record used only for abstract-level claim.",
+    "A search query also surfaced a secondary mirror, which was not used as technical evidence."
+  ]
+}

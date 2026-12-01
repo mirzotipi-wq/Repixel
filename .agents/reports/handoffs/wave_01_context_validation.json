@@ -1,0 +1,150 @@
+{
+  "source_state_revision": 22,
+  "full_evidence_sha256": "bdbec99b299d86baada0d51ca34a753b96ec5b6c2bf015ef2659edf20fe61bc6",
+  "concise_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+  "concise_bytes": 22122,
+  "contexts": [
+    {
+      "task_id": "A011",
+      "path": ".agents/reports/contexts/A011.json",
+      "file_sha256": "97064fc4038e0e236b0a40e358a3909487c271ef02f882ac0211690c56a7e673",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 28031,
+        "content_bytes": 25514,
+        "estimated_tokens": 7008,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A012",
+      "path": ".agents/reports/contexts/A012.json",
+      "file_sha256": "36d93c2b2e46d0eb073005147ffdd352fa05fc63e52c6666618879eede9984a0",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 28017,
+        "content_bytes": 25514,
+        "estimated_tokens": 7005,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A013",
+      "path": ".agents/reports/contexts/A013.json",
+      "file_sha256": "1447372382788734b421177ac058902bca6df1678c5d5ccbc5ae035d9864dd8c",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 28017,
+        "content_bytes": 25514,
+        "estimated_tokens": 7005,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A014",
+      "path": ".agents/reports/contexts/A014.json",
+      "file_sha256": "48e18eebf0eef6434fad9c4882cd27c1cc20ef87a0e369b237640235aa6e4c34",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 27976,
+        "content_bytes": 25514,
+        "estimated_tokens": 6994,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A015",
+      "path": ".agents/reports/contexts/A015.json",
+      "file_sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 28019,
+        "content_bytes": 25514,
+        "estimated_tokens": 7005,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A016",
+      "path": ".agents/reports/contexts/A016.json",
+      "file_sha256": "f755402c44f8ba9294de3ed8d26dc506138ea4a89942c9370b9cb515ec6e1bc2",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 27993,
+        "content_bytes": 25514,
+        "estimated_tokens": 6999,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A017",
+      "path": ".agents/reports/contexts/A017.json",
+      "file_sha256": "d1b749cdd6719802bfdf51448acb668df289c4ae817b706c60a270cf4f4630cc",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 27969,
+        "content_bytes": 25514,
+        "estimated_tokens": 6993,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A018",
+      "path": ".agents/reports/contexts/A018.json",
+      "file_sha256": "ba17afe2d3e6d333a19cfde14a60fc7cfe9828342b004582f18bceee40699cc2",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 27978,
+        "content_bytes": 25514,
+        "estimated_tokens": 6995,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A019",
+      "path": ".agents/reports/contexts/A019.json",
+      "file_sha256": "079ff41d904e7fe512156009fb35f242ac93bbf7e7b166fc1cc0fe02092f1c41",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 28059,
+        "content_bytes": 25514,
+        "estimated_tokens": 7015,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A020",
+      "path": ".agents/reports/contexts/A020.json",
+      "file_sha256": "41e60d1c6a36d2a61981a87b322f400e8658a4aed554652361ac2fe8b95e9e6f",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 28092,
+        "content_bytes": 25514,
+        "estimated_tokens": 7023,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    }
+  ],
+  "status": "awaiting_independent_A010_transition_review",
+  "selection_history": "Initial valid packages used all32000 estimated-budget bytes and explicitly truncated optional RESEARCH snippets. Removed duplicated next-plan objectives/common dependencies and selected complete AGENTS only; required concise handoff remains whole, no policy cap changed."
+}

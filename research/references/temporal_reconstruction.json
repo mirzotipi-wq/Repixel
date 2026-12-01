@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "assignment": "A015",
+  "retrieved_on": "2026-12-01",
+  "purpose": "Primary-source evidence and incorporation boundaries for original temporal reconstruction specification.",
+  "sources": [
+    {
+      "id": "T1",
+      "title": "FidelityFX Super Resolution 2.3.3 manual",
+      "author": "Advanced Micro Devices, Inc.",
+      "url": "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-temporal/",
+      "retrieved_on": "2026-12-01",
+      "source_kind": "vendor primary technical documentation",
+      "version": "Page heading 2.3.3; mutable documentation URL, no immutable revision hash retrieved",
+      "inspected_sections": [
+        "Providing motion vectors",
+        "Input jitter convention",
+        "Reactive mask",
+        "Camera discontinuity reset"
+      ],
+      "supported_claims": [
+        "Motion encodes current pixel to previous position.",
+        "Inputs generally use jitter while motion excludes jitter unless the jitter-cancellation option is enabled.",
+        "Reactive masks identify content lacking reliable motion/depth.",
+        "Camera cuts can request history reset."
+      ],
+      "license_status": "Website-content reproduction grant not established by this inspection; do not infer all website media are covered by software MIT license.",
+      "incorporation": "Link and short original factual paraphrase only; no external code, prose blocks, images, binaries, datasets or weights copied.",
+      "allowed_use_decision": "Read and cite for research; source/code/figure incorporation deferred to artifact-specific license review.",
+      "measurements_in_repixel": []
+    },
+    {
+      "id": "T2",
+      "title": "A Survey of Temporal Antialiasing Techniques",
+      "authors": [
+        "Lei Yang",
+        "Shiqiu Liu",
+        "Marco Salvi"
+      ],
+      "publication": "Computer Graphics Forum, July 2020",
+      "url": "https://research.nvidia.com/labs/rtr/publication/yang2020survey/",
+      "retrieved_on": "2026-12-01",
+      "source_kind": "author/institution primary publication record",
+      "inspected_sections": [
+        "Publication metadata",
+        "Abstract"
+      ],
+      "supported_claims": [
+        "The survey separates sample accumulation from history validation.",
+        "The abstract identifies unresolved temporal image-quality challenges."
+      ],
+      "license_status": "No code, dataset, figure or paper redistribution grant verified; paper not downloaded or reviewed in full.",
+      "incorporation": "Publication attribution and original abstract paraphrase only.",
+      "allowed_use_decision": "Read/link/cite; no copied figures/text/code or model acquisition.",
+      "measurements_in_repixel": []
+    },
+    {
+      "id": "T3",
+      "title": "FidelityFX FSR2 LICENSE.txt",
+      "author": "Advanced Micro Devices, Inc.",
+      "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2/blob/master/LICENSE.txt",
+      "retrieved_on": "2026-12-01",
+      "source_kind": "upstream artifact-specific license",
+      "version": "File labels FidelityFX Super Resolution 2.2, copyright 2022-2023; mutable master path, no immutable commit recorded",
+      "supported_claims": [
+        "MIT-form grant permits software reuse subject to retaining copyright and permission notice.",
+        "The grant covers the identified software and associated documentation; unrelated assets need their own review."
+      ],
+      "license_status": "MIT-form license observed directly; this is not legal approval or a full dependency/asset inventory.",
+      "incorporation": "License fact recorded; no code or license text copied into runtime.",
+      "allowed_use_decision": "Evidence for possible future artifact review only; no external implementation acquired in A015.",
+      "measurements_in_repixel": []
+    }
+  ],
+  "original_design_decisions": [
+    "Backward normalized jitter-free UV displacement; sample-offset jitter sign.",
+    "Unjittered output history with no repeated jitter correction; separate raw-frame lookup.",
+    "Replicated current spatial borders versus conservative all-tap history rejection.",
+    "Previous-view metric depth gate with proposed 0.001 m absolute/1 percent relative tolerance.",
+    "Capped age eight; canonical exposure normalization proposal; strict dynamic-resolution reset baseline."
+  ],
+  "verification": {
+    "kind": "Original standard-library exact rational arithmetic",
+    "program_location": "research/temporal_reconstruction.md between A015-VERIFIER markers",
+    "result": "32 assertions passed",
+    "not_established": [
+      "Runtime implementation",
+      "Model quality",
+      "Backend conformance",
+      "Renderer integration",
+      "Latency",
+      "GPU/VRAM measurements"
+    ]
+  },
+  "retrieval_failures": [
+    "Initial NVIDIA /publication/2020-07_survey-temporal-antialiasing-techniques URL was inaccessible; corrected to the institution labs/rtr publication record.",
+    "Initial GitHub LICENSE.txt open returned 503; second direct open succeeded."
+  ],
+  "acquisitions": [],
+  "external_code_incorporated": false,
+  "external_assets_incorporated": false,
+  "next_review": "A018/A019/A020 must preserve artifact-specific licensing and reconcile A011/A017 contracts before implementation."
+}

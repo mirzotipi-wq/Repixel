@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "promotion_requires_all_applicable_gates": true,
+  "missing_evidence": "block",
+  "automatic_weakening": false,
+  "exceptions_require_explicit_documentation_and_review": true,
+  "gates": [
+    {
+      "id": "build",
+      "description": "Applicable Python, C++ and shader builds succeed.",
+      "required_evidence": [
+        "command",
+        "exit_code",
+        "output_or_artifact"
+      ]
+    },
+    {
+      "id": "tests",
+      "description": "Applicable behavior and regression checks pass.",
+      "required_evidence": [
+        "command",
+        "exit_code",
+        "result_summary"
+      ]
+    },
+    {
+      "id": "dependency_provenance",
+      "description": "Dependencies and downloads have recorded compatible sources/licenses.",
+      "required_evidence": [
+        "dependency_changes",
+        "source_and_license_decisions"
+      ]
+    },
+    {
+      "id": "security",
+      "description": "No exposed secrets or unresolved exploitable defects are promoted.",
+      "required_evidence": [
+        "reviewer",
+        "review_findings"
+      ]
+    },
+    {
+      "id": "documentation",
+      "description": "Docs match implemented and tested behavior.",
+      "required_evidence": [
+        "reviewer",
+        "verified_commands_or_claims"
+      ]
+    },
+    {
+      "id": "performance_claims",
+      "description": "Claims link to measurements, hardware and protocol.",
+      "required_evidence": [
+        "claim_status",
+        "benchmark_artifacts_when_claimed"
+      ]
+    },
+    {
+      "id": "model_quality_claims",
+      "description": "Claims link to approved data, checkpoints and comparable evaluation.",
+      "required_evidence": [
+        "claim_status",
+        "evaluation_artifacts_when_claimed"
+      ]
+    },
+    {
+      "id": "architecture",
+      "description": "Consequential decisions have rationale and independent review.",
+      "required_evidence": [
+        "decision_record_or_not_applicable_reason",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "description": "Assignment criteria have direct evidence.",
+      "required_evidence": [
+        "criterion_evidence_mapping"
+      ]
+    },
+    {
+      "id": "independent_review",
+      "description": "A distinct reviewer approves based on observed evidence.",
+      "required_evidence": [
+        "reviewer",
+        "status",
+        "evidence"
+      ]
+    }
+  ]
+}

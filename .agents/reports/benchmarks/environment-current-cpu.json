@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-01T20:39:30.736237+00:00",
+  "purpose": "Recovered Linux CPU environment validation, not training or image-quality benchmark",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "torch": "2.15.0+cpu",
+  "cuda_available": false,
+  "gpu_device_paths": [],
+  "cpu_smoke": {
+    "interpolation_shape": [
+      1,
+      1,
+      16,
+      16
+    ],
+    "matrix_sum": 2016.0,
+    "duration_seconds": 0.0038910739999664656
+  },
+  "scope_limits": [
+    "No neural network trained.",
+    "No GPU or Vulkan execution measured.",
+    "Ubuntu 24.04 is the hosted CI target; this local host identifies Debian."
+  ]
+}

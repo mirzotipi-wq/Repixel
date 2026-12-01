@@ -1,0 +1,259 @@
+{
+  "agent_id": "004",
+  "specialization": "Engineering methodology researcher",
+  "objective": "Evaluate actual recovered assignment evidence and implement bounded, reversible, versioned improvement proposals with protected gates, preserved original prompts, and fail-closed numeric regression comparisons.",
+  "initial_repository_state": {
+    "local_base_commit": "3d534f256031f365aa4cae520c73baefc994ae42",
+    "branch": "work/a004",
+    "worktree": "/workspace/scratch/6f1f22639403/worktrees/a004",
+    "durable_codebase_reference": "d7b4db05e50e1ae74a69937fa7d366c29afe849b on work/repixel-campaign, reported by coordinator; API publication uses a different commit identity",
+    "available_evidence": "Recovered A001-A003 implementations/reports, workspace_recovery audit, 100-assignment registry and initialized authoritative state. Improvement modules did not yet exist."
+  },
+  "context_received": [
+    "Read AGENTS.md, docs/CAMPAIGN_REQUIREMENTS.md, A004 registry scope/objectives, system/quality/resource configuration, authoritative state, all recovered 001-003 reports, and workspace_recovery.md.",
+    "PROJECT_STATUS.md, HANDOFF.md and reports/handoffs were absent in the assigned base; no prior handoff was invented.",
+    "Coordinator requested only scoped stdlib modules, meaningful tests, knowledge/proposal/history artifacts and this report; no nested workers or worker branch push.",
+    "Coordinator clarified that command dispatch and budget library availability are not activated campaign-wide persistent resource enforcement; A009 separately owns that integration."
+  ],
+  "problems_investigated": [
+    "Recovered report evidence mixes final structured results, unstructured summaries, historical failures and incomplete assignment-level resource measurements.",
+    "Workspace recovery and timeout-startup failures support narrow workflow proposals but do not establish loss cause, recovery cost or model performance.",
+    "Proposal reproducibility, stale protected/source fingerprints, bounded idempotent persistence and interrupted history writes.",
+    "Missing/incompatible benchmark cases, direction-specific deterioration, explicit tolerance preservation, and nonfinite numeric evidence."
+  ],
+  "research_conducted": [
+    "Analyzed local report, audit, configuration and prompt evidence. No external research, downloads, hosted APIs, GPU work or model training."
+  ],
+  "decisions": [
+    "Implement proposal-only tooling; no activation subcommand, approved policy output, campaign mutation, spawning, external spending or model-weight modification.",
+    "Keep reported completion distinct from independent acceptance; report-only independent acceptance remains null.",
+    "Only explicit execution_metrics fields contribute to known resource subtotals; missing values remain null and explicit zeros stay zero.",
+    "Preserve source hashes/quotes, full original template and protected configuration contents in a deterministic version-1 proposal.",
+    "Protect quality gates, resource limits, system settings and original prompt; reject stale source or protected fingerprints on save.",
+    "Use bounded nonblocking file locking, atomic individual writes and content-addressed deduplication; retain a repairable proposal-first/history-second ordering.",
+    "Require exact protocol/unit/direction/tolerance compatibility for numeric comparisons; reject nonfinite values and block missing data.",
+    "Leave adoption to a separate independently reviewed and tested Git change with preserved rollback data."
+  ],
+  "alternatives_considered": [
+    "Automatic policy adoption was rejected because proposal evidence cannot independently establish authenticity, approval or passing activation tests.",
+    "Inferring resource cost from test-suite timings or treating absent measurements as zero was rejected.",
+    "Parsing free-text test summaries as current verified pass/fail was rejected; those entries are counted as unknown and historical observations remain quoted.",
+    "Timestamp-based revisions and append-only partial history writes were replaced with deterministic content IDs and atomic history replacement."
+  ],
+  "tools_used": [
+    "functions.exec / exec_command / apply_patch",
+    "Python 3 standard library",
+    "unittest",
+    "Ruff through the shared project virtual environment",
+    "Git isolated worktree and scoped local commit",
+    "scripts/report_assignment.py"
+  ],
+  "files_created": [
+    ".agents/improvement/.gitignore",
+    ".agents/improvement/README.md",
+    ".agents/improvement/performance_evaluator.py",
+    ".agents/improvement/prompt_refiner.py",
+    ".agents/improvement/regression_detector.py",
+    ".agents/improvement/strategy_optimizer.py",
+    ".agents/improvement/improvement_history.jsonl",
+    ".agents/improvement/proposals/v1-f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2.json",
+    ".agents/intelligence/foundation_assessment.json",
+    ".agents/intelligence/lessons_learned.md",
+    ".agents/tests/test_improvement.py",
+    ".agents/reports/agents/004.json",
+    ".agents/reports/agents/004.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "performance_evaluator.py reads bounded regular report/audit files, rejects duplicate/nonfinite JSON, counts reported execution/completion and failed-approach observations, distinguishes structured test outcomes, and preserves unknown metrics.",
+    "strategy_optimizer.py exposes inspect/propose CLI operations, matches three focused evidence patterns, fingerprints protected inputs, constructs versioned proposals and saves bounded deduplicated history.",
+    "prompt_refiner.py preserves the original prompt verbatim and adds only proposed evidence-derived instructions; no source prompt write is implemented.",
+    "regression_detector.py handles both metric directions with explicit absolute/relative tolerances and exact protocol compatibility, missing-data blocking, and nonfinite rejection.",
+    "Saved actual proposal f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2 with status proposed; repeat save returned new_history_entry false and retained one history entry.",
+    "Protected quality-gate SHA256: a7cbe9d39bdaffd2a57e5d9d9ae60a1313c88d93e2de1a8636ba5d62a6dc6726.",
+    "Captured foundation assessment and lessons under .agents/intelligence before adding this A004 report; later report additions intentionally produce new proposal identities."
+  ],
+  "reasoning": [
+    "Historical defects are useful evidence for focused regression checks and prompt context, but cannot authenticate completion or authorize policy changes.",
+    "Source-bound deterministic proposals allow reviewers to compare precisely which observations and protected policies produced each suggestion.",
+    "Separate known/unknown resource counts prevent a zero observed subtotal from being misread as zero actual campaign cost.",
+    "Numeric comparisons require compatible definitions and explicit tolerances so improvements cannot be manufactured by swapping protocols or relaxing candidate thresholds.",
+    "A missing history entry can be repaired from an intact proposal after interruption without changing protected files or counting duplicate proposals."
+  ],
+  "commands_executed": [
+    {
+      "command": "git worktree add /workspace/scratch/6f1f22639403/worktrees/a004 -b work/a004 3d534f256031f365aa4cae520c73baefc994ae42",
+      "exit_code": 0,
+      "result": "Created assigned isolated worktree."
+    },
+    {
+      "command": "cat AGENTS.md docs/CAMPAIGN_REQUIREMENTS.md .agents/config/agent_registry.yaml .agents/config/quality_gates.yaml",
+      "exit_code": 0,
+      "result": "Read project contract and campaign scope; registry/state details additionally inspected with focused JSON reads."
+    },
+    {
+      "command": "cat .agents/state/project_state.json .agents/reports/agents/001.json .agents/reports/agents/002.json .agents/reports/agents/003.json .agents/reports/audits/workspace_recovery.md",
+      "exit_code": 0,
+      "result": "Read recovered evidence; repeated targeted reads avoided large-output truncation."
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+      "exit_code": 0,
+      "result": "Initial focused run: 26 tests passed in 0.047 seconds."
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+      "exit_code": 0,
+      "result": "After added failure-count, stale-source and output-symlink coverage: 29 tests passed in 0.059 seconds."
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+      "exit_code": 0,
+      "result": "All checks passed on both observed runs."
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py inspect --audit .agents/reports/audits/workspace_recovery.md > .agents/intelligence/foundation_assessment.json",
+      "exit_code": 0,
+      "result": "Saved actual three-report foundation assessment."
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py propose --base-commit 3d534f256031f365aa4cae520c73baefc994ae42 --audit .agents/reports/audits/workspace_recovery.md --save",
+      "exit_code": 0,
+      "result": "Saved actual proposal; new_history_entry true."
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python .agents/improvement/strategy_optimizer.py propose --base-commit 3d534f256031f365aa4cae520c73baefc994ae42 --audit .agents/reports/audits/workspace_recovery.md --save",
+      "exit_code": 0,
+      "result": "Repeat saved identical proposal ID; new_history_entry false."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "Initial tracked diff had no whitespace errors; final staged validation is recorded separately."
+    },
+    {
+      "command": "python3 scripts/report_assignment.py .agents/reports/agents/004.json",
+      "exit_code": 0,
+      "result": "Canonical renderer produced the required Markdown counterpart."
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+      "exit_code": 0,
+      "result": "Integrated assigned-base orchestration suite: 108 passed, 95 subtests passed, one third-party deprecation warning, 1.36 seconds."
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "result": "Final 13-file staged change has no whitespace errors."
+    }
+  ],
+  "tests_executed": [
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+      "exit_code": 0,
+      "tests_run": 29,
+      "phase": "final focused implementation check"
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+      "exit_code": 0
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+      "exit_code": 0,
+      "tests_run": 108,
+      "subtests_passed": 95
+    }
+  ],
+  "test_results": [
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m unittest discover -s .agents/tests -p test_improvement.py -v",
+      "exit_code": 0,
+      "tests_run": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_seconds": 0.059
+    },
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m ruff check .agents/improvement .agents/tests/test_improvement.py",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    "Behavioral coverage includes unknown/zero distinction; quoted failure evidence; actual recovered-report patterns; both benchmark directions; exact tolerance/protocol compatibility; missing data; NaN/Infinity/bool/overflow rejection; preserved inputs; stable IDs; duplicate saves; history limits; interrupted history recovery; stale gates/source evidence; path bounds; and output symlink rejection.",
+    "Actual inspect/propose CLI commands succeeded; duplicate actual save retained one history entry. No model/hardware performance claim is inferred from these software tests.",
+    {
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -m pytest .agents/tests -q",
+      "exit_code": 0,
+      "tests_run": 108,
+      "subtests_passed": 95,
+      "warnings": 1,
+      "elapsed_seconds": 1.36,
+      "warning": "Installed anyio pytest plugin uses the CallSpec2 alias deprecated for pytest 10."
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "result": "No whitespace errors in staged deliverables."
+    }
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "Existing reports use heterogeneous test-result formats. Structured entries can be counted conservatively, while seven unstructured entries in the captured foundation snapshot remain unknown.",
+    "The report directory evolves as assignments complete. The preserved actual demonstration intentionally uses the three recovered reports present before A004 report creation; adding reports creates a new deterministic proposal.",
+    "Self-review identified conflicting pass-code/failure-count ambiguity and representable numeric-boundary behavior; implementation and focused tests address them without weakening tolerances."
+  ],
+  "failed_approaches": [],
+  "limitations": [
+    "Keyword matches require semantic independent review and may include historical or negated context; they are proposals, not automatically accepted facts or adopted policy.",
+    "Report identities, execution claims, source authenticity, independent review and caller-supplied Git base cannot be authenticated by this tool.",
+    "The captured report-only assessment keeps independently verified completion null even where authoritative campaign state may contain separate approved reviews.",
+    "Assignment wall time, API cost and token usage remain unmeasured for all three source reports; recovered test runtimes are not campaign costs.",
+    "Protocol identity equality cannot prove experiments used comparable data/hardware/methods; reviewers must verify benchmark provenance.",
+    "File/path checks reject ordinary traversal, symlinks and nonregular inputs but are not a hostile-process sandbox or protection against all concurrent directory replacement races.",
+    "Proposal/history replacement is individually atomic, not one cross-file transaction. An interruption can leave an unindexed proposal, repaired by an identical retry. Physical power/storage failure was not simulated.",
+    "No dispatcher, persistent cross-process campaign budget enforcement, automatic agents, provider billing, GPU work or neural quality evaluation is implemented or activated here.",
+    "Independent acceptance and final integration/publication mapping remain coordinator responsibilities; this completion claim is not policy activation."
+  ],
+  "technical_debt": [
+    "Rule coverage is intentionally limited to three observed patterns; new patterns need cited evidence, explicit design and tests.",
+    "A future measurement producer may populate execution_metrics after actual measurement; current artifacts must retain nulls until then.",
+    "History archival after the fixed cap requires a separate reviewed action; no automatic eviction is provided."
+  ],
+  "next_tasks": [
+    "Independently review this scoped implementation and report, rerun focused and integrated tests, then record acceptance in authoritative state.",
+    "Keep this proposal unactivated until a separate scoped instruction change has a distinct reviewer, passing tests and a Git commit with rollback evidence.",
+    "A009 should independently validate real persistent execution/budget integration; do not infer that capability from the proposal workflow.",
+    "When new execution reports or benchmarks exist, regenerate proposals with the actual base SHA and verify protocol/resource provenance."
+  ],
+  "handoff_instructions": [
+    "Integrate only the 13 files listed in files_created from work/a004; .proposal.lock and Python caches are ignored.",
+    "Run python3 -m unittest discover -s .agents/tests -p test_improvement.py -v and the scoped Ruff command from the repository root.",
+    "Use python3 .agents/improvement/strategy_optimizer.py inspect for read-only assessment; propose needs the full actual base SHA; add --save only for advisory artifacts.",
+    "Read .agents/improvement/README.md for evidence semantics, file bounds, numeric case schema, manual adoption requirements and rollback.",
+    "Treat the proposal, knowledge snapshot and history as preserved source-bound evidence, not approved policy or actual independent-acceptance state.",
+    "Publish through the coordinator-authorized GitHub API review branch; worker performs no push. Record local-to-published commit mapping separately."
+  ],
+  "next_acceptance_criteria": [
+    "Distinct review verifies all source evidence, unchanged quality gates/resource limits/templates, scoped modifications and passing tests.",
+    "The saved demonstration remains proposed, has one history entry for repeat saves, and retains null unknown execution metrics.",
+    "Missing/incompatible/nonfinite benchmark evidence cannot yield a passing result, and tolerances/inputs remain unchanged.",
+    "No new policy is activated without separate review, exact-change tests, Git commit evidence and preserved rollback data."
+  ],
+  "commit_references": [
+    "local_base:3d534f256031f365aa4cae520c73baefc994ae42",
+    "durable_codebase_reference:d7b4db05e50e1ae74a69937fa7d366c29afe849b (coordinator-reported work/repixel-campaign API checkpoint; not the local worktree base)",
+    "The coordinator records the scoped worker/integration/publication SHA mapping separately to avoid self-reference."
+  ],
+  "completion_evidence": [
+    "Four real standard-library improvement modules, a focused behavioral test module, manual-review documentation and preserved knowledge/proposal/history artifacts were created in the assigned scope.",
+    "Observed focused unittest run: 29 passed, no failures/errors/skips; scoped Ruff passed.",
+    "Actual CLI evaluated the recovered 001-003 reports and workspace audit; saved proposal f25824badd68ebea80e1231d8217df9b5c160af90693960cf63ab46cde332cf2 twice with one history entry.",
+    "Captured evidence reports three claimed executions/completions and three reports with failed-approach observations; all assignment-level resource metric subtotals and independent acceptance remain null.",
+    "Tests verify preserved protected policy/template bytes, rejected stale fingerprints, fail-closed benchmark data and recoverable idempotent persistence.",
+    "Integrated assigned-base orchestration suite passed all 108 tests and 95 subtests; explicit validation confirmed all 30 report fields, required evidence lists, four unchanged protected originals and one proposed history entry."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

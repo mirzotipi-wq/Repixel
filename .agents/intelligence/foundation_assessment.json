@@ -1,0 +1,169 @@
+{
+  "execution_metrics": {
+    "api_cost_usd": {
+      "known_reports": 0,
+      "reported_subtotal": null,
+      "unknown_reports": 3
+    },
+    "tokens": {
+      "known_reports": 0,
+      "reported_subtotal": null,
+      "unknown_reports": 3
+    },
+    "wall_seconds": {
+      "known_reports": 0,
+      "reported_subtotal": null,
+      "unknown_reports": 3
+    }
+  },
+  "independently_verified_completion": null,
+  "observations": [
+    {
+      "ref": ".agents/reports/agents/001.json#/problems_encountered/0",
+      "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+      "text": "The initial CLI option test found shared argparse parent defaults overwriting global options supplied before a subcommand."
+    },
+    {
+      "ref": ".agents/reports/agents/001.json#/problems_encountered/1",
+      "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+      "text": "Scheduling module is separately owned by A002 and absent from the base commit; integration tests imported its current working tree through PYTHONPATH."
+    },
+    {
+      "ref": ".agents/reports/agents/001.json#/problems_encountered/2",
+      "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+      "text": "After original commit 068cfda709a714a384b21ba27396e29d1580a0e2, original repository/worktrees became unavailable. Cause is unknown; no causal assertion is made about any test or tool."
+    },
+    {
+      "ref": ".agents/reports/agents/001.json#/failed_approaches/0",
+      "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+      "text": "Initial test run: 28 tests, 1 failure, exit 1 due to argparse defaults. Moved default assignment into execute, then reran successfully; expanded final suite passed all 30."
+    },
+    {
+      "ref": ".agents/reports/agents/002.json#/problems_encountered/0",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+      "text": "An initial unused test import failed lint; fixed."
+    },
+    {
+      "ref": ".agents/reports/agents/002.json#/problems_encountered/1",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+      "text": "The first draft did not clean silent descendants after successful parent exit; coordinator review identified this and a regression test covers the fix."
+    },
+    {
+      "ref": ".agents/reports/agents/002.json#/problems_encountered/2",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+      "text": "Coordinator reported a later integrated timeout-test failure because the 0.05-second deadline could occur before interpreter handler installation; increased bounded allowance to 0.5 seconds."
+    },
+    {
+      "ref": ".agents/reports/agents/002.json#/problems_encountered/3",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+      "text": "Repository and worktrees were reported lost before publication. Restored files from recorded patches; no recovery Git operations were performed."
+    },
+    {
+      "ref": ".agents/reports/agents/002.json#/problems_encountered/4",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+      "text": "No project-directory deletion target was found in the A002 cleanup inspection. The cause of the broader workspace loss remains unestablished."
+    },
+    {
+      "ref": ".agents/reports/agents/002.json#/failed_approaches/0",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+      "text": "Keeping only timeout-triggered process-group cleanup was insufficient because a leader can exit successfully while leaving silent children."
+    },
+    {
+      "ref": ".agents/reports/agents/002.json#/failed_approaches/1",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+      "text": "A 0.05-second escalation-test deadline was not a robust interpreter startup allowance under integration load."
+    },
+    {
+      "ref": ".agents/reports/agents/003.json#/problems_encountered/0",
+      "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+      "text": "The execution filesystem changed unexpectedly during the assignment. Original Repixel, a003 worktree, /tmp generators and original local Git history became unavailable. Cause is unknown; no destructive operation was performed by this assignment."
+    },
+    {
+      "ref": ".agents/reports/agents/003.json#/problems_encountered/1",
+      "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+      "text": "Reconstructed scoped files under coordinator-directed recovery/a003. Registry prose was regenerated concisely rather than claimed byte-identical to the lost original commit."
+    },
+    {
+      "ref": ".agents/reports/agents/003.json#/failed_approaches/0",
+      "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+      "text": "Continuing execution in the original worktree failed at process launch after filesystem replacement. Used /tmp to confirm absence, notified the coordinator and reconstructed in the authorized recovery directory."
+    },
+    {
+      "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-1",
+      "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+      "text": "# Workspace recovery incident — 2026-12-01"
+    },
+    {
+      "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-2",
+      "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+      "text": "The coordinator and independent agents observed that the task repository and original isolated worktrees disappeared during a command-server failure. Commands initially failed before launch; a subsequent inspection from / confirmed the directories were absent. GitHub main remained at the original e355c21 commit because local integration had not yet been pushed. The cause has not been established."
+    },
+    {
+      "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-3",
+      "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+      "text": "Before the incident, A001 reported 30 passing stdlib tests and A002 reported 21 passing tests. The coordinator's combined pytest run returned 52 passed, 1 failed, and 25 passing subtests. The failure was a 50ms process-timeout test expecting SIGKILL but observing SIGTERM; interpreter startup could consume that allowance. This is recorded as a test synchronization issue, not asserted to be the cause of workspace loss."
+    },
+    {
+      "ref": ".agents/reports/audits/workspace_recovery.md#paragraph-4",
+      "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6",
+      "text": "Recovery reconstructs source from the agents' original tool inputs, creates fresh commits, and reruns validation. Lost unpushed commit hashes in earlier evidence remain historical references, not links to retrievable GitHub objects. Agents retain their original identities; recovery attempts are not counted as additional independent workers. Reviewed checkpoints will be pushed promptly. No unrelated workspace is modified.\n"
+    }
+  ],
+  "report_count": 3,
+  "reported_completed_count": 3,
+  "reported_execution_count": 3,
+  "reports": [
+    {
+      "agent_id": "001",
+      "failed_approach_observations": 1,
+      "has_completion_evidence": true,
+      "has_execution_evidence": true,
+      "path": ".agents/reports/agents/001.json",
+      "reported_status": "completed",
+      "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e"
+    },
+    {
+      "agent_id": "002",
+      "failed_approach_observations": 2,
+      "has_completion_evidence": true,
+      "has_execution_evidence": true,
+      "path": ".agents/reports/agents/002.json",
+      "reported_status": "completed",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c"
+    },
+    {
+      "agent_id": "003",
+      "failed_approach_observations": 1,
+      "has_completion_evidence": true,
+      "has_execution_evidence": true,
+      "path": ".agents/reports/agents/003.json",
+      "reported_status": "completed",
+      "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78"
+    }
+  ],
+  "reports_with_failed_approaches": 3,
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": ".agents/reports/agents/001.json",
+      "sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e"
+    },
+    {
+      "path": ".agents/reports/agents/002.json",
+      "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c"
+    },
+    {
+      "path": ".agents/reports/agents/003.json",
+      "sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78"
+    },
+    {
+      "path": ".agents/reports/audits/workspace_recovery.md",
+      "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6"
+    }
+  ],
+  "test_result_observations": {
+    "structured_fail": 0,
+    "structured_pass": 7,
+    "unknown": 7
+  }
+}

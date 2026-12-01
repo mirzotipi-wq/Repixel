@@ -1,0 +1,62 @@
+name: Linux native and shader checks
+
+on:
+  push:
+    branches: [main, work/repixel-campaign]
+    paths:
+      - '.github/workflows/native.yml'
+      - 'CMakeLists.txt'
+      - 'runtime/**'
+      - 'sdk/**'
+      - 'tests/native/**'
+      - 'shaders/**'
+  pull_request:
+    paths:
+      - '.github/workflows/native.yml'
+      - 'CMakeLists.txt'
+      - 'runtime/**'
+      - 'sdk/**'
+      - 'tests/native/**'
+      - 'shaders/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Ubuntu native toolchain
+        run: |
+          if ! command -v cmake >/dev/null || ! command -v g++ >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends cmake g++
+          fi
+          cmake --version
+          g++ --version
+      - name: Configure, build and test C/C++ SDK
+        run: |
+          cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/native --parallel 2
+          ctest --test-dir build/native --output-on-failure
+          cmake --install build/native --prefix build/install
+      - name: Compile and validate existing Vulkan shader sources
+        if: ${{ hashFiles('shaders/**/*.comp', 'shaders/**/*.vert', 'shaders/**/*.frag', 'shaders/**/*.geom', 'shaders/**/*.tesc', 'shaders/**/*.tese') != '' }}
+        shell: bash
+        run: |
+          sudo apt-get install --yes --no-install-recommends glslang-tools spirv-tools
+          while IFS= read -r -d '' shader; do
+            output="build/shaders/${shader#shaders/}.spv"
+            mkdir -p "$(dirname "$output")"
+            glslangValidator -V --target-env vulkan1.1 "$shader" -o "$output"
+            spirv-val --target-env vulkan1.1 "$output"
+          done < <(find shaders -type f \( -name '*.comp' -o -name '*.vert' -o -name '*.frag' -o -name '*.geom' -o -name '*.tesc' -o -name '*.tese' \) -print0)

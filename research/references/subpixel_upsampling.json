@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "assignment": "A013",
+  "retrieval_date": "2026-12-01",
+  "sources": [
+    {
+      "id": "R1",
+      "title": "PixelShuffle — PyTorch 2.15 documentation",
+      "authors": [
+        "PyTorch contributors"
+      ],
+      "publication_or_version": "2.15",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+      "source_type": "official_operator_documentation",
+      "claim_used": "Shape transformation from (...,C*r*r,H,W) to (...,C,rH,rW); explicit index mapping independently derived and CPU checked.",
+      "retrieved_at": "2026-12-01",
+      "access": "Browsed primary source; documentation redirects followed to version 2.15.",
+      "incorporation": "Citation and independent derivation only; no source text, code, figures, datasets or weights incorporated.",
+      "license_evidence": "Artifact reuse license not established by this reading. No redistribution or asset acquisition authorized; require A018 asset-specific source and license review.",
+      "limitations": "Documentation behavior is version-bound. Paper claims are attributed to their original settings. No quality, training, GPU or latency result inferred."
+    },
+    {
+      "id": "R2",
+      "title": "Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network",
+      "authors": [
+        "Wenzhe Shi",
+        "Jose Caballero",
+        "Ferenc Huszar",
+        "Johannes Totz",
+        "Andrew P. Aitken",
+        "Rob Bishop",
+        "Daniel Rueckert",
+        "Zehan Wang"
+      ],
+      "publication_or_version": "CVPR 2016; arXiv:1609.05158v2, 2016-09-23",
+      "url": "https://arxiv.org/abs/1609.05158v2",
+      "source_type": "primary_paper",
+      "claim_used": "Feature extraction in LR space and learned final subpixel upscaling; reported speed and accuracy not reproduced.",
+      "retrieved_at": "2026-12-01",
+      "access": "Primary author paper or research article browsed; no documentation version redirect applies.",
+      "incorporation": "Citation and independent derivation only; no source text, code, figures, datasets or weights incorporated.",
+      "license_evidence": "Artifact reuse license not established by this reading. No redistribution or asset acquisition authorized; require A018 asset-specific source and license review.",
+      "limitations": "Documentation behavior is version-bound. Paper claims are attributed to their original settings. No quality, training, GPU or latency result inferred."
+    },
+    {
+      "id": "R3",
+      "title": "torch.nn.functional.interpolate — PyTorch 2.15 documentation",
+      "authors": [
+        "PyTorch contributors"
+      ],
+      "publication_or_version": "2.15",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html",
+      "source_type": "official_operator_documentation",
+      "claim_used": "Mode, size, align_corners, edge extension, antialias and bicubic overshoot semantics; nearest-exact distinction.",
+      "retrieved_at": "2026-12-01",
+      "access": "Browsed primary source; documentation redirects followed to version 2.15.",
+      "incorporation": "Citation and independent derivation only; no source text, code, figures, datasets or weights incorporated.",
+      "license_evidence": "Artifact reuse license not established by this reading. No redistribution or asset acquisition authorized; require A018 asset-specific source and license review.",
+      "limitations": "Documentation behavior is version-bound. Paper claims are attributed to their original settings. No quality, training, GPU or latency result inferred."
+    },
+    {
+      "id": "R4",
+      "title": "Checkerboard artifact free sub-pixel convolution: A note on sub-pixel convolution, resize convolution and convolution resize",
+      "authors": [
+        "Andrew Aitken",
+        "Christian Ledig",
+        "Lucas Theis",
+        "Jose Caballero",
+        "Zehan Wang",
+        "Wenzhe Shi"
+      ],
+      "publication_or_version": "arXiv:1707.02937v1, 2017-07-10",
+      "url": "https://arxiv.org/pdf/1707.02937",
+      "landing_url": "https://arxiv.org/abs/1707.02937",
+      "source_type": "primary_paper",
+      "claim_used": "Section 2 and equations 5–8: repeated phase filters initialize subpixel convolution to convolution followed by nearest resize. Later training guarantees and published accuracy are not reproduced.",
+      "retrieved_at": "2026-12-01",
+      "access": "Primary author paper or research article browsed; no documentation version redirect applies.",
+      "incorporation": "Citation and independent derivation only; no source text, code, figures, datasets or weights incorporated.",
+      "license_evidence": "Artifact reuse license not established by this reading. No redistribution or asset acquisition authorized; require A018 asset-specific source and license review.",
+      "limitations": "Documentation behavior is version-bound. Paper claims are attributed to their original settings. No quality, training, GPU or latency result inferred."
+    },
+    {
+      "id": "R5",
+      "title": "Deconvolution and Checkerboard Artifacts",
+      "authors": [
+        "Augustus Odena",
+        "Vincent Dumoulin",
+        "Chris Olah"
+      ],
+      "publication_or_version": "Distill, 2016-10-17",
+      "url": "https://distill.pub/2016/deconv-checkerboard/",
+      "source_type": "primary_research_article",
+      "claim_used": "Uneven overlap for kernel size not divisible by stride; learned artifacts can persist with even overlap; resize-convolution as a weight-sharing alternative.",
+      "retrieved_at": "2026-12-01",
+      "access": "Primary author paper or research article browsed; no documentation version redirect applies.",
+      "incorporation": "Citation and independent derivation only; no source text, code, figures, datasets or weights incorporated.",
+      "license_evidence": "Artifact reuse license not established by this reading. No redistribution or asset acquisition authorized; require A018 asset-specific source and license review.",
+      "limitations": "Documentation behavior is version-bound. Paper claims are attributed to their original settings. No quality, training, GPU or latency result inferred."
+    },
+    {
+      "id": "R6",
+      "title": "ConvTranspose2d — PyTorch 2.15 documentation",
+      "authors": [
+        "PyTorch contributors"
+      ],
+      "publication_or_version": "2.15",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html",
+      "source_type": "official_operator_documentation",
+      "claim_used": "Transposed-convolution output-shape equation and output_padding role; mathematical shape example independently derived and checked.",
+      "retrieved_at": "2026-12-01",
+      "access": "Browsed primary source; documentation redirects followed to version 2.15.",
+      "incorporation": "Citation and independent derivation only; no source text, code, figures, datasets or weights incorporated.",
+      "license_evidence": "Artifact reuse license not established by this reading. No redistribution or asset acquisition authorized; require A018 asset-specific source and license review.",
+      "limitations": "Documentation behavior is version-bound. Paper claims are attributed to their original settings. No quality, training, GPU or latency result inferred."
+    }
+  ],
+  "asset_acquisition": [],
+  "original_material": [
+    "Operator-index derivations",
+    "Tensor/parameter/MAC arithmetic",
+    "Synthetic CPU fixtures embedded in research note",
+    "Proposed comparison protocol"
+  ]
+}

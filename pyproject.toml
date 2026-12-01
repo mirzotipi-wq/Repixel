@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repixel"
+version = "0.1.0.dev0"
+description = "Linux neural graphics reconstruction research and auditable engineering"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26,<3", "Pillow>=10.4,<14"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.6,<3"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "build>=1.2,<2"]
+export = ["onnx>=1.17,<2", "onnxruntime>=1.20,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["repixel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", ".agents/tests"]
+pythonpath = ["src"]
+markers = ["neural: optional CPU PyTorch model and deterministic training tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

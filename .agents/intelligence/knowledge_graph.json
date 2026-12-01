@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-01T20:43:22.627776+00:00",
+  "snapshot_note": "Foundation before A008/A009/A010 acceptance; source hashes identify this historical assessment.",
+  "nodes": [
+    {
+      "id": "campaign_state",
+      "description": "Atomic bounded canonical state with Linux file locking",
+      "source": {
+        "path": ".agents/orchestration/state_store.py",
+        "sha256": "b11e85e43cafc6f6f70a0aa506d6ee897b7ab105110682a01b3fa4c56c2cfbca"
+      }
+    },
+    {
+      "id": "campaign_cli",
+      "description": "Lifecycle and independent acceptance of actual assignment reports",
+      "source": {
+        "path": ".agents/orchestration/orchestrator.py",
+        "sha256": "f89c6b23a1bcbc353de5fe0e35dab9ad44eb3b0061f057eada16dfb496b93377"
+      }
+    },
+    {
+      "id": "scheduler",
+      "description": "Dependency, prior-wave, review and nonoverlapping scope selection",
+      "source": {
+        "path": ".agents/orchestration/scheduler.py",
+        "sha256": "201666b6a3316f34fcaf8b37efd8207a41ff22b33da1c086da3b3b62000a03e1"
+      }
+    },
+    {
+      "id": "dispatcher",
+      "description": "Explicit argv subprocess execution with timeout, output and process-group cleanup bounds",
+      "source": {
+        "path": ".agents/orchestration/dispatcher.py",
+        "sha256": "ff189e744a94cc62566ab386206b9de69df42279f71fecefae21d11871c6e349"
+      }
+    },
+    {
+      "id": "budgets",
+      "description": "Finite resource accounting; durable adapter is pending A009 acceptance",
+      "source": {
+        "path": ".agents/orchestration/budget_manager.py",
+        "sha256": "be0e13d804ee5d8e9b6117e612bda97ad486f5529c6fc6b6c58c6b1567877de2"
+      }
+    },
+    {
+      "id": "contexts",
+      "description": "Repository-confined bounded context with prior-wave handoff evidence",
+      "source": {
+        "path": ".agents/orchestration/context_builder.py",
+        "sha256": "608177878d3801850b9760209acc6300c23738a349bcf43ba0b69f87ea19b31a"
+      }
+    },
+    {
+      "id": "handoffs",
+      "description": "Comprehensive wave readiness evidence; no automatic state promotion",
+      "source": {
+        "path": ".agents/orchestration/wave_manager.py",
+        "sha256": "a47d684e19c5bf07e8894af4174f96aa20f4cb84563d5bd64d2f88fbee52b832"
+      }
+    },
+    {
+      "id": "improvement",
+      "description": "Evidence-based proposals with protected policies and rollback data; no automatic activation",
+      "source": {
+        "path": ".agents/improvement/strategy_optimizer.py",
+        "sha256": "80ff75b30123f6a551cf42e277f5e8df8874fe6e08a0c931b7a8622533bec30e"
+      }
+    },
+    {
+      "id": "python_package",
+      "description": "Namespace and version only; neural implementation absent",
+      "source": {
+        "path": "src/repixel/__init__.py",
+        "sha256": "e5b7d71295064f00305a8909a647981d160c1dfe2500c711fc0d70649c2cae6e"
+      }
+    },
+    {
+      "id": "native_buffer_contract",
+      "description": "C ABI for CPU buffer contract checks; neural and Vulkan capabilities false",
+      "source": {
+        "path": "sdk/include/repixel/repixel.h",
+        "sha256": "3343b811732586424559291c3a145547ebbb50ae9be092ac9ddf1178bf8353d7"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "campaign_cli",
+      "to": "campaign_state",
+      "relationship": "persists lifecycle"
+    },
+    {
+      "from": "campaign_cli",
+      "to": "scheduler",
+      "relationship": "selects eligible tasks"
+    },
+    {
+      "from": "scheduler",
+      "to": "campaign_state",
+      "relationship": "reads report/review evidence"
+    },
+    {
+      "from": "contexts",
+      "to": "handoffs",
+      "relationship": "requires accepted preceding-wave context"
+    },
+    {
+      "from": "handoffs",
+      "to": "campaign_state",
+      "relationship": "summarizes accepted report snapshots"
+    },
+    {
+      "from": "improvement",
+      "to": "campaign_state",
+      "relationship": "uses evidence without automatically activating policy"
+    },
+    {
+      "from": "dispatcher",
+      "to": "budgets",
+      "relationship": "durable integration requires A009 review"
+    }
+  ],
+  "unimplemented_product_subsystems": [
+    "data pipelines",
+    "trained spatial reconstruction",
+    "temporal reconstruction",
+    "neural runtime",
+    "Vulkan shaders/renderer",
+    "engine integrations"
+  ],
+  "claim_boundaries": [
+    "A callable helper is not an unattended autonomous service.",
+    "Native buffer validation is not neural inference.",
+    "Source snapshots are historical; use current canonical state for acceptance."
+  ]
+}

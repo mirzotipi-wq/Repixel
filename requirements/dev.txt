@@ -1,0 +1,8 @@
+-r base.txt
+-r build.txt
+# Python 3.12/Linux test and lint toolchain, including pytest dependencies.
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+ruff==0.17.6

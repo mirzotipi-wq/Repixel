@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-12-01T21:06:43.907189+00:00",
+  "finding": "A010 report-schema compatibility mismatch",
+  "schema_sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027",
+  "reports_checked": 9,
+  "errors": [],
+  "valid_alias_cases": 4,
+  "negative_cases": 3,
+  "runtime_acceptance_gates_changed": false
+}

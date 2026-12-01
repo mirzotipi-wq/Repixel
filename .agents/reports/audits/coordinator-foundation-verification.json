@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-01T21:00:16.259444+00:00",
+  "source_commit": "3ee64a2217e9b446408ab0a54d4e91869abae6c7",
+  "verification_scope": "Combined implementation at this commit; subsequent evidence/report addenda do not change tested implementation.",
+  "checks": [
+    {
+      "name": "combined Python suite",
+      "command": "TMPDIR=/workspace/scratch/6f1f22639403/tmp PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests .agents/tests -q",
+      "exit_code": 0,
+      "tests_passed": 173,
+      "subtests_passed": 221,
+      "elapsed_seconds": 13.47
+    },
+    {
+      "name": "standard-library orchestration",
+      "command": "TMPDIR=/workspace/scratch/6f1f22639403/tmp python -S -m unittest discover -s .agents/tests -v",
+      "exit_code": 0,
+      "tests_passed": 145,
+      "elapsed_seconds": 10.857
+    },
+    {
+      "name": "lint",
+      "command": ".venv/bin/python -m ruff check src tests scripts .agents",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/python -m ruff format --check src tests scripts .agents",
+      "exit_code": 0,
+      "files_checked": 55
+    },
+    {
+      "name": "repository gates",
+      "command": "python -S scripts/validate_repository.py all",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "errors": []
+      }
+    }
+  ],
+  "limits": [
+    "No neural model or training validation is claimed.",
+    "No GPU or Vulkan execution occurred.",
+    "These are local results; hosted CI is recorded separately."
+  ]
+}

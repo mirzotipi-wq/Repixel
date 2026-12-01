@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "Observed practices within stated scope; not comparative performance benchmarks",
+  "patterns": [
+    {
+      "id": "S001",
+      "observation": "Public-interface adversarial review found review-identity, bounded-read, and workflow-validation gaps.",
+      "evidence": {
+        "path": ".agents/reports/audits/orchestration_adversarial.md",
+        "sha256": "fd81cda1d02e6887984d527c9960ee8da6be05f22e446e9d5715765d438fa099"
+      },
+      "practice": "Review malformed and adversarial inputs at integration boundaries, preserve unresolved findings until fixes pass."
+    },
+    {
+      "id": "S002",
+      "observation": "Native C/C++ contract tests and Python packaging ran on the declared Ubuntu CI target.",
+      "evidence": {
+        "path": ".agents/reports/audits/coordinator-foundation-integration.md",
+        "sha256": "fa8666d91bc6bc586447b0679c50c2b321233aa6b656ff6c46e1b38ab9df68c4"
+      },
+      "practice": "Report exact workflow job results and meaningful skips separately from local results."
+    },
+    {
+      "id": "S003",
+      "observation": "The improvement proposal preserves policy/source hashes and distinguishes unknown usage from zero usage.",
+      "evidence": {
+        "path": ".agents/reports/agents/004.json",
+        "sha256": "bfb8381315f3e2210be42b20f745fd4660d718d019d99d623a4c299ca0de885e"
+      },
+      "practice": "Keep proposals separate from activation and retain unknown resource values when no measurement exists."
+    }
+  ]
+}

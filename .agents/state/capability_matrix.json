@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "assessed_at": "2026-12-01T21:01:23.046707+00:00",
+  "assessment_author": "coordinator",
+  "independent_wave_acceptance": "A010 initial audit and actual bounded transition review approved; see .agents/reports/waves/01_audit.json.",
+  "implementation_source": "3ee64a2217e9b446408ab0a54d4e91869abae6c7",
+  "scale": {
+    "0": "not implemented",
+    "1": "researched",
+    "2": "experimental",
+    "3": "functional prototype",
+    "4": "tested prototype",
+    "5": "pre-alpha",
+    "6": "alpha",
+    "7": "beta",
+    "8": "release candidate",
+    "9": "production"
+  },
+  "assessment_rule": "Ratings apply only to the stated narrow subsystem and evidence; no overall production or neural-quality claim.",
+  "subsystems": [
+    {
+      "id": "campaign_state_and_reviews",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Atomic bounded state, locked transitions, preserved attempts, report hashes and independent acceptance.",
+      "evidence": [
+        ".agents/reports/agents/001.json",
+        ".agents/reports/agents/005.json"
+      ],
+      "limitations": [
+        "Reviewer identities and report truth remain attestations."
+      ]
+    },
+    {
+      "id": "dependency_and_scope_scheduling",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Validated DAG, prior-wave and accepted-prerequisite gating, deterministic conservative scope conflicts.",
+      "evidence": [
+        ".agents/reports/agents/002.json",
+        ".agents/reports/agents/005.json"
+      ],
+      "limitations": [
+        "File scopes coordinate trusted workers; they are not OS access controls."
+      ]
+    },
+    {
+      "id": "bounded_context_and_handoffs",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Confined bounded snippets and comprehensive evidence handoff generation.",
+      "evidence": [
+        ".agents/reports/agents/003.json",
+        ".agents/reports/audits/coordinator-foundation-integration.md",
+        ".agents/reports/waves/01_audit.json"
+      ],
+      "limitations": [
+        "Context tokens are estimates; exact reviewed archives and contexts must stay bound to their recorded hashes."
+      ]
+    },
+    {
+      "id": "owned_local_execution",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Pinned policy, durable reservations/settlement, bounded argv execution, cancellation and conservative explicit recovery.",
+      "evidence": [
+        ".agents/reports/agents/009.json",
+        ".agents/reports/audits/coordinator-foundation-verification.json",
+        ".agents/reports/audits/wave_01_independent.md"
+      ],
+      "limitations": [
+        "External/manual usage and billing are unmeasured; no GPU/network isolation.",
+        "Detached descendants and hard real-time shutdown are not guaranteed."
+      ]
+    },
+    {
+      "id": "workflow_improvement_proposals",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Source-bound proposals, rollback records, protected gates and idempotent history.",
+      "evidence": [
+        ".agents/reports/agents/004.json"
+      ],
+      "limitations": [
+        "No automatic activation, provider dispatch or model-weight modification."
+      ]
+    },
+    {
+      "id": "linux_ci",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Ubuntu 24.04 Python/native checks with bounded manual audit/release workflows.",
+      "evidence": [
+        ".github/workflows/python.yml",
+        ".github/workflows/native.yml",
+        ".agents/reports/audits/hosted-ci-checkpoints.json"
+      ],
+      "limitations": [
+        "Exact hosted job conclusions are source-bound; optional neural/shader checks were skipped because their source is absent."
+      ]
+    },
+    {
+      "id": "native_cpu_buffer_sdk",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "C/C++17 layout/capacity validation and capability flags; 41 native checks and C ABI smoke.",
+      "evidence": [
+        ".agents/reports/agents/006.json",
+        ".agents/reports/agents/008.json"
+      ],
+      "limitations": [
+        "Does not access image pixels or perform inference."
+      ]
+    },
+    {
+      "id": "dataset_pipeline",
+      "level": 0,
+      "maturity": "Not implemented",
+      "scope": "No acquired dataset or implemented data loader.",
+      "evidence": [],
+      "limitations": [
+        "Licensing/manifest/loader work is planned for Wave 3."
+      ]
+    },
+    {
+      "id": "training_pipeline",
+      "level": 0,
+      "maturity": "Not implemented",
+      "scope": "CPU PyTorch tensor smoke establishes environment only.",
+      "evidence": [
+        ".agents/reports/benchmarks/environment-current-cpu.json"
+      ],
+      "limitations": [
+        "No optimizer training or checkpoint has run in this repository."
+      ]
+    },
+    {
+      "id": "spatial_neural_reconstruction",
+      "level": 0,
+      "maturity": "Not implemented",
+      "scope": "No model implementation or trained image-quality result.",
+      "evidence": [],
+      "limitations": [
+        "Research, baselines and experiments are pending."
+      ]
+    },
+    {
+      "id": "temporal_reconstruction",
+      "level": 0,
+      "maturity": "Not implemented",
+      "scope": "No accumulation, motion reprojection or temporal model.",
+      "evidence": [],
+      "limitations": [
+        "No sequence-quality or stability evidence."
+      ]
+    },
+    {
+      "id": "gpu_and_vulkan_inference",
+      "level": 0,
+      "maturity": "Not implemented",
+      "scope": "No Vulkan/neural runtime or exposed GPU device.",
+      "evidence": [],
+      "limitations": [
+        "No hardware inference, VRAM or vendor compatibility measurement."
+      ]
+    },
+    {
+      "id": "renderer_and_engine_integration",
+      "level": 0,
+      "maturity": "Not implemented",
+      "scope": "No renderer, interactive comparison or engine integration.",
+      "evidence": [],
+      "limitations": [
+        "Native buffer validation does not establish graphics integration."
+      ]
+    },
+    {
+      "id": "unattended_external_agent_service",
+      "level": 0,
+      "maturity": "Not implemented",
+      "scope": "No configured external LLM/provider execution service.",
+      "evidence": [],
+      "limitations": [
+        "Current independent workers are launched through this session by the coordinator; the repository cannot authenticate or meter those workers."
+      ]
+    }
+  ],
+  "assessment_evidence": [
+    ".agents/reports/audits/wave_01_independent.md",
+    ".agents/reports/audits/hosted-ci-checkpoints.json"
+  ]
+}
