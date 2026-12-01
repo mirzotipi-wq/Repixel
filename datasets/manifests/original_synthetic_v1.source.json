@@ -1,0 +1,50 @@
+{
+  "attribution": "RePixel original synthetic author; A022 /root/a022",
+  "generator": {
+    "code_sha256": "109b955d8f82b985c1f14f5b8e2f8eb5ba137cf2b20f06b31f72ea2a2d55ebe5",
+    "formula_id": "constant_rgb_by_split_v1",
+    "version": "1"
+  },
+  "license": "Apache-2.0",
+  "no_external_assets": true,
+  "origin": "original_generated",
+  "schema_version": 1,
+  "sources": [
+    {
+      "parameters": {
+        "rgb": [
+          0.125,
+          0.25,
+          0.5
+        ]
+      },
+      "seed": 0,
+      "source_id": "a022-original-train",
+      "split": "train"
+    },
+    {
+      "parameters": {
+        "rgb": [
+          0.25,
+          0.25,
+          0.5
+        ]
+      },
+      "seed": 1,
+      "source_id": "a022-original-validation",
+      "split": "validation"
+    },
+    {
+      "parameters": {
+        "rgb": [
+          0.375,
+          0.25,
+          0.5
+        ]
+      },
+      "seed": 2,
+      "source_id": "a022-original-test",
+      "split": "test"
+    }
+  ]
+}

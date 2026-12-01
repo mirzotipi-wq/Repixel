@@ -81,8 +81,13 @@ def migrate(state, proposal, review, *, proposal_sha256, implementation_sha256):
     state.setdefault("policy_migrations", []).append(record)
     state["resource_policy"] = new
     state["resource_policy_sha256"] = policy_digest(new)
-    event(state, "continuation_policy_migrated", migration_id=migration_id,
-          previous_policy_sha256=policy_digest(old), new_policy_sha256=policy_digest(new))
+    event(
+        state,
+        "continuation_policy_migrated",
+        migration_id=migration_id,
+        previous_policy_sha256=policy_digest(old),
+        new_policy_sha256=policy_digest(new),
+    )
     return record
 
 
@@ -95,17 +100,24 @@ def main():
     # Both documents and the reviewed implementation must already be committed.
     for path in (args.proposal, args.review, Path(__file__)):
         relative = str(path.resolve().relative_to(ROOT))
-        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", relative],
-                                 cwd=ROOT, capture_output=True)
-        clean = subprocess.run(["git", "diff", "HEAD", "--exit-code", "--", relative],
-                               cwd=ROOT, capture_output=True)
+        tracked = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", relative], cwd=ROOT, capture_output=True
+        )
+        clean = subprocess.run(
+            ["git", "diff", "HEAD", "--exit-code", "--", relative], cwd=ROOT, capture_output=True
+        )
         if tracked.returncode or clean.returncode:
             raise StateError(f"Commit the exact reviewed migration files first: {relative}")
     proposal, review = load_json(args.proposal), load_json(args.review)
     state, record = StateStore(args.state_dir).transaction(
-        lambda candidate: migrate(candidate, proposal, review,
-                                  proposal_sha256=file_digest(args.proposal),
-                                  implementation_sha256=file_digest(__file__)))
+        lambda candidate: migrate(
+            candidate,
+            proposal,
+            review,
+            proposal_sha256=file_digest(args.proposal),
+            implementation_sha256=file_digest(__file__),
+        )
+    )
     print(json.dumps({"revision": state["revision"], "migration": record}, indent=2))
 
 

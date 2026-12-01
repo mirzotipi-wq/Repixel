@@ -25,11 +25,17 @@ class AcquisitionTests(unittest.TestCase):
     def record(self, source=None, **changes):
         source = source or self.source
         data = source.read_bytes()
-        return {"artifact_id": "original-fixture-v1", "source_uri": source.as_uri(),
-                "license_id": "Apache-2.0", "attribution": "Original RePixel test fixture",
-                "sha256": hashlib.sha256(data).hexdigest(), "byte_size": len(data),
-                "split_id": "train", "allowed_use_decision": "approved_original_synthetic",
-                **changes}
+        return {
+            "artifact_id": "original-fixture-v1",
+            "source_uri": source.as_uri(),
+            "license_id": "Apache-2.0",
+            "attribution": "Original RePixel test fixture",
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "byte_size": len(data),
+            "split_id": "train",
+            "allowed_use_decision": "approved_original_synthetic",
+            **changes,
+        }
 
     def assert_rejected_without_output(self, record):
         with self.assertRaises(AcquisitionError):
@@ -39,9 +45,11 @@ class AcquisitionTests(unittest.TestCase):
 
     def test_validation_is_pure_and_opt_in_has_no_io(self):
         record = self.record(source_uri="file:///definitely/absent/original.bin")
-        with patch("socket.create_connection", side_effect=AssertionError("network forbidden")), \
-             patch("urllib.request.urlopen", side_effect=AssertionError("network forbidden")), \
-             patch("os.open", side_effect=AssertionError("file I/O forbidden")):
+        with (
+            patch("socket.create_connection", side_effect=AssertionError("network forbidden")),
+            patch("urllib.request.urlopen", side_effect=AssertionError("network forbidden")),
+            patch("os.open", side_effect=AssertionError("file I/O forbidden")),
+        ):
             self.assertEqual(validate_acquisition(record)["source_kind"], "local")
             with self.assertRaisesRegex(AcquisitionError, "opt_in"):
                 acquire(record, self.destination)
@@ -52,8 +60,16 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual(list(self.root.glob(".repixel-acquire-*")), [])
 
     def test_missing_license_and_provenance_rejected(self):
-        for field in ("license_id", "attribution", "source_uri", "sha256", "split_id",
-                      "artifact_id", "allowed_use_decision", "byte_size"):
+        for field in (
+            "license_id",
+            "attribution",
+            "source_uri",
+            "sha256",
+            "split_id",
+            "artifact_id",
+            "allowed_use_decision",
+            "byte_size",
+        ):
             with self.subTest(field=field):
                 record = self.record()
                 del record[field]
@@ -64,9 +80,15 @@ class AcquisitionTests(unittest.TestCase):
         self.assert_rejected_without_output(self.record(byte_size=1))
 
     def test_record_types_and_size_bounds(self):
-        for changes in ({"byte_size": True}, {"byte_size": -1}, {"byte_size": 2**40},
-                        {"sha256": "not-a-digest"}, {"artifact_id": "../escape"},
-                        {"allowed_use_decision": "approved"}, {"archive_format": "pickle"}):
+        for changes in (
+            {"byte_size": True},
+            {"byte_size": -1},
+            {"byte_size": 2**40},
+            {"sha256": "not-a-digest"},
+            {"artifact_id": "../escape"},
+            {"allowed_use_decision": "approved"},
+            {"archive_format": "pickle"},
+        ):
             with self.subTest(changes=changes):
                 self.assert_rejected_without_output(self.record(**changes))
 
@@ -88,6 +110,7 @@ class AcquisitionTests(unittest.TestCase):
         link.symlink_to(self.source)
         self.assert_rejected_without_output(self.record(source_uri=link.as_uri()))
         import os
+
         fifo = self.root / "fifo"
         os.mkfifo(fifo)
         self.assert_rejected_without_output(self.record(source_uri=fifo.as_uri(), byte_size=0))
@@ -111,8 +134,12 @@ class AcquisitionTests(unittest.TestCase):
     def test_zip_path_traversal_absolute_windows_and_links_rejected(self):
         for name in ("../outside", "/outside", "images/../../outside", "C:/outside", "x\\outside"):
             with self.subTest(name=name):
-                self.assert_rejected_without_output(self.record(self.make_zip(name), archive_format="zip"))
-        self.assert_rejected_without_output(self.record(self.make_zip(symlink=True), archive_format="zip"))
+                self.assert_rejected_without_output(
+                    self.record(self.make_zip(name), archive_format="zip")
+                )
+        self.assert_rejected_without_output(
+            self.record(self.make_zip(symlink=True), archive_format="zip")
+        )
 
     def test_archive_expansion_bound_rejected(self):
         source = self.make_zip()
@@ -121,8 +148,12 @@ class AcquisitionTests(unittest.TestCase):
 
     def test_tar_valid_and_unsafe_members(self):
         source = self.root / "fixture.tar"
-        for name, kind in (("images/fixture.bin", tarfile.REGTYPE), ("../outside", tarfile.REGTYPE),
-                           ("link", tarfile.SYMTYPE), ("device", tarfile.CHRTYPE)):
+        for name, kind in (
+            ("images/fixture.bin", tarfile.REGTYPE),
+            ("../outside", tarfile.REGTYPE),
+            ("link", tarfile.SYMTYPE),
+            ("device", tarfile.CHRTYPE),
+        ):
             with self.subTest(name=name, kind=kind):
                 with tarfile.open(source, "w") as archive:
                     info = tarfile.TarInfo(name)

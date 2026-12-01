@@ -2,7 +2,7 @@
 
 ## Continuation in progress — 2026-12-01
 
-**22/100 assignments accepted.** The owner requested eighty workers for A021–A100. A021 acquisition and A023 exact paired degradation are implemented, independently tested and accepted; provenance, synthetic fixtures and loaders are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The following previous-session checkpoint is historical.
+**23/100 assignments accepted.** The owner requested eighty workers for A021–A100. A021 acquisition, A022 provenance and split manifests, and A023 exact paired degradation are implemented, independently tested and accepted; synthetic fixtures, loaders and the CPU training engine are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The following previous-session checkpoint is historical.
 
 
 ## Final session checkpoint — 2026-12-01

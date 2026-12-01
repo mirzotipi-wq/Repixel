@@ -19,8 +19,9 @@
       "worker_task": "/root/a022",
       "worktree": "worktrees/a022",
       "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
-      "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call in owner continuation session"
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call in owner continuation session",
+      "worker_commit": "d7f3b4b89474f76073150f3b3edfb7c74b78759c"
     },
     {
       "assignment": "A023",
@@ -44,6 +45,14 @@
       "worker_task": "/root/a025",
       "worktree": "worktrees/a025",
       "base_commit": "73e1effadf17e7017133bda814593a679ba6b82e",
+      "status": "dispatched",
+      "evidence": "Actual collaboration.spawn_agent call in continuation session"
+    },
+    {
+      "assignment": "A026",
+      "worker_task": "/root/a026",
+      "worktree": "worktrees/a026",
+      "base_commit": "1f1383fac8b4da8d000d18a76385da752867ca2d",
       "status": "dispatched",
       "evidence": "Actual collaboration.spawn_agent call in continuation session"
     }

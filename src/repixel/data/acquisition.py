@@ -35,8 +35,15 @@ def validate_acquisition(record):
     """
     if not isinstance(record, Mapping):
         raise AcquisitionError("acquisition record must be a mapping")
-    for field in ("artifact_id", "source_uri", "license_id", "attribution",
-                  "sha256", "split_id", "allowed_use_decision"):
+    for field in (
+        "artifact_id",
+        "source_uri",
+        "license_id",
+        "attribution",
+        "sha256",
+        "split_id",
+        "allowed_use_decision",
+    ):
         if not isinstance(record.get(field), str) or not record[field].strip():
             raise AcquisitionError(f"nonempty {field} metadata is required")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", record["artifact_id"]):
@@ -68,8 +75,13 @@ def validate_acquisition(record):
         source_path, source_kind = None, "external_blocked"
     else:
         raise AcquisitionError("source_uri must be a local file URI or HTTPS provenance URI")
-    return {**record, "sha256": record["sha256"].lower(), "archive_format": archive,
-            "source_kind": source_kind, "source_path": source_path}
+    return {
+        **record,
+        "sha256": record["sha256"].lower(),
+        "archive_format": archive,
+        "source_kind": source_kind,
+        "source_path": source_path,
+    }
 
 
 def _member_name(name, seen):
@@ -110,7 +122,9 @@ def _validate_archive(path, archive_format):
                     _member_name(member.filename, seen)
                     kind = stat.S_IFMT(member.external_attr >> 16)
                     if kind not in {0, stat.S_IFREG, stat.S_IFDIR} or member.flag_bits & 1:
-                        raise AcquisitionError("archive links, special files and encryption rejected")
+                        raise AcquisitionError(
+                            "archive links, special files and encryption rejected"
+                        )
                     expanded += member.file_size
                     if expanded > MAX_EXPANDED_BYTES:
                         raise AcquisitionError("archive expanded size exceeds bound")
@@ -151,7 +165,9 @@ def acquire(record, destination, *, opt_in=False):
     if manifest["allowed_use_decision"] != "approved_original_synthetic":
         raise AcquisitionError("artifact acquisition is blocked by its use decision")
     if manifest["source_kind"] != "local":
-        raise AcquisitionError("external acquisition is unavailable; asset-specific review required")
+        raise AcquisitionError(
+            "external acquisition is unavailable; asset-specific review required"
+        )
     destination = Path(destination)
     if not destination.name or destination.is_symlink() or destination.exists():
         raise AcquisitionError("destination must be a new regular-file path")

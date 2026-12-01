@@ -1,0 +1,228 @@
+{
+  "records": [
+    {
+      "color_profile": "linear_srgb_d65_sdr_v1",
+      "degradation": {
+        "crop_origin": [
+          0,
+          0
+        ],
+        "discarded_bottom": 0,
+        "discarded_right": 0,
+        "method": "exact_box_mean_v1",
+        "original_hr_size": [
+          2,
+          4
+        ],
+        "retained_hr_size": [
+          2,
+          4
+        ],
+        "scale": 2
+      },
+      "exposure": 1.0,
+      "generator": {
+        "code_sha256": "109b955d8f82b985c1f14f5b8e2f8eb5ba137cf2b20f06b31f72ea2a2d55ebe5",
+        "formula_id": "constant_rgb_by_split_v1",
+        "parameters": {
+          "rgb": [
+            0.125,
+            0.25,
+            0.5
+          ]
+        },
+        "version": "1"
+      },
+      "hr": {
+        "dtype": "<f4",
+        "path": "fixtures/train-hr.f32",
+        "sha256": "88f94c6bb029a52af21e07c3fd62c49e11772a151b192eda5a3d1611e4873517",
+        "shape": [
+          3,
+          2,
+          4
+        ]
+      },
+      "lineage": {
+        "augmentation": {
+          "type": "identity"
+        },
+        "parent_ids": []
+      },
+      "lr": {
+        "dtype": "<f4",
+        "path": "fixtures/train-lr.f32",
+        "sha256": "94af74d195feb355f3f0fb867609b8e84a3ed23c08cf17d0b23fb6ab7905ceef",
+        "shape": [
+          3,
+          1,
+          2
+        ]
+      },
+      "protocol_id": "ReplicateResidual-SDR-v1",
+      "provenance": {
+        "attribution": "RePixel original synthetic author; A022 /root/a022",
+        "license": "Apache-2.0",
+        "no_external_assets": true,
+        "origin": "original_generated",
+        "source_manifest_sha256": "13637887cca4220b970f1e0a5536414acdeaa465e45f10a0865a48d848ef0716"
+      },
+      "sample_id": "a022-train-identity",
+      "scale": 2,
+      "schema_version": 1,
+      "seed": 0,
+      "source_id": "a022-original-train",
+      "split": "train"
+    },
+    {
+      "color_profile": "linear_srgb_d65_sdr_v1",
+      "degradation": {
+        "crop_origin": [
+          0,
+          0
+        ],
+        "discarded_bottom": 0,
+        "discarded_right": 0,
+        "method": "exact_box_mean_v1",
+        "original_hr_size": [
+          2,
+          4
+        ],
+        "retained_hr_size": [
+          2,
+          4
+        ],
+        "scale": 2
+      },
+      "exposure": 1.0,
+      "generator": {
+        "code_sha256": "109b955d8f82b985c1f14f5b8e2f8eb5ba137cf2b20f06b31f72ea2a2d55ebe5",
+        "formula_id": "constant_rgb_by_split_v1",
+        "parameters": {
+          "rgb": [
+            0.25,
+            0.25,
+            0.5
+          ]
+        },
+        "version": "1"
+      },
+      "hr": {
+        "dtype": "<f4",
+        "path": "fixtures/validation-hr.f32",
+        "sha256": "378a107a5b986734280c9d38361fa70f2fd5175da36fdae84fb20e23ece5a8cb",
+        "shape": [
+          3,
+          2,
+          4
+        ]
+      },
+      "lineage": {
+        "augmentation": {
+          "type": "identity"
+        },
+        "parent_ids": []
+      },
+      "lr": {
+        "dtype": "<f4",
+        "path": "fixtures/validation-lr.f32",
+        "sha256": "7948838f61f19bf2f45de1cdf8538903e24015b571dbc9d5b3d74795f4db2971",
+        "shape": [
+          3,
+          1,
+          2
+        ]
+      },
+      "protocol_id": "ReplicateResidual-SDR-v1",
+      "provenance": {
+        "attribution": "RePixel original synthetic author; A022 /root/a022",
+        "license": "Apache-2.0",
+        "no_external_assets": true,
+        "origin": "original_generated",
+        "source_manifest_sha256": "13637887cca4220b970f1e0a5536414acdeaa465e45f10a0865a48d848ef0716"
+      },
+      "sample_id": "a022-validation-identity",
+      "scale": 2,
+      "schema_version": 1,
+      "seed": 1,
+      "source_id": "a022-original-validation",
+      "split": "validation"
+    },
+    {
+      "color_profile": "linear_srgb_d65_sdr_v1",
+      "degradation": {
+        "crop_origin": [
+          0,
+          0
+        ],
+        "discarded_bottom": 0,
+        "discarded_right": 0,
+        "method": "exact_box_mean_v1",
+        "original_hr_size": [
+          4,
+          8
+        ],
+        "retained_hr_size": [
+          4,
+          8
+        ],
+        "scale": 4
+      },
+      "exposure": 1.0,
+      "generator": {
+        "code_sha256": "109b955d8f82b985c1f14f5b8e2f8eb5ba137cf2b20f06b31f72ea2a2d55ebe5",
+        "formula_id": "constant_rgb_by_split_v1",
+        "parameters": {
+          "rgb": [
+            0.375,
+            0.25,
+            0.5
+          ]
+        },
+        "version": "1"
+      },
+      "hr": {
+        "dtype": "<f4",
+        "path": "fixtures/test-hr.f32",
+        "sha256": "a3248cf45bc9cf00a3f8636d6bcfeaa17aa1ec16429024b33baecd63bb8a3601",
+        "shape": [
+          3,
+          4,
+          8
+        ]
+      },
+      "lineage": {
+        "augmentation": {
+          "type": "identity"
+        },
+        "parent_ids": []
+      },
+      "lr": {
+        "dtype": "<f4",
+        "path": "fixtures/test-lr.f32",
+        "sha256": "551ff5d2ef083e457cbff284c880bf7159640a0f67faeb85bcf04c091a352110",
+        "shape": [
+          3,
+          1,
+          2
+        ]
+      },
+      "protocol_id": "ReplicateResidual-SDR-v1",
+      "provenance": {
+        "attribution": "RePixel original synthetic author; A022 /root/a022",
+        "license": "Apache-2.0",
+        "no_external_assets": true,
+        "origin": "original_generated",
+        "source_manifest_sha256": "13637887cca4220b970f1e0a5536414acdeaa465e45f10a0865a48d848ef0716"
+      },
+      "sample_id": "a022-test-identity",
+      "scale": 4,
+      "schema_version": 1,
+      "seed": 2,
+      "source_id": "a022-original-test",
+      "split": "test"
+    }
+  ],
+  "schema_id": "SampleRecord-v1",
+  "schema_version": 1
+}

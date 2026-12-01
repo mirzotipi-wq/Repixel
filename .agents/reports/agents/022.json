@@ -1,0 +1,174 @@
+{
+  "agent_id": "022",
+  "specialization": "Dataset governance engineer",
+  "objective": "Maintain original-synthetic provenance and nonoverlapping train, validation and test partitions under SampleRecord-v1.",
+  "initial_repository_state": {
+    "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
+    "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a022",
+    "actual_agent_identity": "/root/a022",
+    "initial_worktree_status": "clean detached HEAD; no data manifest module or dataset manifest fixtures existed",
+    "authorization": "Coordinator assigned allocated A022 after user-authorized reviewed continuation migration; no state or policy edits by this worker."
+  },
+  "context_received": [
+    "AGENTS.md",
+    "PROJECT_STATUS.md",
+    "HANDOFF.md",
+    ".agents/reports/handoffs/wave_02_context.json",
+    ".agents/config/agent_registry.yaml A022",
+    "research/implementation_spec.md",
+    "configs/research/experiment_matrix.json SampleRecord-v1, FrameRecord-v1 and exact A022 interface",
+    "Targeted accepted research/license_review.md, research/license_register.json and research/hdr_depth.md inspection",
+    "A023 agreed degradation names and HR y/x crop coordinates; A024 identified accepted A015 width/height extent convention; root approved explicitly distinct temporal protocol; A025 received exact API and schema."
+  ],
+  "problems_investigated": [
+    "Mandatory artifact provenance and rights fields; exact canonical dtype/shape/content hashing without optional array packages.",
+    "Duplicate image content under renamed files, stable original scene identity, absent/shared parent sources, transitive sample ancestry, and sequence split leakage.",
+    "Complete temporal group requirements and distinction between box-mean spatial acquisition and jittered analytic temporal samples."
+  ],
+  "research_conducted": [
+    "Read accepted local implementation and research contracts; no new external empirical claims, network research or downloads.",
+    "Coordinated concrete JSON spellings omitted from the matrix with A023/A024/A025 and root; no public signature changes."
+  ],
+  "decisions": [
+    "Keep exact public signatures validate_manifest(document) -> unchanged document and content_digest(payload: bytes, *, dtype: str, shape: tuple[int,...]) -> hexadecimal SHA256.",
+    "Use envelope schema_version=1, records=[...], optional checked schema_id=SampleRecord-v1; metadata validation performs no file I/O or rights approval.",
+    "Reject cross-split image hashes and source/parent/sequence identities; permit same-split content repetition and shared auxiliary masks, which do not by themselves identify scenes.",
+    "Canonical CHW references use dtype/shape/SHA256 and safe relative POSIX paths; reject conflicting descriptors for one path.",
+    "Keep ReplicateResidual-SDR-v1 exact_box_mean_v1 unchanged; register explicit SyntheticTemporal-LinearSDR-v1/analytic_point_sample_v1 only with complete frames, matching jitter and exposure1.",
+    "Frame extents use width,height and viewport x,y; array shape and degradation dimensions/origin remain CHW and height,width/y,x."
+  ],
+  "alternatives_considered": [
+    "Payload-only hashes rejected because array dtype and shape must be bound.",
+    "Inferring absent motion or rights rejected; no defaults fill mandatory provenance or temporal fields.",
+    "Allowing arbitrary protocol identifiers rejected in favor of two explicitly documented and separately checked contracts.",
+    "Hashing common constant masks as image identities rejected because it would falsely classify independent scenes as image leakage; all masks remain hashed and fully typed."
+  ],
+  "tools_used": [
+    "functions.exec with exec_command/apply_patch",
+    "collaboration.send_message to root, A021, A023, A024 and A025",
+    "Python 3.12.16 standard library; pytest; Ruff 0.17.6; Git"
+  ],
+  "files_created": [
+    "datasets/manifests/README.md",
+    "datasets/manifests/build_original_fixture.py",
+    "datasets/manifests/fixtures/test-hr.f32",
+    "datasets/manifests/fixtures/test-lr.f32",
+    "datasets/manifests/fixtures/train-hr.f32",
+    "datasets/manifests/fixtures/train-lr.f32",
+    "datasets/manifests/fixtures/validation-hr.f32",
+    "datasets/manifests/fixtures/validation-lr.f32",
+    "datasets/manifests/original_synthetic_v1.json",
+    "datasets/manifests/original_synthetic_v1.source.json",
+    "src/repixel/data/manifests.py",
+    "tests/test_data_manifests.py",
+    ".agents/reports/agents/022.json",
+    ".agents/reports/agents/022.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "Standard-library schema/provenance, temporal completeness, projection metadata, immutable source binding, array descriptor and split/parent identity validation.",
+    "Canonical header is sorted compact UTF-8 JSON {dtype,shape}, followed by LF and exact canonical payload; supports <f4, |b1 and <i8 with exact byte lengths and canonical boolean bytes.",
+    "Three original constant-color fixtures with one train/validation/test sample and six canonical arrays totalling 648 bytes; source manifest and generator are SHA256-bound.",
+    "Twenty-five focused unittest cases, exercised by pytest, cover positive cases and 112 subtests including corrupt metadata, rights, paths, canonical hashing, duplicate/parent/sequence leakage, degradation and temporal protocol separation.",
+    "Fixture generator is reproducible and imports only the standard-library manifest module; no model or training dependency is imported."
+  ],
+  "reasoning": [
+    "Validate declared provenance and partition identity before loader/training use, while preserving the boundary between syntactic evidence and actual file/rights verification.",
+    "Keep shared ancestry tied to splits even when a crop is renamed or its original parent is absent from the supplied manifest.",
+    "Use real original bytes for checksum evidence and separate protocol tags for different acquisition models."
+  ],
+  "commands_executed": [
+    "git status --short; git rev-parse HEAD (initial detached HEAD was clean at the recorded base).",
+    "Read required instructions, registry/schema interfaces and accepted research with cat, rg and targeted Python JSON extraction.",
+    "git check-ignore -v src/repixel/data/manifests.py (confirmed existing data/ ignore rule; source will be explicitly force-added within scope).",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/data/manifests.py tests/test_data_manifests.py datasets/manifests/build_original_fixture.py",
+    "PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python datasets/manifests/build_original_fixture.py",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_data_manifests.py",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/manifests.py tests/test_data_manifests.py datasets/manifests/build_original_fixture.py",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/manifests.py tests/test_data_manifests.py datasets/manifests/build_original_fixture.py",
+    "PYTHONPATH=src Python heredoc hashed all eight fixture JSON/array files, reran build_original_fixture.py using runpy, and asserted byte-identical hashes; measured six array file sizes; read actual host/Python versions."
+  ],
+  "tests_executed": [
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_data_manifests.py",
+      "exit_code": 0,
+      "tests": 25,
+      "subtests": 112,
+      "reported_seconds": 0.12
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/manifests.py tests/test_data_manifests.py datasets/manifests/build_original_fixture.py",
+      "exit_code": 0
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/manifests.py tests/test_data_manifests.py datasets/manifests/build_original_fixture.py",
+      "exit_code": 0
+    },
+    {
+      "check": "Eight fixture JSON/array files regenerate byte-identically; all six arrays total 648 bytes.",
+      "exit_code": 0
+    }
+  ],
+  "test_results": [
+    "25 passed, 112 subtests passed in 0.12s. Pytest emitted one pre-existing host anyio-plugin PytestRemovedIn10Warning; no test failed.",
+    "Ruff checks passed; all three Python files already formatted.",
+    "Fixture checksum/source/generator binding and source/content/parent/sequence leakage controls passed.",
+    "Test subprocess imports and validates with python -S, proving no site-package dependency for this module.",
+    "Actual local environment: Debian GNU/Linux 13 (trixie), Linux, Python 3.12.16. Ubuntu24.04 CI was not run by this worker."
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "The repository-wide data/ ignore rule also matches src/repixel/data; resolved by explicitly staging only the task-owned Python source, without editing shared .gitignore.",
+    "Initial context discovery looked for an incorrectly named agent_report.schema.json; the actual .agents/schemas/report.schema.json was found and read.",
+    "The matrix leaves concrete temporal extent serialization unspecified; A024 supplied the accepted research W,H convention and root approved it before tests."
+  ],
+  "failed_approaches": [],
+  "limitations": [
+    "validate_manifest checks declared metadata and compares hashes; it does not read files, verify author assertions, approve legal rights or cryptographically establish undeclared ancestry. Callers must check actual file/source/generator hashes before use.",
+    "Partition checks only cover supplied records; validate the combined train/validation/test manifests together. Exact canonical identity checking is not perceptual duplicate detection.",
+    "Lexical path validation does not inspect symlinks; loaders must enforce root containment. Pixel/depth numeric validity and descriptor-to-file checksum verification belong to loaders/generators.",
+    "No external dataset/weights acquired, paid API/GPU used, model trained, reconstruction evaluated or quality/latency/GPU capability claimed.",
+    "Temporal metadata validation does not execute temporal reconstruction. Optional diagnostic masks remain separate from method-specific accepted-history masks.",
+    "Only the selected spatial and explicit analytic temporal SDR protocols are registered; HDR and other protocols require separately reviewed implementation changes."
+  ],
+  "technical_debt": [
+    "Future authorized external asset schemas need independent artifact-specific rights and integrity review rather than broadening these original-only assertions.",
+    "A029/A030 must compose accepted generators/loaders, persist source/array artifacts and verify their actual hashes before any experiment."
+  ],
+  "next_tasks": [
+    "Coordinator independently review scope and evidence, then integrate scoped commit.",
+    "A025 use unchanged-return validator, verify loaded arrays against canonical hashes, and retain original source identity through transformations.",
+    "A029/A030 validate combined splits and explicitly distinguish spatial box-mean and temporal analytic protocol records."
+  ],
+  "handoff_instructions": [
+    "Read datasets/manifests/README.md for concrete JSON fields and coordinate conventions.",
+    "Use validate_manifest({\"schema_version\":1,\"records\":records}); the same input object is returned and invalid data raises ValueError.",
+    "Replace in-memory arrays with safe-path canonical descriptors before JSON metadata validation; always verify actual payload digest before consumption.",
+    "Report independent acceptance/integration SHA separately; this authored completion is not coordinator acceptance."
+  ],
+  "next_acceptance_criteria": [
+    "Independent reviewer reruns tests/test_data_manifests.py and checks all files against A022 scope.",
+    "Reject missing rights, duplicate cross-split image hashes, parent/source/sequence leakage, malformed temporal metadata and mislabeled temporal acquisition.",
+    "Integration must verify real fixture/array/source hashes and keep experiment authorization separate from metadata validation."
+  ],
+  "commit_references": [
+    {
+      "base_commit": "016911a58918db0cd66d32a3d612b48bcc9771b5",
+      "actual_agent_identity": "/root/a022",
+      "integration_commit": "Recorded separately by coordinator to avoid self-reference."
+    }
+  ],
+  "completion_evidence": [
+    {
+      "tests": "25 tests and 112 subtests passed; no failing case.",
+      "module_sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+      "tests_sha256": "b852e8a318be35e455e6586620fc89a71d32339cf7bec9cc73344cff1b3f4e82",
+      "fixture_manifest_sha256": "51eca09b64ed8c696322757db101fd79fbdc49d11c83c05274a969ed7697e33d",
+      "source_manifest_sha256": "13637887cca4220b970f1e0a5536414acdeaa465e45f10a0865a48d848ef0716"
+    },
+    "Source contains no NumPy/Torch import, acquisition path or model/training execution."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}
