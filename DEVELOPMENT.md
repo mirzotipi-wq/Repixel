@@ -162,14 +162,14 @@ These commands describe the integrated source. Inspect the coordinator/native ve
 
 ## Worktrees and integration
 
-Start from a coordinator-approved commit. Substitute the actual assignment and base; do not reuse another worker's branch:
+Start from a coordinator-approved main commit. Main is the only branch; use a detached worktree for each parallel assignment. Substitute the actual assignment and base:
 
 ```bash
 # Run from the checkout approved by the coordinator.
 repixel_base_commit="$(git rev-parse HEAD)"
-git worktree add -b work/a007 ../worktrees/a007 "$repixel_base_commit"
+git worktree add --detach ../worktrees/a007 "$repixel_base_commit"
 ```
 
-Each worker edits only its assigned scope, runs meaningful checks, commits locally, and sends the coordinator its SHA and report paths. The coordinator independently reviews and tests the combined tree before integration. Preserve user changes and unrelated worktrees. For the recovered session, the durable review branch is `work/repixel-campaign`; updates there do not prove that `main` was updated.
+Each worker edits only its assigned scope, runs meaningful checks, commits in its detached worktree, and sends the coordinator its SHA and report paths. The coordinator independently reviews and tests the combined tree, then integrates accepted commits into main. Preserve user changes and unrelated worktrees. Do not create or publish other branches without a changed user instruction.
 
-Checkpoint reviewed work to the authorized remote branch promptly. A local commit alone is insufficient recovery protection, as described in the [workspace incident record](.agents/reports/audits/workspace_recovery.md). Never guess the cause of that incident or reuse lost commit IDs as retrievable artifacts.
+Checkpoint reviewed work to main promptly. A local commit alone is insufficient recovery protection, as described in the [workspace incident record](.agents/reports/audits/workspace_recovery.md). Never guess the cause of that incident or reuse lost commit IDs as retrievable artifacts.

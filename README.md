@@ -2,7 +2,7 @@
 
 ## Final session checkpoint — 2026-12-01
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).
 
 RePixel is a Linux research project working toward vendor-independent neural graphics reconstruction. The current implementation is an auditable engineering foundation: persistent campaigns, dependency-aware scheduling, bounded local command execution, review gates, context/handoff tools, and a small native image-buffer contract.
 
@@ -45,7 +45,7 @@ A missing state directory requires investigation before initialization. [Handoff
 | Inspect limits and decisions | [Known issues](KNOWN_ISSUES.md), [Technical debt](TECHNICAL_DEBT.md), [Lessons](LESSONS_LEARNED.md) |
 | Make a scoped contribution | [Contributing](CONTRIBUTING.md), [AGENTS](AGENTS.md), [Campaign requirements](docs/CAMPAIGN_REQUIREMENTS.md) |
 
-The authorized review branch is `work/repixel-campaign`, with [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) for review. Main remains unchanged after automatic approval review blocked a direct main push. [Handoff](HANDOFF.md) records continuation and the pinned campaign wall-budget boundary; pause/resume or a new campaign must not reset that allowance.
+The owner authorized [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1), which is now merged into `main`. The merged review branch was deleted after verifying that its entire history and identical file tree were preserved. Main is the only branch and the destination for future reviewed work. [Handoff](HANDOFF.md) records continuation and the pinned campaign wall-budget boundary; pause/resume or a new campaign must not reset that allowance.
 
 ## License
 

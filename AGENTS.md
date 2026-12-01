@@ -6,7 +6,8 @@ Read PROJECT_STATUS.md, HANDOFF.md, and the latest .agents/reports/handoffs/ doc
 
 - Target Ubuntu 24.04 exclusively in CI. Never Windows/macOS runners or automatic GPU jobs.
 - No invented executions, tests, benchmarks, training quality or completion. Registration is not execution. Report unavailable features honestly.
-- Use focused assignments and isolated worktrees. Coordinator integrates reviewed and tested changes into main. Do not push worker branches unless directed.
+- Main is the only repository branch, as explicitly directed by the user on 2026-12-01. Commit reviewed and tested work to main; do not create or publish other branches unless the user changes this instruction. Use detached worktrees for parallel scoped assignments, then integrate their reviewed commits into main.
+- The current main-only instruction supersedes branch instructions in historical prompts, reports and handoffs. Publication authorization does not reset campaign budgets or start pending assignments.
 - Own only assigned file scopes; coordinate overlapping critical files. Never weaken gates for apparent success.
 - Record exact commands, outcomes, limitations and evidence. CPU smoke training proves plumbing, not visual quality.
 - Data and pretrained weights require source/license manifests before acquisition. No API spending or long GPU training without authorization.

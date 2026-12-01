@@ -12,7 +12,9 @@ Context package: {{context_path}}
 
 Prior handoff and SHA256: {{prior_handoff_path}} / {{prior_handoff_sha256}}
 
-Work in your assigned isolated branch/worktree. Read AGENTS.md and the handoff.
+Main is the only branch. Work in the coordinator-assigned detached worktree, or
+on main only with exclusive coordinator-granted write ownership. Read the current
+AGENTS.md and the historical handoff; current user instructions take precedence.
 Inspect existing implementation before editing and modify only permitted scope.
 Coordinate cross-scope defects. Make concrete, bounded changes and meaningful
 behavior tests. Preserve exact commands, exit codes, actual results and limits.

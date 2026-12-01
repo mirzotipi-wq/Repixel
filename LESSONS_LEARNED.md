@@ -12,7 +12,7 @@ The original separate scheduler, dispatcher, and in-process budget utilities did
 
 ## A recoverable checkpoint must exist outside a disposable worktree
 
-The task repository and initial worktrees disappeared during a command-server failure. The cause remains unknown. The [incident record](.agents/reports/audits/workspace_recovery.md) records recovery from retained source inputs and new verification. Preserve reviewed commits on the authorized remote branch promptly; local hashes alone are insufficient recovery evidence. Keep historical failed or lost references clearly labeled rather than pretending they are still retrievable.
+The task repository and initial worktrees disappeared during a command-server failure. The cause remains unknown. The [incident record](.agents/reports/audits/workspace_recovery.md) records recovery from retained source inputs and new verification. Preserve reviewed commits on origin/main promptly; local hashes alone are insufficient recovery evidence. Keep historical failed or lost references clearly labeled rather than pretending they are still retrievable.
 
 ## Process-timeout tests need observable synchronization
 

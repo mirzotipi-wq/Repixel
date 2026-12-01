@@ -2,7 +2,7 @@
 
 ## Final session checkpoint — 2026-12-01
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).
 
 ## Dated checkpoint — 2026-12-01
 
@@ -62,6 +62,6 @@ These are evidence requirements for RePixel, not assertions that the current cod
 
 ## Publication and historical evidence
 
-The review branch is `work/repixel-campaign`, exposed through [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1). Main remains unchanged after automatic approval review blocked a direct main push. Publication, merge, wave acceptance and production readiness remain distinct claims.
+[PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) was merged after explicit owner authorization. Main is the only branch; the merged review branch was deleted after ancestry and exact-tree checks. The [main integration record](docs/MAIN_INTEGRATION.md) preserves the merge and CI references. This publication step leaves the campaign at 20 accepted assignments and does not promote product maturity.
 
 The [workspace incident](.agents/reports/audits/workspace_recovery.md), [hosted checkpoints](.agents/reports/audits/hosted-ci-checkpoints.json), and Wave 1 closeout preserve earlier results at their actual revisions. The coordinator must record subsequent integration/closeout hashes rather than reattribute old passes to new source.

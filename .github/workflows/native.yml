@@ -2,7 +2,7 @@ name: Linux native and shader checks
 
 on:
   push:
-    branches: [main, work/repixel-campaign]
+    branches: [main]
     paths:
       - '.github/workflows/native.yml'
       - 'CMakeLists.txt'

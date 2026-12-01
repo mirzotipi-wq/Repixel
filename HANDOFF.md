@@ -2,7 +2,7 @@
 
 ## Final session checkpoint — 2026-12-01
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).
 
 ## Current checkpoint
 
@@ -42,6 +42,6 @@ Manual/external worker tokens, compute and billing remain unknown. Owned-local a
 
 ## Publication and recovery
 
-Reviewed work is on `work/repixel-campaign` with [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1). Main remains unchanged after automatic approval review blocked direct main publication. A review checkpoint is not a merge or release.
+Reviewed work is merged into `main` through [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1), following explicit owner authorization. Main is the only repository branch. Future scoped parallel work uses detached worktrees and integrates reviewed commits into main. Historical reports and handoffs retain the earlier approval boundary as dated evidence; the [main integration record](docs/MAIN_INTEGRATION.md) documents its resolution. Publication does not restart the paused campaign.
 
 The earlier [workspace incident](.agents/reports/audits/workspace_recovery.md) and [accepted foundation evidence](.agents/reports/handoffs/wave_01_closeout.md) remain the historical record. Preserve their commit/run bindings; do not replace them with today's counts or claim their tests were rerun by this documentation follow-up.

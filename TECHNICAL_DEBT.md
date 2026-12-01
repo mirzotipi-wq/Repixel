@@ -13,7 +13,7 @@ This register separates deliberate foundation tradeoffs from future product feat
 | Audit provenance | Stored evidence is structured but attested | Bind integration reviews to report digests and actual commit/test artifacts | A reviewer can trace each accepted claim to recoverable source and output |
 | State evolution | The current envelope is schema version 1 without a demonstrated long-term migration path | Define migration and rollback requirements before changing persisted structure | A previous valid checkpoint is either migrated with tests or rejected with an actionable message |
 | Documentation synchronization | Documentation can outlive the source it describes | Update affected procedures and status in the same accepted change; verify commands and links | Current commands match public interfaces and removed claims no longer appear in status/handoff |
-| Recovery durability | A local-only worktree can disappear before remote checkpointing | Preserve reviewed integration commits on the authorized remote branch and record the revision | New sessions can recover the accepted source and evidence without inaccessible local objects |
+| Recovery durability | A local-only worktree can disappear before remote checkpointing | Preserve reviewed integration commits on origin/main and record the revision | New sessions can recover the accepted source and evidence without inaccessible local objects |
 | Native API naming | A target named runtime initially provides buffer validation only | Keep capability flags and documentation precise; version any future ABI expansion | A consumer cannot mistake an available buffer validator for available neural/GPU inference |
 
 ## Prioritization

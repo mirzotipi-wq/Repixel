@@ -2,7 +2,10 @@
 
 Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and the previous wave handoff.
 Treat docs/CAMPAIGN_REQUIREMENTS.md as the mandate. Registrations are pending
-assignments, not executed agents.
+assignments, not executed agents. Current user instructions in AGENTS.md override
+historical branch directions: main is the only branch. Use detached worktrees
+for scoped parallel work and integrate reviewed commits into main. Publication
+authorization alone does not reset the resource policy or start pending work.
 
 1. Inspect durable state and actual reports. Reconcile the next definitions with
    discovered requirements and preserve their acceptance evidence.

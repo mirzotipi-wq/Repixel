@@ -30,6 +30,6 @@ Do not spend external API funds or start long GPU training without authorization
 
 ## Integrate and preserve work
 
-The coordinator owns canonical campaign-state updates and integration. Worker branches stay local unless instructed otherwise. A remote review branch is a checkpoint, not proof of acceptance into main. Review and test the combined commit before merging, and preserve uncommitted user work.
+The coordinator owns canonical campaign-state updates and integration. Main is the only repository branch. Use detached worktrees for scoped parallel work and send reviewed commit SHAs to the coordinator for integration into main. Do not create or publish additional branches unless the user changes this instruction. Review and test the combined changes before publication, and preserve uncommitted user work.
 
 After integration, synchronize [Changelog](CHANGELOG.md), status, relevant architecture or procedure docs, and the next handoff. Record open defects with reproduction and closure criteria. Lessons must distinguish an observation from an explanation; the cause of the recovered workspace loss remains unestablished.
