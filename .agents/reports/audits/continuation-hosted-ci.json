@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "checkpoints": [
+    {
+      "run_id": 46767725036,
+      "source_sha": "fb5719fa5809e29bc01fbd6611ec106f130f8ee7",
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46767725036",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143072808313,
+          "name": "reference-and-lint",
+          "conclusion": "success",
+          "runner": "GitHub Actions 1000001584",
+          "skipped_steps": []
+        },
+        {
+          "id": 143072808494,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "runner": "GitHub Actions 1000001586",
+          "skipped_steps": [
+            "Install pinned CPU-only PyTorch profile",
+            "Model, CPU inference, deterministic training and regression tests"
+          ]
+        },
+        {
+          "id": 143072808610,
+          "name": "governance",
+          "conclusion": "success",
+          "runner": "GitHub Actions 1000001585",
+          "skipped_steps": []
+        }
+      ]
+    }
+  ]
+}

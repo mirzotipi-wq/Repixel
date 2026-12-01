@@ -2,7 +2,7 @@
 
 ## Continuation in progress — 2026-12-01
 
-**23/100 assignments accepted.** The owner requested eighty workers for A021–A100. A021 acquisition, A022 provenance and split manifests, and A023 exact paired degradation are implemented, independently tested and accepted; synthetic fixtures, loaders and the CPU training engine are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The following previous-session checkpoint is historical.
+**26/100 assignments accepted.** Eight of the requested eighty distinct workers have been dispatched. A021–A026 are implemented, independently tested and accepted: acquisition checks, provenance and split manifests, paired degradation, original synthetic fixtures, aligned dataset loading, and bounded CPU training with real optimizer updates. A027 checkpoint/resumption and A028 experiment records are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The dated checkpoints below are historical.
 
 
 ## Final session checkpoint — 2026-12-01
@@ -11,7 +11,7 @@
 
 RePixel is a Linux research project working toward vendor-independent neural graphics reconstruction. The current implementation is an auditable engineering foundation: persistent campaigns, dependency-aware scheduling, bounded local command execution, review gates, context/handoff tools, and a small native image-buffer contract.
 
-**There is no released trained model, validated reconstruction-quality result, temporal reconstruction implementation, real-time Vulkan inference engine, or renderer.** The Python graphics package remains a namespace and package boundary. See [Project status](PROJECT_STATUS.md) for the implemented scope and [Roadmap](ROADMAP.md) for evidence required to advance it.
+**There is no released trained model, validated reconstruction-quality result, temporal reconstruction implementation, real-time Vulkan inference engine, or renderer.** The current Python data and CPU training APIs are experimental implementations; complete model training and inference remain pending. See [Project status](PROJECT_STATUS.md) for the implemented scope and [Roadmap](ROADMAP.md) for evidence required to advance it.
 
 ## What is implemented
 
@@ -20,6 +20,8 @@ RePixel is a Linux research project working toward vendor-independent neural gra
 - Explicit `run-local` execution of one trusted argument-vector command with a pinned resource policy, durable reservations, bounded output, cancellation, settlement, and conservative orphan recovery.
 - Reproducible task, agent, and wave exports derived from a named canonical revision and hash.
 - Bounded repository context, evidence-based handoff helpers, and workflow-improvement proposals that require separate review before activation.
+- Original synthetic image and temporal fixtures, exact paired downsampling, source/content hashes, split-leakage checks, and aligned tensor loading/augmentation.
+- A bounded CPU training engine with genuine optimizer updates, weighted gradient accumulation, cooperative cancellation/deadlines, and explicit failed-update accounting.
 - C/C++ CPU buffer-layout validation and Ubuntu 24.04 CI configuration. The native API does not process images or execute a neural model.
 
 The foundation passed independent implementation and handoff/context review; the [Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) preserves its exact evidence. Seven topic studies and their license review are also accepted and indexed in [Research](RESEARCH.md). A019's integrated experiment specification and A020's independent audit still gate Wave 2 completion; consult live state for subsequent acceptance.

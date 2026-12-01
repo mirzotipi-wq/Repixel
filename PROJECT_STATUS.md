@@ -2,7 +2,7 @@
 
 ## Continuation in progress — 2026-12-01
 
-**23/100 assignments accepted.** The owner requested eighty workers for A021–A100. A021 acquisition, A022 provenance and split manifests, and A023 exact paired degradation are implemented, independently tested and accepted; synthetic fixtures, loaders and the CPU training engine are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The following previous-session checkpoint is historical.
+**26/100 assignments accepted.** Eight of the requested eighty distinct workers have been dispatched. A021–A026 are implemented, independently tested and accepted: acquisition checks, provenance and split manifests, paired degradation, original synthetic fixtures, aligned dataset loading, and bounded CPU training with real optimizer updates. A027 checkpoint/resumption and A028 experiment records are in progress. The reviewed continuation preserves the original campaign history and permits bounded CPU work. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The dated checkpoints below are historical.
 
 
 ## Final session checkpoint — 2026-12-01
@@ -21,7 +21,7 @@ The foundation provides persistent campaign state, dependency/scope scheduling, 
 
 Research now supplies sampling, CNN/residual, upsampling, attention, temporal, flow/antialiasing, depth/HDR, and provenance specifications. These are research outputs. Tiny CPU PixelShuffle/indexing checks support their worked examples only.
 
-There is still no dataset pipeline, trainable RePixel model, training run, trained checkpoint, temporal reconstruction implementation, Vulkan inference, renderer, or graphics quality/performance result. This refresh does not change the capability matrix or any maturity rating. The [CPU environment record](.agents/reports/benchmarks/environment-current-cpu.json) describes Debian 13, Python 3.12.16 and PyTorch 2.15.0+cpu, with no available CUDA/device paths; Ubuntu 24.04 remains the CI target.
+At the historical checkpoint below there was no dataset or training pipeline. The current continuation has accepted the A021–A026 data pipeline and bounded CPU training engine. No complete trainable RePixel model, accepted resumable checkpoint workflow, temporal reconstruction implementation, Vulkan inference, renderer, or graphics quality/performance result is yet accepted. This refresh does not change the capability matrix or any maturity rating. The [CPU environment record](.agents/reports/benchmarks/environment-current-cpu.json) describes Debian 13, Python 3.12.16 and PyTorch 2.15.0+cpu, with no available CUDA/device paths; Ubuntu 24.04 remains the CI target.
 
 ## Sources of current progress
 

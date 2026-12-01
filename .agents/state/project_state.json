@@ -802,6 +802,115 @@
       "sequence": 96,
       "task_id": "A026",
       "timestamp": "2026-12-01T23:10:36.026823+00:00"
+    },
+    {
+      "action": "session_workers_resumed",
+      "action_taken": "followup_task resumed the same existing workers",
+      "additional_distinct_workers": 0,
+      "history_preserved": true,
+      "observed_status": "interrupted",
+      "sequence": 97,
+      "task_ids": [
+        "A024",
+        "A025",
+        "A026"
+      ],
+      "timestamp": "2026-12-01T23:21:43.519242+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 98,
+      "sha256": "f117f332fffe9ae33353068ff150e1dab0859b7682f85044049dbcb815be4fb3",
+      "task_id": "A024",
+      "timestamp": "2026-12-01T23:25:56.181061+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 99,
+      "task_id": "A024",
+      "timestamp": "2026-12-01T23:25:56.184783+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 100,
+      "task_id": "A027",
+      "timestamp": "2026-12-01T23:25:56.327767+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 101,
+      "task_id": "A027",
+      "timestamp": "2026-12-01T23:25:56.331669+00:00"
+    },
+    {
+      "action": "session_workers_resumed",
+      "action_taken": "same workers resumed after owner continuation message",
+      "additional_distinct_workers": 0,
+      "history_preserved": true,
+      "observed_status": "interrupted",
+      "sequence": 102,
+      "task_ids": [
+        "A025",
+        "A026",
+        "A027"
+      ],
+      "timestamp": "2026-12-01T23:28:56.738597+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 103,
+      "sha256": "1f304eab969872d7fad03db9e0287dcffc6e4426a738c2ba4c98849e8c6c8c7d",
+      "task_id": "A026",
+      "timestamp": "2026-12-01T23:30:14.682953+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 104,
+      "task_id": "A026",
+      "timestamp": "2026-12-01T23:30:14.687022+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 105,
+      "task_id": "A028",
+      "timestamp": "2026-12-01T23:30:14.915697+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 106,
+      "task_id": "A028",
+      "timestamp": "2026-12-01T23:30:14.921056+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 107,
+      "sha256": "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae",
+      "task_id": "A025",
+      "timestamp": "2026-12-01T23:31:18.555618+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 108,
+      "task_id": "A025",
+      "timestamp": "2026-12-01T23:31:18.560598+00:00"
     }
   ],
   "local_execution_budget": {
@@ -909,7 +1018,7 @@
     "schema_version": 1
   },
   "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
-  "revision": 55,
+  "revision": 62,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -13044,14 +13153,36 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T23:03:56.321822+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T23:25:56.180925+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "f117f332fffe9ae33353068ff150e1dab0859b7682f85044049dbcb815be4fb3"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Inspected spatial formula families and temporal analytic rendering, backward UV/depth/visibility/jitter/reset contracts against A019 and coordinated A022 schema.",
+                "Independent review found per-frame source-manifest rebinding; worker corrected it to one immutable sequence-level manifest and added combined multi-frame validation plus negative hash/split controls.",
+                "Independently reran synthetic plus real manifest tests: 48 passed and 162 subtests passed; lint and formatting checks passed.",
+                "Actual generated frame hashes, deterministic original provenance, coordinate units and bounded fixture dimensions verified."
+              ],
+              "limitations": [
+                "Original synthetic point-sampled opaque orthographic rectangle fixtures only; no equivalence to game footage.",
+                "Analytic visibility does not guarantee validity of every bilinear history tap. Exposure1 only; HDR/perspective/transparency remain unsupported."
+              ],
+              "recorded_at": "2026-12-01T23:25:56.184762+00:00",
+              "report_sha256": "f117f332fffe9ae33353068ff150e1dab0859b7682f85044049dbcb815be4fb3",
+              "reviewer": "root-coordinator",
+              "source_commit": "660108ac0badf819ebe2f8304614d6e5df1ebedd",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T23:03:56.325961+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -13068,9 +13199,421 @@
       ],
       "id": "A024",
       "objective": "Generate bounded synthetic images and motion sequences with known depth and vectors.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "024",
+        "alternatives_considered": [
+          "External image/game assets rejected because the task requires originals and external incorporation remains blocked.",
+          "Calling jittered point samples exact box means rejected as a false protocol claim.",
+          "Using nearest old raster IDs as ground-truth visibility rejected because subpixel correspondence requires an analytic scene query.",
+          "Non-unit exposure/HDR, perspective camera motion, transparent surfaces and dynamic resolution deferred to separately named accepted protocols.",
+          "Direct imports of other workers' modules avoided in generator implementation; actual accepted A022 is used only by meaningful integration tests."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "pwd && rg --files -g 'AGENTS.md' -g '*handoff*' -g '*status*' -g '*registry*' -g '*matrix*' -g '*implementation_spec*'",
+          "cat AGENTS.md",
+          "git status --short && git rev-parse HEAD",
+          "cat PROJECT_STATUS.md HANDOFF.md",
+          "rg --files --hidden .agents | sort | tail -70",
+          "sed -n '2640,2690p' .agents/config/agent_registry.yaml",
+          "cat .agents/reports/handoffs/wave_02_closeout.md",
+          "cat research/implementation_spec.md",
+          "sed -n '110,190p' configs/research/experiment_matrix.json",
+          "sed -n '1,150p' research/temporal_reconstruction.md",
+          "cat pyproject.toml scripts/report_assignment.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/synthetic.py tests/test_synthetic_data.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/data/synthetic.py tests/test_synthetic_data.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py tests/test_data_manifests.py",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/synthetic.py tests/test_synthetic_data.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/synthetic.py tests/test_synthetic_data.py && git diff --check",
+          "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -c 'import platform, numpy; print(platform.python_version()); print(numpy.__version__)'"
+        ],
+        "commit_references": [
+          "11489725b1fa5dd5f33d9ab923e898b8a69b2579 initial assignment base",
+          "cdd86e71d62bc16c584784b96ad04cf464fd7b88 accepted A022 dependency integration and scoped comparison base"
+        ],
+        "completion_evidence": [
+          "src/repixel/data/synthetic.py implements both frozen A024 public APIs without external assets or dependency imports.",
+          "tests/test_synthetic_data.py contributes23passing tests and50subtests, including combined validation against accepted A022.",
+          "Combined focused test suite passed48tests and162subtests in0.32seconds; final scoped Ruff and whitespace checks passed.",
+          "datasets/synthetic/README.md documents precise recipe fields, array/metadata contracts, formulas, persistence boundary, finite limits and lack of real-game equivalence."
+        ],
+        "context_received": [
+          "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and latest accepted wave_02 closeout/context; historical pause text is superseded by coordinator-confirmed active reviewed continuation.",
+          ".agents/config/agent_registry.yaml A024 scope, objective and acceptance criteria.",
+          "research/implementation_spec.md and configs/research/experiment_matrix.json frozen SampleRecord-v1, FrameRecord-v1 and A024 public signatures.",
+          "research/temporal_reconstruction.md coordinate, visibility, depth, jitter and reset conventions.",
+          "A022 owner coordination fixed render/output extents to width,height and viewport to x,y, while degradation sizes remain height,width.",
+          "A022 accepted SyntheticTemporal-LinearSDR-v1 with explicit analytic_point_sample_v1 acquisition, optional visible_previous/disocclusion refs, and exposure1 only.",
+          "A025 owner received exact flat array/metadata fields and dimensions for downstream loader/augmentation composition.",
+          "Coordinator independent work-in-progress review identified inconsistent per-frame source-manifest hashes for one source ID; fixed before final submission."
+        ],
+        "decisions": [
+          "Preserved both frozen public signatures and returned unbatched contiguous canonical NumPy arrays with explicit metadata.",
+          "Implemented constant/ramp/edge/impulse/sinusoid/geometric families plus checkerboard and seeded texture helpers.",
+          "Use finite opaque orthographic translating rectangles over a background plane, with positive axial depth, optional axial translation, unique IDs and analytic occlusion.",
+          "Register temporal point acquisition separately as SyntheticTemporal-LinearSDR-v1; keep selected SDR exposure fixed1 and reject unsupported values.",
+          "Return in-memory frames. A composition adapter persists arrays/source manifests and replaces arrays with refs before A022 JSON validation.",
+          "Bind one sequence manifest to all frame content hashes, with per-frame hashes kept separately; preserve source identity across split relabeling.",
+          "Bound spatial pixels, total sequence pixels, dimensions, frames and object count before rendering."
+        ],
+        "environment": {
+          "ci_target": "Ubuntu24.04, separate from this actual host",
+          "device": "CPU only; no Torch/GPU operations",
+          "numpy": "2.3.5",
+          "python": "3.12.16"
+        },
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "The first source-manifest construction reused the spatial per-image descriptor for every temporal frame, violating A022 immutable scene-manifest consistency. It was replaced before submission.",
+          "First Ruff check failed with F401 and two E731 findings; corrected without weakening lint rules."
+        ],
+        "files_created": [
+          "src/repixel/data/synthetic.py",
+          "datasets/synthetic/README.md",
+          "tests/test_synthetic_data.py",
+          ".agents/reports/agents/024.json",
+          ".agents/reports/agents/024.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Call generate_spatial with documented family/height/width/seed/parameters mapping; use A023 make_pair for exact box pairs.",
+          "Call generate_sequence with render_extent[W,H], scale, frames and explicit scene/jitter/reset parameters. Arrays and metadata are flat top-level frame fields.",
+          "Persist shared sequence source_manifest once; retain source ID and shared source_manifest_sha256 for all frames. Per-frame content hashes remain separate.",
+          "Move source_manifest/content_sha256 diagnostics into SampleRecord metadata or preserve separately, replace every array by a safe path/dtype/shape/canonical digest ref, then validate the combined record envelope with A022.",
+          "Scope validation base is cdd86e71d62bc16c584784b96ad04cf464fd7b88 because root integrated accepted A022 during work. Initial assignment base remains11489725b1fa5dd5f33d9ab923e898b8a69b2579."
+        ],
+        "implementation_details": [
+          "Spatial generation returns float32 CHW HR plus resolved generator parameters, original license/attribution, source/code/content hashes and identity lineage.",
+          "Frame LR samples scene coordinates (p+0.5+jitter)*scale; unjittered HR samples output centers. Extents are width,height; jitter and vector components are x,y.",
+          "Moving-surface backward UV is (-vx/output_width,-vy/output_height). Background motion is valid zero when history is usable; reset zero vectors are explicitly invalid.",
+          "Previous material endpoints are evaluated in float64 against the previous analytic z-order; separate boolean geometry/correspondence/photometric/reactive/visibility/disocclusion buffers and surface IDs are emitted.",
+          "Positive current depth and predicted previous-view depth are separate, including a tested axial-motion case where they differ.",
+          "First/explicit reset frames invalidate history masks and use positive current-depth placeholders without claiming a previous correspondence.",
+          "A shared immutable sequence source manifest includes every frame's canonical array hashes and is independently serializable through accepted A022.",
+          "Canonical SHA256 includes sorted compact dtype/shape JSON, a newline and C-order bytes. Boolean/ID arrays use |b1/<i8; image/vector/depth arrays use <f4.",
+          "Spatial cap is 1048576 pixels and dimension4096. Sequence caps are256frames,16objects and1048576 combined raw/output pixels. No unbounded loops, GPU, training or file output occurs."
+        ],
+        "initial_repository_state": {
+          "accepted_dependency_head": "cdd86e71d62bc16c584784b96ad04cf464fd7b88",
+          "assignment": "A024",
+          "initial_base_commit": "11489725b1fa5dd5f33d9ab923e898b8a69b2579",
+          "observed": "Initially clean detached worktree with no synthetic implementation. Coordinator had activated reviewed continuation and started this assignment. During work, coordinator integrated independently accepted A022 into this worktree for concrete manifest integration checks. This remains the same original /root/a024 independent worker after a continuation message.",
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a024"
+        },
+        "limitations": [
+          "Original synthetic numerical fixtures are not equivalent to real game footage and do not establish model, perceptual, GPU, latency or rendering quality.",
+          "Only opaque constant-radiance rectangles, a finite background plane, orthographic projection and bounded translations are supported; spatial textures are a separate generator family.",
+          "Ground-truth geometry is analytic in float64 with float32 motion/depth storage rounding. Cross-platform/library bitwise floating arithmetic is not promised.",
+          "Analytic previous visibility does not guarantee validity of every discrete history interpolation tap; downstream temporal code must perform its own strict footprint checks.",
+          "Non-unit exposure/HDR, camera rotation/deformation, dynamic resolution and transparent multilayer reconstruction are unsupported and not claimed.",
+          "Generation is in-memory and bounded, without streaming/checkpoint/resume or automatic dataset/manifest persistence. Composition adapters must persist source evidence and replace arrays with canonical refs.",
+          "P0/S1 dataset split manifests, training runs, checkpoints and graphics benchmarks were not created or executed by A024.",
+          "Actual host is Linux with Python3.12.16 and NumPy2.3.5; no Ubuntu24.04 CI execution is claimed by this worker."
+        ],
+        "next_acceptance_criteria": [
+          "Independent review confirms reproducible originals, exact declared translations/visibility/depth/reset semantics and truthful exposure/protocol limitations.",
+          "Focused tests and lint/format gates pass on the submitted source; combined temporal manifest validation must remain part of the acceptance check.",
+          "Only the five A024 registered scope files change relative to accepted dependency head; coordinator records final integration SHA separately."
+        ],
+        "next_tasks": [
+          "Coordinator independently review code/tests, validate scoped commit and integrate A024 into main.",
+          "A025 preserve/transform all frame buffers and metadata consistently; A029/A030 compose accepted modules without changing acquisition/exposure assumptions.",
+          "Freeze source-disjoint original fixture splits before any P0/S1 execution and reject duplicated content through A022."
+        ],
+        "objective": "Implement the frozen generate_spatial(spec) and generate_sequence(spec) interfaces with bounded deterministic original arrays, exact declared motion/visibility/depth conventions, and auditable provenance.",
+        "problems_encountered": [
+          "An extent-order ambiguity was resolved with A022 against accepted temporal research: frame extents use width,height, degradation sizes use height,width.",
+          "Coordinator independent work-in-progress review caught per-frame source-manifest changes under one sequence source ID; fixed with one sequence-wide descriptor and a combined integration regression test.",
+          "Initial Ruff run reported one unused import and two assigned lambdas. All were corrected and files formatted; final lint/format checks pass.",
+          "Existing .gitignore data/ rule ignores src/repixel/data. Only the assigned source file is explicitly force-staged; ignore policy is unchanged."
+        ],
+        "problems_investigated": [
+          "No executable original synthetic spatial or temporal fixture generator existed.",
+          "Jittered analytic point samples cannot truthfully claim the selected spatial exact-box acquisition model.",
+          "Ground-truth material motion must stay separate from prior visibility, image-bound support and downstream bilinear-footprint acceptance.",
+          "One sequence source ID requires one immutable source manifest across all frames, even when individual frame content changes."
+        ],
+        "reasoning": [
+          "Analytic fixtures provide falsifiable numerical ground truth without implying scene realism or neural reconstruction quality.",
+          "Explicit acquisition and exposure protocols prevent downstream modules from applying the wrong degradation or normalization assumptions.",
+          "Scene-level source identity and combined manifest validation protect against split leakage and inconsistent provenance across frames.",
+          "Point visibility is not a substitute for later per-tap discrete history validation; this limit is documented rather than hidden by masks."
+        ],
+        "research_conducted": [
+          "Inspected accepted local research contracts, registry and handoff; no external research, asset acquisition, model download or third-party formula/code copying.",
+          "Derived rectangle backward normalized UV from rigid output-pixel translation and queried previous scene visibility analytically at the material endpoint."
+        ],
+        "specialization": "Original spatial and analytic temporal synthetic fixtures",
+        "status": "completed",
+        "technical_debt": [
+          "A029/A030 own composed persisted originals, complete immutable split manifests and end-to-end pipeline acceptance.",
+          "Broader temporal fixture families require a separately reviewed extension with precise acquisition/exposure/projection semantics.",
+          "The generator reads its own source file once at import to bind code identity; zip-import/source-unavailable packaging is not supported by this fixture module."
+        ],
+        "test_results": [
+          "All eight spatial families reproduce exact same-environment arrays/hashes; constants, ramp centers, edge/impulse/checkerboard/sinusoid/rectangle formulas have independently stated expected values.",
+          "Seeded texture differs across seeds without changing NumPy global RNG state; arrays are finite CHW contiguous canonical dtype with SDR range.",
+          "Tests verify x/y/diagonal/subpixel translations at2x/4x, occluded prior material, disoccluded background, entering objects, nonzero jitter, raw-versus-history coordinate distinction, odd/singleton grids and viewport origins.",
+          "Current-versus-predicted previous axial depth, first/explicit reset masks, exposure1 metadata and unsupported non-unit/nonfinite exposure rejection pass.",
+          "Combined four-frame JSON records pass real accepted A022 validation; conflicting immutable source hashes and a split relabel are explicitly rejected.",
+          "Bounds, invalid dimensions/scales/IDs/depth/jitter, unknown keys and malformed parameters fail before an unbounded allocation can occur.",
+          "One pytest warning originates in installed anyio's deprecated CallSpec2 alias; it did not change test outcomes."
+        ],
+        "tests_executed": [
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py",
+            "elapsed_test_seconds": 0.21,
+            "outcome": "passed",
+            "stage": "initial implementation before combined-manifest fix",
+            "subtests": 50,
+            "tests": 21
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py tests/test_data_manifests.py",
+            "composition": "23 A024 tests plus25 accepted A022 tests;50 plus112 subtests",
+            "elapsed_test_seconds": 0.32,
+            "outcome": "passed",
+            "stage": "final implementation with shared sequence manifest and actual A022 integration",
+            "subtests": 162,
+            "tests": 48
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/synthetic.py tests/test_synthetic_data.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/synthetic.py tests/test_synthetic_data.py && git diff --check",
+            "outcome": "passed; all checks passed,2files already formatted, no whitespace errors"
+          }
+        ],
+        "tools_used": [
+          "functions.exec tools.exec_command",
+          "functions.exec tools.apply_patch",
+          "collaboration.send_message with coordinator, A022 and A025",
+          "NumPy 2.3.5, local explicit PCG64 and Python standard library hashing/JSON",
+          "Python 3.12.16 pytest/unittest and Ruff",
+          "Git detached worktree"
+        ],
+        "worker_instance": "/root/a024"
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T23:25:56.180925+00:00",
+          "report": {
+            "agent_id": "024",
+            "alternatives_considered": [
+              "External image/game assets rejected because the task requires originals and external incorporation remains blocked.",
+              "Calling jittered point samples exact box means rejected as a false protocol claim.",
+              "Using nearest old raster IDs as ground-truth visibility rejected because subpixel correspondence requires an analytic scene query.",
+              "Non-unit exposure/HDR, perspective camera motion, transparent surfaces and dynamic resolution deferred to separately named accepted protocols.",
+              "Direct imports of other workers' modules avoided in generator implementation; actual accepted A022 is used only by meaningful integration tests."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "pwd && rg --files -g 'AGENTS.md' -g '*handoff*' -g '*status*' -g '*registry*' -g '*matrix*' -g '*implementation_spec*'",
+              "cat AGENTS.md",
+              "git status --short && git rev-parse HEAD",
+              "cat PROJECT_STATUS.md HANDOFF.md",
+              "rg --files --hidden .agents | sort | tail -70",
+              "sed -n '2640,2690p' .agents/config/agent_registry.yaml",
+              "cat .agents/reports/handoffs/wave_02_closeout.md",
+              "cat research/implementation_spec.md",
+              "sed -n '110,190p' configs/research/experiment_matrix.json",
+              "sed -n '1,150p' research/temporal_reconstruction.md",
+              "cat pyproject.toml scripts/report_assignment.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/synthetic.py tests/test_synthetic_data.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/data/synthetic.py tests/test_synthetic_data.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py tests/test_data_manifests.py",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/synthetic.py tests/test_synthetic_data.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/synthetic.py tests/test_synthetic_data.py && git diff --check",
+              "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -c 'import platform, numpy; print(platform.python_version()); print(numpy.__version__)'"
+            ],
+            "commit_references": [
+              "11489725b1fa5dd5f33d9ab923e898b8a69b2579 initial assignment base",
+              "cdd86e71d62bc16c584784b96ad04cf464fd7b88 accepted A022 dependency integration and scoped comparison base"
+            ],
+            "completion_evidence": [
+              "src/repixel/data/synthetic.py implements both frozen A024 public APIs without external assets or dependency imports.",
+              "tests/test_synthetic_data.py contributes23passing tests and50subtests, including combined validation against accepted A022.",
+              "Combined focused test suite passed48tests and162subtests in0.32seconds; final scoped Ruff and whitespace checks passed.",
+              "datasets/synthetic/README.md documents precise recipe fields, array/metadata contracts, formulas, persistence boundary, finite limits and lack of real-game equivalence."
+            ],
+            "context_received": [
+              "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and latest accepted wave_02 closeout/context; historical pause text is superseded by coordinator-confirmed active reviewed continuation.",
+              ".agents/config/agent_registry.yaml A024 scope, objective and acceptance criteria.",
+              "research/implementation_spec.md and configs/research/experiment_matrix.json frozen SampleRecord-v1, FrameRecord-v1 and A024 public signatures.",
+              "research/temporal_reconstruction.md coordinate, visibility, depth, jitter and reset conventions.",
+              "A022 owner coordination fixed render/output extents to width,height and viewport to x,y, while degradation sizes remain height,width.",
+              "A022 accepted SyntheticTemporal-LinearSDR-v1 with explicit analytic_point_sample_v1 acquisition, optional visible_previous/disocclusion refs, and exposure1 only.",
+              "A025 owner received exact flat array/metadata fields and dimensions for downstream loader/augmentation composition.",
+              "Coordinator independent work-in-progress review identified inconsistent per-frame source-manifest hashes for one source ID; fixed before final submission."
+            ],
+            "decisions": [
+              "Preserved both frozen public signatures and returned unbatched contiguous canonical NumPy arrays with explicit metadata.",
+              "Implemented constant/ramp/edge/impulse/sinusoid/geometric families plus checkerboard and seeded texture helpers.",
+              "Use finite opaque orthographic translating rectangles over a background plane, with positive axial depth, optional axial translation, unique IDs and analytic occlusion.",
+              "Register temporal point acquisition separately as SyntheticTemporal-LinearSDR-v1; keep selected SDR exposure fixed1 and reject unsupported values.",
+              "Return in-memory frames. A composition adapter persists arrays/source manifests and replaces arrays with refs before A022 JSON validation.",
+              "Bind one sequence manifest to all frame content hashes, with per-frame hashes kept separately; preserve source identity across split relabeling.",
+              "Bound spatial pixels, total sequence pixels, dimensions, frames and object count before rendering."
+            ],
+            "environment": {
+              "ci_target": "Ubuntu24.04, separate from this actual host",
+              "device": "CPU only; no Torch/GPU operations",
+              "numpy": "2.3.5",
+              "python": "3.12.16"
+            },
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "The first source-manifest construction reused the spatial per-image descriptor for every temporal frame, violating A022 immutable scene-manifest consistency. It was replaced before submission.",
+              "First Ruff check failed with F401 and two E731 findings; corrected without weakening lint rules."
+            ],
+            "files_created": [
+              "src/repixel/data/synthetic.py",
+              "datasets/synthetic/README.md",
+              "tests/test_synthetic_data.py",
+              ".agents/reports/agents/024.json",
+              ".agents/reports/agents/024.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Call generate_spatial with documented family/height/width/seed/parameters mapping; use A023 make_pair for exact box pairs.",
+              "Call generate_sequence with render_extent[W,H], scale, frames and explicit scene/jitter/reset parameters. Arrays and metadata are flat top-level frame fields.",
+              "Persist shared sequence source_manifest once; retain source ID and shared source_manifest_sha256 for all frames. Per-frame content hashes remain separate.",
+              "Move source_manifest/content_sha256 diagnostics into SampleRecord metadata or preserve separately, replace every array by a safe path/dtype/shape/canonical digest ref, then validate the combined record envelope with A022.",
+              "Scope validation base is cdd86e71d62bc16c584784b96ad04cf464fd7b88 because root integrated accepted A022 during work. Initial assignment base remains11489725b1fa5dd5f33d9ab923e898b8a69b2579."
+            ],
+            "implementation_details": [
+              "Spatial generation returns float32 CHW HR plus resolved generator parameters, original license/attribution, source/code/content hashes and identity lineage.",
+              "Frame LR samples scene coordinates (p+0.5+jitter)*scale; unjittered HR samples output centers. Extents are width,height; jitter and vector components are x,y.",
+              "Moving-surface backward UV is (-vx/output_width,-vy/output_height). Background motion is valid zero when history is usable; reset zero vectors are explicitly invalid.",
+              "Previous material endpoints are evaluated in float64 against the previous analytic z-order; separate boolean geometry/correspondence/photometric/reactive/visibility/disocclusion buffers and surface IDs are emitted.",
+              "Positive current depth and predicted previous-view depth are separate, including a tested axial-motion case where they differ.",
+              "First/explicit reset frames invalidate history masks and use positive current-depth placeholders without claiming a previous correspondence.",
+              "A shared immutable sequence source manifest includes every frame's canonical array hashes and is independently serializable through accepted A022.",
+              "Canonical SHA256 includes sorted compact dtype/shape JSON, a newline and C-order bytes. Boolean/ID arrays use |b1/<i8; image/vector/depth arrays use <f4.",
+              "Spatial cap is 1048576 pixels and dimension4096. Sequence caps are256frames,16objects and1048576 combined raw/output pixels. No unbounded loops, GPU, training or file output occurs."
+            ],
+            "initial_repository_state": {
+              "accepted_dependency_head": "cdd86e71d62bc16c584784b96ad04cf464fd7b88",
+              "assignment": "A024",
+              "initial_base_commit": "11489725b1fa5dd5f33d9ab923e898b8a69b2579",
+              "observed": "Initially clean detached worktree with no synthetic implementation. Coordinator had activated reviewed continuation and started this assignment. During work, coordinator integrated independently accepted A022 into this worktree for concrete manifest integration checks. This remains the same original /root/a024 independent worker after a continuation message.",
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a024"
+            },
+            "limitations": [
+              "Original synthetic numerical fixtures are not equivalent to real game footage and do not establish model, perceptual, GPU, latency or rendering quality.",
+              "Only opaque constant-radiance rectangles, a finite background plane, orthographic projection and bounded translations are supported; spatial textures are a separate generator family.",
+              "Ground-truth geometry is analytic in float64 with float32 motion/depth storage rounding. Cross-platform/library bitwise floating arithmetic is not promised.",
+              "Analytic previous visibility does not guarantee validity of every discrete history interpolation tap; downstream temporal code must perform its own strict footprint checks.",
+              "Non-unit exposure/HDR, camera rotation/deformation, dynamic resolution and transparent multilayer reconstruction are unsupported and not claimed.",
+              "Generation is in-memory and bounded, without streaming/checkpoint/resume or automatic dataset/manifest persistence. Composition adapters must persist source evidence and replace arrays with canonical refs.",
+              "P0/S1 dataset split manifests, training runs, checkpoints and graphics benchmarks were not created or executed by A024.",
+              "Actual host is Linux with Python3.12.16 and NumPy2.3.5; no Ubuntu24.04 CI execution is claimed by this worker."
+            ],
+            "next_acceptance_criteria": [
+              "Independent review confirms reproducible originals, exact declared translations/visibility/depth/reset semantics and truthful exposure/protocol limitations.",
+              "Focused tests and lint/format gates pass on the submitted source; combined temporal manifest validation must remain part of the acceptance check.",
+              "Only the five A024 registered scope files change relative to accepted dependency head; coordinator records final integration SHA separately."
+            ],
+            "next_tasks": [
+              "Coordinator independently review code/tests, validate scoped commit and integrate A024 into main.",
+              "A025 preserve/transform all frame buffers and metadata consistently; A029/A030 compose accepted modules without changing acquisition/exposure assumptions.",
+              "Freeze source-disjoint original fixture splits before any P0/S1 execution and reject duplicated content through A022."
+            ],
+            "objective": "Implement the frozen generate_spatial(spec) and generate_sequence(spec) interfaces with bounded deterministic original arrays, exact declared motion/visibility/depth conventions, and auditable provenance.",
+            "problems_encountered": [
+              "An extent-order ambiguity was resolved with A022 against accepted temporal research: frame extents use width,height, degradation sizes use height,width.",
+              "Coordinator independent work-in-progress review caught per-frame source-manifest changes under one sequence source ID; fixed with one sequence-wide descriptor and a combined integration regression test.",
+              "Initial Ruff run reported one unused import and two assigned lambdas. All were corrected and files formatted; final lint/format checks pass.",
+              "Existing .gitignore data/ rule ignores src/repixel/data. Only the assigned source file is explicitly force-staged; ignore policy is unchanged."
+            ],
+            "problems_investigated": [
+              "No executable original synthetic spatial or temporal fixture generator existed.",
+              "Jittered analytic point samples cannot truthfully claim the selected spatial exact-box acquisition model.",
+              "Ground-truth material motion must stay separate from prior visibility, image-bound support and downstream bilinear-footprint acceptance.",
+              "One sequence source ID requires one immutable source manifest across all frames, even when individual frame content changes."
+            ],
+            "reasoning": [
+              "Analytic fixtures provide falsifiable numerical ground truth without implying scene realism or neural reconstruction quality.",
+              "Explicit acquisition and exposure protocols prevent downstream modules from applying the wrong degradation or normalization assumptions.",
+              "Scene-level source identity and combined manifest validation protect against split leakage and inconsistent provenance across frames.",
+              "Point visibility is not a substitute for later per-tap discrete history validation; this limit is documented rather than hidden by masks."
+            ],
+            "research_conducted": [
+              "Inspected accepted local research contracts, registry and handoff; no external research, asset acquisition, model download or third-party formula/code copying.",
+              "Derived rectangle backward normalized UV from rigid output-pixel translation and queried previous scene visibility analytically at the material endpoint."
+            ],
+            "specialization": "Original spatial and analytic temporal synthetic fixtures",
+            "status": "completed",
+            "technical_debt": [
+              "A029/A030 own composed persisted originals, complete immutable split manifests and end-to-end pipeline acceptance.",
+              "Broader temporal fixture families require a separately reviewed extension with precise acquisition/exposure/projection semantics.",
+              "The generator reads its own source file once at import to bind code identity; zip-import/source-unavailable packaging is not supported by this fixture module."
+            ],
+            "test_results": [
+              "All eight spatial families reproduce exact same-environment arrays/hashes; constants, ramp centers, edge/impulse/checkerboard/sinusoid/rectangle formulas have independently stated expected values.",
+              "Seeded texture differs across seeds without changing NumPy global RNG state; arrays are finite CHW contiguous canonical dtype with SDR range.",
+              "Tests verify x/y/diagonal/subpixel translations at2x/4x, occluded prior material, disoccluded background, entering objects, nonzero jitter, raw-versus-history coordinate distinction, odd/singleton grids and viewport origins.",
+              "Current-versus-predicted previous axial depth, first/explicit reset masks, exposure1 metadata and unsupported non-unit/nonfinite exposure rejection pass.",
+              "Combined four-frame JSON records pass real accepted A022 validation; conflicting immutable source hashes and a split relabel are explicitly rejected.",
+              "Bounds, invalid dimensions/scales/IDs/depth/jitter, unknown keys and malformed parameters fail before an unbounded allocation can occur.",
+              "One pytest warning originates in installed anyio's deprecated CallSpec2 alias; it did not change test outcomes."
+            ],
+            "tests_executed": [
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py",
+                "elapsed_test_seconds": 0.21,
+                "outcome": "passed",
+                "stage": "initial implementation before combined-manifest fix",
+                "subtests": 50,
+                "tests": 21
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_synthetic_data.py tests/test_data_manifests.py",
+                "composition": "23 A024 tests plus25 accepted A022 tests;50 plus112 subtests",
+                "elapsed_test_seconds": 0.32,
+                "outcome": "passed",
+                "stage": "final implementation with shared sequence manifest and actual A022 integration",
+                "subtests": 162,
+                "tests": 48
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/synthetic.py tests/test_synthetic_data.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/synthetic.py tests/test_synthetic_data.py && git diff --check",
+                "outcome": "passed; all checks passed,2files already formatted, no whitespace errors"
+              }
+            ],
+            "tools_used": [
+              "functions.exec tools.exec_command",
+              "functions.exec tools.apply_patch",
+              "collaboration.send_message with coordinator, A022 and A025",
+              "NumPy 2.3.5, local explicit PCG64 and Python standard library hashing/JSON",
+              "Python 3.12.16 pytest/unittest and Ruff",
+              "Git detached worktree"
+            ],
+            "worker_instance": "/root/a024"
+          },
+          "sha256": "f117f332fffe9ae33353068ff150e1dab0859b7682f85044049dbcb815be4fb3"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Inspected spatial formula families and temporal analytic rendering, backward UV/depth/visibility/jitter/reset contracts against A019 and coordinated A022 schema.",
+          "Independent review found per-frame source-manifest rebinding; worker corrected it to one immutable sequence-level manifest and added combined multi-frame validation plus negative hash/split controls.",
+          "Independently reran synthetic plus real manifest tests: 48 passed and 162 subtests passed; lint and formatting checks passed.",
+          "Actual generated frame hashes, deterministic original provenance, coordinate units and bounded fixture dimensions verified."
+        ],
+        "limitations": [
+          "Original synthetic point-sampled opaque orthographic rectangle fixtures only; no equivalence to game footage.",
+          "Analytic visibility does not guarantee validity of every bilinear history tap. Exposure1 only; HDR/perspective/transparency remain unsupported."
+        ],
+        "recorded_at": "2026-12-01T23:25:56.184762+00:00",
+        "report_sha256": "f117f332fffe9ae33353068ff150e1dab0859b7682f85044049dbcb815be4fb3",
+        "reviewer": "root-coordinator",
+        "source_commit": "660108ac0badf819ebe2f8304614d6e5df1ebedd",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "src/repixel/data/synthetic.py",
         "datasets/synthetic/README.md",
@@ -13078,7 +13621,7 @@
         ".agents/reports/agents/024.json",
         ".agents/reports/agents/024.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Synthetic spatial and motion sequences",
       "wave": 3
     },
@@ -13091,14 +13634,37 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T23:06:24.807049+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T23:31:18.555426+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Inspected injected array loading, canonical content validation, conventional transform callback, immutable source metadata, tensor collation, seeding and aligned temporal transforms.",
+                "Independent combined loader/manifest/degradation rerun: 55 passed,270subtests passed,1narrow AF_UNIX transport capability skip in2.08s.",
+                "Actual two-worker NumPy IPC seed reproduction and actual single-process tensor DataLoader pass; tensor FD transport test remains enabled on hosts with AF_UNIX.",
+                "Non-square temporal crop tests verify normalized UV rescaling and explicit prior crop agreement; flip/transpose update vectors,jitter,extents; prohibited jitter+0.5 rejects without clamping."
+              ],
+              "limitations": [
+                "This sandbox denies AF_UNIX tensor-sharing transport; hosted CPU-neural CI must establish the corresponding multiprocess tensor path.",
+                "Temporal crop requires declared identical previous/current crop geometry; temporal random per-frame transforms and unsupported rotations reject.",
+                "Injected loader owns filesystem containment; dataset validates supplied array bytes,dimensions,numerics and recorded provenance."
+              ],
+              "recorded_at": "2026-12-01T23:31:18.560575+00:00",
+              "report_sha256": "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae",
+              "reviewer": "root-coordinator",
+              "source_commit": "c72011c5556765377a4d6bb2ef1e502b80cc5a63",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T23:06:24.810465+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -13115,9 +13681,486 @@
       ],
       "id": "A025",
       "objective": "Implement optional PyTorch loaders and geometry-preserving paired augmentations.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "025",
+        "alternatives_considered": [
+          "Implicit resize/cast, zero-filled absent motion and hash-free loading rejected because they hide incompatible or corrupt inputs.",
+          "Temporal crop with unknown/different previous geometry rejected rather than assuming unchanged normalized motion.",
+          "Arbitrary rotation, repeated nonidentity runtime augmentation and jitter flips producing +0.5 reject explicitly; compose supported operations in one spec.",
+          "Ambiguous callable-return-spec behavior removed after coordinator review; conventional callable-return-sample contract retained.",
+          "Changing process/socket policy or claiming multiworker tensor transport passed rejected; capability skip records the actual limitation."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          {
+            "command": "Read scoped contract/status/handoff/registry/spec/schema and accepted A022/A023 implementations; git status --short; git rev-parse HEAD",
+            "outcome": "Clean initial base and accepted dependency head recorded above."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py",
+            "outcome": "First run:13 passed,1 failed,40 subtests passed in22.60s. Failure was Torch multiprocessing FD sharing denied AF_UNIX socket creation; original test remained active on capable hosts."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py",
+            "outcome": "After narrow capability probe and real NumPy-IPC worker test:15 passed,1 skipped,40 subtests passed in2.18s."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py tests/test_data_manifests.py tests/test_degradation.py",
+            "outcome": "Final run after conventional callback and crop-visibility fixes:55 passed,1 skipped,270 subtests passed in2.29s."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py",
+            "outcome": "Final exit0; all checks passed. One earlier unused import was removed."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py; subsequent -m ruff format --check with same files",
+            "outcome": "Formatter applied; final all3 files already formatted."
+          },
+          {
+            "command": "Python platform/version probe and /etc/os-release inspection",
+            "outcome": "Debian13 x86_64, Python3.12.16, NumPy2.3.5, PyTorch2.15.0+cpu, CUDA unavailable. Torch tests set one intra-op thread."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/025.json",
+            "outcome": "Exit0; Markdown rendered from authoritative JSON."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+            "outcome": "Exit0; passed true, errors empty."
+          },
+          {
+            "command": "Python jsonschema/runtime report validation, exact Markdown renderer parity, source evidence hashes, worker identity and17-test-count assertions",
+            "outcome": "Exit0; all passed."
+          },
+          {
+            "command": "git diff --cached --check; git diff --cached --stat",
+            "outcome": "Exit0; no whitespace errors, exactly five task-owned files staged."
+          }
+        ],
+        "commit_references": [
+          {
+            "base_commit": "73e1effadf17e7017133bda814593a679ba6b82e"
+          },
+          {
+            "A022_worker_commit": "d7f3b4b89474f76073150f3b3edfb7c74b78759c",
+            "accepted_dependency_head": "2fd0579be9b4037c64f4eeaf9d6fb8557f678b7e"
+          }
+        ],
+        "completion_evidence": [
+          {
+            "path": "src/repixel/data/dataset.py",
+            "sha256": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2"
+          },
+          {
+            "path": "src/repixel/data/augmentation.py",
+            "sha256": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb"
+          },
+          {
+            "path": "tests/test_dataset_loader.py",
+            "sha256": "9673b77c4058c4a7297330cc6946814d38d564c53df48899ba55ebbe0228303e"
+          },
+          {
+            "acceptance": "Authored completion; independent coordinator acceptance/integration recorded separately.",
+            "actual_runtime_worker": "/root/a025",
+            "final_verification": "55 tests passed,1 exact environment skip,270 subtests passed; Ruff check and format check pass."
+          },
+          {
+            "independent_reviewer": "/root",
+            "integration_sha": "Coordinator records final acceptance/integration separately.",
+            "observed_message": "Coordinator independently reran55tests and270subtests with1 narrow transport skip and reviewed implementation; requested jitter -0.5 flip rejection is already tested and explicitly limited."
+          }
+        ],
+        "context_received": [
+          "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest Wave2 closeout and A025 context/registry.",
+          "research/implementation_spec.md and exact A025/SampleRecord-v1 interfaces in configs/research/experiment_matrix.json.",
+          "Owner continuation A021–A100 is activated by reviewed .agents/config/continuation_20261201.json; historical pause notices are preserved.",
+          "A023 crop_origin is source-relative HR y,x of the supplied patch; only bottom/right trim.",
+          "A022 validates {schema_version:1,records:[...]} without normalization and uses dtype/shape/header-bound array hashes; real accepted module used in tests.",
+          "A024 communicated flat temporal fields, [W,H] extents, viewport x,y and distinct analytic temporal protocol; A024 module was not imported or modified.",
+          "Coordinator requested conventional callable(sample)->sample transforms and narrowly probed AF_UNIX capability skip for local Torch tensor IPC."
+        ],
+        "decisions": [
+          "Manifest validation delegates to accepted A022 before loading; injected load_array receives copies of exact source refs.",
+          "Strict dtype, shape, C-contiguity and header-prefixed content SHA256 verification precede any augmentation or tensor conversion.",
+          "Default identity is deterministic and independent storage; transformations are crop, hflip, vflip, transpose in that order.",
+          "Temporal crops require explicit matching previous_crop and previous_render_extent; otherwise reject. UV x/y scale by original/crop width/height before flips/transpose.",
+          "Crop-induced out-of-viewport UV correspondences are invalidated; geometry and photometry remain separate. Future history samplers must additionally validate all interpolation taps.",
+          "Source degradation, lineage and storage_refs remain original provenance; runtime_augmentation explicitly records source HR crop origin, LR/HR crop, operation order and resulting shapes.",
+          "Static transform mappings work for spatial/temporal data. Spatial callable transforms return loaded samples and cannot change validated source metadata; temporal callbacks reject to avoid per-frame stochastic inconsistency.",
+          "Torch is imported lazily at operation boundaries; PairDataset is a standard map-style object accepted by DataLoader without importing Torch on module import.",
+          "Seed worker Python/NumPy RNGs from torch.initial_seed modulo2**32; fixed caller Generator and cursor/epoch ownership are explicit.",
+          "Retain normal2-worker tensor transport test for capable CI; skip only on a direct AF_UNIX socket PermissionError. Exercise real2-worker loading/collation with NumPy payload IPC locally."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Normal Torch tensor transport through multiprocessing cannot execute in this sandbox because Unix socket creation is denied. Capability is not inferred from the successful NumPy IPC alternative."
+        ],
+        "files_created": [
+          "src/repixel/data/dataset.py",
+          "src/repixel/data/augmentation.py",
+          "tests/test_dataset_loader.py",
+          ".agents/reports/agents/025.json",
+          ".agents/reports/agents/025.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Use PairDataset(records,load_array=loader,transform=None) then torch.utils.data.DataLoader(...,collate_fn=collate_samples,worker_init_fn=seed_worker,generator=torch.Generator().manual_seed(seed)).",
+          "load_array(ref) returns a canonical NumPy ndarray matching ref dtype/shape/SHA; unsafe paths/symlinks must be checked by that loader.",
+          "Use transform={crop:[y,x,h,w],hflip:bool,vflip:bool,transpose:bool}; transform_sample also accepts flat loaded records. Callable spatial transforms return a packed loaded sample, e.g. lambda sample: transform_sample(sample,spec).",
+          "Temporal crop additionally needs previous_crop equal to crop and previous_render_extent equal to current [W,H]. Fixed same spec must be applied to adjacent frames.",
+          "Runtime augmented geometry is under metadata.runtime_augmentation; metadata.storage_refs, degradation and lineage describe original inputs.",
+          "No branches, pushes, shared state/config edits, extra workers or network/GPU activity were performed by A025."
+        ],
+        "implementation_details": [
+          "PairDataset validates all supplied records together, loads every required/optional auxiliary array, checks canonical hashes and values, applies a fixed spec or spatial callback and returns CPU CHW tensors plus metadata.",
+          "collate_samples validates numerical buffers and matches all shapes, dtypes, scale, color profile, protocol, exposure and auxiliary field sets before stacking NCHW and deep-copying one metadata record per member.",
+          "transform_sample supports flat generator-style loaded records and packed {arrays,metadata}, retains input style, and copies all arrays/metadata.",
+          "Temporal vector components, mask/depth/ID positions, jitter, render/output extents and viewport origin/size transform together; projection depth declarations are preserved.",
+          "Tests include16 spatial transform combinations, non-square temporal fixtures, explicit raw-coordinate mapping, crop visibility, source/hash preservation, corrupt inputs, missing Torch, real worker seeds and DataLoader batching."
+        ],
+        "initial_repository_state": {
+          "base_commit": "73e1effadf17e7017133bda814593a679ba6b82e",
+          "dependency_integration": "Coordinator brought independently accepted A022 commit into this worktree; A025 changes begin after that dependency head.",
+          "dependency_integration_commit": "2fd0579be9b4037c64f4eeaf9d6fb8557f678b7e",
+          "initial_status": "clean detached worktree; A023 accepted; A022 initially absent",
+          "worker_identity": "Actual spawned /root/a025; same assignment resumed after interruptions, no extra worker spawned.",
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a025"
+        },
+        "limitations": [
+          "CPU NumPy/PyTorch reference implementation only; no GPU execution, training, model, external acquisition or visual quality/performance claim.",
+          "Local Debian13 evidence is distinct from required Ubuntu24.04 hosted CI. Full2-worker Torch tensor IPC remains locally skipped for the exact observed permission boundary.",
+          "Injected loader owns filesystem root/symlink containment and decoding. Dataset performs no file or network I/O and cannot establish undeclared source rights beyond A022 manifest validation.",
+          "Temporal crop supports only explicitly equal current/previous geometry; dynamic-resolution/different-crop transforms and arbitrary rotations reject.",
+          "Jitter sign flips of exact -0.5 would produce prohibited +0.5 and reject; no implicit wrapping/resampling.",
+          "Apply the same static temporal transform to predecessor/current samples. Crop coverage checks do not replace downstream temporal interpolation-footprint validation.",
+          "Source degradation/lineage/storage_refs remain provenance; runtime transformed samples are not automatically persistable manifests or rehashed derived assets.",
+          "One nonidentity runtime transform is supported per sample; compose operations in that spec. Temporal callable transforms and custom data/augmented metadata persistence remain outside this contract."
+        ],
+        "next_acceptance_criteria": [
+          "Independent scoped review and repeated CPU tests including A022/A023 compatibility.",
+          "A030 verifies manifested synthetic composition and honest optional-dependency/transport limitations without promoting training quality."
+        ],
+        "next_tasks": [
+          "Coordinator independently review scoped diff and tests, accept/integrate commit and record integration SHA separately.",
+          "Run normal multiprocess tensor transport test on capable Ubuntu24.04 CPU-neural CI."
+        ],
+        "objective": "Implement frozen A025 PairDataset, collate_samples and transform_sample interfaces with validated source arrays, aligned geometry, explicit temporal transforms and deterministic worker seeding.",
+        "problems_encountered": [
+          "First real multiprocess tensor test hit PermissionError creating AF_UNIX socket in Torch storage FD sharing and timed out after20seconds.",
+          "Coordinator interruptions resumed same worker and worktree; no count inflation.",
+          "Initial Ruff unused-import finding corrected; a patch context mismatch after formatting was reread and reapplied without out-of-scope changes."
+        ],
+        "problems_investigated": [
+          "Exact HR/LR crop phase and alignment through all crop/flip/transpose combinations at2x/4x.",
+          "Normalized backward UV displacement conversion under crop and axis transforms, jitter sign/axis changes, viewport metadata and new crop visibility.",
+          "Optional Torch import boundary, actual buffer validation, source metadata isolation and per-member batching.",
+          "Reproducible Python/NumPy worker randomness with fixed Torch DataLoader generator; local Torch tensor IPC socket restriction."
+        ],
+        "reasoning": [
+          "The source hashes describe acquired buffers and must never be presented as hashes of augmented pixels. Runtime descriptors retain that distinction.",
+          "Normalized UV motion must change units after cropping; requiring known shared crop geometry permits an exact transform without inventing previous frame state.",
+          "The loader verifies data independently of manifest declarations because a syntactically valid checksum cannot establish actual file contents or finite pixel values."
+        ],
+        "research_conducted": [
+          "Read accepted local contracts and coordinated exact interfaces with /root/a022, /root/a024 and /root. No external research, downloads or network acquisition."
+        ],
+        "runtime_worker_id": "/root/a025",
+        "specialization": "Aligned NumPy augmentation and optional CPU PyTorch loading",
+        "status": "completed",
+        "technical_debt": [
+          "A029/A030 must independently compose accepted A024 original generators and the optional loader with full manifest/provenance validation.",
+          "Downstream history samplers must reject invalid/outside taps independently of geometry/correspondence masks."
+        ],
+        "test_results": [
+          "Final combined suite:55 passed,1 skipped,270 subtests passed in2.29s. A025 comprises17 tests, including one environment-capability skip.",
+          "Known UV, jitter, crop/orientation and independent scalar-coordinate expectations passed;2x/4x block alignment exactly preserved.",
+          "Real2-worker DataLoader executions repeat fixed generator seeds and NumPy IPC batch payloads; worker seeds differ by one. Single-process DataLoader returns actual CPU NCHW tensors.",
+          "Strictly scoped skip: sandbox denies Unix sockets required for Torch tensor FD sharing. That normal tensor-transport test remains enabled on a capable host.",
+          "Missing Torch explicitly raises informative ImportError; importing dataset/augmentation without Torch succeeds.",
+          "Only warning is environment anyio pytest plugin PytestRemovedIn10Warning; no product warning or failure in final run.",
+          "Formal JSON Schema/runtime report validation, generated Markdown parity, actual worker identity and every code/test evidence hash passed."
+        ],
+        "tests_executed": [
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py tests/test_data_manifests.py tests/test_degradation.py",
+            "outcome": "Final55passed,1skipped,270subtests passed; no training or benchmark."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py",
+            "outcome": "Passed."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py",
+            "outcome": "Passed."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+            "outcome": "Exit0; passed true, errors empty."
+          },
+          {
+            "command": "Python jsonschema/runtime report validation, exact Markdown renderer parity, source evidence hashes, worker identity and17-test-count assertions",
+            "outcome": "Exit0; all passed."
+          }
+        ],
+        "tools_used": [
+          "functions.exec with scoped Python/shell/apply_patch, pytest, Ruff, Git and report renderer.",
+          "collaboration.send_message for owner interface coordination; no worker spawning."
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T23:31:18.555426+00:00",
+          "report": {
+            "agent_id": "025",
+            "alternatives_considered": [
+              "Implicit resize/cast, zero-filled absent motion and hash-free loading rejected because they hide incompatible or corrupt inputs.",
+              "Temporal crop with unknown/different previous geometry rejected rather than assuming unchanged normalized motion.",
+              "Arbitrary rotation, repeated nonidentity runtime augmentation and jitter flips producing +0.5 reject explicitly; compose supported operations in one spec.",
+              "Ambiguous callable-return-spec behavior removed after coordinator review; conventional callable-return-sample contract retained.",
+              "Changing process/socket policy or claiming multiworker tensor transport passed rejected; capability skip records the actual limitation."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              {
+                "command": "Read scoped contract/status/handoff/registry/spec/schema and accepted A022/A023 implementations; git status --short; git rev-parse HEAD",
+                "outcome": "Clean initial base and accepted dependency head recorded above."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py",
+                "outcome": "First run:13 passed,1 failed,40 subtests passed in22.60s. Failure was Torch multiprocessing FD sharing denied AF_UNIX socket creation; original test remained active on capable hosts."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py",
+                "outcome": "After narrow capability probe and real NumPy-IPC worker test:15 passed,1 skipped,40 subtests passed in2.18s."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py tests/test_data_manifests.py tests/test_degradation.py",
+                "outcome": "Final run after conventional callback and crop-visibility fixes:55 passed,1 skipped,270 subtests passed in2.29s."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py",
+                "outcome": "Final exit0; all checks passed. One earlier unused import was removed."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py; subsequent -m ruff format --check with same files",
+                "outcome": "Formatter applied; final all3 files already formatted."
+              },
+              {
+                "command": "Python platform/version probe and /etc/os-release inspection",
+                "outcome": "Debian13 x86_64, Python3.12.16, NumPy2.3.5, PyTorch2.15.0+cpu, CUDA unavailable. Torch tests set one intra-op thread."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/025.json",
+                "outcome": "Exit0; Markdown rendered from authoritative JSON."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+                "outcome": "Exit0; passed true, errors empty."
+              },
+              {
+                "command": "Python jsonschema/runtime report validation, exact Markdown renderer parity, source evidence hashes, worker identity and17-test-count assertions",
+                "outcome": "Exit0; all passed."
+              },
+              {
+                "command": "git diff --cached --check; git diff --cached --stat",
+                "outcome": "Exit0; no whitespace errors, exactly five task-owned files staged."
+              }
+            ],
+            "commit_references": [
+              {
+                "base_commit": "73e1effadf17e7017133bda814593a679ba6b82e"
+              },
+              {
+                "A022_worker_commit": "d7f3b4b89474f76073150f3b3edfb7c74b78759c",
+                "accepted_dependency_head": "2fd0579be9b4037c64f4eeaf9d6fb8557f678b7e"
+              }
+            ],
+            "completion_evidence": [
+              {
+                "path": "src/repixel/data/dataset.py",
+                "sha256": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2"
+              },
+              {
+                "path": "src/repixel/data/augmentation.py",
+                "sha256": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb"
+              },
+              {
+                "path": "tests/test_dataset_loader.py",
+                "sha256": "9673b77c4058c4a7297330cc6946814d38d564c53df48899ba55ebbe0228303e"
+              },
+              {
+                "acceptance": "Authored completion; independent coordinator acceptance/integration recorded separately.",
+                "actual_runtime_worker": "/root/a025",
+                "final_verification": "55 tests passed,1 exact environment skip,270 subtests passed; Ruff check and format check pass."
+              },
+              {
+                "independent_reviewer": "/root",
+                "integration_sha": "Coordinator records final acceptance/integration separately.",
+                "observed_message": "Coordinator independently reran55tests and270subtests with1 narrow transport skip and reviewed implementation; requested jitter -0.5 flip rejection is already tested and explicitly limited."
+              }
+            ],
+            "context_received": [
+              "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest Wave2 closeout and A025 context/registry.",
+              "research/implementation_spec.md and exact A025/SampleRecord-v1 interfaces in configs/research/experiment_matrix.json.",
+              "Owner continuation A021–A100 is activated by reviewed .agents/config/continuation_20261201.json; historical pause notices are preserved.",
+              "A023 crop_origin is source-relative HR y,x of the supplied patch; only bottom/right trim.",
+              "A022 validates {schema_version:1,records:[...]} without normalization and uses dtype/shape/header-bound array hashes; real accepted module used in tests.",
+              "A024 communicated flat temporal fields, [W,H] extents, viewport x,y and distinct analytic temporal protocol; A024 module was not imported or modified.",
+              "Coordinator requested conventional callable(sample)->sample transforms and narrowly probed AF_UNIX capability skip for local Torch tensor IPC."
+            ],
+            "decisions": [
+              "Manifest validation delegates to accepted A022 before loading; injected load_array receives copies of exact source refs.",
+              "Strict dtype, shape, C-contiguity and header-prefixed content SHA256 verification precede any augmentation or tensor conversion.",
+              "Default identity is deterministic and independent storage; transformations are crop, hflip, vflip, transpose in that order.",
+              "Temporal crops require explicit matching previous_crop and previous_render_extent; otherwise reject. UV x/y scale by original/crop width/height before flips/transpose.",
+              "Crop-induced out-of-viewport UV correspondences are invalidated; geometry and photometry remain separate. Future history samplers must additionally validate all interpolation taps.",
+              "Source degradation, lineage and storage_refs remain original provenance; runtime_augmentation explicitly records source HR crop origin, LR/HR crop, operation order and resulting shapes.",
+              "Static transform mappings work for spatial/temporal data. Spatial callable transforms return loaded samples and cannot change validated source metadata; temporal callbacks reject to avoid per-frame stochastic inconsistency.",
+              "Torch is imported lazily at operation boundaries; PairDataset is a standard map-style object accepted by DataLoader without importing Torch on module import.",
+              "Seed worker Python/NumPy RNGs from torch.initial_seed modulo2**32; fixed caller Generator and cursor/epoch ownership are explicit.",
+              "Retain normal2-worker tensor transport test for capable CI; skip only on a direct AF_UNIX socket PermissionError. Exercise real2-worker loading/collation with NumPy payload IPC locally."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Normal Torch tensor transport through multiprocessing cannot execute in this sandbox because Unix socket creation is denied. Capability is not inferred from the successful NumPy IPC alternative."
+            ],
+            "files_created": [
+              "src/repixel/data/dataset.py",
+              "src/repixel/data/augmentation.py",
+              "tests/test_dataset_loader.py",
+              ".agents/reports/agents/025.json",
+              ".agents/reports/agents/025.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Use PairDataset(records,load_array=loader,transform=None) then torch.utils.data.DataLoader(...,collate_fn=collate_samples,worker_init_fn=seed_worker,generator=torch.Generator().manual_seed(seed)).",
+              "load_array(ref) returns a canonical NumPy ndarray matching ref dtype/shape/SHA; unsafe paths/symlinks must be checked by that loader.",
+              "Use transform={crop:[y,x,h,w],hflip:bool,vflip:bool,transpose:bool}; transform_sample also accepts flat loaded records. Callable spatial transforms return a packed loaded sample, e.g. lambda sample: transform_sample(sample,spec).",
+              "Temporal crop additionally needs previous_crop equal to crop and previous_render_extent equal to current [W,H]. Fixed same spec must be applied to adjacent frames.",
+              "Runtime augmented geometry is under metadata.runtime_augmentation; metadata.storage_refs, degradation and lineage describe original inputs.",
+              "No branches, pushes, shared state/config edits, extra workers or network/GPU activity were performed by A025."
+            ],
+            "implementation_details": [
+              "PairDataset validates all supplied records together, loads every required/optional auxiliary array, checks canonical hashes and values, applies a fixed spec or spatial callback and returns CPU CHW tensors plus metadata.",
+              "collate_samples validates numerical buffers and matches all shapes, dtypes, scale, color profile, protocol, exposure and auxiliary field sets before stacking NCHW and deep-copying one metadata record per member.",
+              "transform_sample supports flat generator-style loaded records and packed {arrays,metadata}, retains input style, and copies all arrays/metadata.",
+              "Temporal vector components, mask/depth/ID positions, jitter, render/output extents and viewport origin/size transform together; projection depth declarations are preserved.",
+              "Tests include16 spatial transform combinations, non-square temporal fixtures, explicit raw-coordinate mapping, crop visibility, source/hash preservation, corrupt inputs, missing Torch, real worker seeds and DataLoader batching."
+            ],
+            "initial_repository_state": {
+              "base_commit": "73e1effadf17e7017133bda814593a679ba6b82e",
+              "dependency_integration": "Coordinator brought independently accepted A022 commit into this worktree; A025 changes begin after that dependency head.",
+              "dependency_integration_commit": "2fd0579be9b4037c64f4eeaf9d6fb8557f678b7e",
+              "initial_status": "clean detached worktree; A023 accepted; A022 initially absent",
+              "worker_identity": "Actual spawned /root/a025; same assignment resumed after interruptions, no extra worker spawned.",
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a025"
+            },
+            "limitations": [
+              "CPU NumPy/PyTorch reference implementation only; no GPU execution, training, model, external acquisition or visual quality/performance claim.",
+              "Local Debian13 evidence is distinct from required Ubuntu24.04 hosted CI. Full2-worker Torch tensor IPC remains locally skipped for the exact observed permission boundary.",
+              "Injected loader owns filesystem root/symlink containment and decoding. Dataset performs no file or network I/O and cannot establish undeclared source rights beyond A022 manifest validation.",
+              "Temporal crop supports only explicitly equal current/previous geometry; dynamic-resolution/different-crop transforms and arbitrary rotations reject.",
+              "Jitter sign flips of exact -0.5 would produce prohibited +0.5 and reject; no implicit wrapping/resampling.",
+              "Apply the same static temporal transform to predecessor/current samples. Crop coverage checks do not replace downstream temporal interpolation-footprint validation.",
+              "Source degradation/lineage/storage_refs remain provenance; runtime transformed samples are not automatically persistable manifests or rehashed derived assets.",
+              "One nonidentity runtime transform is supported per sample; compose operations in that spec. Temporal callable transforms and custom data/augmented metadata persistence remain outside this contract."
+            ],
+            "next_acceptance_criteria": [
+              "Independent scoped review and repeated CPU tests including A022/A023 compatibility.",
+              "A030 verifies manifested synthetic composition and honest optional-dependency/transport limitations without promoting training quality."
+            ],
+            "next_tasks": [
+              "Coordinator independently review scoped diff and tests, accept/integrate commit and record integration SHA separately.",
+              "Run normal multiprocess tensor transport test on capable Ubuntu24.04 CPU-neural CI."
+            ],
+            "objective": "Implement frozen A025 PairDataset, collate_samples and transform_sample interfaces with validated source arrays, aligned geometry, explicit temporal transforms and deterministic worker seeding.",
+            "problems_encountered": [
+              "First real multiprocess tensor test hit PermissionError creating AF_UNIX socket in Torch storage FD sharing and timed out after20seconds.",
+              "Coordinator interruptions resumed same worker and worktree; no count inflation.",
+              "Initial Ruff unused-import finding corrected; a patch context mismatch after formatting was reread and reapplied without out-of-scope changes."
+            ],
+            "problems_investigated": [
+              "Exact HR/LR crop phase and alignment through all crop/flip/transpose combinations at2x/4x.",
+              "Normalized backward UV displacement conversion under crop and axis transforms, jitter sign/axis changes, viewport metadata and new crop visibility.",
+              "Optional Torch import boundary, actual buffer validation, source metadata isolation and per-member batching.",
+              "Reproducible Python/NumPy worker randomness with fixed Torch DataLoader generator; local Torch tensor IPC socket restriction."
+            ],
+            "reasoning": [
+              "The source hashes describe acquired buffers and must never be presented as hashes of augmented pixels. Runtime descriptors retain that distinction.",
+              "Normalized UV motion must change units after cropping; requiring known shared crop geometry permits an exact transform without inventing previous frame state.",
+              "The loader verifies data independently of manifest declarations because a syntactically valid checksum cannot establish actual file contents or finite pixel values."
+            ],
+            "research_conducted": [
+              "Read accepted local contracts and coordinated exact interfaces with /root/a022, /root/a024 and /root. No external research, downloads or network acquisition."
+            ],
+            "runtime_worker_id": "/root/a025",
+            "specialization": "Aligned NumPy augmentation and optional CPU PyTorch loading",
+            "status": "completed",
+            "technical_debt": [
+              "A029/A030 must independently compose accepted A024 original generators and the optional loader with full manifest/provenance validation.",
+              "Downstream history samplers must reject invalid/outside taps independently of geometry/correspondence masks."
+            ],
+            "test_results": [
+              "Final combined suite:55 passed,1 skipped,270 subtests passed in2.29s. A025 comprises17 tests, including one environment-capability skip.",
+              "Known UV, jitter, crop/orientation and independent scalar-coordinate expectations passed;2x/4x block alignment exactly preserved.",
+              "Real2-worker DataLoader executions repeat fixed generator seeds and NumPy IPC batch payloads; worker seeds differ by one. Single-process DataLoader returns actual CPU NCHW tensors.",
+              "Strictly scoped skip: sandbox denies Unix sockets required for Torch tensor FD sharing. That normal tensor-transport test remains enabled on a capable host.",
+              "Missing Torch explicitly raises informative ImportError; importing dataset/augmentation without Torch succeeds.",
+              "Only warning is environment anyio pytest plugin PytestRemovedIn10Warning; no product warning or failure in final run.",
+              "Formal JSON Schema/runtime report validation, generated Markdown parity, actual worker identity and every code/test evidence hash passed."
+            ],
+            "tests_executed": [
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_dataset_loader.py tests/test_data_manifests.py tests/test_degradation.py",
+                "outcome": "Final55passed,1skipped,270subtests passed; no training or benchmark."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py",
+                "outcome": "Passed."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/data/dataset.py src/repixel/data/augmentation.py tests/test_dataset_loader.py",
+                "outcome": "Passed."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+                "outcome": "Exit0; passed true, errors empty."
+              },
+              {
+                "command": "Python jsonschema/runtime report validation, exact Markdown renderer parity, source evidence hashes, worker identity and17-test-count assertions",
+                "outcome": "Exit0; all passed."
+              }
+            ],
+            "tools_used": [
+              "functions.exec with scoped Python/shell/apply_patch, pytest, Ruff, Git and report renderer.",
+              "collaboration.send_message for owner interface coordination; no worker spawning."
+            ]
+          },
+          "sha256": "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Inspected injected array loading, canonical content validation, conventional transform callback, immutable source metadata, tensor collation, seeding and aligned temporal transforms.",
+          "Independent combined loader/manifest/degradation rerun: 55 passed,270subtests passed,1narrow AF_UNIX transport capability skip in2.08s.",
+          "Actual two-worker NumPy IPC seed reproduction and actual single-process tensor DataLoader pass; tensor FD transport test remains enabled on hosts with AF_UNIX.",
+          "Non-square temporal crop tests verify normalized UV rescaling and explicit prior crop agreement; flip/transpose update vectors,jitter,extents; prohibited jitter+0.5 rejects without clamping."
+        ],
+        "limitations": [
+          "This sandbox denies AF_UNIX tensor-sharing transport; hosted CPU-neural CI must establish the corresponding multiprocess tensor path.",
+          "Temporal crop requires declared identical previous/current crop geometry; temporal random per-frame transforms and unsupported rotations reject.",
+          "Injected loader owns filesystem containment; dataset validates supplied array bytes,dimensions,numerics and recorded provenance."
+        ],
+        "recorded_at": "2026-12-01T23:31:18.560575+00:00",
+        "report_sha256": "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae",
+        "reviewer": "root-coordinator",
+        "source_commit": "c72011c5556765377a4d6bb2ef1e502b80cc5a63",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "src/repixel/data/dataset.py",
         "src/repixel/data/augmentation.py",
@@ -13125,7 +14168,7 @@
         ".agents/reports/agents/025.json",
         ".agents/reports/agents/025.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Aligned augmentation and PyTorch loaders",
       "wave": 3
     },
@@ -13138,14 +14181,37 @@
       "attempts": [
         {
           "allocated_at": "2026-12-01T23:10:36.023361+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T23:30:14.682710+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "1f304eab969872d7fad03db9e0287dcffc6e4426a738c2ba4c98849e8c6c8c7d"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Inspected exact injected training API, config validation, actual-element gradient normalization, optimizer ownership, cancellation/deadline boundaries and model-state restoration.",
+                "Independently reran actual CPU PyTorch tests: 19 passed and 47 subtests passed in 3.41s.",
+                "Real optimizer updates match scalar analytic recurrence and full-batch accumulation control; post-update failures retain actual returned-step counts.",
+                "Optional Torch import remains lazy and missing dependency is explicit; worker also verified actual no-Torch interpreter skips."
+              ],
+              "limitations": [
+                "CPU FP32/MSE only; cooperative deadlines require process supervision for blocking injected operations.",
+                "No atomic optimizer rollback; arbitrary exceptions inside optimizer.step mark state uncertain.",
+                "Model/data/lineage/checkpoint composition remains downstream work; CPU scalar tests are not image-quality evidence."
+              ],
+              "recorded_at": "2026-12-01T23:30:14.687004+00:00",
+              "report_sha256": "1f304eab969872d7fad03db9e0287dcffc6e4426a738c2ba4c98849e8c6c8c7d",
+              "reviewer": "root-coordinator",
+              "source_commit": "810763faa895db279ddc3729c98ad673e6a3f52f",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T23:10:36.026814+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -13162,9 +14228,508 @@
       ],
       "id": "A026",
       "objective": "Implement bounded training with device capability, accumulation and precision controls.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "026",
+        "alternatives_considered": [
+          "Rejected dividing each microbatch mean equally or dividing an incomplete group by the configured accumulation count because both bias partial effective batches.",
+          "Rejected automatic batch recycling and implicit device/precision fallback because they hide exhausted data and unsupported execution paths.",
+          "Deferred hard wall preemption to the caller's process supervisor; arbitrary injected Python/optimizer calls cannot be preempted safely inside this loop.",
+          "Deferred generalized mixed precision, closures, gradient clipping, checkpointing and tracking to separately scoped work."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          {
+            "command": "pwd && rg --files -g 'AGENTS.md' -g '*status*' -g '*handoff*' -g '*registry*' -g 'implementation_spec.md' -g 'experiment_matrix.json' -g 'report_assignment.py' -g '*026*'",
+            "outcome": "Located task files in the allocated detached worktree."
+          },
+          {
+            "command": "cat AGENTS.md; git status --short; git rev-parse HEAD; cat scripts/report_assignment.py",
+            "outcome": "Read contract/report renderer; initial tree clean; base 1f1383fac8b4da8d000d18a76385da752867ca2d. Read operations issued through separate batched tool calls."
+          },
+          {
+            "command": "cat PROJECT_STATUS.md HANDOFF.md .agents/reports/handoffs/wave_02_closeout.md .agents/reports/contexts/A026.json",
+            "outcome": "Read current continuation and historical pause context; followed coordinator's active authorization."
+          },
+          {
+            "command": "cat .agents/reports/handoffs/wave_02_context.json; cat research/implementation_spec.md; targeted rg and Python JSON inspection of A026 registry/interface and P0 contract",
+            "outcome": "Exact scope, API, batch geometry, unit-training and downstream boundaries inspected."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/training/engine.py tests/test_training_engine.py",
+            "outcome": "Exit0; both newly authored files formatted."
+          },
+          {
+            "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_training_engine.py",
+            "outcome": "Exit0; 19 passed, 47 subtests passed, one external pytest plugin deprecation warning, 3.62seconds."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/engine.py tests/test_training_engine.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/engine.py tests/test_training_engine.py && git diff --check",
+            "outcome": "Exit0; lint passed, both files already formatted, no whitespace errors."
+          },
+          {
+            "command": "python3 -c \"import importlib.util; print(importlib.util.find_spec('torch'))\"",
+            "outcome": "None: system Python genuinely has no optional PyTorch installation."
+          },
+          {
+            "command": "PYTHONPATH=src python3 -m unittest discover -s tests -p test_training_engine.py -v",
+            "outcome": "Exit0; 19 discovered, four standard-library contract tests passed, fifteen Torch-dependent tests skipped cleanly; 0.003seconds."
+          },
+          {
+            "command": "rg -n 'scope|argparse|add_argument' scripts/validate_scopes.py scripts/validate_repository.py",
+            "outcome": "Exit2: guessed plural scope script path does not exist. Follow-up rg --files scripts located scripts/validate_scope.py; no product/test failure."
+          },
+          {
+            "command": "sha256sum src/repixel/training/engine.py configs/training/base.json tests/test_training_engine.py",
+            "outcome": "Recorded exact implementation/config/test evidence hashes."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -c \"import torch,sys,platform;print(sys.version);print(platform.platform());print(torch.__version__);print(torch.cuda.is_available())\"",
+            "outcome": "Python3.12.16, Linux6.18.64 x86_64 glibc2.41, torch2.15.0+cpu; CUDA availability false."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/026.json",
+            "outcome": "Exit0; Markdown rendered from authoritative JSON."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+            "outcome": "Exit0; passed true, errors empty."
+          }
+        ],
+        "commit_references": [
+          {
+            "base_commit": "1f1383fac8b4da8d000d18a76385da752867ca2d"
+          }
+        ],
+        "completion_evidence": [
+          {
+            "path": "src/repixel/training/engine.py",
+            "sha256": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b"
+          },
+          {
+            "path": "configs/training/base.json",
+            "sha256": "ec54093723cc1fb065a246451b44ea5f98d73eda5349ec56653bc5864ea9a3f3"
+          },
+          {
+            "path": "tests/test_training_engine.py",
+            "sha256": "782de9e6139012888638af0934c13ea853d61916526efada01971f4a9ed7d9e3"
+          }
+        ],
+        "context_received": [
+          "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest wave_02_closeout.md and complete wave_02_context.json.",
+          "Read exact A026 registry scope/acceptance, research/implementation_spec.md, experiment_matrix.json A026 API and original P0 contract.",
+          "Coordinator confirmed bounded original CPU optimizer unit tests are authorized; GPU/paid API/external data remain zero.",
+          "Coordinator requested optional-Torch tests skip cleanly, ruff lint/format gates and actual step accounting after callback/nonfinite failures.",
+          "Public configuration/result/event decisions sent to coordinator before implementation for A027/A028/A029 integration.",
+          "A027 coordinated explicit config hashing and a sample-aware data cursor {batch_index,sample_offset}; informed owner about uncommitted accumulation and post-update callback gaps."
+        ],
+        "decisions": [
+          "Preserve train_steps(model, optimizer, batches, *, config, start_step=0, stop_requested, on_step) exactly.",
+          "Require explicit device, precision, loss, batch_size, accumulation_steps, max_steps, max_wall_seconds; support only cpu/fp32/mse.",
+          "max_steps is an absolute completed-update target including start_step; losses and steps_this_run describe this invocation.",
+          "Split supplied NCHW lr/hr batch mappings into at most batch_size samples and accumulate up to accumulation_steps slices; flush a clean finite end-of-input tail using its actual denominator.",
+          "Only reaching the configured target produces completed status. Cancellation, deadline and early exhaustion are interrupted; runtime/nonfinite failures are failed.",
+          "Count an optimizer step immediately after optimizer.step returns; retain that count on post-update failure. No transactional optimizer rollback.",
+          "Expose read-only scalar step events and no implicit checkpoint, tracker, dataset or future model imports.",
+          "Restore per-module train/eval flags and clear pending gradients on exit without changing process thread configuration."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [],
+        "files_created": [
+          "src/repixel/training/engine.py",
+          "configs/training/base.json",
+          "tests/test_training_engine.py",
+          ".agents/reports/agents/026.json",
+          ".agents/reports/agents/026.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Import train_steps from repixel.training.engine; use the exact seven-key base configuration and inject torch Module/Optimizer plus lr/hr tensor batch iterable and both callbacks.",
+          "max_steps counts absolute updates including start_step; for checkpoint continuation keep the same final target and provide the matching data cursor.",
+          "Use dict(event) before JSON serialization; event accumulation_steps is actual microbatch count and samples is the actual effective sample count.",
+          "Treat interrupted/failed outcomes as partial even when their completed_steps is nonzero; losses contain only this invocation's returned optimizer updates.",
+          "Do not mark post-update nonfinite state as a valid checkpoint. Preserve the previous valid checkpoint; no rollback was performed.",
+          "No campaign/shared-state edits, branches, pushes, extra workers, external acquisition or GPU workloads were performed."
+        ],
+        "implementation_details": [
+          "engine.py contains standard-library configuration validation and lazy PyTorch import; validates CPU FP32 parameters/buffers, optimizer ownership, finite NCHW RGB input and exact output-target shape/dtype.",
+          "Gradient accumulation uses summed squared error then divides gradients by the actual total number of target elements. Loss events report the same pooled pre-update MSE.",
+          "Cancellation/deadline checks surround iterator, forward, backward, optimizer and callback boundaries. Pending partial groups never step after an observed stop.",
+          "Result fields are completed_steps, steps_this_run, status, stop_reason, losses and elapsed_seconds; runtime failures add error_type/error, and exceptions during optimizer.step add optimizer_state_uncertain.",
+          "on_step receives a MappingProxyType containing completed_steps, loss, samples, accumulation_steps and elapsed_seconds. dict(event) provides a JSON-serializable adapter copy.",
+          "base.json selects cpu/fp32/mse, batch_size1, accumulation_steps1, max_steps4 and max_wall_seconds45.0.",
+          "19 focused tests cover actual scalar updates, analytic controls, partial groups, variable image extents, absolute resume counters, immutable events, cancellation/time boundaries, malformed inputs and optional dependency behavior."
+        ],
+        "initial_repository_state": {
+          "allocated_assignment": "A026",
+          "authorization_context": "Coordinator allocated A026 under the reviewed continuation for A021-A100; historical paused-budget notices are superseded for this bounded authorized CPU unit work. Same worker resumed after interruption; no additional worker spawned.",
+          "base_commit": "1f1383fac8b4da8d000d18a76385da752867ca2d",
+          "clean_at_start": true,
+          "head_mode": "detached",
+          "runtime_agent_identity": "/root/a026",
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a026"
+        },
+        "limitations": [
+          "CPU FP32 dense MSE plumbing only. No GPU, paid API, external data/weights, mixed precision, trained upscaler or image-quality benchmark.",
+          "Deadline and cancellation are cooperative at operation boundaries. Blocking injected iterator/model/optimizer/callback work can overrun the cap; hard termination belongs to a supervising process.",
+          "Optimizer calls are not transactional. A returned update remains counted after subsequent failure; an exception inside optimizer.step leaves possible mutation explicitly uncertain.",
+          "Step callbacks are not started after an observed stop/deadline, so results may include a completed update not delivered to on_step. Consumers must persist the final result as well as events.",
+          "The caller owns validated source/protocol/manifest/color metadata, resumed model/optimizer state, data cursor, RNG/thread configuration and checkpoint/tracker adapters.",
+          "Batch slicing can retain a partially consumed supplied batch; callers implementing general resume must track sample-level progress rather than equating an iterator fetch with a completed update.",
+          "Only bounded unit optimizer fixtures ran. The separately composed P0 integration experiment, exact checkpoint resumption and A030 acceptance remain downstream.",
+          "Local tests ran on the provided Linux runtime, not an Ubuntu24.04 hosted CI worker. Ubuntu24.04 remains the required CI target.",
+          "Independent coordinator acceptance and integration are separate from this authored report."
+        ],
+        "next_acceptance_criteria": [
+          "Independently rerun focused CPU tests and lint/format checks on the committed tree.",
+          "Verify scoped diff and report hashes; coordinator records its own review and integration SHA.",
+          "Compose exact seeded checkpoint/restart and tracker lineage in subsequent assigned work without claiming unit fixtures are a quality experiment."
+        ],
+        "next_tasks": [
+          "Coordinator independently inspect/test and integrate this detached scoped commit.",
+          "A027/A028 adapt explicit payloads/events; A029/A030 compose accepted data, seeded optimizer controls, checkpoint/resume and immutable lineage."
+        ],
+        "objective": "Implement the frozen injected bounded CPU FP32 training API, real optimizer updates, explicit batch/accumulation controls and truthful interruption/failure results.",
+        "problems_encountered": [
+          "A read-only lookup used nonexistent scripts/validate_scopes.py; corrected discovery found the singular validate_scope.py.",
+          "The coordinator resumed this same worker after session interruptions; completed code/tests were preserved rather than restarted."
+        ],
+        "problems_investigated": [
+          "Correctly weight unequal microbatches and a final partial accumulation group by actual target element count.",
+          "Bound absolute optimizer updates across resume, do not automatically recycle input, and discard pending accumulation on cancellation/time limits.",
+          "Distinguish finite returned optimizer updates from subsequent callback errors, post-update nonfinite values and exceeded wall limits.",
+          "Reject unsupported device/precision, wrong tensor shape/dtype and mismatched optimizer ownership explicitly.",
+          "Preserve standard-library module import and meaningful contract tests when optional PyTorch is unavailable."
+        ],
+        "reasoning": [
+          "Actual element-weighted normalization is the gradient of one pooled MSE over the effective batch, including unequal and incomplete groups.",
+          "Returned optimizer-step count is recorded before callbacks/checks so a later failure cannot erase an update from the evidence.",
+          "Cooperative checks and explicit interrupted outcomes preserve bounded behavior without falsely claiming hard preemption or transactional recovery.",
+          "Original scalar fixtures establish optimizer plumbing only; they provide no learned image quality or generalization result."
+        ],
+        "research_conducted": [
+          "Local accepted implementation contract, exact frozen interface and repository configuration only; no external research, code or data acquired.",
+          "Original one-scalar checkerboard residual fixtures and an independent analytic SGD recurrence/weighted-gradient oracle authored."
+        ],
+        "specialization": "Training systems engineer",
+        "status": "completed",
+        "technical_debt": [
+          "Hard preemption and end-to-end data-cursor/checkpoint resumption require the caller's supervised composition; they are outside A026.",
+          "Future precision/device/loss capabilities require explicit implementation and tests; no fallback is advertised."
+        ],
+        "test_results": [
+          "CPU scalar phase theta changed from zero and matched 0.05*(1-0.8**4) after exactly four SGD updates; finite losses decreased and events recorded steps1through4.",
+          "Accumulated uneven2+1sample microbatches in a partial group matched one full3sample update and the independently derived weighted gradient; different image areas used the correct element weighting.",
+          "Batch5 split2+2+1 with accumulation2 yielded exactly two real updates and truthful early data_exhausted interruption.",
+          "Absolute start_step2/max_steps4 consumed exactly two further batches/updates with no extra fetch.",
+          "Cancellation during pending accumulation and deadlines after fetch/forward/backward prevented updates and cleared gradients.",
+          "Deadline after optimizer, callback failure and post-update nonfinite model retained actual completed-step count1.",
+          "Nonfinite data/prediction/loss/gradient prevented updates; invalid dtype/shape/optimizer ownership and unsupported modes failed explicitly.",
+          "System-Python test discovery verified all15neural tests skip cleanly while four dependency-free contract tests run.",
+          "One environment anyio plugin PytestRemovedIn10Warning was emitted; no test failure.",
+          "Repository report validation passed with no errors; Markdown generated by scripts/report_assignment.py."
+        ],
+        "tests_executed": [
+          {
+            "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_training_engine.py",
+            "outcome": "19passed, 47subtests passed in3.62seconds.",
+            "runs": 1
+          },
+          {
+            "command": "PYTHONPATH=src python3 -m unittest discover -s tests -p test_training_engine.py -v",
+            "outcome": "4passed;15Torch-dependent tests skipped;0.003seconds.",
+            "runs": 1
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/engine.py tests/test_training_engine.py",
+            "outcome": "Passed."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/engine.py tests/test_training_engine.py",
+            "outcome": "Passed;2files already formatted."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+            "outcome": "Passed; no report errors."
+          }
+        ],
+        "tools_used": [
+          "functions.exec",
+          "tools.exec_command",
+          "tools.apply_patch",
+          "tools.write_stdin",
+          "collaboration.send_message",
+          "Git",
+          "PyTorch 2.15.0+cpu",
+          "pytest/unittest",
+          "ruff",
+          "scripts/report_assignment.py"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T23:30:14.682710+00:00",
+          "report": {
+            "agent_id": "026",
+            "alternatives_considered": [
+              "Rejected dividing each microbatch mean equally or dividing an incomplete group by the configured accumulation count because both bias partial effective batches.",
+              "Rejected automatic batch recycling and implicit device/precision fallback because they hide exhausted data and unsupported execution paths.",
+              "Deferred hard wall preemption to the caller's process supervisor; arbitrary injected Python/optimizer calls cannot be preempted safely inside this loop.",
+              "Deferred generalized mixed precision, closures, gradient clipping, checkpointing and tracking to separately scoped work."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              {
+                "command": "pwd && rg --files -g 'AGENTS.md' -g '*status*' -g '*handoff*' -g '*registry*' -g 'implementation_spec.md' -g 'experiment_matrix.json' -g 'report_assignment.py' -g '*026*'",
+                "outcome": "Located task files in the allocated detached worktree."
+              },
+              {
+                "command": "cat AGENTS.md; git status --short; git rev-parse HEAD; cat scripts/report_assignment.py",
+                "outcome": "Read contract/report renderer; initial tree clean; base 1f1383fac8b4da8d000d18a76385da752867ca2d. Read operations issued through separate batched tool calls."
+              },
+              {
+                "command": "cat PROJECT_STATUS.md HANDOFF.md .agents/reports/handoffs/wave_02_closeout.md .agents/reports/contexts/A026.json",
+                "outcome": "Read current continuation and historical pause context; followed coordinator's active authorization."
+              },
+              {
+                "command": "cat .agents/reports/handoffs/wave_02_context.json; cat research/implementation_spec.md; targeted rg and Python JSON inspection of A026 registry/interface and P0 contract",
+                "outcome": "Exact scope, API, batch geometry, unit-training and downstream boundaries inspected."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/training/engine.py tests/test_training_engine.py",
+                "outcome": "Exit0; both newly authored files formatted."
+              },
+              {
+                "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_training_engine.py",
+                "outcome": "Exit0; 19 passed, 47 subtests passed, one external pytest plugin deprecation warning, 3.62seconds."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/engine.py tests/test_training_engine.py && /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/engine.py tests/test_training_engine.py && git diff --check",
+                "outcome": "Exit0; lint passed, both files already formatted, no whitespace errors."
+              },
+              {
+                "command": "python3 -c \"import importlib.util; print(importlib.util.find_spec('torch'))\"",
+                "outcome": "None: system Python genuinely has no optional PyTorch installation."
+              },
+              {
+                "command": "PYTHONPATH=src python3 -m unittest discover -s tests -p test_training_engine.py -v",
+                "outcome": "Exit0; 19 discovered, four standard-library contract tests passed, fifteen Torch-dependent tests skipped cleanly; 0.003seconds."
+              },
+              {
+                "command": "rg -n 'scope|argparse|add_argument' scripts/validate_scopes.py scripts/validate_repository.py",
+                "outcome": "Exit2: guessed plural scope script path does not exist. Follow-up rg --files scripts located scripts/validate_scope.py; no product/test failure."
+              },
+              {
+                "command": "sha256sum src/repixel/training/engine.py configs/training/base.json tests/test_training_engine.py",
+                "outcome": "Recorded exact implementation/config/test evidence hashes."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -c \"import torch,sys,platform;print(sys.version);print(platform.platform());print(torch.__version__);print(torch.cuda.is_available())\"",
+                "outcome": "Python3.12.16, Linux6.18.64 x86_64 glibc2.41, torch2.15.0+cpu; CUDA availability false."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/026.json",
+                "outcome": "Exit0; Markdown rendered from authoritative JSON."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+                "outcome": "Exit0; passed true, errors empty."
+              }
+            ],
+            "commit_references": [
+              {
+                "base_commit": "1f1383fac8b4da8d000d18a76385da752867ca2d"
+              }
+            ],
+            "completion_evidence": [
+              {
+                "path": "src/repixel/training/engine.py",
+                "sha256": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b"
+              },
+              {
+                "path": "configs/training/base.json",
+                "sha256": "ec54093723cc1fb065a246451b44ea5f98d73eda5349ec56653bc5864ea9a3f3"
+              },
+              {
+                "path": "tests/test_training_engine.py",
+                "sha256": "782de9e6139012888638af0934c13ea853d61916526efada01971f4a9ed7d9e3"
+              }
+            ],
+            "context_received": [
+              "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest wave_02_closeout.md and complete wave_02_context.json.",
+              "Read exact A026 registry scope/acceptance, research/implementation_spec.md, experiment_matrix.json A026 API and original P0 contract.",
+              "Coordinator confirmed bounded original CPU optimizer unit tests are authorized; GPU/paid API/external data remain zero.",
+              "Coordinator requested optional-Torch tests skip cleanly, ruff lint/format gates and actual step accounting after callback/nonfinite failures.",
+              "Public configuration/result/event decisions sent to coordinator before implementation for A027/A028/A029 integration.",
+              "A027 coordinated explicit config hashing and a sample-aware data cursor {batch_index,sample_offset}; informed owner about uncommitted accumulation and post-update callback gaps."
+            ],
+            "decisions": [
+              "Preserve train_steps(model, optimizer, batches, *, config, start_step=0, stop_requested, on_step) exactly.",
+              "Require explicit device, precision, loss, batch_size, accumulation_steps, max_steps, max_wall_seconds; support only cpu/fp32/mse.",
+              "max_steps is an absolute completed-update target including start_step; losses and steps_this_run describe this invocation.",
+              "Split supplied NCHW lr/hr batch mappings into at most batch_size samples and accumulate up to accumulation_steps slices; flush a clean finite end-of-input tail using its actual denominator.",
+              "Only reaching the configured target produces completed status. Cancellation, deadline and early exhaustion are interrupted; runtime/nonfinite failures are failed.",
+              "Count an optimizer step immediately after optimizer.step returns; retain that count on post-update failure. No transactional optimizer rollback.",
+              "Expose read-only scalar step events and no implicit checkpoint, tracker, dataset or future model imports.",
+              "Restore per-module train/eval flags and clear pending gradients on exit without changing process thread configuration."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [],
+            "files_created": [
+              "src/repixel/training/engine.py",
+              "configs/training/base.json",
+              "tests/test_training_engine.py",
+              ".agents/reports/agents/026.json",
+              ".agents/reports/agents/026.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Import train_steps from repixel.training.engine; use the exact seven-key base configuration and inject torch Module/Optimizer plus lr/hr tensor batch iterable and both callbacks.",
+              "max_steps counts absolute updates including start_step; for checkpoint continuation keep the same final target and provide the matching data cursor.",
+              "Use dict(event) before JSON serialization; event accumulation_steps is actual microbatch count and samples is the actual effective sample count.",
+              "Treat interrupted/failed outcomes as partial even when their completed_steps is nonzero; losses contain only this invocation's returned optimizer updates.",
+              "Do not mark post-update nonfinite state as a valid checkpoint. Preserve the previous valid checkpoint; no rollback was performed.",
+              "No campaign/shared-state edits, branches, pushes, extra workers, external acquisition or GPU workloads were performed."
+            ],
+            "implementation_details": [
+              "engine.py contains standard-library configuration validation and lazy PyTorch import; validates CPU FP32 parameters/buffers, optimizer ownership, finite NCHW RGB input and exact output-target shape/dtype.",
+              "Gradient accumulation uses summed squared error then divides gradients by the actual total number of target elements. Loss events report the same pooled pre-update MSE.",
+              "Cancellation/deadline checks surround iterator, forward, backward, optimizer and callback boundaries. Pending partial groups never step after an observed stop.",
+              "Result fields are completed_steps, steps_this_run, status, stop_reason, losses and elapsed_seconds; runtime failures add error_type/error, and exceptions during optimizer.step add optimizer_state_uncertain.",
+              "on_step receives a MappingProxyType containing completed_steps, loss, samples, accumulation_steps and elapsed_seconds. dict(event) provides a JSON-serializable adapter copy.",
+              "base.json selects cpu/fp32/mse, batch_size1, accumulation_steps1, max_steps4 and max_wall_seconds45.0.",
+              "19 focused tests cover actual scalar updates, analytic controls, partial groups, variable image extents, absolute resume counters, immutable events, cancellation/time boundaries, malformed inputs and optional dependency behavior."
+            ],
+            "initial_repository_state": {
+              "allocated_assignment": "A026",
+              "authorization_context": "Coordinator allocated A026 under the reviewed continuation for A021-A100; historical paused-budget notices are superseded for this bounded authorized CPU unit work. Same worker resumed after interruption; no additional worker spawned.",
+              "base_commit": "1f1383fac8b4da8d000d18a76385da752867ca2d",
+              "clean_at_start": true,
+              "head_mode": "detached",
+              "runtime_agent_identity": "/root/a026",
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a026"
+            },
+            "limitations": [
+              "CPU FP32 dense MSE plumbing only. No GPU, paid API, external data/weights, mixed precision, trained upscaler or image-quality benchmark.",
+              "Deadline and cancellation are cooperative at operation boundaries. Blocking injected iterator/model/optimizer/callback work can overrun the cap; hard termination belongs to a supervising process.",
+              "Optimizer calls are not transactional. A returned update remains counted after subsequent failure; an exception inside optimizer.step leaves possible mutation explicitly uncertain.",
+              "Step callbacks are not started after an observed stop/deadline, so results may include a completed update not delivered to on_step. Consumers must persist the final result as well as events.",
+              "The caller owns validated source/protocol/manifest/color metadata, resumed model/optimizer state, data cursor, RNG/thread configuration and checkpoint/tracker adapters.",
+              "Batch slicing can retain a partially consumed supplied batch; callers implementing general resume must track sample-level progress rather than equating an iterator fetch with a completed update.",
+              "Only bounded unit optimizer fixtures ran. The separately composed P0 integration experiment, exact checkpoint resumption and A030 acceptance remain downstream.",
+              "Local tests ran on the provided Linux runtime, not an Ubuntu24.04 hosted CI worker. Ubuntu24.04 remains the required CI target.",
+              "Independent coordinator acceptance and integration are separate from this authored report."
+            ],
+            "next_acceptance_criteria": [
+              "Independently rerun focused CPU tests and lint/format checks on the committed tree.",
+              "Verify scoped diff and report hashes; coordinator records its own review and integration SHA.",
+              "Compose exact seeded checkpoint/restart and tracker lineage in subsequent assigned work without claiming unit fixtures are a quality experiment."
+            ],
+            "next_tasks": [
+              "Coordinator independently inspect/test and integrate this detached scoped commit.",
+              "A027/A028 adapt explicit payloads/events; A029/A030 compose accepted data, seeded optimizer controls, checkpoint/resume and immutable lineage."
+            ],
+            "objective": "Implement the frozen injected bounded CPU FP32 training API, real optimizer updates, explicit batch/accumulation controls and truthful interruption/failure results.",
+            "problems_encountered": [
+              "A read-only lookup used nonexistent scripts/validate_scopes.py; corrected discovery found the singular validate_scope.py.",
+              "The coordinator resumed this same worker after session interruptions; completed code/tests were preserved rather than restarted."
+            ],
+            "problems_investigated": [
+              "Correctly weight unequal microbatches and a final partial accumulation group by actual target element count.",
+              "Bound absolute optimizer updates across resume, do not automatically recycle input, and discard pending accumulation on cancellation/time limits.",
+              "Distinguish finite returned optimizer updates from subsequent callback errors, post-update nonfinite values and exceeded wall limits.",
+              "Reject unsupported device/precision, wrong tensor shape/dtype and mismatched optimizer ownership explicitly.",
+              "Preserve standard-library module import and meaningful contract tests when optional PyTorch is unavailable."
+            ],
+            "reasoning": [
+              "Actual element-weighted normalization is the gradient of one pooled MSE over the effective batch, including unequal and incomplete groups.",
+              "Returned optimizer-step count is recorded before callbacks/checks so a later failure cannot erase an update from the evidence.",
+              "Cooperative checks and explicit interrupted outcomes preserve bounded behavior without falsely claiming hard preemption or transactional recovery.",
+              "Original scalar fixtures establish optimizer plumbing only; they provide no learned image quality or generalization result."
+            ],
+            "research_conducted": [
+              "Local accepted implementation contract, exact frozen interface and repository configuration only; no external research, code or data acquired.",
+              "Original one-scalar checkerboard residual fixtures and an independent analytic SGD recurrence/weighted-gradient oracle authored."
+            ],
+            "specialization": "Training systems engineer",
+            "status": "completed",
+            "technical_debt": [
+              "Hard preemption and end-to-end data-cursor/checkpoint resumption require the caller's supervised composition; they are outside A026.",
+              "Future precision/device/loss capabilities require explicit implementation and tests; no fallback is advertised."
+            ],
+            "test_results": [
+              "CPU scalar phase theta changed from zero and matched 0.05*(1-0.8**4) after exactly four SGD updates; finite losses decreased and events recorded steps1through4.",
+              "Accumulated uneven2+1sample microbatches in a partial group matched one full3sample update and the independently derived weighted gradient; different image areas used the correct element weighting.",
+              "Batch5 split2+2+1 with accumulation2 yielded exactly two real updates and truthful early data_exhausted interruption.",
+              "Absolute start_step2/max_steps4 consumed exactly two further batches/updates with no extra fetch.",
+              "Cancellation during pending accumulation and deadlines after fetch/forward/backward prevented updates and cleared gradients.",
+              "Deadline after optimizer, callback failure and post-update nonfinite model retained actual completed-step count1.",
+              "Nonfinite data/prediction/loss/gradient prevented updates; invalid dtype/shape/optimizer ownership and unsupported modes failed explicitly.",
+              "System-Python test discovery verified all15neural tests skip cleanly while four dependency-free contract tests run.",
+              "One environment anyio plugin PytestRemovedIn10Warning was emitted; no test failure.",
+              "Repository report validation passed with no errors; Markdown generated by scripts/report_assignment.py."
+            ],
+            "tests_executed": [
+              {
+                "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_training_engine.py",
+                "outcome": "19passed, 47subtests passed in3.62seconds.",
+                "runs": 1
+              },
+              {
+                "command": "PYTHONPATH=src python3 -m unittest discover -s tests -p test_training_engine.py -v",
+                "outcome": "4passed;15Torch-dependent tests skipped;0.003seconds.",
+                "runs": 1
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/engine.py tests/test_training_engine.py",
+                "outcome": "Passed."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/engine.py tests/test_training_engine.py",
+                "outcome": "Passed;2files already formatted."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_repository.py reports",
+                "outcome": "Passed; no report errors."
+              }
+            ],
+            "tools_used": [
+              "functions.exec",
+              "tools.exec_command",
+              "tools.apply_patch",
+              "tools.write_stdin",
+              "collaboration.send_message",
+              "Git",
+              "PyTorch 2.15.0+cpu",
+              "pytest/unittest",
+              "ruff",
+              "scripts/report_assignment.py"
+            ]
+          },
+          "sha256": "1f304eab969872d7fad03db9e0287dcffc6e4426a738c2ba4c98849e8c6c8c7d"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Inspected exact injected training API, config validation, actual-element gradient normalization, optimizer ownership, cancellation/deadline boundaries and model-state restoration.",
+          "Independently reran actual CPU PyTorch tests: 19 passed and 47 subtests passed in 3.41s.",
+          "Real optimizer updates match scalar analytic recurrence and full-batch accumulation control; post-update failures retain actual returned-step counts.",
+          "Optional Torch import remains lazy and missing dependency is explicit; worker also verified actual no-Torch interpreter skips."
+        ],
+        "limitations": [
+          "CPU FP32/MSE only; cooperative deadlines require process supervision for blocking injected operations.",
+          "No atomic optimizer rollback; arbitrary exceptions inside optimizer.step mark state uncertain.",
+          "Model/data/lineage/checkpoint composition remains downstream work; CPU scalar tests are not image-quality evidence."
+        ],
+        "recorded_at": "2026-12-01T23:30:14.687004+00:00",
+        "report_sha256": "1f304eab969872d7fad03db9e0287dcffc6e4426a738c2ba4c98849e8c6c8c7d",
+        "reviewer": "root-coordinator",
+        "source_commit": "810763faa895db279ddc3729c98ad673e6a3f52f",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "src/repixel/training/engine.py",
         "configs/training/base.json",
@@ -13172,7 +14737,7 @@
         ".agents/reports/agents/026.json",
         ".agents/reports/agents/026.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Training loop and precision modes",
       "wave": 3
     },
@@ -13182,7 +14747,19 @@
         "Resumed CPU training matches an uninterrupted deterministic control within declared tolerance."
       ],
       "agent_id": "027",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:25:56.327748+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:25:56.331657+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -13206,7 +14783,7 @@
         ".agents/reports/agents/027.json",
         ".agents/reports/agents/027.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Atomic checkpoints and exact resumption",
       "wave": 3
     },
@@ -13216,7 +14793,19 @@
         "Resume preserves lineage and immutable earlier measurements."
       ],
       "agent_id": "028",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T23:30:14.915670+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T23:30:14.921042+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A011",
         "A012",
@@ -13241,7 +14830,7 @@
         ".agents/reports/agents/028.json",
         ".agents/reports/agents/028.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Local experiment evidence and lineage",
       "wave": 3
     },
@@ -15943,5 +17532,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-01T23:10:36.026823+00:00"
+  "updated_at": "2026-12-01T23:31:18.560598+00:00"
 }

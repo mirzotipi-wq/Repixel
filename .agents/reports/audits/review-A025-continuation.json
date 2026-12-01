@@ -1,0 +1,18 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "report_sha256": "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae",
+  "source_commit": "c72011c5556765377a4d6bb2ef1e502b80cc5a63",
+  "evidence": [
+    "Inspected injected array loading, canonical content validation, conventional transform callback, immutable source metadata, tensor collation, seeding and aligned temporal transforms.",
+    "Independent combined loader/manifest/degradation rerun: 55 passed,270subtests passed,1narrow AF_UNIX transport capability skip in2.08s.",
+    "Actual two-worker NumPy IPC seed reproduction and actual single-process tensor DataLoader pass; tensor FD transport test remains enabled on hosts with AF_UNIX.",
+    "Non-square temporal crop tests verify normalized UV rescaling and explicit prior crop agreement; flip/transpose update vectors,jitter,extents; prohibited jitter+0.5 rejects without clamping."
+  ],
+  "limitations": [
+    "This sandbox denies AF_UNIX tensor-sharing transport; hosted CPU-neural CI must establish the corresponding multiprocess tensor path.",
+    "Temporal crop requires declared identical previous/current crop geometry; temporal random per-frame transforms and unsupported rotations reject.",
+    "Injected loader owns filesystem containment; dataset validates supplied array bytes,dimensions,numerics and recorded provenance."
+  ]
+}

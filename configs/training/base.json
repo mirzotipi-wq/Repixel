@@ -1,0 +1,9 @@
+{
+  "device": "cpu",
+  "precision": "fp32",
+  "loss": "mse",
+  "batch_size": 1,
+  "accumulation_steps": 1,
+  "max_steps": 4,
+  "max_wall_seconds": 45.0
+}

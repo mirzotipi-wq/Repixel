@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "method": "Exact file-tree publication through connected GitHub Git Data API; local worker commit SHAs are mapped to accessible public source checkpoints.",
+  "assignments": [
+    {
+      "assignment": "A021",
+      "local_worker_commit": "e0acd7471becc5f00c4f83a01279edbaa6de00f3",
+      "public_source_checkpoint": "ea0c9b64deebe02a15e5f2d299d00e9d47f8290b",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": ".agents/reports/agents/021.json",
+          "blob_sha": "f2bb274d3a87c2e82eacd0c166af22e5e2feee84"
+        },
+        {
+          "path": ".agents/reports/agents/021.md",
+          "blob_sha": "68570a320f0baf63810102043ed8854d10930e02"
+        },
+        {
+          "path": "datasets/README.md",
+          "blob_sha": "32821bbac8dccbf1e18e22bf7bb993cab0d116f4"
+        },
+        {
+          "path": "src/repixel/data/acquisition.py",
+          "blob_sha": "b3be6c2cdb2106eee666f47820d995df4ab02262"
+        },
+        {
+          "path": "tests/test_data_acquisition.py",
+          "blob_sha": "428baccbf2a6bf7692289ac4051258db44283fd8"
+        }
+      ]
+    },
+    {
+      "assignment": "A023",
+      "local_worker_commit": "8f03a69105d7a4bc9d152b850359422c251e3ca9",
+      "public_source_checkpoint": "ea0c9b64deebe02a15e5f2d299d00e9d47f8290b",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": ".agents/reports/agents/023.json",
+          "blob_sha": "b6773b64a33c0bda50e711971e0ce72ec5dc6158"
+        },
+        {
+          "path": ".agents/reports/agents/023.md",
+          "blob_sha": "452b9f1c8e4181c63874e6aa43a7daaca7e8f201"
+        },
+        {
+          "path": "configs/data/degradation.json",
+          "blob_sha": "0a70758ed5df4dd49ee46c8f2f0cf7e108c64b36"
+        },
+        {
+          "path": "src/repixel/data/degradation.py",
+          "blob_sha": "2c6f6834c769d66fb186e28e7c5f5351206b8999"
+        },
+        {
+          "path": "tests/test_degradation.py",
+          "blob_sha": "b5c6bd131b936e59ce9b2b04604fc01044f49e92"
+        }
+      ]
+    },
+    {
+      "assignment": "A022",
+      "local_worker_commit": "d7f3b4b89474f76073150f3b3edfb7c74b78759c",
+      "public_source_checkpoint": "fb5719fa5809e29bc01fbd6611ec106f130f8ee7",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": ".agents/reports/agents/022.json",
+          "blob_sha": "c1f095dc1a9b699cdbe7ee21d07e9967893143bc"
+        },
+        {
+          "path": ".agents/reports/agents/022.md",
+          "blob_sha": "d2e82e1e4dec13783cc5684ceb0ab96bf1e643f6"
+        },
+        {
+          "path": "datasets/manifests/README.md",
+          "blob_sha": "7403df2f2ed0303e6dd1baa9fcf51f04e589c736"
+        },
+        {
+          "path": "datasets/manifests/build_original_fixture.py",
+          "blob_sha": "c6cd2ee383595b3bdd7cd04d4569fb549485b52f"
+        },
+        {
+          "path": "datasets/manifests/fixtures/test-hr.f32",
+          "blob_sha": "32ac9d87bfd4666826cd2d9017e6e0fdfea6472c"
+        },
+        {
+          "path": "datasets/manifests/fixtures/test-lr.f32",
+          "blob_sha": "d44643563599c0441377859f75c9c510705370d3"
+        },
+        {
+          "path": "datasets/manifests/fixtures/train-hr.f32",
+          "blob_sha": "643ab5c094c19c054684e6dd9cfc0a58af331086"
+        },
+        {
+          "path": "datasets/manifests/fixtures/train-lr.f32",
+          "blob_sha": "ffca7c35be39863d4cea17fd804a06c96916a49d"
+        },
+        {
+          "path": "datasets/manifests/fixtures/validation-hr.f32",
+          "blob_sha": "11c324a0dfd2efa25d61a7942eb7d9d619bc909c"
+        },
+        {
+          "path": "datasets/manifests/fixtures/validation-lr.f32",
+          "blob_sha": "2eb8ded0e1d98338dbdfdf8f77ede9481597fe11"
+        },
+        {
+          "path": "datasets/manifests/original_synthetic_v1.json",
+          "blob_sha": "81cfcab174881f4598a0a06a86be7c30be9159a9"
+        },
+        {
+          "path": "datasets/manifests/original_synthetic_v1.source.json",
+          "blob_sha": "2ae5d7c5582e649b6cb4977d6cbcba4e43f4e16b"
+        },
+        {
+          "path": "src/repixel/data/manifests.py",
+          "blob_sha": "0d0daafe672919e5fb962059ad85feeef1c26be4"
+        },
+        {
+          "path": "tests/test_data_manifests.py",
+          "blob_sha": "97703179357a76062d28d452c3f80f276b4b442f"
+        }
+      ]
+    }
+  ]
+}
