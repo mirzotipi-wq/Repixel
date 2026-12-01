@@ -1,0 +1,270 @@
+{
+  "agent_id": "002",
+  "specialization": "Scheduling, process execution, and resource-budget engineering",
+  "objective": "Implement bounded standard-library scheduling, dependency validation, conservative file-scope conflicts, Linux command execution, and resource reservations with meaningful tests.",
+  "initial_repository_state": {
+    "base_commit": "8c1c527",
+    "branch": "work/a002",
+    "worktree": "/workspace/scratch/6f1f22639403/worktrees/a002",
+    "existing_orchestration": "No implementation files in the assignment scope at base. PROJECT_STATUS.md and HANDOFF.md were absent; reports/handoffs contained no document.",
+    "recovery": "Coordinator reported loss of the repository and all worktrees before publication. Reconstructed the same eight A002 files under /workspace/scratch/6f1f22639403/recovery/a002 from recorded patches and report content. This resumes assignment 002, not a new assignment."
+  },
+  "context_received": [
+    "Read AGENTS.md and all docs/CAMPAIGN_REQUIREMENTS.md.",
+    "Coordinator assigned only five orchestration modules, scheduling tests, and report 002; no nested workers, pushes, or campaign state edits.",
+    "Coordinated task states and review contract with A001 and canonical resource-limit keys with A003.",
+    "Coordinator identified successful-parent silent-descendant cleanup risk during draft review; fixed and tested before original delivery.",
+    "Recovery request: no Git operations or writes outside recovery/a002; restore original files, inspect cleanup before rerunning, and fix a timeout-test startup race.",
+    "Coordinator reported the pre-loss integrated result as 52 passed and 1 failed: timeout escalation test expected SIGKILL but got SIGTERM with its 0.05-second deadline."
+  ],
+  "problems_investigated": [
+    "Dependency cycles, missing IDs, repeated IDs, and recursive validation depth.",
+    "Scheduling across incomplete waves, self reviews, retained scopes during review, capacity accounting, and overlapping path/glob declarations.",
+    "Subprocess shell interpretation, output growth, process-group timeout cleanup, and silent descendants after normal parent exit.",
+    "Concurrent budget reservations, retry exhaustion, resource settlement, paid-run defaults, and actual usage exceeding an adapter reservation.",
+    "Recovery inspection of test cleanup paths and timeout-test interpreter startup allowance."
+  ],
+  "research_conducted": [
+    "No external research, model access, dataset downloads, or paid API calls. Implementation uses Python standard-library behavior and Linux process groups."
+  ],
+  "decisions": [
+    "Use iterative Kahn DAG validation and return normalized task dictionaries in deterministic input order.",
+    "Require explicit completed state plus approved review, distinct reviewer ID, and nonempty evidence before a dependency or earlier wave clears.",
+    "Pure selection does not claim execution; transactional callers must lock around selection and mutation.",
+    "Count running and awaiting_review tasks against parallel capacity and retain their declared scopes.",
+    "Conservatively reserve a glob literal-prefix subtree; reject absolute paths and parent traversal.",
+    "Use shell=False, combined streamed output, bounded retained logs under cwd/.agents/runs/logs, and SIGTERM then SIGKILL for timeouts.",
+    "Send final process-group SIGKILL even after normal leader exit to stop ordinary silent background descendants; preserve actual leader exit code.",
+    "Use decimal resource accounting, thread-locked reservations, actual settlement, zero default API/GPU allowances, and a frozen allocator after a recorded overrun.",
+    "Recovery test fix: use a 0.5-second timeout rather than 0.05 seconds so interpreter startup and SIGTERM-handler installation have adequate allowance; retain a strict elapsed-time assertion below 2 seconds.",
+    "Recovery cleanup hardening: place fixtures explicitly under .agents/runs/test-fixtures/dispatcher-* and assert both generated-directory parent and output-log containment before registering their cleanup."
+  ],
+  "alternatives_considered": [
+    "Recursive DFS was avoided because deep valid task graphs should not depend on Python recursion limits.",
+    "Exact glob intersection was deferred in favor of a conservative rule with visible false-positive conflicts.",
+    "Unbounded subprocess.communicate and shell command strings were rejected because output and interpretation would be harder to constrain.",
+    "Provider billing enforcement was not represented as implemented; a real provider adapter must supply and enforce cost bounds.",
+    "Process-wide Linux subreaper changes were not introduced; nonchild zombie reaping remains the host responsibility."
+  ],
+  "tools_used": [
+    "git worktree before loss only",
+    "Python standard library",
+    "unittest",
+    "ruff before loss only",
+    "apply_patch",
+    "scripts/report_assignment.py before loss; its recorded rendering logic during recovery"
+  ],
+  "files_created": [
+    ".agents/orchestration/dependency_graph.py",
+    ".agents/orchestration/scheduler.py",
+    ".agents/orchestration/conflict_resolver.py",
+    ".agents/orchestration/dispatcher.py",
+    ".agents/orchestration/budget_manager.py",
+    ".agents/tests/test_scheduling.py",
+    ".agents/reports/agents/002.json",
+    ".agents/reports/agents/002.md"
+  ],
+  "files_modified": [
+    "During recovery, restored test_scheduling.py includes the startup allowance and explicit fixture-containment changes; reports record recovery evidence. Five implementation modules retain their recorded implementation."
+  ],
+  "implementation_details": [
+    "validate_dependencies accepts mapping or list inputs, normalizes IDs, and rejects malformed, missing, duplicate, and cyclic dependencies.",
+    "ready_tasks(tasks,max_parallel=3,active_scopes=(),current_wave=None) returns normalized task dict copies; failed/blocked/partial tasks require an explicit state transition before retry.",
+    "Extra active_scopes are file locks only. Callers subtract external worker counts when those workers are absent from the task registry.",
+    "Missing scope reserves the whole repository; explicit [] declares no file writes.",
+    "run_command(argv,cwd,timeout_seconds,output_limit_bytes,*,log_dir=None) returns JSON-compatible measured timing, actual return code, timeout/cleanup metadata, retained output, byte counts, and log path.",
+    "Output retention is capped at a configured 0 to 64 MiB while excess bytes are drained. Logs remain private tempfile-created files.",
+    "BudgetManager exposes reserve, settle, cancel, check, and snapshot. Initial attempts and retries share max_attempts_per_task; cancellations do not reset allocation counters.",
+    "Actual settlement must supply every nonzero reserved resource. Overruns are recorded before raising and block further reservations.",
+    "Supported canonical limits: max_campaign_wall_seconds, max_campaign_tasks, max_attempts_per_task, max_campaign_tokens, max_campaign_api_cost_usd, max_campaign_compute_seconds, max_campaign_gpu_seconds, max_campaign_gpu_cost_usd.",
+    "Cleanup inspection: the original helper constructed tempfile.TemporaryDirectory() without a directory argument, registered its cleanup, then registered unlink of the returned log. unittest runs cleanups last-in-first-out, deleting the log and then only that generated subtree. No direct shutil.rmtree call or project-directory cleanup target was present.",
+    "The dispatcher exception cleanup only unlinks its own NamedTemporaryFile path. Available evidence does not establish that A002 caused the broader workspace loss."
+  ],
+  "reasoning": [
+    "A declaration of task completion cannot safely release dependencies without an explicit independent review record.",
+    "Conservative conflicts can reduce concurrency but avoid falsely accepting overlapping declared write scopes.",
+    "Reservations must include outstanding allocations as well as spent counters to prevent simultaneous callers from spending the same remaining budget.",
+    "Recording excess actual usage is more auditable than discarding failed settlement evidence or retroactively claiming the reservation enforced external billing.",
+    "The pre-loss escalation assertion depended on handler installation before a 0.05-second deadline. A larger bounded allowance addresses that test precondition without weakening the expected SIGKILL result."
+  ],
+  "commands_executed": [
+    {
+      "phase": "before_loss",
+      "command": "git worktree add -b work/a002 /workspace/scratch/6f1f22639403/worktrees/a002 8c1c527",
+      "exit_code": 0,
+      "result": "Created isolated worktree from specified base."
+    },
+    {
+      "phase": "before_loss",
+      "command": "cat AGENTS.md",
+      "exit_code": 0,
+      "result": "Read engineering contract."
+    },
+    {
+      "phase": "before_loss",
+      "command": "cat docs/CAMPAIGN_REQUIREMENTS.md",
+      "exit_code": 0,
+      "result": "Read full campaign mandate."
+    },
+    {
+      "phase": "before_loss",
+      "command": "ls -la .agents/reports/handoffs PROJECT_STATUS.md HANDOFF.md",
+      "exit_code": 2,
+      "result": "Status/handoff files absent at base; handoffs directory empty."
+    },
+    {
+      "phase": "before_loss",
+      "command": "cat scripts/report_assignment.py",
+      "exit_code": 0,
+      "result": "Read report schema and rendering contract."
+    },
+    {
+      "phase": "before_loss",
+      "command": "python3 -m unittest discover -s .agents/tests -p test_scheduling.py -v",
+      "exit_code": 0,
+      "result": "Initial 20 tests passed in 0.200 s."
+    },
+    {
+      "phase": "before_loss",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/ruff check .agents/orchestration/dependency_graph.py .agents/orchestration/scheduler.py .agents/orchestration/conflict_resolver.py .agents/orchestration/dispatcher.py .agents/orchestration/budget_manager.py .agents/tests/test_scheduling.py",
+      "exit_code": 1,
+      "result": "Initial check identified one unused os import in tests, subsequently removed."
+    },
+    {
+      "phase": "before_loss",
+      "command": "python3 -m unittest discover -s .agents/tests -p test_scheduling.py -v",
+      "exit_code": 0,
+      "result": "Worker suite: 21 tests passed in 0.220 s, including successful-parent descendant cleanup."
+    },
+    {
+      "phase": "before_loss",
+      "command": "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/ruff check .agents/orchestration/dependency_graph.py .agents/orchestration/scheduler.py .agents/orchestration/conflict_resolver.py .agents/orchestration/dispatcher.py .agents/orchestration/budget_manager.py .agents/tests/test_scheduling.py",
+      "exit_code": 0,
+      "result": "All checks passed before recovery test changes."
+    },
+    {
+      "phase": "before_loss",
+      "command": "python3 scripts/report_assignment.py .agents/reports/agents/002.json",
+      "exit_code": 0,
+      "result": "Rendered original Markdown report."
+    },
+    {
+      "phase": "before_loss",
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "result": "No whitespace errors in original staged changes."
+    },
+    {
+      "phase": "before_loss",
+      "command": "git commit -m feat: add bounded scheduling dispatch and resource reservations",
+      "exit_code": 0,
+      "result": "Created b4c2ca0624dcac4ca49204e02f3777bb6d9b520d; historical unpublished commit subsequently lost with worktree."
+    },
+    {
+      "phase": "recovery",
+      "command": "rg -n 'TemporaryDirectory|addCleanup|rmtree|unlink|fixtures|timeout=0.5' .agents/tests/test_scheduling.py .agents/orchestration/dispatcher.py",
+      "exit_code": 0,
+      "result": "Inspected cleanup paths before rerunning. Only generated-subtree cleanup and owned-log unlink are present."
+    },
+    {
+      "phase": "recovery",
+      "command": "python3 -B -m unittest discover -s .agents/tests -p test_scheduling.py -v",
+      "cwd": "/workspace/scratch/6f1f22639403/recovery/a002",
+      "exit_code": 0,
+      "result": "21 tests passed in 0.666 s; no skips or errors."
+    }
+  ],
+  "tests_executed": [
+    "Before loss: python3 -m unittest discover -s .agents/tests -p test_scheduling.py -v",
+    "Recovery: python3 -B -m unittest discover -s .agents/tests -p test_scheduling.py -v"
+  ],
+  "test_results": [
+    {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "unittest_elapsed_seconds": 0.666,
+      "phase": "recovery",
+      "historical_worker_suite_seconds": 0.22,
+      "historical_integration_result_from_coordinator": "52 passed, 1 failed: timeout test observed SIGTERM instead of expected SIGKILL before increasing startup allowance.",
+      "coverage": [
+        "Real thread contention for one token reservation capacity.",
+        "Dependency cycles and a 1500-task DAG.",
+        "Reviewed dependency release, self-review rejection, earlier-wave barriers, active scopes, and parallel capacity.",
+        "Parent/glob path conflicts and traversal rejection.",
+        "Literal argument passing, exit status 7, and 300000 output bytes drained with 257 retained.",
+        "SIGTERM-resistant descendant process group killed on a 0.5 s timeout after recovery fix.",
+        "Successful leader exit with closed-output child cannot leave that ordinary child running.",
+        "Explicit generated-fixture and output-log containment assertions.",
+        "Wall-clock expiration, retry/task caps, exact decimal costs, zero paid defaults, settlement, double-settlement rejection, and overrun preservation."
+      ]
+    }
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "An initial unused test import failed lint; fixed.",
+    "The first draft did not clean silent descendants after successful parent exit; coordinator review identified this and a regression test covers the fix.",
+    "Coordinator reported a later integrated timeout-test failure because the 0.05-second deadline could occur before interpreter handler installation; increased bounded allowance to 0.5 seconds.",
+    "Repository and worktrees were reported lost before publication. Restored files from recorded patches; no recovery Git operations were performed.",
+    "No project-directory deletion target was found in the A002 cleanup inspection. The cause of the broader workspace loss remains unestablished."
+  ],
+  "failed_approaches": [
+    "Keeping only timeout-triggered process-group cleanup was insufficient because a leader can exit successfully while leaving silent children.",
+    "A 0.05-second escalation-test deadline was not a robust interpreter startup allowance under integration load."
+  ],
+  "limitations": [
+    "Scheduling validates recorded review structure, not reviewer authentication or the truth of evidence.",
+    "Lexical scope checks do not sandbox filesystem writes or resolve symlink aliases; globs can produce conservative false conflicts.",
+    "The runner is not a security sandbox. Descendants that deliberately create a new session can escape its process group.",
+    "Only the direct child can be reaped here; orphan zombies depend on the host. cleanup_incomplete refers to direct-child reaping, and metadata names this limitation.",
+    "An uninterruptible kernel process can resist bounded cleanup; the runner reports a null exit code and incomplete cleanup if it cannot reap the direct child.",
+    "BudgetManager is an in-process, thread-safe allocator. Snapshots are audit data, not cross-process persistence or locks; a campaign adapter must persist and coordinate use across sessions.",
+    "No provider or GPU execution adapter exists here. External billing enforcement is explicitly false; adapters must enforce declared reservations and settle measured usage.",
+    "No GPU training, neural quality evaluation, or performance benchmark was performed.",
+    "The historical commit is unavailable locally after loss; coordinator must create a new recovery commit. No byte-for-byte comparison with the vanished Git object is possible.",
+    "Ruff passed before loss; the vanished venv was not used or recreated during recovery. Current verification is the passing standard-library suite."
+  ],
+  "technical_debt": [
+    "Persist/resume budget ledgers through the campaign transactional state store before enabling real provider dispatch.",
+    "Add authenticated review/provider adapters and OS containment only when execution requirements justify them.",
+    "Scope intersections intentionally trade concurrency precision for conservative scheduling."
+  ],
+  "next_tasks": [
+    "A001 integrate pure scheduling inside state-store transactions and look up selected IDs before mutating canonical task data.",
+    "A003 retain the agreed canonical resource config keys with zero API/GPU allowances.",
+    "Independent reviewer run the 21 tests and inspect fail-closed behavior before activating orchestration changes.",
+    "Coordinator copy these eight recovered files preserving relative paths, re-render the report with restored scripts/report_assignment.py, rerun integration gates, and create a new commit."
+  ],
+  "handoff_instructions": [
+    "Recovery source is /workspace/scratch/6f1f22639403/recovery/a002; only the eight assigned files are deliverables. The runs/test-fixtures directory is transient.",
+    "Modules import with .agents/orchestration on sys.path or as package-relative modules.",
+    "Dependency approval fields are review:{status:approved,reviewer:distinct identity,evidence:[nonempty strings]}.",
+    "Task states are pending,running,awaiting_review,completed,partial,failed,blocked.",
+    "Call BudgetManager.reserve with resource upper bounds before the operation; cap the real execution; settle every actual nonzero reserved resource afterward. Do not use cancel for an already consumed allocation.",
+    "Keep stdout/stderr logs or remove them explicitly after persisting evidence; never interpret assignment claims as executed agents.",
+    "Run python3 -B -m unittest discover -s .agents/tests -p test_scheduling.py -v from the recovered root or integrated repository root.",
+    "The original report renderer was read from the original base and used before loss. Recovery Markdown is rendered with that recorded field order and rendering logic without creating out-of-scope files."
+  ],
+  "next_acceptance_criteria": [
+    "Independent review and all applicable integration tests pass before policy activation.",
+    "No task can advance past a missing or self-approved predecessor.",
+    "Concurrent claims use state-store locking, and external process/provider adapters cannot bypass reservations by omission.",
+    "Any persistence or execution adapter receives its own restart, timeout, and resource-limit tests.",
+    "Recovered integration passes the formerly flaky timeout test without deleting ancestors of any generated fixture."
+  ],
+  "commit_references": [
+    "base:8c1c527 (historical base; original local object reported lost)",
+    "historical_unpublished_lost:b4c2ca0624dcac4ca49204e02f3777bb6d9b520d; not a current recoverable commit"
+  ],
+  "completion_evidence": [
+    "Five scoped standard-library modules restored from recorded patches.",
+    "21 meaningful recovery unittest cases passed with no skipped tests in 0.666 s.",
+    "Cleanup paths inspected before rerunning; fixtures explicitly contained and no project-directory deletion target found.",
+    "Timeout startup allowance fixed while retaining expected SIGKILL escalation and a bounded elapsed-time assertion.",
+    "Both required reports reconstructed with historical versus recovery evidence distinguished; no Git operations performed during recovery."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}
