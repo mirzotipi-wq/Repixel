@@ -11,6 +11,7 @@ import re
 import uuid
 
 from context_builder import ContextError, _read_bounded_file
+from state_store import MAX_JSON_BYTES
 
 
 REPORT_FIELDS = (
@@ -99,7 +100,9 @@ def build_handoff(root, wave, state=None, registry=None):
     blockers = []
     if state is None:
         try:
-            state, _ = _load(root, ".agents/state/project_state.json")
+            # Campaign snapshots contain all 100 reports, unlike one context
+            # source. Accept the same bounded snapshot size as its writer.
+            state, _ = _load(root, ".agents/state/project_state.json", limit=MAX_JSON_BYTES)
         except ContextError as exc:
             state = {}
             blockers.append({"task_id": None, "kind": "state_missing", "detail": str(exc)})
@@ -157,7 +160,7 @@ def build_handoff(root, wave, state=None, registry=None):
                     "detail": f"Authoritative status is {status!r}.",
                 }
             )
-        if report.get("agent_id") != agent_id:
+        if _identity(report.get("agent_id")) != _identity(agent_id):
             blockers.append(
                 {
                     "task_id": task_id,

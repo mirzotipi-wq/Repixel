@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "Evidence-backed observations, not newly activated policies",
+  "patterns": [
+    {
+      "id": "F001",
+      "observation": "Local unpublished source was lost during a command-server failure.",
+      "cause": "unknown",
+      "evidence": {
+        "path": ".agents/reports/audits/workspace_recovery.md",
+        "sha256": "48f948e25846d7b08412e1bbe830705dd2d7e5c40aa4b65515c29f88b4d723c6"
+      },
+      "response": "Checkpoint reviewed changes on the authorized remote branch and preserve historical versus recovered evidence."
+    },
+    {
+      "id": "F002",
+      "observation": "A 50 ms timeout test could expire before a Python child installed its handler.",
+      "evidence": {
+        "path": ".agents/reports/agents/002.json",
+        "sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c"
+      },
+      "response": "Synchronize readiness or use a justified bounded startup allowance; keep cleanup and elapsed-bound assertions."
+    },
+    {
+      "id": "F003",
+      "observation": "Literal report identity comparison blocked A006 after normalized core acceptance.",
+      "evidence": {
+        "path": ".agents/reports/audits/coordinator-foundation-integration.md",
+        "sha256": "fa8666d91bc6bc586447b0679c50c2b321233aa6b656ff6c46e1b38ab9df68c4"
+      },
+      "response": "Use the same identity normalization across acceptance and wave readiness and test equivalent aliases."
+    },
+    {
+      "id": "F004",
+      "observation": "The full wave evidence document exceeded the configured per-worker context cap.",
+      "evidence": {
+        "path": ".agents/intelligence/architectural_decisions/0002-bounded-handoff-context.md",
+        "sha256": "d26a841d05214d08e6fd24098553321185dff36bc7ef90444029a8ebcde23364"
+      },
+      "response": "Review a complete concise handoff bound to the full archive; retain unchanged context caps."
+    }
+  ]
+}

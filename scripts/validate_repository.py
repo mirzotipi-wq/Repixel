@@ -62,21 +62,93 @@ def check_docs(root):
     ]
 
 
+def _workflow_policy_fields(content):
+    """Read the repository's deliberately narrow workflow policy subset.
+
+    This is not a general YAML parser. Root keys, two-space job IDs and
+    four-space job keys must be unquoted plain mapping keys. Jobs and root
+    concurrency must be block mappings; duplicates, merges, aliases and flow
+    maps at these policy levels, tabs in indentation and multiple documents
+    fail closed here.
+    Nested steps/data and literal/folded script bodies are not policy fields.
+    Runner and timeout expressions/arrays are rejected by check_workflows.
+    """
+    roots, jobs, concurrency = {}, {}, {}
+    section, current_job, block_indent = None, None, None
+    key_pattern = re.compile(r"([A-Za-z_][A-Za-z0-9_-]*):(?:\s+(.*))?$")
+    for number, raw in enumerate(content.splitlines(), 1):
+        line = raw.lstrip(" ")
+        indent = len(raw) - len(line)
+        if not line or line.startswith("#"):
+            continue
+        if block_indent is not None and indent > block_indent:
+            continue
+        block_indent = None
+        if line.startswith("\t"):
+            raise ValueError(f"line {number}: tabs in YAML indentation are unsupported")
+        # Only policy literals are interpreted; trailing comments are accepted.
+        value_line = re.split(r"\s+#", line, maxsplit=1)[0].rstrip()
+        if re.search(r":\s*[|>][1-9+-]*$", value_line):
+            block_indent = indent
+        if indent == 0:
+            match = key_pattern.fullmatch(value_line)
+            if not match or match[1] in roots:
+                raise ValueError(f"line {number}: unsupported or duplicate root mapping key")
+            section, value = match[1], match[2] or ""
+            roots[section] = value
+            current_job = None
+            if section in {"jobs", "concurrency"} and value:
+                raise ValueError(f"{section} must be a literal block mapping")
+        elif section == "jobs":
+            if indent == 2:
+                match = key_pattern.fullmatch(value_line)
+                if not match or match[2] or match[1] in jobs:
+                    raise ValueError(f"line {number}: unsupported or duplicate job definition")
+                current_job = match[1]
+                jobs[current_job] = {}
+            elif indent == 4 and current_job is not None:
+                match = key_pattern.fullmatch(value_line)
+                if not match or match[1] in jobs[current_job]:
+                    raise ValueError(f"{current_job}: unsupported or duplicate job mapping key")
+                jobs[current_job][match[1]] = match[2] or ""
+            elif indent < 4 or current_job is None:
+                raise ValueError(f"line {number}: unsupported job indentation")
+        elif section == "concurrency":
+            match = key_pattern.fullmatch(value_line)
+            if indent != 2 or not match or match[1] in concurrency:
+                raise ValueError(f"line {number}: unsupported or duplicate concurrency field")
+            concurrency[match[1]] = match[2] or ""
+    if not jobs:
+        raise ValueError("jobs must contain at least one literal job mapping")
+    return jobs, concurrency
+
+
 def check_workflows(root):
     errors = []
     paths = sorted((root / ".github/workflows").glob("*.y*ml"))
     if not paths:
         return ["No GitHub workflows configured"]
     for path in paths:
-        content = path.read_text()
-        labels = re.findall(r"^\s+runs-on:\s*(.*?)\s*$", content, re.MULTILINE)
-        if not labels or any(label.strip("\"'") != "ubuntu-24.04" for label in labels):
-            errors.append(f"{path.name}: every runner must be literal ubuntu-24.04")
-        if not re.search(r"^\s*timeout-minutes:\s*\d+", content, re.MULTILINE):
-            errors.append(f"{path.name}: missing bounded timeout")
-        if not re.search(r"^concurrency:", content, re.MULTILINE):
-            errors.append(f"{path.name}: missing concurrency control")
-        if "cancel-in-progress: true" not in content:
+        try:
+            content = path.read_text()
+            jobs, concurrency = _workflow_policy_fields(content)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{path.name}: {exc}")
+            continue
+        for name, fields in jobs.items():
+            if fields.get("runs-on") not in {
+                "ubuntu-24.04",
+                "'ubuntu-24.04'",
+                '"ubuntu-24.04"',
+            }:
+                errors.append(f"{path.name}/{name}: runner must be literal ubuntu-24.04")
+            timeout = fields.get("timeout-minutes", "")
+            if not re.fullmatch(r"[1-9][0-9]*", timeout):
+                errors.append(f"{path.name}/{name}: missing positive literal job timeout")
+        group = concurrency.get("group", "")
+        if not group or group.startswith(("*", "&", "|", ">", "{", "[")):
+            errors.append(f"{path.name}: missing literal concurrency group")
+        if concurrency.get("cancel-in-progress") != "true":
             errors.append(f"{path.name}: superseded runs are not cancelled")
         if re.search(r"pull_request_target|workflow_run|repository_dispatch", content):
             errors.append(f"{path.name}: privileged/recursive trigger requires review")

@@ -246,6 +246,14 @@ class WaveTests(TemporaryRepository):
             with self.subTest(field=field), self.assertRaises(WaveBlocked):
                 require_wave_complete(self.root, 1, state=state, registry=self.registry)
 
+    def test_equivalent_report_identity_matches_core_acceptance(self):
+        for identity in ["001", "A001", " a0001 ", "1"]:
+            state = completed_state()
+            state["tasks"]["A001"]["report"]["agent_id"] = identity
+            with self.subTest(identity=identity):
+                result = require_wave_complete(self.root, 1, state=state, registry=self.registry)
+                self.assertTrue(result["ready_for_completion"])
+
     def test_missing_required_report_field_blocks_readiness(self):
         state = completed_state()
         state["tasks"]["A001"]["report"].pop("initial_repository_state")

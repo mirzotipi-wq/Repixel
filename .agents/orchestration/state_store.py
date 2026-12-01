@@ -61,11 +61,30 @@ def _finite_float(value):
 
 
 def load_json(path: str | Path, *, max_bytes: int = MAX_JSON_BYTES):
-    """Read a bounded, strict JSON document; JSON is also valid YAML."""
+    """Read bounded strict JSON from a regular file, rejecting a final symlink.
+
+    Nonblocking open is necessary before the descriptor type check: opening a
+    FIFO with ordinary ``open`` could otherwise wait forever for a writer.
+    The descriptor check, rather than a path precheck, also closes the swap race.
+    """
+    if type(max_bytes) is not int or max_bytes <= 0:
+        raise StateError("max_bytes must be a positive integer")
     path = Path(path)
     try:
-        with path.open("rb") as source:
-            raw = source.read(max_bytes + 1)
+        descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+                raise StateError(f"JSON source must be a regular file: {path}")
+            chunks, remaining = [], max_bytes + 1
+            while remaining:
+                chunk = os.read(descriptor, min(65536, remaining))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                remaining -= len(chunk)
+            raw = b"".join(chunks)
+        finally:
+            os.close(descriptor)
         if len(raw) > max_bytes:
             raise StateError(f"JSON input exceeds {max_bytes} bytes: {path}")
         return json.loads(

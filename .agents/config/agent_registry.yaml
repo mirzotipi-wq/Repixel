@@ -127,7 +127,10 @@
         "tests/native",
         "tests/test_repository_validation.py",
         "scripts/validate_repository.py",
-        ".agents/reports/benchmarks/environment-a006.json"
+        ".agents/reports/benchmarks/environment-a006.json",
+        "scripts/check_dependency_audit.py",
+        "tests/test_dependency_audit.py",
+        ".agents/reports/audits/A006-dependency-audit-followup.md"
       ],
       "measurable_objectives": [
         "All CI runners are Ubuntu with timeouts, concurrency controls and relevant path filters.",
@@ -179,7 +182,9 @@
         ".agents/reports/audits/foundation_security.md",
         "tests/test_security_contracts.py",
         ".agents/reports/agents/008.json",
-        ".agents/reports/agents/008.md"
+        ".agents/reports/agents/008.md",
+        "third_party/licenses.json",
+        ".agents/reports/audits/dependency-audit.json"
       ],
       "measurable_objectives": [
         "Findings identify code, severity, reproduction and mitigation or unresolved blocker.",
@@ -2068,7 +2073,10 @@
         "tests/native",
         "tests/test_repository_validation.py",
         "scripts/validate_repository.py",
-        ".agents/reports/benchmarks/environment-a006.json"
+        ".agents/reports/benchmarks/environment-a006.json",
+        "scripts/check_dependency_audit.py",
+        "tests/test_dependency_audit.py",
+        ".agents/reports/audits/A006-dependency-audit-followup.md"
       ],
       "acceptance_criteria": [
         "All CI runners are Ubuntu with timeouts, concurrency controls and relevant path filters.",
@@ -2132,7 +2140,9 @@
         ".agents/reports/audits/foundation_security.md",
         "tests/test_security_contracts.py",
         ".agents/reports/agents/008.json",
-        ".agents/reports/agents/008.md"
+        ".agents/reports/agents/008.md",
+        "third_party/licenses.json",
+        ".agents/reports/audits/dependency-audit.json"
       ],
       "acceptance_criteria": [
         "Findings identify code, severity, reproduction and mitigation or unresolved blocker.",

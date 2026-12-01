@@ -34,8 +34,10 @@ jobs:
           python -m build --no-isolation --outdir dist
       - name: Build and package the native SDK
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends cmake g++
+          if ! command -v cmake >/dev/null || ! command -v g++ >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends cmake g++
+          fi
           cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
           cmake --build build/native --parallel 2
           ctest --test-dir build/native --output-on-failure

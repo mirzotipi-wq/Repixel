@@ -5,6 +5,8 @@ commands. A state-store caller must hold its transaction lock while selecting
 and claiming tasks to prevent two callers from taking the same assignment.
 """
 
+import re
+
 try:
     from .conflict_resolver import scopes_conflict
     from .dependency_graph import validate_dependencies
@@ -15,6 +17,11 @@ except ImportError:  # Also usable from the repository's script-style CLI.
 
 STATUSES = {"pending", "running", "awaiting_review", "completed", "partial", "failed", "blocked"}
 ACTIVE_STATUSES = {"running", "awaiting_review"}
+
+
+def _identity(value):
+    value = str(value).strip().upper()
+    return str(int(value.removeprefix("A"))) if re.fullmatch(r"A?\d+", value) else value
 
 
 def independently_approved(task):
@@ -33,11 +40,8 @@ def independently_approved(task):
         review.get("status") == "approved"
         and isinstance(reviewer, str)
         and reviewer.strip()
-        and reviewer.strip().casefold()
-        not in {
-            str(task.get("id", "")).strip().casefold(),
-            str(task.get("agent_id", "")).strip().casefold(),
-        }
+        and _identity(reviewer)
+        not in {_identity(task.get("id", "")), _identity(task.get("agent_id", ""))}
         and isinstance(evidence, list)
         and evidence
         and all(isinstance(item, str) and item.strip() for item in evidence)
