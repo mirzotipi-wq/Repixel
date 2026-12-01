@@ -2,7 +2,7 @@
   "schema_version": 1,
   "assessed_at": "2026-12-01T21:01:23.046707+00:00",
   "assessment_author": "coordinator",
-  "independent_wave_acceptance": "pending A010",
+  "independent_wave_acceptance": "A010 initial audit and actual bounded transition review approved; see .agents/reports/waves/01_audit.json.",
   "implementation_source": "3ee64a2217e9b446408ab0a54d4e91869abae6c7",
   "scale": {
     "0": "not implemented",
@@ -46,28 +46,29 @@
     },
     {
       "id": "bounded_context_and_handoffs",
-      "level": 3,
-      "maturity": "Functional prototype",
+      "level": 4,
+      "maturity": "Tested prototype",
       "scope": "Confined bounded snippets and comprehensive evidence handoff generation.",
       "evidence": [
         ".agents/reports/agents/003.json",
-        ".agents/reports/audits/coordinator-foundation-integration.md"
+        ".agents/reports/audits/coordinator-foundation-integration.md",
+        ".agents/reports/waves/01_audit.json"
       ],
       "limitations": [
-        "Real concise Wave 1 transition context awaits A010 review and size verification."
+        "Context tokens are estimates; exact reviewed archives and contexts must stay bound to their recorded hashes."
       ]
     },
     {
       "id": "owned_local_execution",
-      "level": 3,
-      "maturity": "Functional prototype",
+      "level": 4,
+      "maturity": "Tested prototype",
       "scope": "Pinned policy, durable reservations/settlement, bounded argv execution, cancellation and conservative explicit recovery.",
       "evidence": [
         ".agents/reports/agents/009.json",
-        ".agents/reports/audits/coordinator-foundation-verification.json"
+        ".agents/reports/audits/coordinator-foundation-verification.json",
+        ".agents/reports/audits/wave_01_independent.md"
       ],
       "limitations": [
-        "Combined independent A010 audit pending.",
         "External/manual usage and billing are unmeasured; no GPU/network isolation.",
         "Detached descendants and hard real-time shutdown are not guaranteed."
       ]
@@ -86,15 +87,16 @@
     },
     {
       "id": "linux_ci",
-      "level": 3,
-      "maturity": "Functional prototype",
+      "level": 4,
+      "maturity": "Tested prototype",
       "scope": "Ubuntu 24.04 Python/native checks with bounded manual audit/release workflows.",
       "evidence": [
         ".github/workflows/python.yml",
-        ".github/workflows/native.yml"
+        ".github/workflows/native.yml",
+        ".agents/reports/audits/hosted-ci-checkpoints.json"
       ],
       "limitations": [
-        "Latest combined implementation hosted CI is pending; earlier exact checkpoint runs are recorded separately."
+        "Exact hosted job conclusions are source-bound; optional neural/shader checks were skipped because their source is absent."
       ]
     },
     {
@@ -182,5 +184,9 @@
         "Current independent workers are launched through this session by the coordinator; the repository cannot authenticate or meter those workers."
       ]
     }
+  ],
+  "assessment_evidence": [
+    ".agents/reports/audits/wave_01_independent.md",
+    ".agents/reports/audits/hosted-ci-checkpoints.json"
   ]
 }

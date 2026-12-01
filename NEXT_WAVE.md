@@ -6,16 +6,17 @@ Read [Handoff](HANDOFF.md), [Project status](PROJECT_STATUS.md), the latest vers
 
 While the recovered foundation is under integration, finish its actual remaining tasks before starting wave 2. Do not automatically spawn the next ten identities or repeat already accepted work. The coordinator must use current state to determine what remains.
 
-## Foundation continuation order
+## Foundation closeout order
 
-1. Recover and integrate the reviewed registry, policy, schemas, prompts, context builder, and wave manager. Verify bounded context, safe repository paths, and prior-handoff consumption.
-2. Integrate the native CPU buffer contract and Ubuntu 24.04 workflows. Verify package and native commands and document actual outcomes; a CI file alone is not an executed CI run.
-3. Evaluate actual reports and produce reversible workflow proposals. Preserve previous policy and require independent review/tests before any activation.
-4. Run adversarial and security reviews through public interfaces, including forged evidence, malformed state, path boundaries, interrupted work, and resource-limit bypass.
-5. Resolve K001/K002 from [Known issues](KNOWN_ISSUES.md) through the durable integration path. Test policy loading, retry limits, reservation persistence, failure settlement, and restart.
-6. Run the merged lifecycle and recovery checks, reconcile reports/reviews, and independently audit wave 1. Generate a handoff only when its prerequisites are satisfied; retain blocked work explicitly.
+The registry/context tools, improvement proposals, native contract, CI configuration, adversarial findings, dependency-coverage correction, and local execution adapter now have source and scoped evidence. Finish their combined acceptance instead of repeating the initial bootstrap plan:
 
-This is an integration order, not a report that those steps have run. Respect declared scopes and update assignments through the coordinator when a discovered gap requires extra work.
+1. Integrate the A008 security/license artifacts and A009 local-execution changes while preserving accepted report snapshots. Check actual dispositions of ADV-005/ADV-006 and K001/K002; an author's fix or passing branch suite is not the final review.
+2. Run the combined applicable checks from [Handoff](HANDOFF.md) and [Development](DEVELOPMENT.md). Include public policy/retry/resource boundaries, real-process failure/cancellation/recovery, reproducible state exports, full report/document/workflow validation, and the advisory completeness guard against the retained raw result.
+3. Have A010 independently inspect the combined head and evidence. Its audit must distinguish implemented local controls from unmeasured external usage, attested identities, and missing neural/GPU/renderer capabilities.
+4. Generate the comprehensive wave archive from canonical state only after required acceptance. Prepare and independently review the concise context handoff described in [ADR0002](.agents/intelligence/architectural_decisions/0002-bounded-handoff-context.md), binding it to the full archive digest and state revision. The complete selected context file must fit existing limits unchanged.
+5. Record final local/published hashes, exact CI/run bindings, actual state counters, outstanding limitations, and the next dependency-ready task. Preserve the authorized review checkpoint; main promotion remains subject to the existing approval boundary.
+
+This sequence does not declare wave 1 complete. If any required review, test, or handoff gate remains blocked, persist the blocker and stop later-wave dispatch. Policy proposals remain proposals until separately reviewed and activated through a versioned change.
 
 ## Proposed wave 2 instructions after foundation acceptance
 

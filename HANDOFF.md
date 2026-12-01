@@ -1,45 +1,63 @@
 # Session handoff
 
-## Start here
+## Accepted Wave 1 milestone
 
-RePixel is a Linux research project with an implemented campaign foundation and unimplemented neural graphics subsystems. Read [Project status](PROJECT_STATUS.md), [Architecture](ARCHITECTURE.md), and the most recent accepted handoff under `.agents/reports/handoffs/`. This document is a navigation and recovery guide; the coordinator must append or link the final session-specific integration evidence before ending work.
+The [Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) records successful independent foundation and actual handoff/context acceptance. It supersedes earlier pending-audit wording below. Use live state for subsequent assignments and remaining resource limits.
 
-The documentation baseline is recovered checkpoint `0de0b25`. The initial task checkout and worktrees were lost during a command-server failure; the cause is unknown. The [workspace recovery incident](.agents/reports/audits/workspace_recovery.md) preserves the event and historical outcomes. The durable recovered review branch is `work/repixel-campaign`. Verify its actual commit before continuing and do not infer that `main` has been updated.
+## Current foundation
 
-## What is present at this baseline
+Read [Project status](PROJECT_STATUS.md), [Architecture](ARCHITECTURE.md), [Development](DEVELOPMENT.md), and the latest accepted wave handoff before continuing. The foundation includes persistent campaign state, reviewed scheduling, explicit local command execution with durable accounting, context/handoff helpers, proposal-only improvement, native CPU buffer validation, and Linux CI configuration. It does not include a trained model, reconstruction-quality evidence, temporal reconstruction, Vulkan inference, or a renderer.
 
-The recovered source includes the state store and campaign CLI, dependency/scope scheduler, bounded local subprocess helper, in-process budget manager, focused tests, report renderer, Python package metadata, and the initial `repixel` namespace. The [A001](.agents/reports/agents/001.md) and [A002](.agents/reports/agents/002.md) reports preserve their scopes and limitations.
+This documentation refresh uses base `2489308fd91aa8060bf668903b1b1b2c649721cd` and inspected A009 adapter commit `5ed21b3e57e6950def941f574ed260e6b8ba0bd5`. The coordinator integrates and independently validates the combined tree before recording final acceptance. Existing worker reports remain immutable evidence of their own revisions.
 
-The A003 integration at `d7b4db0` adds the registry/configuration and bounded context/handoff helpers; their source was inspected for this documentation. Further foundation assignments integrate improvement proposals, native buffer contracts, CI, security review, and whole-foundation validation. Consult their actual commits and accepting reports rather than assuming they were completed from this list. The native target, when present, validates CPU buffer contracts; it is not a neural/Vulkan runtime.
+The authorized review branch is `work/repixel-campaign`; published recovery checkpoint `be3c03f8c3ad4ec494dc9358b949445694af3a7e` is not a main-branch merge. Automatic approval review blocked direct main publication, so main remains unchanged. Historical CI outcomes are recorded with their run/commit in the [integration observations](.agents/reports/audits/coordinator-foundation-integration.md), including the governance failure when SECURITY.md was absent. The final combined audit remains a separate gate.
 
-No trained model, approved dataset, held-out quality result, temporal implementation, real-time GPU runtime, or rendering demonstration is established by the baseline. The historical CPU-only environment is not GPU evidence and must not be reused as the recovered host inventory.
+## Inspect and resume
 
-## Exact continuation procedure
+From the repository root, preserve existing user changes and inspect the actual revision and state:
 
-1. Inspect `git status`, the current commit, authorized remote branch, and any uncommitted user work. Preserve it. Confirm that the checkout contains the latest reviewed recovery checkpoint.
-2. Read AGENTS, current status, the previous accepted handoff, registry assignment, and the related reports/reviews. Keep the same agent identity when resuming a recovery attempt.
-3. Run the available standard-library checks and inspect state:
+```bash
+git status --short
+git rev-parse HEAD
+python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state
+python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state
+python3 .agents/orchestration/orchestrator.py next --state-dir .agents/state
+```
+
+`next` requires a running campaign. Use `resume --state-dir .agents/state` only when status is paused. A terminated campaign remains terminal. Missing state requires recovery investigation; initialize only a genuinely new campaign. Never erase reservations, reset usage, or recreate an empty state file merely to make scheduling possible.
+
+Run applicable combined checks before accepting work:
 
 ```bash
 python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v
-python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state
-python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+python3 scripts/validate_repository.py
 ```
 
-4. If state is missing, investigate which reviewed checkpoint should restore it. Initialize only a genuinely new campaign. If it is paused, use `resume`; if it is terminated, do not try to resume it.
-5. Pick the next dependency-ready task from actual state, coordinate its scope, and create an isolated worktree from the approved base. Use explicit `--max-parallel 3 --max-attempts 2` until policy wiring is resolved and accepted.
-6. Execute real work, record actual results and failures, render both report formats, commit locally, and send the coordinator the SHA. The coordinator reviews, tests, imports/promotes evidence as appropriate, and checkpoints the integrated work.
+Package, native, security, and lint commands are in Development and the relevant assignment evidence. Preserve exact commands, exits, source revisions, and unavailable checks; do not copy worker-branch totals into a new integration result.
 
-See [Development](DEVELOPMENT.md) for command meanings and [Next wave](NEXT_WAVE.md) for priorities.
+## Explicit local execution
 
-## Unresolved work to preserve
+For a disposable demonstration, the following creates separate state and executes one harmless local command. It does not launch an engineering agent or accept an assignment:
 
-The baseline separates policy configuration, persistent CLI state, local command execution, and in-process budgets. Their integrated enforcement is not established; K001/K002 require public-interface and recovery tests. Execution and reviewer identities remain attestations. Pause/terminate do not stop external workers. Security and whole-foundation acceptance must be assessed from their own reports. See [Known issues](KNOWN_ISSUES.md).
+```bash
+repixel_demo_state="$(mktemp -d -t repixel-local-demo.XXXXXX)"
+python3 .agents/orchestration/orchestrator.py init --campaign-id repixel-local-demo --state-dir "$repixel_demo_state"
+python3 .agents/orchestration/orchestrator.py start --state-dir "$repixel_demo_state"
+python3 .agents/orchestration/orchestrator.py run-local --state-dir "$repixel_demo_state" --task-id A001 --cwd . --timeout-seconds 5 --output-limit-bytes 4096 -- python3 -c 'print("Bounded local command observed")'
+python3 .agents/orchestration/orchestrator.py status --state-dir "$repixel_demo_state"
+python3 .agents/orchestration/orchestrator.py audit --state-dir "$repixel_demo_state"
+python3 .agents/orchestration/orchestrator.py export-state --state-dir "$repixel_demo_state" --output-dir "$repixel_demo_state/views"
+```
 
-The previous 50 ms shutdown test failure is historical and must remain visible even after the synchronized test is repaired. Do not claim it caused workspace loss. Recovered results must identify their new source revision and environment.
+The policy is pinned in canonical state; overrides may reduce limits, not enlarge them. Reservations survive CLI restart. Normal settlement records owned-command elapsed time including cleanup, not CPU utilization or external-worker cost. Nonzero exits, interruption, timeouts, and overruns retain evidence. Successful local execution still needs a real assignment report and distinct review.
 
-## Required coordinator closeout record
+`pause`/`terminate` persist cancellation requests for owned local runners; inspect settlement rather than assuming a control command has already killed every process. External workers and descendants that deliberately escape the process group remain their owner's responsibility. For an orphan, stop surviving descendants first, then use `recover-local --task-id ... --confirm-stopped --reason ...` as documented in Development. Recovery checks ownership/lease evidence, never signals a saved PID, and conservatively charges at least the reservation and elapsed time until confirmation. Unknown exit/timing fields stay unknown.
 
-Before pausing the campaign or ending the session, preserve the final local and published commit, exact branch, actual campaign status/revision, reported/accepted task counts from state, independent-worker evidence, applicable test/build outcomes, skipped or unavailable checks, unresolved defects, resource usage when measured, and the first next assignment. Include the path and digest of any accepted wave handoff.
+The adapter executes trusted argv with ordinary account permissions. It is not an OS sandbox, network/GPU restriction, authenticated agent service, or provider-billing meter. Manual/external worker usage remains unmeasured.
 
-Do not state that all 100 agents executed, that all waves finished, or that the product is production-ready unless separate evidence actually supports each claim. A partial campaign with precise continuation instructions is a valid factual handoff.
+## Closeout and next-wave context
+
+Finish A010's independent combined audit and the applicable checks before declaring wave 1 complete. Retain the comprehensive generated wave archive. After independent review of [ADR0002](.agents/intelligence/architectural_decisions/0002-bounded-handoff-context.md), prepare and independently review a concise `wave_NN_context.json` containing every material blocker/instruction, the full archive path/hash, and source state revision. Pass that explicit file as `prior_handoff` to `build_context`; it must fit unchanged within the existing caps. Do not truncate evidence or raise limits automatically.
+
+The coordinator's final closeout must append exact integrated and published commits, campaign state/revision, actual reported/accepted counts, independent audit decisions, combined test/build/CI outcomes, unresolved limits, full/concise handoff hashes, and the first dependency-ready next assignment. [Next wave](NEXT_WAVE.md) defines the research entry conditions.

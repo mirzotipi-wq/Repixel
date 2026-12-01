@@ -1,43 +1,50 @@
 # Project status
 
-## Evidence boundary
+## Accepted foundation milestone
 
-RePixel is an early research project with an implemented engineering foundation. It has no released trained upscaler, accepted image-quality result, demonstrated temporal reconstruction, or real-time Vulkan inference runtime. The Python package currently establishes the reusable-code namespace and package metadata.
+Wave 1 has passed independent implementation and actual handoff/context review. See the [dated closeout](.agents/reports/handoffs/wave_01_closeout.md) for exact evidence, hashes and limits. Later research execution is recorded in live state; this milestone does not claim later-wave completion.
 
-This status baseline describes recovered foundation commit `0de0b25` and A007's documentation work. The coordinator must refresh this document and the session handoff after integrating subsequent assignments. A report marked completed by its author is not automatically accepted, and a remote review checkpoint is not a main-branch merge.
+## Combined foundation and acceptance boundary
 
-## Where actual progress is recorded
+RePixel now implements a local engineering foundation, including persistent campaigns, explicit bounded command execution, report/review gates, context/handoff tools, proposal-only improvement, and native CPU buffer validation. It does not implement a neural upscaler, trained checkpoint, temporal reconstruction, Vulkan inference, or renderer.
+
+This refresh starts from `2489308fd91aa8060bf668903b1b1b2c649721cd` and documents the A009 local-adapter source at `5ed21b3e57e6950def941f574ed260e6b8ba0bd5` for integration. Worker evidence must remain tied to its tested revision. The coordinator closeout records the subsequent successful combined validation, A010 audit and actual handoff approval. These establish Wave 1 completion within its narrow scope, not production maturity.
+
+## Authoritative progress records
 
 | Record | Meaning |
 | --- | --- |
-| `.agents/config/agent_registry.yaml` | Planned assignments, responsibilities, dependencies, scopes, and criteria; registration does not establish execution |
-| `.agents/state/project_state.json` | Authoritative campaign state, attempts, report snapshots, reviews, and events once initialized |
-| `.agents/reports/agents/NNN.json` and `.md` | Actual per-assignment evidence and limitations; inspect execution kind and review status |
-| `.agents/reports/audits/` | Independent findings and reviews; check which commit/report was inspected |
-| `.agents/reports/handoffs/` | Versioned wave/session continuation artifacts when generated and accepted |
-| Git history and authorized remote branch | Recoverable code revisions; local and published revisions must be distinguished |
+| `.agents/config/agent_registry.yaml` | Planned identities, scopes, dependencies, and acceptance criteria |
+| `.agents/state/project_state.json` | Canonical task history, reports/reviews, pinned policy, and local execution ledger |
+| `.agents/reports/agents/NNN.json` and `.md` | Preserved author evidence; inspect matching independent reviews |
+| `.agents/reports/audits/` | Findings and accepting reviews tied to actual changes and results |
+| `.agents/reports/handoffs/` | Full wave evidence plus a separately reviewed concise context handoff |
+| `export-state` output | Reproducible, nonauthoritative task/agent/wave views carrying the source revision and digest |
 
-Use `python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state` for current registered, reported, and accepted counts. `reported_executions` counts submitted execution reports; it is not the number of planned identities or currently allocated tasks. Review the event and execution ledger before making a claim about independently spawned workers. Static documentation deliberately does not maintain a second live counter.
+Use `python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state` for current counters. Registered identities, allocated attempts, observed local commands, submitted independent-worker reports, and accepted assignments are different measures. No static live count is maintained here. State exports do not infer capability or maturity.
 
-## Subsystem assessment at the recovered baseline
+## Implemented scope and limits
 
-These conservative ratings apply to the stated scope, not to the eventual product. Raise a rating only with an accepted report naming the relevant source, tests, and remaining limits.
-
-| Subsystem | Baseline assessment | Evidence and limits |
+| Subsystem | Current implementation | Acceptance boundary |
 | --- | --- | --- |
-| Durable campaign CLI and report/review lifecycle | Level 3 — functional prototype | Recovered implementation and focused tests exist; whole-foundation adversarial/security integration remains a separate gate |
-| Dependency/scope scheduling and bounded local utilities | Level 3 for the local interfaces | [A002 report](.agents/reports/agents/002.md); no integrated durable provider execution or external billing enforcement |
-| Budget integration across process restart | Level 0 for that integration | BudgetManager is implemented in-process; persistence and execution coupling still require reviewed implementation |
-| Context assembly and handoff generation | Implemented helpers; assess acceptance from A003 | Source inspected at `d7b4db0`; bounded snippets and evidence handoffs do not execute workers |
-| Improvement proposals | Assess after their accepting report | Separately assigned work; do not rate by required directory names |
-| Python graphics namespace | Package foundation only | [Package source](src/repixel/__init__.py); no reconstruction implementation |
-| Native buffer-validation contract | Assess after native integration | C/C++ buffer validation is a separate, narrow capability; it does not imply model execution |
-| Spatial neural reconstruction and trained quality | Level 0 — not implemented | No trained checkpoint or held-out evaluation |
-| Temporal reconstruction | Level 0 — not implemented | No accepted accumulation/reprojection implementation and sequence evidence |
-| GPU inference, Vulkan renderer, game integration | Level 0 — not implemented | No available-hardware execution or rendered demonstration evidence |
-| Full campaign autonomous service | Level 0 for unattended service | No configured external LLM provider or automatic recurring execution |
+| Campaign, scheduling, reports/reviews | Durable snapshots, dependency/wave/scope gates, preserved reports, independent promotion | Local trusted workflow; identities remain attestations |
+| Local execution and accounting | [Adapter](.agents/orchestration/execution_adapter.py): `run-local`, pinned policy, locked durable reservations/settlement, cancellation and `recover-local` | Owned local process time only; combined independent acceptance is recorded in the Wave 1 closeout |
+| Derived views | [Export implementation](.agents/orchestration/state_views.py): deterministic task, agent, and wave JSON with common source revision/hash | Each file is replaced atomically; consumers must reject mixed-revision bundles |
+| Context and handoffs | Bounded repository sources and full prior-handoff inclusion | ADR0002's actual concise handoff and ten contexts passed independent review under unchanged caps |
+| Improvement tools | Evidence inspection, deterministic proposals and regression comparison | No activation API, provider dispatch, or modification of model weights |
+| Native C/C++ contract | Version/capability queries and image-buffer size/layout validation | No pixel processing, neural inference, or Vulkan execution |
+| Python graphics package | Namespace, version, dependency metadata | No model, data loader, training, export, or reconstruction API |
+| Neural, temporal, GPU and renderer subsystems | Not implemented — maturity level 0 | No quality, performance, or vendor-support claim |
 
-The foundation's individual tested functions do not automatically make the entire orchestration system level 4. Completing 100 assignments would likewise not imply production maturity.
+The capability matrix records narrow evidence-based ratings: tested engineering interfaces can reach level4 while all unimplemented graphics remain level0. A complete assignment campaign would still not establish production readiness.
+
+## Validation and environment
+
+The [A009 branch report](.agents/reports/agents/009.md) records 139 pytest tests with 105 subtests, 126 standard-library tests, and passing Ruff checks. These are branch results, not a final combined test total. The [A006 follow-up](.agents/reports/audits/A006-dependency-audit-followup.md) records nine focused tests for exact advisory coverage and the Pillow 13.0.0 MIT-CMU label. The [A008 security review](.agents/reports/audits/foundation_security.md) and [raw advisory result](.agents/reports/audits/dependency-audit.json) record a complete 22-pin scan with no known advisories at its observation time; this does not certify source security or future dependency safety.
+
+Historical hosted Python/native passes and the governance failure caused by a then-missing SECURITY.md remain tied to the named run/commit in the [coordinator integration record](.agents/reports/audits/coordinator-foundation-integration.md). They do not validate later changes. Optional neural/shader jobs without corresponding source do not establish neural or shader execution.
+
+The [current CPU record](.agents/reports/benchmarks/environment-current-cpu.json) identifies Debian 13, Python 3.12.16, PyTorch `2.15.0+cpu`, `cuda_available=false`, and no exposed GPU device paths. Its tensor/interpolation smoke checks are environment evidence only. Ubuntu 24.04 remains the CI target. No neural model was trained and no GPU benchmark was run for that record.
 
 ## Maturity definitions
 
@@ -58,10 +65,8 @@ The user mandate names ten levels. The following evidence interpretation governs
 
 These are evidence requirements for RePixel, not assertions that the current code satisfies them.
 
-## Environment and recovery
+## Recovery and publication
 
-The [pre-recovery host evidence](.agents/reports/benchmarks/environment-bootstrap.json) described Linux, Python 3.12.14, CPU-only PyTorch `2.15.0+cpu`, and no exposed GPU interfaces. The [recovered host](.agents/reports/benchmarks/environment-recovered.json) is a distinct environment and must be measured for new claims; Ubuntu 24.04 remains the required target. No GPU results were established by either a package declaration or the historical environment inventory.
+The earlier workspace loss remains documented in the [incident record](.agents/reports/audits/workspace_recovery.md); its cause is unknown. Historical hashes and measurements must not be silently recast as current evidence.
 
-The task repository and worktrees disappeared during a command-server failure. The cause remains unknown. Source was reconstructed and tests rerun; original lost commit references remain historical. See the [incident record](.agents/reports/audits/workspace_recovery.md). The durable recovery/review branch is `work/repixel-campaign`; do not claim `main` changed without checking the actual remote branch.
-
-Read [Known issues](KNOWN_ISSUES.md) and [Next wave](NEXT_WAVE.md) before further work. The coordinator's final handoff must supply the integration commit, actual latest check outcomes, review decisions, campaign status, and unresolved blockers.
+The authorized review branch is `work/repixel-campaign`; `be3c03f8c3ad4ec494dc9358b949445694af3a7e` is a published recovery checkpoint. Main remains unchanged after automatic approval review blocked direct main publication. The coordinator must append final local/published hashes, combined results, accepted review decisions, wave-handoff digests, and the next ready assignment. See [Handoff](HANDOFF.md) and [Next wave](NEXT_WAVE.md).

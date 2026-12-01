@@ -4,6 +4,16 @@ This changelog summarizes source changes. It does not replace execution reports,
 
 ## Unreleased — foundation campaign
 
+### Combined foundation follow-up
+
+- A009 adds explicit `run-local`, pinned policy, durable local reservations/settlement, cancellation, conservative `recover-local`, and reproducible `export-state` views. Local command outcomes remain separate from engineering-agent reports and independent acceptance.
+- Added the native CPU buffer-validation contract and Ubuntu 24.04 workflows. Native capability flags do not advertise neural or Vulkan execution.
+- Added proposal-only methodology improvement and adversarial/security evidence; final combined-head acceptance remains an independent gate.
+- Corrected dependency-audit coverage with a strict exact-pin completeness guard and Pillow 13.0.0's MIT-CMU label. The retained complete advisory scan covers 22 declared pins at its observation time; it is not a permanent security assurance.
+- Restored CPU PyTorch and recorded a tensor/interpolation environment smoke check, with no model training or GPU result.
+- Proposed ADR0002's full wave archive plus independently reviewed concise context handoff under unchanged limits.
+- Refreshed status and continuation documentation without modifying accepted A007 report snapshots or claiming wave completion, main publication, or a release.
+
 ### Recovered foundation
 
 - Added a standard-library Linux campaign CLI with initialization, inspection, pause/resume, termination, task allocation, report ingestion, independent review promotion, and evidence audit.

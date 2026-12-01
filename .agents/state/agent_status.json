@@ -136,24 +136,24 @@
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "010",
       "attempts_allocated": 1,
-      "execution_reports_submitted": 0,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A010"
       ],
       "task_statuses": {
-        "A010": "running"
+        "A010": "completed"
       }
     },
     {
       "accepted_assignments": 0,
       "agent_id": "011",
-      "attempts_allocated": 0,
+      "attempts_allocated": 1,
       "execution_reports_submitted": 0,
       "identity_basis": "registry identity and human attestations; not authenticated",
       "independent_execution_reports": 0,
@@ -162,13 +162,13 @@
         "A011"
       ],
       "task_statuses": {
-        "A011": "pending"
+        "A011": "running"
       }
     },
     {
       "accepted_assignments": 0,
       "agent_id": "012",
-      "attempts_allocated": 0,
+      "attempts_allocated": 1,
       "execution_reports_submitted": 0,
       "identity_basis": "registry identity and human attestations; not authenticated",
       "independent_execution_reports": 0,
@@ -177,13 +177,13 @@
         "A012"
       ],
       "task_statuses": {
-        "A012": "pending"
+        "A012": "running"
       }
     },
     {
       "accepted_assignments": 0,
       "agent_id": "013",
-      "attempts_allocated": 0,
+      "attempts_allocated": 1,
       "execution_reports_submitted": 0,
       "identity_basis": "registry identity and human attestations; not authenticated",
       "independent_execution_reports": 0,
@@ -192,7 +192,7 @@
         "A013"
       ],
       "task_statuses": {
-        "A013": "pending"
+        "A013": "running"
       }
     },
     {
@@ -1505,7 +1505,7 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 19,
-  "source_state_sha256": "f6497aa3ef27d31686499012c30d8d8a5e2c31805a0e515233b13582ca817efc",
+  "source_state_revision": 26,
+  "source_state_sha256": "78bb35c11ab1c94cb6b5b6a5085c91f214ef4c936f72497d7054609a12c47ac7",
   "view_kind": "agent_status"
 }

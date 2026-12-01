@@ -38,7 +38,8 @@
   "properties": {
     "agent_id": {
       "type": "string",
-      "pattern": "^\\d{3}$"
+      "pattern": "^\\s*[Aa]?[0-9]+\\s*$",
+      "description": "Canonical registry identities have three digits. Equivalent numeric report aliases may include A/a, extra leading zeros, or surrounding whitespace; runtime acceptance must still match the assigned identity."
     },
     "specialization": {
       "type": "string",
@@ -57,6 +58,22 @@
         {
           "type": "object",
           "minProperties": 1
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "minProperties": 1
+              }
+            ]
+          }
         }
       ]
     },

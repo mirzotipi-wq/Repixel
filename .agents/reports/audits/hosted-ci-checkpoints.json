@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01T21:08:34.616464+00:00",
+  "note": "Exact source-bound hosted workflow observations; subsequent changes require their own applicable verification.",
+  "runs": [
+    {
+      "head": "0926b522166272ee331b3d0cd47f84b6c8ce6433",
+      "id": 46744886118,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46744886118",
+      "name": "Linux Python and governance",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 142991750051,
+          "name": "optional-neural-cpu",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Detect implemented PyTorch code",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned CPU-only PyTorch profile",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Model, CPU inference, deterministic training and regression tests",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142991750525,
+          "name": "governance",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Standard-library orchestration and evidence gates",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142991750688,
+          "name": "reference-and-lint",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install lightweight development profile",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit, integration and packaging tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Static analysis and formatting",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "head": "be3c03f8c3ad4ec494dc9358b949445694af3a7e",
+      "id": 46741201981,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46741201981",
+      "name": "Linux native and shader checks",
+      "status": "completed",
+      "conclusion": "success",
+      "limits": [
+        "No shader sources existed; shader step is not execution evidence.",
+        "Native source has not changed in the later adapter/security checkpoint."
+      ]
+    },
+    {
+      "head": "be3c03f8c3ad4ec494dc9358b949445694af3a7e",
+      "id": 46741202007,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46741202007",
+      "name": "Linux Python and governance",
+      "status": "completed",
+      "conclusion": "failure",
+      "detail": "127 stdlib tests passed; governance failed solely because SECURITY.md was absent. Reference-and-lint passed. The later 0926b52 run succeeds with SECURITY integrated."
+    }
+  ]
+}

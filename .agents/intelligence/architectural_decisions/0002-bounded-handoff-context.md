@@ -1,6 +1,6 @@
 # ADR 0002: bounded handoffs with linked full evidence
 
-Status: proposed for independent Wave 1 acceptance.
+Status: accepted after independent A010 transition review at f6746987dfaaae82b46f5628db5bd8ffb114cb32. The actual full/concise/source/context hashes and checks are recorded in .agents/reports/waves/01_audit.json.
 
 ## Observation
 
