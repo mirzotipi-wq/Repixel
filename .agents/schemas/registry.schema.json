@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repixel.local/schemas/registry.schema.json",
+  "title": "Initial 100-assignment definitions",
+  "type": "object",
+  "required": [
+    "agents",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "definition_kind": {
+      "const": "planned_assignments"
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "specialization",
+          "responsibilities",
+          "permitted_scope",
+          "measurable_objectives",
+          "task_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^\\d{3}$"
+          },
+          "specialization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "responsibilities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "permitted_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+            }
+          },
+          "measurable_objectives": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "^A\\d{3}$"
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "task.schema.json"
+          },
+          {
+            "properties": {
+              "status": {
+                "const": "pending"
+              },
+              "attempts": {
+                "const": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$comment": "Unit tests additionally require unique ids, ten tasks per wave and complete prior-wave barriers."
+}

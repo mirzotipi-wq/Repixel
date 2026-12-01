@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "project": "RePixel",
+  "platform": "linux",
+  "primary_distribution": "Ubuntu 24.04 LTS",
+  "auto_spawn": false,
+  "execution_mode": "manual_dispatch",
+  "max_concurrent_agents": 3,
+  "state_directory": ".agents/state",
+  "registry_path": ".agents/config/agent_registry.yaml",
+  "wave_count": 10,
+  "assignments_per_wave": 10,
+  "waves": [
+    {
+      "number": 1,
+      "title": "Repository foundation and engineering architecture",
+      "agent_ids": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "006",
+        "007",
+        "008",
+        "009",
+        "010"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Research and mathematical foundations",
+      "agent_ids": [
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "016",
+        "017",
+        "018",
+        "019",
+        "020"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Dataset and training infrastructure",
+      "agent_ids": [
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "026",
+        "027",
+        "028",
+        "029",
+        "030"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Spatial neural super-resolution",
+      "agent_ids": [
+        "031",
+        "032",
+        "033",
+        "034",
+        "035",
+        "036",
+        "037",
+        "038",
+        "039",
+        "040"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Advanced neural architecture research",
+      "agent_ids": [
+        "041",
+        "042",
+        "043",
+        "044",
+        "045",
+        "046",
+        "047",
+        "048",
+        "049",
+        "050"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Temporal graphics reconstruction",
+      "agent_ids": [
+        "051",
+        "052",
+        "053",
+        "054",
+        "055",
+        "056",
+        "057",
+        "058",
+        "059",
+        "060"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "High-performance inference engine",
+      "agent_ids": [
+        "061",
+        "062",
+        "063",
+        "064",
+        "065",
+        "066",
+        "067",
+        "068",
+        "069",
+        "070"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Rendering and game-engine integration",
+      "agent_ids": [
+        "071",
+        "072",
+        "073",
+        "074",
+        "075",
+        "076",
+        "077",
+        "078",
+        "079",
+        "080"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Performance, robustness and optimization",
+      "agent_ids": [
+        "081",
+        "082",
+        "083",
+        "084",
+        "085",
+        "086",
+        "087",
+        "088",
+        "089",
+        "090"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Independent audit and next-generation planning",
+      "agent_ids": [
+        "091",
+        "092",
+        "093",
+        "094",
+        "095",
+        "096",
+        "097",
+        "098",
+        "099",
+        "100"
+      ]
+    }
+  ],
+  "review": {
+    "required": true,
+    "independent_reviewer_required": true,
+    "evidence_required": true
+  },
+  "policy_changes": {
+    "activation": "explicit_after_review",
+    "independent_review_required": true,
+    "passing_tests_required": true,
+    "version_control_required": true,
+    "preserve_previous_policy": true,
+    "allow_automatic_gate_weakening": false
+  },
+  "context": {
+    "previous_wave_handoff_required": true,
+    "record_handoff_sha256": true,
+    "allow_outside_repository": false
+  },
+  "execution_accounting": {
+    "registration_is_execution": false,
+    "completion_requires_report_and_review": true,
+    "cpu_smoke_is_quality_evidence": false
+  },
+  "expensive_work": {
+    "manual_authorization_required": true,
+    "automatic_gpu_jobs": false,
+    "automatic_external_spending": false
+  }
+}

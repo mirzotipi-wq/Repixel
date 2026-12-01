@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "max_concurrent_agents": 3,
+  "max_attempts_per_task": 2,
+  "agent_timeout_seconds": 1800,
+  "max_campaign_tasks": 100,
+  "max_campaign_tokens": 200000,
+  "max_campaign_api_cost_usd": 0,
+  "max_campaign_compute_seconds": 3600,
+  "max_campaign_wall_seconds": 3600,
+  "max_campaign_gpu_seconds": 0,
+  "max_campaign_gpu_cost_usd": 0,
+  "max_context_bytes": 32768,
+  "max_context_estimated_tokens": 8000,
+  "max_file_snippet_bytes": 8192,
+  "max_handoff_source_bytes": 1048576,
+  "notes": [
+    "Attempts include initial execution; two attempts permit one retry.",
+    "Zero API/GPU budgets block unapproved spending and GPU work.",
+    "Tokens are estimates unless actual backend usage is reported; actual usage must be charged.",
+    "Exhaustion blocks or pauses work; limits never grow automatically."
+  ]
+}

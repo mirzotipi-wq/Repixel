@@ -153,7 +153,7 @@ class DispatcherTests(unittest.TestCase):
         while True:
             try:
                 state = proc_stat.read_text().split()[2]
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):
                 return
             if state == "Z":
                 return  # Orphan zombies require the host's reaper.
