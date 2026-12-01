@@ -4,7 +4,7 @@ Recorded 2026-12-01T21:58:56.615954+00:00, canonical revision 44, campaign statu
 
 ## Actual outcome
 
-20 of 100 distinct assignments accepted, A001–A020; 80 pending acceptance. Wave1 foundation and transition are accepted. Wave2 assignment work is accepted. Wave2 handoff transition: pending independent acceptance; no Wave3 dispatch permitted. No Wave3 implementation or dispatch occurred. Same-identity follow-ups do not add execution counts.
+20 of 100 distinct assignments accepted, A001–A020; 80 pending acceptance. Wave1 foundation and transition are accepted. Wave2 assignment work is accepted. Wave2 handoff transition: approved; dispatch remains blocked by resources. No Wave3 implementation or dispatch occurred. Same-identity follow-ups do not add execution counts.
 
 ## Preserved evidence
 
@@ -16,7 +16,7 @@ Integrated specification: ReplicateResidual-SDR-v1 selects replication-padded Pl
 
 The pinned3600second wall allowance began2026-12-01T21:00:16.561446UTC and expires22:00:16.561446UTC. Development stops by22:00:00; closeout preserves evidence. Pause/resume, restart, state replacement and a new campaign do not renew it. Continued development after expiry requires explicit user authorization and a separately reviewed versioned policy migration preserving original policy, history and usage. No such migration is implemented or authorized. Owned-command ledger values do not measure external/session tokens, worker compute or billing; those totals are unknown. Paid API/GPU allowance remains zero.
 
-Next work: independently accept the Wave2 full/concise/context transition, then A021–A030 subject to an authorized resource migration. Inspect HANDOFF.md,NEXT_WAVE.md,registry,canonical state,source-bound handoffs and A019 before acting. Do not claim100executions, reset budget, download blocked external assets or promote unimplemented graphics maturity.
+Next work: A021–A030 subject to an authorized resource migration. Inspect HANDOFF.md,NEXT_WAVE.md,registry,canonical state,source-bound handoffs and A019 before acting. Do not claim100executions, reset budget, download blocked external assets or promote unimplemented graphics maturity.
 
 ## Publication
 

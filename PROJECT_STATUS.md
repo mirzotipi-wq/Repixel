@@ -2,7 +2,7 @@
 
 ## Final session checkpoint — 2026-12-01
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **pending independent acceptance; no Wave3 dispatch permitted**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
+**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. Main remains unchanged; [draft PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is the reviewable deliverable.
 
 ## Dated checkpoint — 2026-12-01
 

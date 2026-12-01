@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "wave": 2,
+  "transition_review": {
+    "status": "approved",
+    "reviewer": "020",
+    "execution_kind": "independent_agent",
+    "continuation_of_assignment": "A020",
+    "reviewed_at": "2026-12-01T21:59:41.227179+00:00",
+    "reviewed_root_commit": "2cbc33d93d3b6ffc5c01c3955eff19ba69842f08",
+    "decision": "Approve the actual source-bound research handoff and next-wave context bundle only. No Wave3 dispatch: campaign is paused for preservation, hard stop remains22:00UTC and resources must not reset. Integration of this review does not grant execution or acquisition.",
+    "dispatch_authorized": false,
+    "source_state": {
+      "path": ".agents/reports/handoffs/wave_02_state.json",
+      "revision": 44,
+      "canonical_sha256": "83f96c5ee7187644263c0ca0168aa2d97f8e8476eb2582216b55e3f3c4ad5ccc",
+      "file_sha256": "08adab6b204ed61f8b3737d1c2de43973d8e6c6ced7b74676f89e8978eca8d1d",
+      "status": "paused"
+    },
+    "full_evidence": {
+      "path": ".agents/reports/handoffs/wave_02.json",
+      "sha256": "aca1fd1586dfc9a913fbe290e06c8c502fb5e62221dc06040bc07bb361b6c1d0",
+      "bytes": 153181
+    },
+    "concise_handoff": {
+      "path": ".agents/reports/handoffs/wave_02_context.json",
+      "sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+      "bytes": 24423
+    },
+    "context_validation": {
+      "path": ".agents/reports/handoffs/wave_02_context_validation.json",
+      "sha256": "10cd6d48957325d96b7433bcd99ab2a7cd44c81400edbfd1df5874e956398b7b"
+    },
+    "registry_sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+    "resource_policy_sha256": "7dff9cb5d111f020037987aa062b4dcdf32dad11d1282a2a5ca876e2e202a7b4",
+    "selected_contract": {
+      "name": "ReplicateResidual-SDR-v1",
+      "spec_path": "research/implementation_spec.md",
+      "spec_sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+      "matrix_path": "configs/research/experiment_matrix.json",
+      "matrix_sha256": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+      "spatial": "Plain24-R and Res16x3-R use replication padding, zero residual heads, half-pixel bilinear baseline and exact native2x/4x shuffle; linearSDR RGB inputs0..1, predictions unclamped; storedCHW samples and NCHW batches; float64 blockmean from storedFP32HR.",
+      "temporal": "Backward normalized jitter-free UV; raw previous sample subtracts previous jitter, accumulated output history does not; positive axial depth meters, canonical L=I/E; per-tap validity and conservative extent resets; HDR disabled.",
+      "first_experiment": "P0 original scalar phase model,16procedural examples,8/4/4split,three four-update trajectories,12updates,90seconds aggregate,1GiBRSS,32MiBartifacts; ownerA030 after021-029; proposal only, active_stage_count0."
+    },
+    "contexts": [
+      {
+        "task_id": "A021",
+        "path": ".agents/reports/contexts/A021.json",
+        "sha256": "b009d26b099aca3f813351320869210b891c42f35f199173c9b9c6a8e6f0c85a",
+        "serialized_bytes": 30419,
+        "estimated_tokens": 7605,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A022",
+        "path": ".agents/reports/contexts/A022.json",
+        "sha256": "b673aa4c9b18585348468dd88aa3a5587c57b9552fea8d2571313788fb42b956",
+        "serialized_bytes": 30388,
+        "estimated_tokens": 7597,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A023",
+        "path": ".agents/reports/contexts/A023.json",
+        "sha256": "fa73e6dd1e562dcb4144114d3c6f4e4f310918698ecfc2612db4cae4803edfe1",
+        "serialized_bytes": 30388,
+        "estimated_tokens": 7597,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A024",
+        "path": ".agents/reports/contexts/A024.json",
+        "sha256": "75ef624b144c4ffbc47ba53f493b4aea8760ec46a60f7255183dbe74eae02a46",
+        "serialized_bytes": 30438,
+        "estimated_tokens": 7610,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A025",
+        "path": ".agents/reports/contexts/A025.json",
+        "sha256": "d44b26d75299bc5f2d01974f98caf1b99fc46b2559052a2897f2d68072d7f1fe",
+        "serialized_bytes": 30424,
+        "estimated_tokens": 7606,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A026",
+        "path": ".agents/reports/contexts/A026.json",
+        "sha256": "0bf71d5f3eb5b4b1f46d5f0c948c80d9763ba07bc1028f4f16e5127913cd1772",
+        "serialized_bytes": 30413,
+        "estimated_tokens": 7604,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A027",
+        "path": ".agents/reports/contexts/A027.json",
+        "sha256": "a25754efac238f7c8e80494fd2abca70ea1006a00eec01272b9eb2427d11aa0e",
+        "serialized_bytes": 30403,
+        "estimated_tokens": 7601,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A028",
+        "path": ".agents/reports/contexts/A028.json",
+        "sha256": "3492ac1880f9d3d85aa6054d716d806922c3ff68784abda3ddadb4766531ee4b",
+        "serialized_bytes": 30397,
+        "estimated_tokens": 7600,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A029",
+        "path": ".agents/reports/contexts/A029.json",
+        "sha256": "d2015067c51ca3dd9efd85dc1bd0f7793245ce6d5a2d5976e4fb192b7cfa2654",
+        "serialized_bytes": 30517,
+        "estimated_tokens": 7630,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      },
+      {
+        "task_id": "A030",
+        "path": ".agents/reports/contexts/A030.json",
+        "sha256": "f25c444a08394336d961fa8d2db57082e8521eba1bf38f733cc90c587ad5e3cd",
+        "serialized_bytes": 30472,
+        "estimated_tokens": 7618,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false
+      }
+    ],
+    "checks": [
+      "Frozen paused revision44 matches live source; audit passes;20 accepted assignments and80 pending with zero attempts",
+      "Strict schemas:2 handoffs,1 state,10 accepted reports",
+      "Full handoff rebuilt exactly except generation timestamp; full/concise Markdown twins exact",
+      "Ten contexts regenerated exactly; full concise and AGENTS included without omission or truncation",
+      "All exact next-ten definitions/scopes/acceptance/dependencies match registry and full archive",
+      "Selected A019 spec/matrix hashes, replication revision, canonical exposure, P0 budgets/ownership and zero active stages retained",
+      "Graphics/data/training implementation maturity remains zero; pinned policy unchanged; pause is not clock reset"
+    ],
+    "limitations": [
+      "This is A020 continuation, not an additional worker identity. Original020 report remains unchanged.",
+      "No runtime/training/model/quality/GPU execution or asset acquisition is approved.",
+      "Whitespace compacting was recorded before review. This audit verifies final exact content and regeneration, not an unavailable earlier pretty-print byte copy.",
+      "Remaining budget must be rechecked for future authorized work; pausing or replacement state cannot reset the original allowance.",
+      "Retained hosted CI results were not rerun or re-queried in this transition review."
+    ],
+    "commands_executed": [
+      "Read actual coordinator full/concise/state/validation/contexts and selected A019 files.",
+      "Existing .venv Python -B: strict local-ref schema validation, canonical acceptance/report digests, full handoff rebuild, exact Markdown parity, ten exact context rebuilds, registry/selected-contract/maturity/policy checks."
+    ]
+  }
+}
