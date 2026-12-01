@@ -3,8 +3,8 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 26,
-  "source_state_sha256": "78bb35c11ab1c94cb6b5b6a5085c91f214ef4c936f72497d7054609a12c47ac7",
+  "source_state_revision": 32,
+  "source_state_sha256": "c858550e4da66214be6f0315ef991a65a6dcf68ab18059682e529c8df61cc984",
   "tasks": [
     {
       "acceptance_criteria": [
@@ -5691,19 +5691,37 @@
         "Pixel centers, borders, scale and color domains have equations and worked examples.",
         "External claims cite primary sources and record license or incorporation restrictions."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "011",
       "attempts": [
         {
           "allocated_at": "2026-12-01T21:24:45.887967+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T21:30:17.131101+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "b855d965053f0a14c650425c40d119b55d906562d4a6c25fad0a56015430f054"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read original derivations, boundary/shape tables, crop/degradation and color assumptions; choices and research limits are explicit.",
+                "Opened primary ONNX Resize, W3C dated Color4 and EPFL sampling records; verified half-pixel and sRGB equations against official source text.",
+                "Independently executed the reviewed embedded rational/float verifier: centers, constants, impulse arrays/products, crops, checkerboard averages, alias example and color cases passed.",
+                "Scope check passed four exact paths; final cross-topic reconciliation remains A019/A020 and no graphics implementation is claimed."
+              ],
+              "recorded_at": "2026-12-01T21:30:17.133745+00:00",
+              "report_sha256": "b855d965053f0a14c650425c40d119b55d906562d4a6c25fad0a56015430f054",
+              "reviewed_at": "2026-12-01T21:30:16.781124+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T21:24:45.889958+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -5720,16 +5738,282 @@
       ],
       "id": "A011",
       "objective": "Derive sampling, aliasing and reconstruction constraints for 2x and 4x super-resolution.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "011",
+        "alternatives_considered": [
+          "Corner alignment changes sample spacing; excluded from proposed baseline.",
+          "Reflection, wrap, zero extension and outside-tap renormalization are distinct border operators.",
+          "Ideal sinc is an explanatory model; better finite anti-alias degradation requires separate specification."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          "cat .agents/reports/contexts/A011.json",
+          "Python read-only extraction of transition_review, PROJECT_STATUS.md, HANDOFF.md, RESEARCH.md, report renderer and schema; git status --short; git rev-parse HEAD",
+          "Python SHA256 checks binding A011 context and complete concise handoff to approved transition_review",
+          "Python heredoc extracting and executing the fenced A011 arithmetic verifier from research/spatial_sampling.md",
+          "python scripts/report_assignment.py .agents/reports/agents/011.json",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - (heredoc: jsonschema.Draft202012Validator(report.schema.json).validate(report); orchestrator.validate_report(report, context.task); assert rendered Markdown identity and exactly 30 fields; inspect reference metadata)",
+          "git diff --check",
+          "git status --short",
+          "git add research/spatial_sampling.md research/references/spatial_sampling.json .agents/reports/agents/011.json .agents/reports/agents/011.md; git commit -m \"research: specify spatial sampling and 2x/4x conventions\""
+        ],
+        "commit_references": [
+          {
+            "base": "7520992a8c0013b784e520da1999799081cc0f11",
+            "final_commit": "Coordinator records final worker/integration SHA externally to avoid self-reference."
+          }
+        ],
+        "completion_evidence": [
+          "research/spatial_sampling.md contains equations, worked fixtures, proposed interface and embedded executed arithmetic verifier.",
+          "research/references/spatial_sampling.json contains three inspected primary sources and explicit incorporation restrictions.",
+          "Consumed approved context/handoff hashes verified; output scope limited to the four assigned files."
+        ],
+        "context_received": [
+          "Read complete .agents/reports/contexts/A011.json with complete AGENTS and concise prior handoff.",
+          "Consumed concise handoff SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23.",
+          "Verified context SHA256 97064fc4038e0e236b0a40e358a3909487c271ef02f882ac0211690c56a7e673 against approved .agents/reports/waves/01_audit.json transition_review.",
+          "Read PROJECT_STATUS.md, HANDOFF.md and RESEARCH.md; source implementation and dataset/weight acquisition excluded."
+        ],
+        "decisions": [
+          "Propose same-support half-pixel mapping, exact integer scale sizes, separable bilinear reference with clamp-to-edge extension.",
+          "Use explicit top-left divisible crop and linear-light block-average degradation for initial synthetic CPU comparisons.",
+          "Separate standard sampling assumptions, project choices and actual arithmetic evidence; defer HDR/alpha/exposure/backend claims."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initially inspected generic W3C document-license page; followed the actual Color 4 permissive-license link before recording applicable Software and Document License."
+        ],
+        "files_created": [
+          "research/spatial_sampling.md",
+          "research/references/spatial_sampling.json",
+          ".agents/reports/agents/011.json",
+          ".agents/reports/agents/011.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Preserve exact half-pixel mapping and crop origin; do not silently substitute library defaults.",
+          "Keep research completion separate from implemented pixel processing and measured quality.",
+          "Coordinate source changes with full/concise context review; no worker push."
+        ],
+        "implementation_details": [
+          "Research specification only. Original embedded arithmetic verifier is retained as reproducible evidence, not a runtime implementation.",
+          "Reference metadata separately records paper, documentation and asset-license limits."
+        ],
+        "initial_repository_state": {
+          "base_commit": "7520992a8c0013b784e520da1999799081cc0f11",
+          "branch": "work/a011",
+          "implementation_state": "Foundation exists; no pixel processing or neural reconstruction.",
+          "initial_git_status": "clean",
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a011"
+        },
+        "limitations": [
+          "No image backend, export, training, dataset, weight, GPU, paid API or performance work.",
+          "No reproduced paper quality results. Arithmetic checks do not validate a deployed implementation.",
+          "Reference URLs are live unless versioned; licenses do not constitute rights clearance for unrelated assets.",
+          "Worker completion awaits independent coordinator acceptance; no canonical state/maturity edited."
+        ],
+        "next_acceptance_criteria": [
+          "A019/A020 accept or explicitly revise mapping, color and border choices.",
+          "Next implementation passes documented constant/impulse/alias/color/crop fixtures, RGB channel isolation and invalid inputs for 1x1, 1x7, 3x2 and 7x5 at both scales.",
+          "Record versions, exact output sizes and tolerances for measured backend comparisons; report full-image and boundary errors separately."
+        ],
+        "next_tasks": [
+          "A018 review reference allowed-use restrictions.",
+          "A019 reconcile 2x/4x convention with all accepted research; A020 independently challenge derivations.",
+          "After Wave2 acceptance implement bounded original synthetic baseline and independent fixture tests."
+        ],
+        "objective": "Derive sampling, aliasing and reconstruction constraints for 2x and 4x super-resolution.",
+        "problems_encountered": [
+          "Initial generic schema filename agent_report.schema.json did not exist; used actual checked-in report.schema.json.",
+          "Initial large read output was truncated; repeated targeted reads of required documents/sections."
+        ],
+        "problems_investigated": [
+          "Sampling ambiguity and finite support; 2x/4x pixel centers; singleton/even/odd sizes; boundary behavior; paired crop/degradation phase; SDR color domain."
+        ],
+        "reasoning": [
+          "An explicit center map and border extension make even/odd/singleton behavior falsifiable.",
+          "Aliasing counterexample demonstrates why extra samples do not imply observed detail.",
+          "A simple declared degradation exposes color/phase errors without asserting realistic camera fidelity."
+        ],
+        "research_conducted": [
+          "Inspected original author-hosted Unser paper and bibliographic record; ONNX official Resize definitions; W3C official color draft and linked license; ONNX repository license. Direct URLs, dates and restrictions recorded in reference JSON."
+        ],
+        "specialization": "Sampling and spatial reconstruction foundations",
+        "status": "completed",
+        "technical_debt": [
+          "A019 must reconcile padding, tensor layout, color/exposure and degradation contracts with A013/A017.",
+          "Higher-quality anti-alias filters, HDR/alpha, full/backend comparison and tiled inference remain unspecified or unverified."
+        ],
+        "test_results": [
+          "Arithmetic verifier passed: centers/dimensions/inversion and constant fields for 8 (width,scale) combinations; four impulse arrays, 2D peak products, both crop/checkerboard/HR-impulse degradations, seven alias-equality points and sRGB numeric/round-trip cases.",
+          "Measured arithmetic values: box response at LR Nyquist 0.7071067811865476 for 2x and 0.6532814824381883 for 4x. These are scalar formula calculations, not benchmarks.",
+          "Strict JSON schema, runtime report validator, exactly 30 fields, evidence list types, Markdown renderer identity and all three reference metadata records passed; git diff --check passed."
+        ],
+        "tests_executed": [
+          "Executed original rational and floating arithmetic verifier embedded in research/spatial_sampling.md.",
+          "Executed strict report.schema.json validation, runtime validate_report, Markdown renderer identity, 30-field/evidence type checks and reference metadata presence checks."
+        ],
+        "tools_used": [
+          "functions.exec / exec_command",
+          "Primary-source web open/find/click through search service",
+          "Python standard library Fraction/math/json/hashlib",
+          "Shared readonly Python environment for schema validation",
+          "Git"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:30:17.131101+00:00",
+          "report": {
+            "agent_id": "011",
+            "alternatives_considered": [
+              "Corner alignment changes sample spacing; excluded from proposed baseline.",
+              "Reflection, wrap, zero extension and outside-tap renormalization are distinct border operators.",
+              "Ideal sinc is an explanatory model; better finite anti-alias degradation requires separate specification."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              "cat .agents/reports/contexts/A011.json",
+              "Python read-only extraction of transition_review, PROJECT_STATUS.md, HANDOFF.md, RESEARCH.md, report renderer and schema; git status --short; git rev-parse HEAD",
+              "Python SHA256 checks binding A011 context and complete concise handoff to approved transition_review",
+              "Python heredoc extracting and executing the fenced A011 arithmetic verifier from research/spatial_sampling.md",
+              "python scripts/report_assignment.py .agents/reports/agents/011.json",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - (heredoc: jsonschema.Draft202012Validator(report.schema.json).validate(report); orchestrator.validate_report(report, context.task); assert rendered Markdown identity and exactly 30 fields; inspect reference metadata)",
+              "git diff --check",
+              "git status --short",
+              "git add research/spatial_sampling.md research/references/spatial_sampling.json .agents/reports/agents/011.json .agents/reports/agents/011.md; git commit -m \"research: specify spatial sampling and 2x/4x conventions\""
+            ],
+            "commit_references": [
+              {
+                "base": "7520992a8c0013b784e520da1999799081cc0f11",
+                "final_commit": "Coordinator records final worker/integration SHA externally to avoid self-reference."
+              }
+            ],
+            "completion_evidence": [
+              "research/spatial_sampling.md contains equations, worked fixtures, proposed interface and embedded executed arithmetic verifier.",
+              "research/references/spatial_sampling.json contains three inspected primary sources and explicit incorporation restrictions.",
+              "Consumed approved context/handoff hashes verified; output scope limited to the four assigned files."
+            ],
+            "context_received": [
+              "Read complete .agents/reports/contexts/A011.json with complete AGENTS and concise prior handoff.",
+              "Consumed concise handoff SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23.",
+              "Verified context SHA256 97064fc4038e0e236b0a40e358a3909487c271ef02f882ac0211690c56a7e673 against approved .agents/reports/waves/01_audit.json transition_review.",
+              "Read PROJECT_STATUS.md, HANDOFF.md and RESEARCH.md; source implementation and dataset/weight acquisition excluded."
+            ],
+            "decisions": [
+              "Propose same-support half-pixel mapping, exact integer scale sizes, separable bilinear reference with clamp-to-edge extension.",
+              "Use explicit top-left divisible crop and linear-light block-average degradation for initial synthetic CPU comparisons.",
+              "Separate standard sampling assumptions, project choices and actual arithmetic evidence; defer HDR/alpha/exposure/backend claims."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initially inspected generic W3C document-license page; followed the actual Color 4 permissive-license link before recording applicable Software and Document License."
+            ],
+            "files_created": [
+              "research/spatial_sampling.md",
+              "research/references/spatial_sampling.json",
+              ".agents/reports/agents/011.json",
+              ".agents/reports/agents/011.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Preserve exact half-pixel mapping and crop origin; do not silently substitute library defaults.",
+              "Keep research completion separate from implemented pixel processing and measured quality.",
+              "Coordinate source changes with full/concise context review; no worker push."
+            ],
+            "implementation_details": [
+              "Research specification only. Original embedded arithmetic verifier is retained as reproducible evidence, not a runtime implementation.",
+              "Reference metadata separately records paper, documentation and asset-license limits."
+            ],
+            "initial_repository_state": {
+              "base_commit": "7520992a8c0013b784e520da1999799081cc0f11",
+              "branch": "work/a011",
+              "implementation_state": "Foundation exists; no pixel processing or neural reconstruction.",
+              "initial_git_status": "clean",
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a011"
+            },
+            "limitations": [
+              "No image backend, export, training, dataset, weight, GPU, paid API or performance work.",
+              "No reproduced paper quality results. Arithmetic checks do not validate a deployed implementation.",
+              "Reference URLs are live unless versioned; licenses do not constitute rights clearance for unrelated assets.",
+              "Worker completion awaits independent coordinator acceptance; no canonical state/maturity edited."
+            ],
+            "next_acceptance_criteria": [
+              "A019/A020 accept or explicitly revise mapping, color and border choices.",
+              "Next implementation passes documented constant/impulse/alias/color/crop fixtures, RGB channel isolation and invalid inputs for 1x1, 1x7, 3x2 and 7x5 at both scales.",
+              "Record versions, exact output sizes and tolerances for measured backend comparisons; report full-image and boundary errors separately."
+            ],
+            "next_tasks": [
+              "A018 review reference allowed-use restrictions.",
+              "A019 reconcile 2x/4x convention with all accepted research; A020 independently challenge derivations.",
+              "After Wave2 acceptance implement bounded original synthetic baseline and independent fixture tests."
+            ],
+            "objective": "Derive sampling, aliasing and reconstruction constraints for 2x and 4x super-resolution.",
+            "problems_encountered": [
+              "Initial generic schema filename agent_report.schema.json did not exist; used actual checked-in report.schema.json.",
+              "Initial large read output was truncated; repeated targeted reads of required documents/sections."
+            ],
+            "problems_investigated": [
+              "Sampling ambiguity and finite support; 2x/4x pixel centers; singleton/even/odd sizes; boundary behavior; paired crop/degradation phase; SDR color domain."
+            ],
+            "reasoning": [
+              "An explicit center map and border extension make even/odd/singleton behavior falsifiable.",
+              "Aliasing counterexample demonstrates why extra samples do not imply observed detail.",
+              "A simple declared degradation exposes color/phase errors without asserting realistic camera fidelity."
+            ],
+            "research_conducted": [
+              "Inspected original author-hosted Unser paper and bibliographic record; ONNX official Resize definitions; W3C official color draft and linked license; ONNX repository license. Direct URLs, dates and restrictions recorded in reference JSON."
+            ],
+            "specialization": "Sampling and spatial reconstruction foundations",
+            "status": "completed",
+            "technical_debt": [
+              "A019 must reconcile padding, tensor layout, color/exposure and degradation contracts with A013/A017.",
+              "Higher-quality anti-alias filters, HDR/alpha, full/backend comparison and tiled inference remain unspecified or unverified."
+            ],
+            "test_results": [
+              "Arithmetic verifier passed: centers/dimensions/inversion and constant fields for 8 (width,scale) combinations; four impulse arrays, 2D peak products, both crop/checkerboard/HR-impulse degradations, seven alias-equality points and sRGB numeric/round-trip cases.",
+              "Measured arithmetic values: box response at LR Nyquist 0.7071067811865476 for 2x and 0.6532814824381883 for 4x. These are scalar formula calculations, not benchmarks.",
+              "Strict JSON schema, runtime report validator, exactly 30 fields, evidence list types, Markdown renderer identity and all three reference metadata records passed; git diff --check passed."
+            ],
+            "tests_executed": [
+              "Executed original rational and floating arithmetic verifier embedded in research/spatial_sampling.md.",
+              "Executed strict report.schema.json validation, runtime validate_report, Markdown renderer identity, 30-field/evidence type checks and reference metadata presence checks."
+            ],
+            "tools_used": [
+              "functions.exec / exec_command",
+              "Primary-source web open/find/click through search service",
+              "Python standard library Fraction/math/json/hashlib",
+              "Shared readonly Python environment for schema validation",
+              "Git"
+            ]
+          },
+          "sha256": "b855d965053f0a14c650425c40d119b55d906562d4a6c25fad0a56015430f054"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read original derivations, boundary/shape tables, crop/degradation and color assumptions; choices and research limits are explicit.",
+          "Opened primary ONNX Resize, W3C dated Color4 and EPFL sampling records; verified half-pixel and sRGB equations against official source text.",
+          "Independently executed the reviewed embedded rational/float verifier: centers, constants, impulse arrays/products, crops, checkerboard averages, alias example and color cases passed.",
+          "Scope check passed four exact paths; final cross-topic reconciliation remains A019/A020 and no graphics implementation is claimed."
+        ],
+        "recorded_at": "2026-12-01T21:30:17.133745+00:00",
+        "report_sha256": "b855d965053f0a14c650425c40d119b55d906562d4a6c25fad0a56015430f054",
+        "reviewed_at": "2026-12-01T21:30:16.781124+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/spatial_sampling.md",
         "research/references/spatial_sampling.json",
         ".agents/reports/agents/011.json",
         ".agents/reports/agents/011.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Sampling and spatial reconstruction foundations",
       "wave": 2
     },
@@ -5738,19 +6022,37 @@
         "At least two candidates have tensor shapes, parameter counts and explicit compute assumptions.",
         "Paper results are distinguished from measurements not yet performed in this repository."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "012",
       "attempts": [
         {
           "allocated_at": "2026-12-01T21:24:46.217136+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T21:34:34.489507+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "9999161de9c86771b05e09ddf94b5678289d10dba7f04d129824907a43b7bbdb"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read all layer/shape/count/memory/budget derivations and opened original EDSR text and official Conv2d/PixelShuffle definitions.",
+                "Independently reran the embedded layer-sum arithmetic: Plain24 13692/21504 and Res16x3 16108/21328 parameters, exact MAC and memory ledger checks passed.",
+                "Strict 30-field JSON schema and Markdown parity passed; exact four-file scope checked before integration.",
+                "Research only; A019 must reconcile A012 zero padding with A013 replication and experimental budgets before implementation."
+              ],
+              "recorded_at": "2026-12-01T21:34:34.491560+00:00",
+              "report_sha256": "9999161de9c86771b05e09ddf94b5678289d10dba7f04d129824907a43b7bbdb",
+              "reviewed_at": "2026-12-01T21:34:34.422471+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T21:24:46.218935+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -5767,16 +6069,446 @@
       ],
       "id": "A012",
       "objective": "Specify small reproducible convolutional and residual architecture candidates.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "012",
+        "alternatives_considered": [
+          "HR-grid pre-upsample CNN, cascaded 2x heads for 4x, batch normalization, attention, separable filters and scale=1 residual ablation deferred to separately budgeted comparisons."
+        ],
+        "benchmark_methodology": [
+          "No benchmark executed. Document proposes fixed scene-disjoint original fixtures, paired seeds/order/updates, quality thresholds, deterministic CPU timing and explicit failure/incomplete treatment.",
+          "Counts assume dense forward MACs with bias/interpolation/ReLU/add/shuffle costs separate; FP32 named-tensor ledger excludes unknown backend allocation and autograd/workspace costs."
+        ],
+        "benchmark_results": [],
+        "commands_executed": [
+          "pwd; rg --files for AGENTS, context/report/script paths; cat required context, audit, instructions and project documents.",
+          "git status --short; git rev-parse HEAD (clean initial tree; expected base).",
+          "python inline context/transition SHA256 assertions (passed).",
+          "python -B inline exact arithmetic assertions shown in research/cnn_residual.md (passed).",
+          "Web calls: primary source searches, direct opens and find for operator shape sections; initial CVF HTML/PDF direct opens returned 403.",
+          "cat scripts/validate_reports.py scripts/check_scope.py failed because guessed paths do not exist; rg --files scripts found actual validator names.",
+          "python -B scripts/report_assignment.py .agents/reports/agents/012.json (exit 0).",
+          "Shared Python -B inline: strict Draft202012 report validation, all 30 fields and list-evidence checks, renderer parity, registered declared scope, isolated execution of the verification code extracted from research/cnn_residual.md, and 4 reference records (exit 0 after harness repair).",
+          "python -B scripts/validate_repository.py reports (passed, errors=[]).",
+          "git diff --check (exit 0)."
+        ],
+        "commit_references": [
+          "base:7520992a8c0013b784e520da1999799081cc0f11; final worker/integration SHA recorded externally by coordinator to avoid report self-reference"
+        ],
+        "completion_evidence": [
+          "research/cnn_residual.md provides two fully enumerated original candidates and all four native scale configurations.",
+          "research/references/cnn_residual.json provides 4 actual primary/official references with dates and restrictions.",
+          "Exact arithmetic results in test_results reproduce all count/memory rows; source inspection distinguishes proposal/paper evidence from repo execution.",
+          "Strict formal schema, all 30 actual fields, required list evidence, renderer parity, references and current repository report validator passed after preserving/recovering the verification-harness failure."
+        ],
+        "context_received": [
+          "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and complete embedded Wave 1 concise handoff in A012 context.",
+          "A012 context SHA256 36d93c2b2e46d0eb073005147ffdd352fa05fc63e52c6666618879eede9984a0.",
+          "Consumed concise prior handoff SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; locally checked against embedded content.",
+          "Approved transition_review in .agents/reports/waves/01_audit.json checked and context hash binding verified; implementation/data/GPU/spend boundaries retained."
+        ],
+        "decisions": [
+          "Specify Plain24 with 3 feature convolutions plus a head and Res16x3 with a stem, 3 two-convolution residual blocks and a head.",
+          "Use FP32 NCHW scene-linear RGB, LR zero padding, direct 2x/4x pixel-shuffle heads and a shared half-pixel bilinear image skip, subject to A019 contract reconciliation.",
+          "Keep the four scale-model configurations separately initialized and report exactly unequal compute rather than calling equal updates equal compute."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Direct CVF page/PDF fetches blocked with HTTP 403; no papers or figures were downloaded to the repository.",
+          "Attempt to read scripts/validate_reports.py and scripts/check_scope.py found nonexistent paths; no files were changed by that attempt.",
+          "Initial validation harness shared its namespace with the document arithmetic: TypeError unsupported operand types for / int and str. Shell continued to the separate report validator, so outer exit 0 was not treated as complete success; corrected harness exited 0 with all checks."
+        ],
+        "files_created": [
+          "research/cnn_residual.md",
+          "research/references/cnn_residual.json",
+          ".agents/reports/agents/012.json",
+          ".agents/reports/agents/012.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Preserve zero graphics/training capability claims until implementation and measurements exist.",
+          "Review all four scoped files; do not modify campaign state from this worker branch.",
+          "No direct main push, no worker push, no external asset acquisition or training follows from this report."
+        ],
+        "implementation_details": [
+          "Research prose and references only; no reusable implementation created.",
+          "Per-layer and closed-form parameter sums plus output/memory calculations are reproduced inside the research document.",
+          "Proposed future fixed protocol has 12 runs, 100 updates/run, 60-second per-run and 900-second overall caps; this is not executed or activated policy."
+        ],
+        "initial_repository_state": {
+          "base_commit": "7520992a8c0013b784e520da1999799081cc0f11",
+          "branch": "work/a012",
+          "initial_git_status": "clean",
+          "neural_implementation": "None; source namespace/native buffer foundation only.",
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a012"
+        },
+        "limitations": [
+          "No instantiated model, forward/backward, training, quality, latency, process-memory or GPU test was run.",
+          "No external code/figures/datasets/weights acquired; literature quality is not a repository result.",
+          "Future experiment protocol requires A011/A013/A017/A018/A019 reconciliation, Wave 2 acceptance and available resource reservation.",
+          "Report completion is author evidence only; independent coordinator acceptance pending.",
+          "Session/provider tokens and cost remain unknown, not zero."
+        ],
+        "next_acceptance_criteria": [
+          "Independent reviewer confirms every operation/bias/shape and each parameter/MAC count.",
+          "Current report renderer, formal schema, repository report validation and write-scope check pass.",
+          "Research gate and shared conventions reviewed before source implementation; complete bounded experiments required before any quality preference."
+        ],
+        "next_tasks": [
+          "A019 reconcile architecture/sampling/operator/metric contracts.",
+          "A020 independently review arithmetic, source manifest and comparison limits.",
+          "Later implementation assignment instantiate all four configurations and verify parameters, gradients, shapes and deterministic zero-head baseline."
+        ],
+        "objective": "Specify and verify two original small native 2x/4x reconstruction candidates with explicit layer, compute, memory and future comparison contracts.",
+        "problems_encountered": [
+          "CVF direct HTML and EDSR PDF requests returned HTTP 403; official CVF search record and full primary arXiv text provided an auditable fallback.",
+          "Two guessed validator filenames were absent; actual checked-in scripts were located before validation.",
+          "First inline verification reused global r for a Path and executed embedded code that assigns r=scale; subsequent reference read raised TypeError. Schema/parity/arithmetic had passed before that error; isolated exec namespace fixed the harness and full rerun passed."
+        ],
+        "problems_investigated": [
+          "Small original CNN/residual designs with every layer and bias specified.",
+          "Independent scale heads, odd/singleton shape preservation, dense MAC counting, nonconvolution costs and memory ledgers.",
+          "Fair finite future comparison and distinction between literature claims and repository measurements."
+        ],
+        "reasoning": [
+          "LR-grid dense convolution keeps the initial architecture and cost model inspectable. Similar 4x counts make the candidates useful small comparisons while 2x compute differences stay explicit.",
+          "A shared output skip/head operator controls comparison differences; synthetic-only evidence will require later representative data before visual-quality claims."
+        ],
+        "research_conducted": [
+          "Inspected primary Shi CVPR 2016 PDF/publisher page, Lim arXiv version-1 primary text/CVF search record, and official PyTorch 2.15 Conv2d/PixelShuffle docs on 2026-12-01.",
+          "Recorded direct URLs, used sections, retrieval status and restrictions in research/references/cnn_residual.json."
+        ],
+        "specialization": "Small CNN and residual-network architecture research",
+        "status": "completed",
+        "technical_debt": [
+          "Implement exact layer/operator checks and all phase/border fixtures only after research gate.",
+          "Named-tensor accounting must be complemented by observed peak memory and representative workloads.",
+          "Freeze fixture generator, metric/degradation hashes and approved future budget before comparisons."
+        ],
+        "test_results": [
+          {
+            "name": "context_transition_binding",
+            "passed": true
+          },
+          {
+            "name": "architecture_integer_arithmetic",
+            "passed": true,
+            "rows": [
+              {
+                "macs_64x64": 55738368,
+                "macs_per_lr_pixel": 13608,
+                "model": "Plain24",
+                "named_forward_activation_bytes_64x64": 3194880,
+                "parameters": 13692,
+                "scale": 2
+              },
+              {
+                "macs_64x64": 87588864,
+                "macs_per_lr_pixel": 21384,
+                "model": "Plain24",
+                "named_forward_activation_bytes_64x64": 5554176,
+                "parameters": 21504,
+                "scale": 4
+              },
+              {
+                "macs_64x64": 65470464,
+                "macs_per_lr_pixel": 15984,
+                "model": "Res16x3",
+                "named_forward_activation_bytes_64x64": 5029888,
+                "parameters": 16108,
+                "scale": 2
+              },
+              {
+                "macs_64x64": 86704128,
+                "macs_per_lr_pixel": 21168,
+                "model": "Res16x3",
+                "named_forward_activation_bytes_64x64": 7389184,
+                "parameters": 21328,
+                "scale": 4
+              }
+            ]
+          },
+          {
+            "field_count": 30,
+            "name": "strict_schema_and_report_contract",
+            "passed": true
+          },
+          {
+            "name": "report_renderer_parity",
+            "passed": true
+          },
+          {
+            "name": "declared_registered_scope",
+            "passed": true,
+            "paths": [
+              "research/cnn_residual.md",
+              "research/references/cnn_residual.json",
+              ".agents/reports/agents/012.json",
+              ".agents/reports/agents/012.md"
+            ]
+          },
+          {
+            "count": 4,
+            "name": "reference_records",
+            "passed": true
+          },
+          {
+            "errors": [],
+            "name": "repository_report_validator",
+            "passed": true
+          },
+          {
+            "name": "git_diff_check",
+            "passed": true
+          }
+        ],
+        "tests_executed": [
+          "A012 context and approved transition hash binding check.",
+          "Four parameter/MAC configurations independently checked against layer sums and closed forms; 3 shape cases per configuration; named forward tensor ledger arithmetic.",
+          "Strict report.schema.json validation, exact 30-field set, list-form commands/tests/results/evidence, Markdown renderer parity and declared four-file registered scope.",
+          "Extracted Markdown verification code executed in an isolated namespace; all assertions passed.",
+          "Current scripts/validate_repository.py reports check; git diff --check."
+        ],
+        "tools_used": [
+          "functions.exec with bounded shell/Python arithmetic and file writes",
+          "Web search/open/find on actual primary papers and official docs",
+          "Git for local scope/checkpoint",
+          "scripts/report_assignment.py and current validation/schema tools"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:34:34.489507+00:00",
+          "report": {
+            "agent_id": "012",
+            "alternatives_considered": [
+              "HR-grid pre-upsample CNN, cascaded 2x heads for 4x, batch normalization, attention, separable filters and scale=1 residual ablation deferred to separately budgeted comparisons."
+            ],
+            "benchmark_methodology": [
+              "No benchmark executed. Document proposes fixed scene-disjoint original fixtures, paired seeds/order/updates, quality thresholds, deterministic CPU timing and explicit failure/incomplete treatment.",
+              "Counts assume dense forward MACs with bias/interpolation/ReLU/add/shuffle costs separate; FP32 named-tensor ledger excludes unknown backend allocation and autograd/workspace costs."
+            ],
+            "benchmark_results": [],
+            "commands_executed": [
+              "pwd; rg --files for AGENTS, context/report/script paths; cat required context, audit, instructions and project documents.",
+              "git status --short; git rev-parse HEAD (clean initial tree; expected base).",
+              "python inline context/transition SHA256 assertions (passed).",
+              "python -B inline exact arithmetic assertions shown in research/cnn_residual.md (passed).",
+              "Web calls: primary source searches, direct opens and find for operator shape sections; initial CVF HTML/PDF direct opens returned 403.",
+              "cat scripts/validate_reports.py scripts/check_scope.py failed because guessed paths do not exist; rg --files scripts found actual validator names.",
+              "python -B scripts/report_assignment.py .agents/reports/agents/012.json (exit 0).",
+              "Shared Python -B inline: strict Draft202012 report validation, all 30 fields and list-evidence checks, renderer parity, registered declared scope, isolated execution of the verification code extracted from research/cnn_residual.md, and 4 reference records (exit 0 after harness repair).",
+              "python -B scripts/validate_repository.py reports (passed, errors=[]).",
+              "git diff --check (exit 0)."
+            ],
+            "commit_references": [
+              "base:7520992a8c0013b784e520da1999799081cc0f11; final worker/integration SHA recorded externally by coordinator to avoid report self-reference"
+            ],
+            "completion_evidence": [
+              "research/cnn_residual.md provides two fully enumerated original candidates and all four native scale configurations.",
+              "research/references/cnn_residual.json provides 4 actual primary/official references with dates and restrictions.",
+              "Exact arithmetic results in test_results reproduce all count/memory rows; source inspection distinguishes proposal/paper evidence from repo execution.",
+              "Strict formal schema, all 30 actual fields, required list evidence, renderer parity, references and current repository report validator passed after preserving/recovering the verification-harness failure."
+            ],
+            "context_received": [
+              "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and complete embedded Wave 1 concise handoff in A012 context.",
+              "A012 context SHA256 36d93c2b2e46d0eb073005147ffdd352fa05fc63e52c6666618879eede9984a0.",
+              "Consumed concise prior handoff SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; locally checked against embedded content.",
+              "Approved transition_review in .agents/reports/waves/01_audit.json checked and context hash binding verified; implementation/data/GPU/spend boundaries retained."
+            ],
+            "decisions": [
+              "Specify Plain24 with 3 feature convolutions plus a head and Res16x3 with a stem, 3 two-convolution residual blocks and a head.",
+              "Use FP32 NCHW scene-linear RGB, LR zero padding, direct 2x/4x pixel-shuffle heads and a shared half-pixel bilinear image skip, subject to A019 contract reconciliation.",
+              "Keep the four scale-model configurations separately initialized and report exactly unequal compute rather than calling equal updates equal compute."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Direct CVF page/PDF fetches blocked with HTTP 403; no papers or figures were downloaded to the repository.",
+              "Attempt to read scripts/validate_reports.py and scripts/check_scope.py found nonexistent paths; no files were changed by that attempt.",
+              "Initial validation harness shared its namespace with the document arithmetic: TypeError unsupported operand types for / int and str. Shell continued to the separate report validator, so outer exit 0 was not treated as complete success; corrected harness exited 0 with all checks."
+            ],
+            "files_created": [
+              "research/cnn_residual.md",
+              "research/references/cnn_residual.json",
+              ".agents/reports/agents/012.json",
+              ".agents/reports/agents/012.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Preserve zero graphics/training capability claims until implementation and measurements exist.",
+              "Review all four scoped files; do not modify campaign state from this worker branch.",
+              "No direct main push, no worker push, no external asset acquisition or training follows from this report."
+            ],
+            "implementation_details": [
+              "Research prose and references only; no reusable implementation created.",
+              "Per-layer and closed-form parameter sums plus output/memory calculations are reproduced inside the research document.",
+              "Proposed future fixed protocol has 12 runs, 100 updates/run, 60-second per-run and 900-second overall caps; this is not executed or activated policy."
+            ],
+            "initial_repository_state": {
+              "base_commit": "7520992a8c0013b784e520da1999799081cc0f11",
+              "branch": "work/a012",
+              "initial_git_status": "clean",
+              "neural_implementation": "None; source namespace/native buffer foundation only.",
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a012"
+            },
+            "limitations": [
+              "No instantiated model, forward/backward, training, quality, latency, process-memory or GPU test was run.",
+              "No external code/figures/datasets/weights acquired; literature quality is not a repository result.",
+              "Future experiment protocol requires A011/A013/A017/A018/A019 reconciliation, Wave 2 acceptance and available resource reservation.",
+              "Report completion is author evidence only; independent coordinator acceptance pending.",
+              "Session/provider tokens and cost remain unknown, not zero."
+            ],
+            "next_acceptance_criteria": [
+              "Independent reviewer confirms every operation/bias/shape and each parameter/MAC count.",
+              "Current report renderer, formal schema, repository report validation and write-scope check pass.",
+              "Research gate and shared conventions reviewed before source implementation; complete bounded experiments required before any quality preference."
+            ],
+            "next_tasks": [
+              "A019 reconcile architecture/sampling/operator/metric contracts.",
+              "A020 independently review arithmetic, source manifest and comparison limits.",
+              "Later implementation assignment instantiate all four configurations and verify parameters, gradients, shapes and deterministic zero-head baseline."
+            ],
+            "objective": "Specify and verify two original small native 2x/4x reconstruction candidates with explicit layer, compute, memory and future comparison contracts.",
+            "problems_encountered": [
+              "CVF direct HTML and EDSR PDF requests returned HTTP 403; official CVF search record and full primary arXiv text provided an auditable fallback.",
+              "Two guessed validator filenames were absent; actual checked-in scripts were located before validation.",
+              "First inline verification reused global r for a Path and executed embedded code that assigns r=scale; subsequent reference read raised TypeError. Schema/parity/arithmetic had passed before that error; isolated exec namespace fixed the harness and full rerun passed."
+            ],
+            "problems_investigated": [
+              "Small original CNN/residual designs with every layer and bias specified.",
+              "Independent scale heads, odd/singleton shape preservation, dense MAC counting, nonconvolution costs and memory ledgers.",
+              "Fair finite future comparison and distinction between literature claims and repository measurements."
+            ],
+            "reasoning": [
+              "LR-grid dense convolution keeps the initial architecture and cost model inspectable. Similar 4x counts make the candidates useful small comparisons while 2x compute differences stay explicit.",
+              "A shared output skip/head operator controls comparison differences; synthetic-only evidence will require later representative data before visual-quality claims."
+            ],
+            "research_conducted": [
+              "Inspected primary Shi CVPR 2016 PDF/publisher page, Lim arXiv version-1 primary text/CVF search record, and official PyTorch 2.15 Conv2d/PixelShuffle docs on 2026-12-01.",
+              "Recorded direct URLs, used sections, retrieval status and restrictions in research/references/cnn_residual.json."
+            ],
+            "specialization": "Small CNN and residual-network architecture research",
+            "status": "completed",
+            "technical_debt": [
+              "Implement exact layer/operator checks and all phase/border fixtures only after research gate.",
+              "Named-tensor accounting must be complemented by observed peak memory and representative workloads.",
+              "Freeze fixture generator, metric/degradation hashes and approved future budget before comparisons."
+            ],
+            "test_results": [
+              {
+                "name": "context_transition_binding",
+                "passed": true
+              },
+              {
+                "name": "architecture_integer_arithmetic",
+                "passed": true,
+                "rows": [
+                  {
+                    "macs_64x64": 55738368,
+                    "macs_per_lr_pixel": 13608,
+                    "model": "Plain24",
+                    "named_forward_activation_bytes_64x64": 3194880,
+                    "parameters": 13692,
+                    "scale": 2
+                  },
+                  {
+                    "macs_64x64": 87588864,
+                    "macs_per_lr_pixel": 21384,
+                    "model": "Plain24",
+                    "named_forward_activation_bytes_64x64": 5554176,
+                    "parameters": 21504,
+                    "scale": 4
+                  },
+                  {
+                    "macs_64x64": 65470464,
+                    "macs_per_lr_pixel": 15984,
+                    "model": "Res16x3",
+                    "named_forward_activation_bytes_64x64": 5029888,
+                    "parameters": 16108,
+                    "scale": 2
+                  },
+                  {
+                    "macs_64x64": 86704128,
+                    "macs_per_lr_pixel": 21168,
+                    "model": "Res16x3",
+                    "named_forward_activation_bytes_64x64": 7389184,
+                    "parameters": 21328,
+                    "scale": 4
+                  }
+                ]
+              },
+              {
+                "field_count": 30,
+                "name": "strict_schema_and_report_contract",
+                "passed": true
+              },
+              {
+                "name": "report_renderer_parity",
+                "passed": true
+              },
+              {
+                "name": "declared_registered_scope",
+                "passed": true,
+                "paths": [
+                  "research/cnn_residual.md",
+                  "research/references/cnn_residual.json",
+                  ".agents/reports/agents/012.json",
+                  ".agents/reports/agents/012.md"
+                ]
+              },
+              {
+                "count": 4,
+                "name": "reference_records",
+                "passed": true
+              },
+              {
+                "errors": [],
+                "name": "repository_report_validator",
+                "passed": true
+              },
+              {
+                "name": "git_diff_check",
+                "passed": true
+              }
+            ],
+            "tests_executed": [
+              "A012 context and approved transition hash binding check.",
+              "Four parameter/MAC configurations independently checked against layer sums and closed forms; 3 shape cases per configuration; named forward tensor ledger arithmetic.",
+              "Strict report.schema.json validation, exact 30-field set, list-form commands/tests/results/evidence, Markdown renderer parity and declared four-file registered scope.",
+              "Extracted Markdown verification code executed in an isolated namespace; all assertions passed.",
+              "Current scripts/validate_repository.py reports check; git diff --check."
+            ],
+            "tools_used": [
+              "functions.exec with bounded shell/Python arithmetic and file writes",
+              "Web search/open/find on actual primary papers and official docs",
+              "Git for local scope/checkpoint",
+              "scripts/report_assignment.py and current validation/schema tools"
+            ]
+          },
+          "sha256": "9999161de9c86771b05e09ddf94b5678289d10dba7f04d129824907a43b7bbdb"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read all layer/shape/count/memory/budget derivations and opened original EDSR text and official Conv2d/PixelShuffle definitions.",
+          "Independently reran the embedded layer-sum arithmetic: Plain24 13692/21504 and Res16x3 16108/21328 parameters, exact MAC and memory ledger checks passed.",
+          "Strict 30-field JSON schema and Markdown parity passed; exact four-file scope checked before integration.",
+          "Research only; A019 must reconcile A012 zero padding with A013 replication and experimental budgets before implementation."
+        ],
+        "recorded_at": "2026-12-01T21:34:34.491560+00:00",
+        "report_sha256": "9999161de9c86771b05e09ddf94b5678289d10dba7f04d129824907a43b7bbdb",
+        "reviewed_at": "2026-12-01T21:34:34.422471+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/cnn_residual.md",
         "research/references/cnn_residual.json",
         ".agents/reports/agents/012.json",
         ".agents/reports/agents/012.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "CNN and residual-network specifications",
       "wave": 2
     },
@@ -5785,19 +6517,37 @@
         "2x and 4x shape derivations and checkerboard-risk fixtures are included.",
         "Operator comparisons name baselines, latency assumptions and reproducible protocols."
       ],
-      "accepted": false,
+      "accepted": true,
       "agent_id": "013",
       "attempts": [
         {
           "allocated_at": "2026-12-01T21:24:46.586824+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-01T21:35:19.014702+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "81a9e80fedf75bb8d366ddeecbad9a375b21953d3861be8f50ba3be7c205c701"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read indexing, ICNR, interpolation, padding and compute/memory derivations; opened primary ICNR section 2 and official operator definitions.",
+                "Independent original CPU rerun passed 240 indexing values, 240 exhaustive one-hot cases, both ICNR identities, bias perturbation, constants, steps, borders and overlap.",
+                "Resolved RSR013001 before acceptance: corrected prose far-edge coordinates and added six width/scale tail checks; corrected unequal H-CN head-MAC wording and reference metadata. Authored report preserved separately.",
+                "Corrected fixture, strict JSON schema and report render passed. Four-file worker scope checked. A019 must reconcile padding, color and experimental budgets; no model training or measured quality/latency claimed."
+              ],
+              "recorded_at": "2026-12-01T21:35:19.017379+00:00",
+              "report_sha256": "81a9e80fedf75bb8d366ddeecbad9a375b21953d3861be8f50ba3be7c205c701",
+              "reviewed_at": "2026-12-01T21:35:18.926163+00:00",
+              "reviewer": "coordinator",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-01T21:24:46.589010+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -5814,16 +6564,658 @@
       ],
       "id": "A013",
       "objective": "Specify pixel shuffle and resize-convolution initialization and artifact risks.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "013",
+        "alternatives_considered": [
+          "Direct 4x versus two-stage 2x: different feature grids and parameter/MAC budgets.",
+          "Nearest versus bilinear resize before convolution: different responses and memory materialization; no winner measured.",
+          "Residual zero-final-head initialization versus nonzero ICNR: different initial model functions and gradient behavior.",
+          "Zero padding versus replication: constant-edge attenuation demonstrated."
+        ],
+        "benchmark_methodology": [
+          "PROPOSED ONLY: explicit head baselines, equal-update/MAC comparison caveats, CPU timing sizes/thread/layout/warmup/repeats/time cap, seeds/batch/update/optimizer details and artifact/quality/latency rejection thresholds are in research/subpixel_upsampling.md section 5."
+        ],
+        "benchmark_results": [],
+        "commands_executed": [
+          "git status --short",
+          "git rev-parse HEAD",
+          "Read-only python -B context/transition SHA256 and live campaign field projections; complete bounded context and task-relevant documentation reads",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - <<'PY'\nfrom pathlib import Path\ntext=Path('research/subpixel_upsampling.md').read_text()\ncode=text.split('```python\\n',1)[1].split('```',1)[0]\nexec(compile(code,'research/subpixel_upsampling.md:fixture','exec'))\nPY",
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B heredoc: rerun embedded fixture, arithmetic assertions, source-binding assertions, six-reference URL/retrieval checks, build and validate report",
+          "python -B scripts/report_assignment.py .agents/reports/agents/013.json",
+          "rg --files scripts",
+          "python -B scripts/validate_repository.py reports",
+          "git diff --cached --check",
+          "python -B heredoc: check exact staged four-file scope against A013 registry scope"
+        ],
+        "commit_references": [
+          {
+            "kind": "base",
+            "sha": "7520992a8c0013b784e520da1999799081cc0f11"
+          },
+          "Worker commit is returned after commit creation; coordinator records integration/publication SHA without self-referential report content."
+        ],
+        "completion_evidence": [
+          "2x/4x mapping, shape derivations and direct/staged alternatives are in research/subpixel_upsampling.md.",
+          "Executed 240 mapped values and 240 one-hot positions, two exact ICNR identities, bias perturbations, constant/small/odd/even dimensions, two bilinear steps and padding/overlap fixtures.",
+          "Six browsed primary references have direct URLs, retrieval dates and explicit no-incorporation/license boundaries.",
+          "Reproducible proposed operator/training protocols name baselines, accounting assumptions, controls, metrics and stopping/rejection thresholds."
+        ],
+        "context_received": [
+          {
+            "complete": true,
+            "path": ".agents/reports/contexts/A013.json",
+            "sha256": "1447372382788734b421177ac058902bca6df1678c5d5ccbc5ae035d9864dd8c"
+          },
+          {
+            "complete": true,
+            "path": ".agents/reports/handoffs/wave_01_context.json",
+            "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+          },
+          {
+            "field": "transition_review",
+            "path": ".agents/reports/waves/01_audit.json",
+            "status": "approved"
+          },
+          "Complete AGENTS.md embedded in bounded context; PROJECT_STATUS.md, HANDOFF.md and RESEARCH.md inspected. Live coordinator campaign revision 26 was running with no recorded breaches; external usage remains unmeasured."
+        ],
+        "decisions": [
+          "Specify color-major then row-major phase indexing with exact integer output dimensions.",
+          "Propose explicit replication padding and half-pixel bilinear/bicubic geometry; A019 reconciles A011/A017 before implementation.",
+          "Compare H-SP independent and ICNR initializations against H-RN, H-RL and H-CN; two-stage 4x and transposed convolution remain distinct controls.",
+          "Keep executed tiny correctness fixtures separate from future learning/timing protocols."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Combined large read was display-truncated; replaced with complete bounded context read and focused relevant documents. No failed mathematical or CPU assertion occurred.",
+          "Attempted to read scripts/check_scope.py; path does not exist. Located scripts/validate_scope.py with rg --files and used its permitted function for exact staged-scope validation; no product changes.",
+          "Independent coordinator review caught a prose-only far-edge coordinate error: final two 2x positions were W-0.75,W-0.25, but formula gives W-1.25,W-0.75. Original authored report preserved in audits/A013-authored-report.json; corrected prose and explicit 2x/4x tail assertions added before acceptance. The original embedded fixtures passed because they did not assert this prose example."
+        ],
+        "files_created": [
+          "research/subpixel_upsampling.md",
+          "research/references/subpixel_upsampling.json",
+          ".agents/reports/agents/013.json",
+          ".agents/reports/agents/013.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Preserve four-file scope and consumed handoff/context hashes.",
+          "Reexecute the sole Python block with the installed CPU environment and compare recorded fixture output.",
+          "Do not treat cited paper outcomes or arithmetic counts as RePixel quality/latency evidence; do not promote implementation maturity.",
+          "Coordinator records worker/integration/publication commits separately and independently accepts this report."
+        ],
+        "implementation_details": [
+          "Original research note, six-source reference register and full 30-field JSON/Markdown report only.",
+          "Runnable original verification snippet is embedded in documentation; no source/package/test-suite implementation files added.",
+          "No dependency installs, datasets, pretrained weights, paid APIs, GPU execution, campaign-state mutation or remote push.",
+          "Coordinator integration addendum: corrected far-edge examples, clarified H-CN unequal head MACs, added tiny tail-coordinate assertions, and removed documentation-redirect wording from paper reference metadata. No runtime implementation added."
+        ],
+        "initial_repository_state": {
+          "base_commit": "7520992a8c0013b784e520da1999799081cc0f11",
+          "branch": "work/a013",
+          "capability_limit": "Research wave; graphics/data/training/GPU source implementation absent and not authorized by transition.",
+          "initial_git_status": "clean",
+          "scope": [
+            "research/subpixel_upsampling.md",
+            "research/references/subpixel_upsampling.json",
+            ".agents/reports/agents/013.json",
+            ".agents/reports/agents/013.md"
+          ],
+          "worktree": "/workspace/scratch/6f1f22639403/worktrees/a013"
+        },
+        "limitations": [
+          "All checks ran on tiny CPU tensors, Torch 2.15.0+cpu; no Ubuntu local verification, accelerator/export/vendor coverage or native integration.",
+          "No data acquisition, training, model quality, PSNR/SSIM/perceptual quality, temporal stability, inference latency, throughput or peak-memory measurement.",
+          "Impulse-response spectra, stripes/ramps and trained artifact tests are specified but unexecuted; embedded all-position one-hot tests verify permutation impulses only.",
+          "MACs and named tensor storage are derivations, not observed performance. Proposed thresholds require A019 review and authorized implementation.",
+          "References are cited only; artifact reuse licenses were not established. External code, figures, data and weights require A018 review before acquisition/incorporation.",
+          "Canonical state and maturity are coordinator-owned. Self-authored completion does not equal independent acceptance.",
+          "Session tokens, provider costs and external resource usage remain unmeasured; recorded zero policy authorization/counters are not usage proof."
+        ],
+        "next_acceptance_criteria": [
+          "2x/4x one-hot and index mapping independently agrees with explicit formula; constant, bias, border, step and overlap fixtures reproduce.",
+          "A019 reconciles scale/color/border conventions and declares fair comparison budget, data/license prerequisites and stopping criteria.",
+          "Any future benchmark records actual hardware/version/seed/latency boundaries; incomplete runs remain partial."
+        ],
+        "next_tasks": [
+          "Independent review of indexing, fixture output, citations and comparison fairness.",
+          "A019 selects and reconciles one baseline experiment after accepted A011–A018.",
+          "After Wave 2 exit, implement operator fixtures and original synthetic experiments within approved resources."
+        ],
+        "objective": "Specify pixel shuffle and resize-convolution initialization and artifact risks.",
+        "problems_encountered": [
+          "Initial combined context/audit/report inspection exceeded the tool display budget; reread complete A013 context separately at adequate output budget. No required context was silently omitted.",
+          "Stable PyTorch documentation links redirected to version 2.15; followed redirects and pinned reference URLs."
+        ],
+        "problems_investigated": [
+          "2x/4x channel/phase/index contract and shapes",
+          "Phase filter/bias consistency, ICNR identity and checkerboards",
+          "Resize-convolution geometry, small/odd dimensions and border responses",
+          "Equal-MAC versus equal-parameter comparisons and unsupported latency inference"
+        ],
+        "reasoning": [
+          "A permutation specification can be exhaustively checked on small tensors without implying reconstruction capability.",
+          "Repeated kernels and biases establish an exact convolution-then-nearest identity; kernel divisibility or constant-field checks alone do not guarantee trained artifact freedom.",
+          "Equal convolution MACs can coexist with different parameter counts, receptive fields and memory traffic, so latency requires measurement."
+        ],
+        "research_conducted": [
+          {
+            "claim_used": "Shape transformation from (...,C*r*r,H,W) to (...,C,rH,rW); explicit index mapping independently derived and CPU checked.",
+            "retrieved_at": "2026-12-01",
+            "source_id": "R1",
+            "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html"
+          },
+          {
+            "claim_used": "Feature extraction in LR space and learned final subpixel upscaling; reported speed and accuracy not reproduced.",
+            "retrieved_at": "2026-12-01",
+            "source_id": "R2",
+            "url": "https://arxiv.org/abs/1609.05158v2"
+          },
+          {
+            "claim_used": "Mode, size, align_corners, edge extension, antialias and bicubic overshoot semantics; nearest-exact distinction.",
+            "retrieved_at": "2026-12-01",
+            "source_id": "R3",
+            "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html"
+          },
+          {
+            "claim_used": "Section 2 and equations 5–8: repeated phase filters initialize subpixel convolution to convolution followed by nearest resize. Later training guarantees and published accuracy are not reproduced.",
+            "retrieved_at": "2026-12-01",
+            "source_id": "R4",
+            "url": "https://arxiv.org/pdf/1707.02937"
+          },
+          {
+            "claim_used": "Uneven overlap for kernel size not divisible by stride; learned artifacts can persist with even overlap; resize-convolution as a weight-sharing alternative.",
+            "retrieved_at": "2026-12-01",
+            "source_id": "R5",
+            "url": "https://distill.pub/2016/deconv-checkerboard/"
+          },
+          {
+            "claim_used": "Transposed-convolution output-shape equation and output_padding role; mathematical shape example independently derived and checked.",
+            "retrieved_at": "2026-12-01",
+            "source_id": "R6",
+            "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html"
+          }
+        ],
+        "specialization": "Subpixel convolution and reconstruction operators",
+        "status": "completed",
+        "technical_debt": [
+          "A019 must reconcile color/exposure/degradation and tensor conventions with A011/A012/A017.",
+          "Later implementation must fix generator manifest, export channel ordering, exact backend reproducibility and approved budget before experiments."
+        ],
+        "test_results": [
+          {
+            "exit_code": 0,
+            "measurement_kind": "correctness fixtures only; not latency, training or quality benchmark",
+            "name": "Tiny CPU operator fixtures",
+            "results": {
+              "device": "cpu",
+              "index_values": 240,
+              "one_hot_cases": 240,
+              "scales": {
+                "2": {
+                  "bicubic_step_max": 1.10546875,
+                  "bicubic_step_min": -0.10546875,
+                  "bilinear_step": [
+                    0,
+                    0,
+                    0,
+                    0.25,
+                    0.75,
+                    1,
+                    1,
+                    1
+                  ],
+                  "icnr_max_error": 0.0,
+                  "phase_gain_spread": 3.0,
+                  "shape": [
+                    1,
+                    2,
+                    4,
+                    6
+                  ]
+                },
+                "4": {
+                  "bicubic_step_max": 1.10986328125,
+                  "bicubic_step_min": -0.10986328125,
+                  "bilinear_step": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0.125,
+                    0.375,
+                    0.625,
+                    0.875,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "icnr_max_error": 0.0,
+                  "phase_gain_spread": 15.0,
+                  "shape": [
+                    1,
+                    2,
+                    8,
+                    12
+                  ]
+                }
+              },
+              "status": "passed",
+              "threads": 1,
+              "torch": "2.15.0+cpu",
+              "transpose_interior_values": [
+                1.0,
+                2.0,
+                4.0
+              ],
+              "zero_pad_corner": 0.4444444477558136
+            }
+          },
+          {
+            "exit_code": 0,
+            "name": "Head parameter/MAC and named tensor-byte arithmetic",
+            "result": "2x/4x numerical table entries recomputed; one MAC per multiply-accumulate; allocation sizes exclude other live tensors"
+          },
+          {
+            "concise_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+            "context_sha256": "1447372382788734b421177ac058902bca6df1678c5d5ccbc5ae035d9864dd8c",
+            "exit_code": 0,
+            "name": "Approved source binding",
+            "result": "Approved transition, context bytes and complete prior handoff content match"
+          },
+          {
+            "exit_code": 0,
+            "name": "Reference register traceability",
+            "result": "Every source URL is linked in note and carries retrieval and incorporation/license limits",
+            "sources": 6
+          },
+          {
+            "exit_code": 0,
+            "fields": 30,
+            "name": "Strict JSON report schema and required fields",
+            "result": "Draft202012Validator passed"
+          },
+          {
+            "exit_code": 0,
+            "name": "Rendered report pair repository gate",
+            "result": {
+              "errors": [],
+              "passed": true
+            }
+          },
+          {
+            "changed_files": [
+              ".agents/reports/agents/013.json",
+              ".agents/reports/agents/013.md",
+              "research/references/subpixel_upsampling.json",
+              "research/subpixel_upsampling.md"
+            ],
+            "exit_code": 0,
+            "name": "Staged whitespace and exact four-file scope",
+            "scope_violations": []
+          },
+          "Coordinator checks passed: original operator fixture, corrected half-pixel tail coordinates, strict JSON schema and report rendering. Primary ICNR section 2 and official PixelShuffle/Conv2d sources opened."
+        ],
+        "tests_executed": [
+          "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - <<'PY'\nfrom pathlib import Path\ntext=Path('research/subpixel_upsampling.md').read_text()\ncode=text.split('```python\\n',1)[1].split('```',1)[0]\nexec(compile(code,'research/subpixel_upsampling.md:fixture','exec'))\nPY",
+          "Read-only arithmetic/source-binding/reference/schema assertions in report-generation heredoc",
+          "python -B scripts/validate_repository.py reports",
+          "git diff --cached --check",
+          "python -B heredoc: check exact staged four-file scope against A013 registry scope",
+          "Coordinator independently reran original 240-index/240-one-hot CPU fixture, then corrected fixture including exact tail coordinates for widths 1,3,8 at 2x/4x; strict schema and renderer parity checked."
+        ],
+        "tools_used": [
+          "functions.exec / exec_command for scoped Git, read-only state/context inspection, Python arithmetic and CPU fixture execution",
+          "Official web source retrieval through search_service web_run",
+          "Shared existing read-only .venv with CPU Torch 2.15.0+cpu and jsonschema",
+          "scripts/report_assignment.py for report rendering"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-01T21:35:19.014702+00:00",
+          "report": {
+            "agent_id": "013",
+            "alternatives_considered": [
+              "Direct 4x versus two-stage 2x: different feature grids and parameter/MAC budgets.",
+              "Nearest versus bilinear resize before convolution: different responses and memory materialization; no winner measured.",
+              "Residual zero-final-head initialization versus nonzero ICNR: different initial model functions and gradient behavior.",
+              "Zero padding versus replication: constant-edge attenuation demonstrated."
+            ],
+            "benchmark_methodology": [
+              "PROPOSED ONLY: explicit head baselines, equal-update/MAC comparison caveats, CPU timing sizes/thread/layout/warmup/repeats/time cap, seeds/batch/update/optimizer details and artifact/quality/latency rejection thresholds are in research/subpixel_upsampling.md section 5."
+            ],
+            "benchmark_results": [],
+            "commands_executed": [
+              "git status --short",
+              "git rev-parse HEAD",
+              "Read-only python -B context/transition SHA256 and live campaign field projections; complete bounded context and task-relevant documentation reads",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - <<'PY'\nfrom pathlib import Path\ntext=Path('research/subpixel_upsampling.md').read_text()\ncode=text.split('```python\\n',1)[1].split('```',1)[0]\nexec(compile(code,'research/subpixel_upsampling.md:fixture','exec'))\nPY",
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B heredoc: rerun embedded fixture, arithmetic assertions, source-binding assertions, six-reference URL/retrieval checks, build and validate report",
+              "python -B scripts/report_assignment.py .agents/reports/agents/013.json",
+              "rg --files scripts",
+              "python -B scripts/validate_repository.py reports",
+              "git diff --cached --check",
+              "python -B heredoc: check exact staged four-file scope against A013 registry scope"
+            ],
+            "commit_references": [
+              {
+                "kind": "base",
+                "sha": "7520992a8c0013b784e520da1999799081cc0f11"
+              },
+              "Worker commit is returned after commit creation; coordinator records integration/publication SHA without self-referential report content."
+            ],
+            "completion_evidence": [
+              "2x/4x mapping, shape derivations and direct/staged alternatives are in research/subpixel_upsampling.md.",
+              "Executed 240 mapped values and 240 one-hot positions, two exact ICNR identities, bias perturbations, constant/small/odd/even dimensions, two bilinear steps and padding/overlap fixtures.",
+              "Six browsed primary references have direct URLs, retrieval dates and explicit no-incorporation/license boundaries.",
+              "Reproducible proposed operator/training protocols name baselines, accounting assumptions, controls, metrics and stopping/rejection thresholds."
+            ],
+            "context_received": [
+              {
+                "complete": true,
+                "path": ".agents/reports/contexts/A013.json",
+                "sha256": "1447372382788734b421177ac058902bca6df1678c5d5ccbc5ae035d9864dd8c"
+              },
+              {
+                "complete": true,
+                "path": ".agents/reports/handoffs/wave_01_context.json",
+                "sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23"
+              },
+              {
+                "field": "transition_review",
+                "path": ".agents/reports/waves/01_audit.json",
+                "status": "approved"
+              },
+              "Complete AGENTS.md embedded in bounded context; PROJECT_STATUS.md, HANDOFF.md and RESEARCH.md inspected. Live coordinator campaign revision 26 was running with no recorded breaches; external usage remains unmeasured."
+            ],
+            "decisions": [
+              "Specify color-major then row-major phase indexing with exact integer output dimensions.",
+              "Propose explicit replication padding and half-pixel bilinear/bicubic geometry; A019 reconciles A011/A017 before implementation.",
+              "Compare H-SP independent and ICNR initializations against H-RN, H-RL and H-CN; two-stage 4x and transposed convolution remain distinct controls.",
+              "Keep executed tiny correctness fixtures separate from future learning/timing protocols."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Combined large read was display-truncated; replaced with complete bounded context read and focused relevant documents. No failed mathematical or CPU assertion occurred.",
+              "Attempted to read scripts/check_scope.py; path does not exist. Located scripts/validate_scope.py with rg --files and used its permitted function for exact staged-scope validation; no product changes.",
+              "Independent coordinator review caught a prose-only far-edge coordinate error: final two 2x positions were W-0.75,W-0.25, but formula gives W-1.25,W-0.75. Original authored report preserved in audits/A013-authored-report.json; corrected prose and explicit 2x/4x tail assertions added before acceptance. The original embedded fixtures passed because they did not assert this prose example."
+            ],
+            "files_created": [
+              "research/subpixel_upsampling.md",
+              "research/references/subpixel_upsampling.json",
+              ".agents/reports/agents/013.json",
+              ".agents/reports/agents/013.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Preserve four-file scope and consumed handoff/context hashes.",
+              "Reexecute the sole Python block with the installed CPU environment and compare recorded fixture output.",
+              "Do not treat cited paper outcomes or arithmetic counts as RePixel quality/latency evidence; do not promote implementation maturity.",
+              "Coordinator records worker/integration/publication commits separately and independently accepts this report."
+            ],
+            "implementation_details": [
+              "Original research note, six-source reference register and full 30-field JSON/Markdown report only.",
+              "Runnable original verification snippet is embedded in documentation; no source/package/test-suite implementation files added.",
+              "No dependency installs, datasets, pretrained weights, paid APIs, GPU execution, campaign-state mutation or remote push.",
+              "Coordinator integration addendum: corrected far-edge examples, clarified H-CN unequal head MACs, added tiny tail-coordinate assertions, and removed documentation-redirect wording from paper reference metadata. No runtime implementation added."
+            ],
+            "initial_repository_state": {
+              "base_commit": "7520992a8c0013b784e520da1999799081cc0f11",
+              "branch": "work/a013",
+              "capability_limit": "Research wave; graphics/data/training/GPU source implementation absent and not authorized by transition.",
+              "initial_git_status": "clean",
+              "scope": [
+                "research/subpixel_upsampling.md",
+                "research/references/subpixel_upsampling.json",
+                ".agents/reports/agents/013.json",
+                ".agents/reports/agents/013.md"
+              ],
+              "worktree": "/workspace/scratch/6f1f22639403/worktrees/a013"
+            },
+            "limitations": [
+              "All checks ran on tiny CPU tensors, Torch 2.15.0+cpu; no Ubuntu local verification, accelerator/export/vendor coverage or native integration.",
+              "No data acquisition, training, model quality, PSNR/SSIM/perceptual quality, temporal stability, inference latency, throughput or peak-memory measurement.",
+              "Impulse-response spectra, stripes/ramps and trained artifact tests are specified but unexecuted; embedded all-position one-hot tests verify permutation impulses only.",
+              "MACs and named tensor storage are derivations, not observed performance. Proposed thresholds require A019 review and authorized implementation.",
+              "References are cited only; artifact reuse licenses were not established. External code, figures, data and weights require A018 review before acquisition/incorporation.",
+              "Canonical state and maturity are coordinator-owned. Self-authored completion does not equal independent acceptance.",
+              "Session tokens, provider costs and external resource usage remain unmeasured; recorded zero policy authorization/counters are not usage proof."
+            ],
+            "next_acceptance_criteria": [
+              "2x/4x one-hot and index mapping independently agrees with explicit formula; constant, bias, border, step and overlap fixtures reproduce.",
+              "A019 reconciles scale/color/border conventions and declares fair comparison budget, data/license prerequisites and stopping criteria.",
+              "Any future benchmark records actual hardware/version/seed/latency boundaries; incomplete runs remain partial."
+            ],
+            "next_tasks": [
+              "Independent review of indexing, fixture output, citations and comparison fairness.",
+              "A019 selects and reconciles one baseline experiment after accepted A011–A018.",
+              "After Wave 2 exit, implement operator fixtures and original synthetic experiments within approved resources."
+            ],
+            "objective": "Specify pixel shuffle and resize-convolution initialization and artifact risks.",
+            "problems_encountered": [
+              "Initial combined context/audit/report inspection exceeded the tool display budget; reread complete A013 context separately at adequate output budget. No required context was silently omitted.",
+              "Stable PyTorch documentation links redirected to version 2.15; followed redirects and pinned reference URLs."
+            ],
+            "problems_investigated": [
+              "2x/4x channel/phase/index contract and shapes",
+              "Phase filter/bias consistency, ICNR identity and checkerboards",
+              "Resize-convolution geometry, small/odd dimensions and border responses",
+              "Equal-MAC versus equal-parameter comparisons and unsupported latency inference"
+            ],
+            "reasoning": [
+              "A permutation specification can be exhaustively checked on small tensors without implying reconstruction capability.",
+              "Repeated kernels and biases establish an exact convolution-then-nearest identity; kernel divisibility or constant-field checks alone do not guarantee trained artifact freedom.",
+              "Equal convolution MACs can coexist with different parameter counts, receptive fields and memory traffic, so latency requires measurement."
+            ],
+            "research_conducted": [
+              {
+                "claim_used": "Shape transformation from (...,C*r*r,H,W) to (...,C,rH,rW); explicit index mapping independently derived and CPU checked.",
+                "retrieved_at": "2026-12-01",
+                "source_id": "R1",
+                "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html"
+              },
+              {
+                "claim_used": "Feature extraction in LR space and learned final subpixel upscaling; reported speed and accuracy not reproduced.",
+                "retrieved_at": "2026-12-01",
+                "source_id": "R2",
+                "url": "https://arxiv.org/abs/1609.05158v2"
+              },
+              {
+                "claim_used": "Mode, size, align_corners, edge extension, antialias and bicubic overshoot semantics; nearest-exact distinction.",
+                "retrieved_at": "2026-12-01",
+                "source_id": "R3",
+                "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.interpolate.html"
+              },
+              {
+                "claim_used": "Section 2 and equations 5–8: repeated phase filters initialize subpixel convolution to convolution followed by nearest resize. Later training guarantees and published accuracy are not reproduced.",
+                "retrieved_at": "2026-12-01",
+                "source_id": "R4",
+                "url": "https://arxiv.org/pdf/1707.02937"
+              },
+              {
+                "claim_used": "Uneven overlap for kernel size not divisible by stride; learned artifacts can persist with even overlap; resize-convolution as a weight-sharing alternative.",
+                "retrieved_at": "2026-12-01",
+                "source_id": "R5",
+                "url": "https://distill.pub/2016/deconv-checkerboard/"
+              },
+              {
+                "claim_used": "Transposed-convolution output-shape equation and output_padding role; mathematical shape example independently derived and checked.",
+                "retrieved_at": "2026-12-01",
+                "source_id": "R6",
+                "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ConvTranspose2d.html"
+              }
+            ],
+            "specialization": "Subpixel convolution and reconstruction operators",
+            "status": "completed",
+            "technical_debt": [
+              "A019 must reconcile color/exposure/degradation and tensor conventions with A011/A012/A017.",
+              "Later implementation must fix generator manifest, export channel ordering, exact backend reproducibility and approved budget before experiments."
+            ],
+            "test_results": [
+              {
+                "exit_code": 0,
+                "measurement_kind": "correctness fixtures only; not latency, training or quality benchmark",
+                "name": "Tiny CPU operator fixtures",
+                "results": {
+                  "device": "cpu",
+                  "index_values": 240,
+                  "one_hot_cases": 240,
+                  "scales": {
+                    "2": {
+                      "bicubic_step_max": 1.10546875,
+                      "bicubic_step_min": -0.10546875,
+                      "bilinear_step": [
+                        0,
+                        0,
+                        0,
+                        0.25,
+                        0.75,
+                        1,
+                        1,
+                        1
+                      ],
+                      "icnr_max_error": 0.0,
+                      "phase_gain_spread": 3.0,
+                      "shape": [
+                        1,
+                        2,
+                        4,
+                        6
+                      ]
+                    },
+                    "4": {
+                      "bicubic_step_max": 1.10986328125,
+                      "bicubic_step_min": -0.10986328125,
+                      "bilinear_step": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0.125,
+                        0.375,
+                        0.625,
+                        0.875,
+                        1,
+                        1,
+                        1,
+                        1,
+                        1,
+                        1
+                      ],
+                      "icnr_max_error": 0.0,
+                      "phase_gain_spread": 15.0,
+                      "shape": [
+                        1,
+                        2,
+                        8,
+                        12
+                      ]
+                    }
+                  },
+                  "status": "passed",
+                  "threads": 1,
+                  "torch": "2.15.0+cpu",
+                  "transpose_interior_values": [
+                    1.0,
+                    2.0,
+                    4.0
+                  ],
+                  "zero_pad_corner": 0.4444444477558136
+                }
+              },
+              {
+                "exit_code": 0,
+                "name": "Head parameter/MAC and named tensor-byte arithmetic",
+                "result": "2x/4x numerical table entries recomputed; one MAC per multiply-accumulate; allocation sizes exclude other live tensors"
+              },
+              {
+                "concise_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+                "context_sha256": "1447372382788734b421177ac058902bca6df1678c5d5ccbc5ae035d9864dd8c",
+                "exit_code": 0,
+                "name": "Approved source binding",
+                "result": "Approved transition, context bytes and complete prior handoff content match"
+              },
+              {
+                "exit_code": 0,
+                "name": "Reference register traceability",
+                "result": "Every source URL is linked in note and carries retrieval and incorporation/license limits",
+                "sources": 6
+              },
+              {
+                "exit_code": 0,
+                "fields": 30,
+                "name": "Strict JSON report schema and required fields",
+                "result": "Draft202012Validator passed"
+              },
+              {
+                "exit_code": 0,
+                "name": "Rendered report pair repository gate",
+                "result": {
+                  "errors": [],
+                  "passed": true
+                }
+              },
+              {
+                "changed_files": [
+                  ".agents/reports/agents/013.json",
+                  ".agents/reports/agents/013.md",
+                  "research/references/subpixel_upsampling.json",
+                  "research/subpixel_upsampling.md"
+                ],
+                "exit_code": 0,
+                "name": "Staged whitespace and exact four-file scope",
+                "scope_violations": []
+              },
+              "Coordinator checks passed: original operator fixture, corrected half-pixel tail coordinates, strict JSON schema and report rendering. Primary ICNR section 2 and official PixelShuffle/Conv2d sources opened."
+            ],
+            "tests_executed": [
+              "/workspace/scratch/6f1f22639403/Repixel/.venv/bin/python -B - <<'PY'\nfrom pathlib import Path\ntext=Path('research/subpixel_upsampling.md').read_text()\ncode=text.split('```python\\n',1)[1].split('```',1)[0]\nexec(compile(code,'research/subpixel_upsampling.md:fixture','exec'))\nPY",
+              "Read-only arithmetic/source-binding/reference/schema assertions in report-generation heredoc",
+              "python -B scripts/validate_repository.py reports",
+              "git diff --cached --check",
+              "python -B heredoc: check exact staged four-file scope against A013 registry scope",
+              "Coordinator independently reran original 240-index/240-one-hot CPU fixture, then corrected fixture including exact tail coordinates for widths 1,3,8 at 2x/4x; strict schema and renderer parity checked."
+            ],
+            "tools_used": [
+              "functions.exec / exec_command for scoped Git, read-only state/context inspection, Python arithmetic and CPU fixture execution",
+              "Official web source retrieval through search_service web_run",
+              "Shared existing read-only .venv with CPU Torch 2.15.0+cpu and jsonschema",
+              "scripts/report_assignment.py for report rendering"
+            ]
+          },
+          "sha256": "81a9e80fedf75bb8d366ddeecbad9a375b21953d3861be8f50ba3be7c205c701"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read indexing, ICNR, interpolation, padding and compute/memory derivations; opened primary ICNR section 2 and official operator definitions.",
+          "Independent original CPU rerun passed 240 indexing values, 240 exhaustive one-hot cases, both ICNR identities, bias perturbation, constants, steps, borders and overlap.",
+          "Resolved RSR013001 before acceptance: corrected prose far-edge coordinates and added six width/scale tail checks; corrected unequal H-CN head-MAC wording and reference metadata. Authored report preserved separately.",
+          "Corrected fixture, strict JSON schema and report render passed. Four-file worker scope checked. A019 must reconcile padding, color and experimental budgets; no model training or measured quality/latency claimed."
+        ],
+        "recorded_at": "2026-12-01T21:35:19.017379+00:00",
+        "report_sha256": "81a9e80fedf75bb8d366ddeecbad9a375b21953d3861be8f50ba3be7c205c701",
+        "reviewed_at": "2026-12-01T21:35:18.926163+00:00",
+        "reviewer": "coordinator",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "research/subpixel_upsampling.md",
         "research/references/subpixel_upsampling.json",
         ".agents/reports/agents/013.json",
         ".agents/reports/agents/013.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Subpixel convolution and reconstruction operators",
       "wave": 2
     },
@@ -5834,7 +7226,19 @@
       ],
       "accepted": false,
       "agent_id": "014",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T21:33:29.582311+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T21:33:29.584913+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A001",
         "A002",
@@ -5858,7 +7262,7 @@
         ".agents/reports/agents/014.json",
         ".agents/reports/agents/014.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Attention and efficient transformer feasibility",
       "wave": 2
     },
@@ -5869,7 +7273,19 @@
       ],
       "accepted": false,
       "agent_id": "015",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T21:34:34.586537+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T21:34:34.589488+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A001",
         "A002",
@@ -5893,7 +7309,7 @@
         ".agents/reports/agents/015.json",
         ".agents/reports/agents/015.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Motion reprojection and history specifications",
       "wave": 2
     },
@@ -5904,7 +7320,19 @@
       ],
       "accepted": false,
       "agent_id": "016",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-01T21:35:19.130581+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-01T21:35:19.133237+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A001",
         "A002",
@@ -5928,7 +7356,7 @@
         ".agents/reports/agents/016.json",
         ".agents/reports/agents/016.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Optical flow and anti-aliasing foundations",
       "wave": 2
     },

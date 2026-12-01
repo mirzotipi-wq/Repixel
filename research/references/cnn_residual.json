@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "assignment_id": "A012",
+  "retrieved_at": "2026-12-01",
+  "evidence_kind": "primary_source_research_and_original_arithmetic",
+  "assets_acquired": [],
+  "incorporation_policy": "Original prose/specification and mathematical verification only. No external source implementation, figures, datasets or weights incorporated; any acquisition needs asset-specific manifest and review.",
+  "references": [
+    {
+      "id": "R1",
+      "title": "Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network",
+      "authors": [
+        "Wenzhe Shi",
+        "Jose Caballero",
+        "Ferenc Huszar",
+        "Johannes Totz",
+        "Andrew P. Aitken",
+        "Rob Bishop",
+        "Daniel Rueckert",
+        "Zehan Wang"
+      ],
+      "year": 2016,
+      "venue": "CVPR",
+      "url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf",
+      "notice_url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Shi_Real-Time_Single_Image_CVPR_2016_paper.html",
+      "source_type": "primary paper",
+      "retrieved_at": "2026-12-01",
+      "access": "PDF and publisher page retrieved",
+      "sections_used": [
+        "Abstract",
+        "Section 2: efficient subpixel CNN"
+      ],
+      "claims_used": [
+        "Low-resolution feature extraction and final learned subpixel reconstruction motivate LR-grid candidates."
+      ],
+      "restrictions": "CVF copyright/rightsholder notice; no permissive asset license inferred. No code/figure/data/weights acquired.",
+      "repository_result": false
+    },
+    {
+      "id": "R2",
+      "title": "Enhanced Deep Residual Networks for Single Image Super-Resolution",
+      "authors": [
+        "Bee Lim",
+        "Sanghyun Son",
+        "Heewon Kim",
+        "Seungjun Nah",
+        "Kyoung Mu Lee"
+      ],
+      "year": 2017,
+      "venue": "CVPR Workshops",
+      "url": "https://arxiv.org/html/1707.02921v1",
+      "publisher_url": "https://openaccess.thecvf.com/content_cvpr_2017_workshops/w12/html/Lim_Enhanced_Deep_Residual_CVPR_2017_paper.html",
+      "source_type": "primary author-submitted paper",
+      "retrieved_at": "2026-12-01",
+      "access": "arXiv full text retrieved; CVF direct HTML/PDF opens 403, search-indexed CVF record inspected",
+      "sections_used": [
+        "3.1 Residual blocks",
+        "3.2 Single-scale model"
+      ],
+      "claims_used": [
+        "Normalization-free residual blocks and the larger EDSR model residual scale 0.1 motivate a proposed small residual configuration, without transferring measured quality."
+      ],
+      "restrictions": "Version labels arXiv perpetual non-exclusive license. Separate code, figures, datasets and weights are not covered by any inferred permissive license; none acquired.",
+      "repository_result": false
+    },
+    {
+      "id": "R3",
+      "title": "torch.nn.Conv2d",
+      "version": "PyTorch 2.15 documentation",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html",
+      "source_type": "official API documentation",
+      "retrieved_at": "2026-12-01",
+      "access": "Retrieved; stable URL redirected to version 2.15",
+      "sections_used": [
+        "Parameters",
+        "Shape",
+        "Variables"
+      ],
+      "claims_used": [
+        "Dense convolution weights/bias shapes and output dimensions."
+      ],
+      "restrictions": "API semantics paraphrased; no documentation text or implementation code incorporated. Documentation/dependency artifact notices require separate review if copied.",
+      "repository_result": false
+    },
+    {
+      "id": "R4",
+      "title": "torch.nn.PixelShuffle",
+      "version": "PyTorch 2.15 documentation",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.PixelShuffle.html",
+      "source_type": "official API documentation",
+      "retrieved_at": "2026-12-01",
+      "access": "Retrieved; stable URL redirected to version 2.15",
+      "sections_used": [
+        "Shape"
+      ],
+      "claims_used": [
+        "Channel-to-spatial rearrangement from N,C*r^2,H,W to N,C,r*H,r*W."
+      ],
+      "restrictions": "API semantics only; no external code, figures or pretrained assets incorporated.",
+      "repository_result": false
+    }
+  ]
+}

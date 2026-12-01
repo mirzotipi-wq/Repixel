@@ -1,0 +1,206 @@
+{
+  "agent_id": "012",
+  "specialization": "Small CNN and residual-network architecture research",
+  "objective": "Specify and verify two original small native 2x/4x reconstruction candidates with explicit layer, compute, memory and future comparison contracts.",
+  "initial_repository_state": {
+    "base_commit": "7520992a8c0013b784e520da1999799081cc0f11",
+    "branch": "work/a012",
+    "worktree": "/workspace/scratch/6f1f22639403/worktrees/a012",
+    "initial_git_status": "clean",
+    "neural_implementation": "None; source namespace/native buffer foundation only."
+  },
+  "context_received": [
+    "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and complete embedded Wave 1 concise handoff in A012 context.",
+    "A012 context SHA256 36d93c2b2e46d0eb073005147ffdd352fa05fc63e52c6666618879eede9984a0.",
+    "Consumed concise prior handoff SHA256 6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23; locally checked against embedded content.",
+    "Approved transition_review in .agents/reports/waves/01_audit.json checked and context hash binding verified; implementation/data/GPU/spend boundaries retained."
+  ],
+  "problems_investigated": [
+    "Small original CNN/residual designs with every layer and bias specified.",
+    "Independent scale heads, odd/singleton shape preservation, dense MAC counting, nonconvolution costs and memory ledgers.",
+    "Fair finite future comparison and distinction between literature claims and repository measurements."
+  ],
+  "research_conducted": [
+    "Inspected primary Shi CVPR 2016 PDF/publisher page, Lim arXiv version-1 primary text/CVF search record, and official PyTorch 2.15 Conv2d/PixelShuffle docs on 2026-12-01.",
+    "Recorded direct URLs, used sections, retrieval status and restrictions in research/references/cnn_residual.json."
+  ],
+  "decisions": [
+    "Specify Plain24 with 3 feature convolutions plus a head and Res16x3 with a stem, 3 two-convolution residual blocks and a head.",
+    "Use FP32 NCHW scene-linear RGB, LR zero padding, direct 2x/4x pixel-shuffle heads and a shared half-pixel bilinear image skip, subject to A019 contract reconciliation.",
+    "Keep the four scale-model configurations separately initialized and report exactly unequal compute rather than calling equal updates equal compute."
+  ],
+  "alternatives_considered": [
+    "HR-grid pre-upsample CNN, cascaded 2x heads for 4x, batch normalization, attention, separable filters and scale=1 residual ablation deferred to separately budgeted comparisons."
+  ],
+  "tools_used": [
+    "functions.exec with bounded shell/Python arithmetic and file writes",
+    "Web search/open/find on actual primary papers and official docs",
+    "Git for local scope/checkpoint",
+    "scripts/report_assignment.py and current validation/schema tools"
+  ],
+  "files_created": [
+    "research/cnn_residual.md",
+    "research/references/cnn_residual.json",
+    ".agents/reports/agents/012.json",
+    ".agents/reports/agents/012.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "Research prose and references only; no reusable implementation created.",
+    "Per-layer and closed-form parameter sums plus output/memory calculations are reproduced inside the research document.",
+    "Proposed future fixed protocol has 12 runs, 100 updates/run, 60-second per-run and 900-second overall caps; this is not executed or activated policy."
+  ],
+  "reasoning": [
+    "LR-grid dense convolution keeps the initial architecture and cost model inspectable. Similar 4x counts make the candidates useful small comparisons while 2x compute differences stay explicit.",
+    "A shared output skip/head operator controls comparison differences; synthetic-only evidence will require later representative data before visual-quality claims."
+  ],
+  "commands_executed": [
+    "pwd; rg --files for AGENTS, context/report/script paths; cat required context, audit, instructions and project documents.",
+    "git status --short; git rev-parse HEAD (clean initial tree; expected base).",
+    "python inline context/transition SHA256 assertions (passed).",
+    "python -B inline exact arithmetic assertions shown in research/cnn_residual.md (passed).",
+    "Web calls: primary source searches, direct opens and find for operator shape sections; initial CVF HTML/PDF direct opens returned 403.",
+    "cat scripts/validate_reports.py scripts/check_scope.py failed because guessed paths do not exist; rg --files scripts found actual validator names.",
+    "python -B scripts/report_assignment.py .agents/reports/agents/012.json (exit 0).",
+    "Shared Python -B inline: strict Draft202012 report validation, all 30 fields and list-evidence checks, renderer parity, registered declared scope, isolated execution of the verification code extracted from research/cnn_residual.md, and 4 reference records (exit 0 after harness repair).",
+    "python -B scripts/validate_repository.py reports (passed, errors=[]).",
+    "git diff --check (exit 0)."
+  ],
+  "tests_executed": [
+    "A012 context and approved transition hash binding check.",
+    "Four parameter/MAC configurations independently checked against layer sums and closed forms; 3 shape cases per configuration; named forward tensor ledger arithmetic.",
+    "Strict report.schema.json validation, exact 30-field set, list-form commands/tests/results/evidence, Markdown renderer parity and declared four-file registered scope.",
+    "Extracted Markdown verification code executed in an isolated namespace; all assertions passed.",
+    "Current scripts/validate_repository.py reports check; git diff --check."
+  ],
+  "test_results": [
+    {
+      "name": "context_transition_binding",
+      "passed": true
+    },
+    {
+      "name": "architecture_integer_arithmetic",
+      "passed": true,
+      "rows": [
+        {
+          "model": "Plain24",
+          "scale": 2,
+          "parameters": 13692,
+          "macs_per_lr_pixel": 13608,
+          "macs_64x64": 55738368,
+          "named_forward_activation_bytes_64x64": 3194880
+        },
+        {
+          "model": "Plain24",
+          "scale": 4,
+          "parameters": 21504,
+          "macs_per_lr_pixel": 21384,
+          "macs_64x64": 87588864,
+          "named_forward_activation_bytes_64x64": 5554176
+        },
+        {
+          "model": "Res16x3",
+          "scale": 2,
+          "parameters": 16108,
+          "macs_per_lr_pixel": 15984,
+          "macs_64x64": 65470464,
+          "named_forward_activation_bytes_64x64": 5029888
+        },
+        {
+          "model": "Res16x3",
+          "scale": 4,
+          "parameters": 21328,
+          "macs_per_lr_pixel": 21168,
+          "macs_64x64": 86704128,
+          "named_forward_activation_bytes_64x64": 7389184
+        }
+      ]
+    },
+    {
+      "name": "strict_schema_and_report_contract",
+      "passed": true,
+      "field_count": 30
+    },
+    {
+      "name": "report_renderer_parity",
+      "passed": true
+    },
+    {
+      "name": "declared_registered_scope",
+      "passed": true,
+      "paths": [
+        "research/cnn_residual.md",
+        "research/references/cnn_residual.json",
+        ".agents/reports/agents/012.json",
+        ".agents/reports/agents/012.md"
+      ]
+    },
+    {
+      "name": "reference_records",
+      "passed": true,
+      "count": 4
+    },
+    {
+      "name": "repository_report_validator",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "git_diff_check",
+      "passed": true
+    }
+  ],
+  "benchmark_methodology": [
+    "No benchmark executed. Document proposes fixed scene-disjoint original fixtures, paired seeds/order/updates, quality thresholds, deterministic CPU timing and explicit failure/incomplete treatment.",
+    "Counts assume dense forward MACs with bias/interpolation/ReLU/add/shuffle costs separate; FP32 named-tensor ledger excludes unknown backend allocation and autograd/workspace costs."
+  ],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "CVF direct HTML and EDSR PDF requests returned HTTP 403; official CVF search record and full primary arXiv text provided an auditable fallback.",
+    "Two guessed validator filenames were absent; actual checked-in scripts were located before validation.",
+    "First inline verification reused global r for a Path and executed embedded code that assigns r=scale; subsequent reference read raised TypeError. Schema/parity/arithmetic had passed before that error; isolated exec namespace fixed the harness and full rerun passed."
+  ],
+  "failed_approaches": [
+    "Direct CVF page/PDF fetches blocked with HTTP 403; no papers or figures were downloaded to the repository.",
+    "Attempt to read scripts/validate_reports.py and scripts/check_scope.py found nonexistent paths; no files were changed by that attempt.",
+    "Initial validation harness shared its namespace with the document arithmetic: TypeError unsupported operand types for / int and str. Shell continued to the separate report validator, so outer exit 0 was not treated as complete success; corrected harness exited 0 with all checks."
+  ],
+  "limitations": [
+    "No instantiated model, forward/backward, training, quality, latency, process-memory or GPU test was run.",
+    "No external code/figures/datasets/weights acquired; literature quality is not a repository result.",
+    "Future experiment protocol requires A011/A013/A017/A018/A019 reconciliation, Wave 2 acceptance and available resource reservation.",
+    "Report completion is author evidence only; independent coordinator acceptance pending.",
+    "Session/provider tokens and cost remain unknown, not zero."
+  ],
+  "technical_debt": [
+    "Implement exact layer/operator checks and all phase/border fixtures only after research gate.",
+    "Named-tensor accounting must be complemented by observed peak memory and representative workloads.",
+    "Freeze fixture generator, metric/degradation hashes and approved future budget before comparisons."
+  ],
+  "next_tasks": [
+    "A019 reconcile architecture/sampling/operator/metric contracts.",
+    "A020 independently review arithmetic, source manifest and comparison limits.",
+    "Later implementation assignment instantiate all four configurations and verify parameters, gradients, shapes and deterministic zero-head baseline."
+  ],
+  "handoff_instructions": [
+    "Preserve zero graphics/training capability claims until implementation and measurements exist.",
+    "Review all four scoped files; do not modify campaign state from this worker branch.",
+    "No direct main push, no worker push, no external asset acquisition or training follows from this report."
+  ],
+  "next_acceptance_criteria": [
+    "Independent reviewer confirms every operation/bias/shape and each parameter/MAC count.",
+    "Current report renderer, formal schema, repository report validation and write-scope check pass.",
+    "Research gate and shared conventions reviewed before source implementation; complete bounded experiments required before any quality preference."
+  ],
+  "commit_references": [
+    "base:7520992a8c0013b784e520da1999799081cc0f11; final worker/integration SHA recorded externally by coordinator to avoid report self-reference"
+  ],
+  "completion_evidence": [
+    "research/cnn_residual.md provides two fully enumerated original candidates and all four native scale configurations.",
+    "research/references/cnn_residual.json provides 4 actual primary/official references with dates and restrictions.",
+    "Exact arithmetic results in test_results reproduce all count/memory rows; source inspection distinguishes proposal/paper evidence from repo execution.",
+    "Strict formal schema, all 30 actual fields, required list evidence, renderer parity, references and current repository report validator passed after preserving/recovering the verification-harness failure."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

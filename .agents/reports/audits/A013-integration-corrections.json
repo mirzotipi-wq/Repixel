@@ -1,0 +1,9 @@
+{
+  "id": "RSR013001",
+  "status": "resolved_before_acceptance",
+  "reviewer": "coordinator",
+  "recorded_at": "2026-12-01T21:35:01.241725+00:00",
+  "finding": "Far-edge example disagreed with the correct half-pixel equation; prose corrected and explicit independent tail assertions added. Equal-MAC wording restricted to the actual matching subset.",
+  "original_worker_commit": "ae1a014b356c9099477e65c656577b6a7a6286ae",
+  "authored_report": ".agents/reports/audits/A013-authored-report.json"
+}

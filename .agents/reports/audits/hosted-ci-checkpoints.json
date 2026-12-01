@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01T21:08:34.616464+00:00",
+  "checked_at": "2026-12-01T21:36:20.250304+00:00",
   "note": "Exact source-bound hosted workflow observations; subsequent changes require their own applicable verification.",
   "runs": [
     {
@@ -182,6 +182,55 @@
       "status": "completed",
       "conclusion": "failure",
       "detail": "127 stdlib tests passed; governance failed solely because SECURITY.md was absent. Reference-and-lint passed. The later 0926b52 run succeeds with SECURITY integrated."
+    },
+    {
+      "run_id": 46749137821,
+      "head_sha": "7eaccc0026dc23a483a072811f0969199daa1cf2",
+      "workflow": "Linux Python and governance",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46749137821",
+      "jobs": [
+        {
+          "id": 143007071506,
+          "name": "governance",
+          "conclusion": "success"
+        },
+        {
+          "id": 143007071428,
+          "name": "reference-and-lint",
+          "conclusion": "success"
+        },
+        {
+          "id": 143007070928,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "skipped_steps": [
+            "Install pinned CPU-only PyTorch profile",
+            "Model, CPU inference, deterministic training and regression tests"
+          ],
+          "reason": "No implemented PyTorch source; job success is not neural execution evidence."
+        }
+      ]
+    },
+    {
+      "run_id": 46749137643,
+      "head_sha": "7eaccc0026dc23a483a072811f0969199daa1cf2",
+      "workflow": "Linux native and shader checks",
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46749137643",
+      "jobs": [
+        {
+          "id": 143007069654,
+          "name": "native",
+          "conclusion": "success",
+          "skipped_steps": [
+            "Compile and validate existing Vulkan shader sources"
+          ],
+          "reason": "No shader source; native build/tests ran, shader success is not claimed."
+        }
+      ]
     }
   ]
 }
