@@ -162,7 +162,8 @@
         "TECHNICAL_DEBT.md",
         "LESSONS_LEARNED.md",
         "NEXT_WAVE.md",
-        "HANDOFF.md"
+        "HANDOFF.md",
+        ".agents/reports/audits/docs-foundation-refresh.md"
       ],
       "measurable_objectives": [
         "Documented commands run against integrated code and design records explain consequential decisions.",
@@ -2110,7 +2111,8 @@
         "TECHNICAL_DEBT.md",
         "LESSONS_LEARNED.md",
         "NEXT_WAVE.md",
-        "HANDOFF.md"
+        "HANDOFF.md",
+        ".agents/reports/audits/docs-foundation-refresh.md"
       ],
       "acceptance_criteria": [
         "Documented commands run against integrated code and design records explain consequential decisions.",

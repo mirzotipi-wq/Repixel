@@ -14,6 +14,7 @@ from unittest import mock
 
 
 ORCHESTRATION = Path(__file__).resolve().parents[1] / "orchestration"
+FIXTURES = Path(__file__).resolve().parents[1] / "runs/test-fixtures"
 sys.path.insert(0, str(ORCHESTRATION))
 import orchestrator  # noqa: E402
 from state_store import StateError, StateStore, load_json  # noqa: E402
@@ -83,7 +84,8 @@ def crash_during_transaction(directory):
 
 class StateStoreTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory()
+        FIXTURES.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(prefix="state-", dir=FIXTURES)
         self.addCleanup(self.temporary.cleanup)
         self.store = StateStore(self.temporary.name)
         self.store.initialize(fixture_state())
@@ -191,11 +193,14 @@ class StateStoreTests(unittest.TestCase):
 
 class CampaignCliTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory()
+        FIXTURES.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(prefix="cli-", dir=FIXTURES)
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.directory = self.root / "state"
         self.registry = self.root / "registry.yaml"
+        self.policy = self.root / "resource_limits.json"
+        self.policy.write_text(json.dumps({"schema_version": 1, "max_attempts_per_task": 2}))
         self.registry.write_text(json.dumps(fixture_registry()))
         self.invoke("init", "--registry", str(self.registry), "--campaign-id", "test")
 
@@ -206,7 +211,15 @@ class CampaignCliTests(unittest.TestCase):
     def invoke(self, *arguments, code=0):
         output, errors = io.StringIO(), io.StringIO()
         with redirect_stdout(output), redirect_stderr(errors):
-            actual = orchestrator.main([*arguments, "--state-dir", str(self.directory)])
+            actual = orchestrator.main(
+                [
+                    "--state-dir",
+                    str(self.directory),
+                    "--resource-limits",
+                    str(self.policy),
+                    *arguments,
+                ]
+            )
         self.assertEqual(actual, code, errors.getvalue() or output.getvalue())
         return json.loads(output.getvalue() if actual in (0, 1) else errors.getvalue())
 
@@ -249,7 +262,15 @@ class CampaignCliTests(unittest.TestCase):
         output = io.StringIO()
         with redirect_stdout(output):
             code = orchestrator.main(
-                ["--state-dir", str(self.directory), "status", "--campaign-id", "test"]
+                [
+                    "--state-dir",
+                    str(self.directory),
+                    "--resource-limits",
+                    str(self.policy),
+                    "status",
+                    "--campaign-id",
+                    "test",
+                ]
             )
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(output.getvalue())["campaign_id"], "test")
@@ -301,7 +322,7 @@ class CampaignCliTests(unittest.TestCase):
     def test_self_review_is_rejected_including_identity_aliases(self):
         self.import_report()
         original = self.store.path.read_bytes()
-        for reviewer in ("001", "A001", "1"):
+        for reviewer in ("001", "A001", "1", "a001", " a0001 "):
             self.invoke(
                 "record-report",
                 "--task-id",
@@ -403,6 +424,60 @@ class CampaignCliTests(unittest.TestCase):
         result = self.invoke("audit", code=1)
         self.assertFalse(result["ok"])
         self.assertTrue(any("independently verified" in issue for issue in result["issues"]))
+
+    def test_next_rejects_completed_prerequisite_with_invalid_core_evidence(self):
+        self.import_report()
+        self.invoke("record-report", "--task-id", "A001", "--review-file", self.write_review())
+        self.invoke("start")
+        self.store.transaction(
+            lambda state: state["tasks"]["A001"]["report"].update(completion_evidence=[])
+        )
+        original = self.store.path.read_bytes()
+        result = self.invoke("next", code=2)
+        self.assertIn("accepted evidence", result["error"])
+        self.assertEqual(original, self.store.path.read_bytes())
+
+    def test_default_attempt_limit_is_pinned_policy_two_and_flags_cannot_enlarge_it(self):
+        self.invoke("start")
+        for _ in range(2):
+            self.invoke("next", "--claim", "--task-id", "A001")
+            self.invoke(
+                "record-report",
+                "--task-id",
+                "A001",
+                "--report",
+                self.write_report(fixture_report(status="partial")),
+            )
+        original = self.store.path.read_bytes()
+        self.invoke("next", "--claim", "--task-id", "A001", code=2)
+        self.invoke("next", "--claim", "--task-id", "A001", "--max-attempts", "3", code=2)
+        self.invoke("next", "--max-parallel", "4", code=2)
+        self.assertEqual(original, self.store.path.read_bytes())
+        self.assertEqual(self.invoke("status")["resource_policy"]["max_attempts_per_task"], 2)
+
+    def test_legacy_state_adopts_policy_without_claiming_historical_usage(self):
+        def legacy(state):
+            for field in (
+                "resource_policy",
+                "resource_policy_sha256",
+                "resource_accounting_coverage",
+                "local_execution_budget",
+            ):
+                state.pop(field, None)
+
+        self.store.transaction(legacy)
+        self.invoke("start")
+        state = self.store.read()
+        self.assertEqual(state["resource_policy"]["max_attempts_per_task"], 2)
+        self.assertIn("unmeasured", state["resource_accounting_coverage"])
+        self.assertEqual(state["local_execution_budget"]["spent"]["compute_seconds"], 0)
+
+    def test_audit_reports_corrupt_persistent_counters_without_hiding_issue_in_summary(self):
+        self.store.transaction(
+            lambda state: state["local_execution_budget"]["spent"].update(compute_seconds=100)
+        )
+        result = self.invoke("audit", code=1)
+        self.assertTrue(any("settlement history" in item for item in result["issues"]))
 
     def test_audit_detects_modified_preserved_report(self):
         self.import_report()

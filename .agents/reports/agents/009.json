@@ -1,0 +1,245 @@
+{
+  "agent_id": "009",
+  "specialization": "Foundation integration and bounded execution engineer",
+  "objective": "Close K001/K002 with policy-bound local execution, durable reservations, conservative recovery, review-safe identity handling and reproducible canonical-state views.",
+  "initial_repository_state": "Isolated work/a009 worktree from 40950c527c9960c2e607b93fbee627fb1469d872; accepted dependencies A001/A002/A003/A004/A006/A007. Parallel A005 owns state_store.py, wave_manager.py, scheduler.py and repository workflow policy validation.",
+  "context_received": [
+    "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, registry A009, KNOWN_ISSUES.md K001/K002, all orchestration core files, shared configuration, existing tests, DEVELOPMENT.md and ARCHITECTURE.md.",
+    "No accepted handoff artifact was present in this worker base. Parent supplied scope and recovery history, and reported a later public checkpoint be3c03f8c3ad4ec494dc9358b949445694af3a7e; that is not the base tested here.",
+    "Parent requested no hosted provider, automatic agents/commits, nested agents, push or edits to parallel A005 files; tests must use isolated temporary campaigns.",
+    "A007 requested a final source-based documentation refresh for the integrated native CPU buffer C API and coordinator environment-current-cpu.json. Read header/CMake and the coordinator environment record; no native or PyTorch execution was performed by A009."
+  ],
+  "problems_investigated": [
+    "CLI retry default was 3 while resource policy specified 2; CLI did not automatically bind policy.",
+    "In-process BudgetManager could not preserve cumulative local execution charges and reservations across restarts.",
+    "Core lowercase/whitespace numeric reviewer aliases could bypass self-review rejection, and ready suggestions could accept completed prerequisites invalid under core report checks.",
+    "No durable local dispatch/cancellation/recovery interface or reproducible derived-state export command existed."
+  ],
+  "research_conducted": [
+    "Read repository implementation and authoritative local configuration/contracts; no web research or external service use was needed."
+  ],
+  "decisions": [
+    "Pin normalized resource policy and its digest in canonical state; explicit overrides only reduce caps and alternate policy files must match.",
+    "Keep manual execution attestations separate from observed local commands and from independently accepted engineering assignments.",
+    "Reserve timeout plus a 1.5-second cleanup allowance before spawning; sum elapsed local command time rather than claiming CPU or external-provider accounting.",
+    "Keep orphan reservations, require explicit stopped-descendant attestation and conservative elapsed-time charging, and never signal saved PIDs during recovery.",
+    "Preserve overruns before freezing future allocations; derive all views from one canonical revision/hash without creating a capability matrix."
+  ],
+  "alternatives_considered": [
+    "A separate budget snapshot was rejected because task allocation and reservation could diverge across process crashes.",
+    "Automatic orphan release or PID-based killing was rejected because ownership and descendant termination may be unknown.",
+    "Automatic retry, policy expansion, hosted LLM/provider integration and report approval were outside authorization and scope."
+  ],
+  "tools_used": [
+    "functions.exec with exec_command/apply_patch",
+    "Git isolated worktree",
+    "Python 3.12.16 standard library",
+    "pytest",
+    "Ruff",
+    "available optional jsonschema validator",
+    "collaboration messages to coordinator"
+  ],
+  "files_created": [
+    ".agents/orchestration/execution_adapter.py",
+    ".agents/orchestration/state_views.py",
+    ".agents/tests/test_execution_adapter.py",
+    "tests/test_foundation_integration.py",
+    ".agents/reports/audits/foundation_integration.md",
+    ".agents/reports/agents/009.json",
+    ".agents/reports/agents/009.md"
+  ],
+  "files_modified": [
+    ".agents/orchestration/orchestrator.py",
+    ".agents/orchestration/budget_manager.py",
+    ".agents/orchestration/dispatcher.py",
+    ".agents/tests/test_state_cli.py",
+    "DEVELOPMENT.md",
+    "ARCHITECTURE.md",
+    "KNOWN_ISSUES.md"
+  ],
+  "implementation_details": [
+    "PersistentBudget operates in the existing StateStore transaction API; the canonical document holds reservations, settlement receipts, charges, task attempts and events.",
+    "run-local uses argv/shell=False, bounded combined output, timeout, tracked process group, unique lease and Linux boot/PID/start-time observations.",
+    "Pause/terminate persist cancellation requests; foreground SIGINT/SIGTERM and state requests trigger bounded owned-group cleanup. Leader PID stays unreaped until cleanup.",
+    "recover-local refuses an owned lease or live matching owner/direct child; preserves unknown outcome fields and any bounded retained log prefix, charging max(reservation, elapsed-until-recovery).",
+    "Actual nonzero exit, timeout, launch failure, interruption and overrun evidence remains in command_result after later engineering reports.",
+    "Numeric identity normalization is case-insensitive with whitespace/leading-zero aliases; ready rejects invalid completed evidence.",
+    "export-state produces task_registry.json, agent_status.json and wave_status.json with source revision/canonical digest, deterministic bytes and exposed versioned schemas."
+  ],
+  "reasoning": [
+    "Execution must be tied to a durable reservation before side effects, while settlement must not roll back merely because measured use exceeded a cap.",
+    "A real local child is evidence of a command, not proof that an independent engineering agent ran or that its assignment deserves approval.",
+    "Recovery without a surviving owner cannot infer successful completion or complete usage, so it preserves uncertainty and charges conservatively.",
+    "Coordinator integration addendum updates current verification while retaining the entire original author report and branch failure history; it does not claim an additional worker execution."
+  ],
+  "commands_executed": [
+    "git worktree add -b work/a009 /workspace/scratch/6f1f22639403/worktrees/a009 40950c527c9960c2e607b93fbee627fb1469d872",
+    "Repository source/configuration/test reads with rg, cat and sed; scoped edits using apply_patch and Python/heredocs.",
+    "python -m ruff format .agents/orchestration/orchestrator.py .agents/orchestration/budget_manager.py .agents/orchestration/dispatcher.py .agents/orchestration/execution_adapter.py .agents/orchestration/state_views.py .agents/tests/test_execution_adapter.py .agents/tests/test_state_cli.py tests/test_foundation_integration.py",
+    "python -m pytest -q",
+    "python -S -m unittest discover -s .agents/tests -p 'test_*.py' -q",
+    "python -m ruff check src tests scripts .agents",
+    "python -m ruff format --check src tests scripts .agents",
+    "python -S scripts/validate_repository.py all",
+    "git diff --check",
+    "python --version; uname -srm",
+    "python scripts/report_assignment.py .agents/reports/agents/009.json"
+  ],
+  "tests_executed": [
+    "python -m pytest -q",
+    "python -S -m unittest discover -s .agents/tests -p 'test_*.py' -q",
+    "python -m ruff check src tests scripts .agents",
+    "python -m ruff format --check src tests scripts .agents",
+    "python -S scripts/validate_repository.py all",
+    "git diff --check"
+  ],
+  "test_results": [
+    {
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "tests_passed": 139,
+      "subtests_passed": 105,
+      "elapsed_seconds": 10.97,
+      "warning": "Installed AnyIO pytest plugin emitted a pre-existing deprecation warning."
+    },
+    {
+      "command": "python -S -m unittest discover -s .agents/tests -p 'test_*.py' -q",
+      "exit_code": 0,
+      "tests_passed": 126,
+      "elapsed_seconds": 9.288
+    },
+    {
+      "command": "python -m ruff check src tests scripts .agents",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "command": "python -m ruff format --check src tests scripts .agents",
+      "exit_code": 0,
+      "result": "42 files already formatted"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "name": "combined Python suite",
+      "command": "TMPDIR=/workspace/scratch/6f1f22639403/tmp PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests .agents/tests -q",
+      "exit_code": 0,
+      "tests_passed": 173,
+      "subtests_passed": 221,
+      "elapsed_seconds": 13.47,
+      "verification_actor": "coordinator",
+      "source_commit": "3ee64a2217e9b446408ab0a54d4e91869abae6c7"
+    },
+    {
+      "name": "standard-library orchestration",
+      "command": "TMPDIR=/workspace/scratch/6f1f22639403/tmp python -S -m unittest discover -s .agents/tests -v",
+      "exit_code": 0,
+      "tests_passed": 145,
+      "elapsed_seconds": 10.857,
+      "verification_actor": "coordinator",
+      "source_commit": "3ee64a2217e9b446408ab0a54d4e91869abae6c7"
+    },
+    {
+      "name": "lint",
+      "command": ".venv/bin/python -m ruff check src tests scripts .agents",
+      "exit_code": 0,
+      "result": "All checks passed",
+      "verification_actor": "coordinator",
+      "source_commit": "3ee64a2217e9b446408ab0a54d4e91869abae6c7"
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/python -m ruff format --check src tests scripts .agents",
+      "exit_code": 0,
+      "files_checked": 55,
+      "verification_actor": "coordinator",
+      "source_commit": "3ee64a2217e9b446408ab0a54d4e91869abae6c7"
+    },
+    {
+      "name": "repository gates",
+      "command": "python -S scripts/validate_repository.py all",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "errors": []
+      },
+      "verification_actor": "coordinator",
+      "source_commit": "3ee64a2217e9b446408ab0a54d4e91869abae6c7"
+    }
+  ],
+  "benchmark_methodology": [
+    "No performance or graphics benchmark was run. Test elapsed times are verification runtime, not an upscaler performance claim."
+  ],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "The first new execution-suite run found persistent JSON float totals differing from reconstructed individual receipt sums after repeated settlement.",
+    "The first foundation integration fixture used raw argv arrays as evidence items; the wave handoff correctly refused that shape.",
+    "Required-document validation fails in this base because SECURITY.md is absent; parallel A005 owns that document."
+  ],
+  "failed_approaches": [
+    "Repeatedly summing serialized floating-point totals failed the persistent ledger consistency check. Replaced with Decimal sums of preserved individual charges; the later combined suite passed 65 tests and 29 subtests and the final full suite passed 139 tests.",
+    "Raw argv-array evidence fixture failed handoff readiness. Changed fixture evidence to structured argv objects; standalone foundation suite passed four tests. No handoff gate was relaxed.",
+    {
+      "phase": "original A009 branch verification",
+      "results": [
+        {
+          "command": "python -S scripts/validate_repository.py all",
+          "exit_code": 1,
+          "result": "SECURITY.md missing in A009 base worktree; belongs to parallel A005/coordinator integration. Must pass on combined commit before acceptance."
+        }
+      ],
+      "explanation": "SECURITY.md was owned by parallel A008 and absent at A009 base; complete original report is preserved unchanged in .agents/reports/audits/A009-authored-report.json",
+      "original_sha256": "1828468c59189cd2c2dc259ecec20f48dcd53c5d3bdf62d35aa336889f343aee",
+      "resolution": "A008 integrated; coordinator repository all gate now passes."
+    }
+  ],
+  "limitations": [
+    "Independent acceptance is pending on the combined A005/A009 tree; report status completed describes author work, not campaign acceptance.",
+    "Local compute is elapsed owned-command time including cleanup. External/manual usage, API billing, machine CPU utilization and GPU use are unmeasured; arbitrary trusted child commands are not sandboxed.",
+    "API/GPU policy defaults are zero and no hosted provider adapter, recurring service or automatic agent dispatch is implemented.",
+    "Escaped descendants and external workers require their owner. Recovery stop assertions and review/execution identities remain attestations.",
+    "Soft userspace deadlines cannot guarantee real-time cleanup under blocked storage, scheduling or uninterruptible kernel states. Storage/state-size failures require explicit recovery investigation.",
+    "Native build, hosted CI, provider calls, data acquisition, training, GPU execution and image-quality validation were not performed by A009.",
+    "The optional JSON Schema test skips if jsonschema is unavailable; all three export schemas were actually validated in this environment. Runtime orchestration remains standard-library-only.",
+    "No worker push was performed; this local commit requires the coordinator authorized remote checkpoint for durability."
+  ],
+  "technical_debt": [
+    "A separately reviewed migration mechanism would be needed to change an existing campaign pinned resource policy; no reset/expansion shortcut exists.",
+    "Persistent logs require owner-managed archival/cleanup; 32 MiB canonical state capacity and storage failure can block final settlement.",
+    "Exports are atomically replaced per file; consumers must compare source metadata across the three-file bundle.",
+    "Core report evidence-item validation is weaker than the wave handoff/report schema contract for nested list items; correct supported evidence shapes are used here."
+  ],
+  "next_tasks": [
+    "Coordinator integrates A005 and A009, reruns full validation including required SECURITY.md, then records independent acceptance or blockers.",
+    "A010 audits the combined foundation and exact report/commit evidence before any next-wave promotion.",
+    "Coordinator generates real campaign state exports and maintains capability assessment separately."
+  ],
+  "handoff_instructions": [
+    "Apply this scoped local commit onto the reviewed coordinator branch; do not copy fixture state into live .agents/state.",
+    "Read .agents/reports/audits/foundation_integration.md and DEVELOPMENT.md for policy, cancellation, recovery and uncertainty semantics.",
+    "Preserve the reported failing required-document gate until it is rerun on the combined tree; update acceptance evidence to the exact integrated commit.",
+    "Record integration SHA separately to avoid report self-reference; checkpoint only through the authorized coordinator remote flow."
+  ],
+  "next_acceptance_criteria": [
+    "Full combined pytest, standard-library unittest, lint/format, scope and required-document/workflow/report gates pass on the integration commit.",
+    "An independent reviewer verifies persistent budget/cancellation/ownership/recovery invariants and the absence of automatic assignment approval.",
+    "K001/K002 closure is explicitly limited to owned local command execution and does not imply external billing/GPU/network enforcement."
+  ],
+  "commit_references": [
+    "Base: 40950c527c9960c2e607b93fbee627fb1469d872",
+    "Parent-provided durable predecessor before base: d7b4db05e50e1ae74a69937fa7d366c29afe849b",
+    "Coordinator records worker/integration SHA separately after this report commit; no self-referential commit claim.",
+    "Worker source commit: 5ed21b3e57e6950def941f574ed260e6b8ba0bd5; local combined implementation: 3ee64a2217e9b446408ab0a54d4e91869abae6c7; publication mapping recorded by coordinator."
+  ],
+  "completion_evidence": [
+    "Implemented executable local adapter and persistent canonical accounting, with real-process tests for retries, failures, timeout, pause/termination, SIGINT, crash recovery, cumulative limits and overrun preservation.",
+    "Full local suite passed 139 tests and 105 subtests; standard-library orchestration suite passed 126 tests.",
+    "All three derived export schemas validated and deterministic source-bound exports were verified without canonical state mutation.",
+    "Original A009 missing-SECURITY gate failure remains in the unchanged authored snapshot and failed_approaches; coordinator combined verification now passes all five recorded gates at 3ee64a2217e9b446408ab0a54d4e91869abae6c7.",
+    "Coordinator combined verification: 173 pytest tests plus 221 subtests, 145 stdlib tests, lint, formatting and repository gates passed; see .agents/reports/audits/coordinator-foundation-verification.json."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

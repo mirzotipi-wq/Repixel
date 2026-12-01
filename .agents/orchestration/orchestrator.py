@@ -14,7 +14,8 @@ External workers explicitly attest execution with ``start --task-id ...
 --execution-kind ...`` or supply their actual report. Historical reports use
 ``record-report --import``; unknown execution times stay unknown. Approval
 requires a distinct reviewer, evidence, and testing or an explicit documented
-verification alternative. No command launches subprocesses or uses the network.
+verification alternative. Only the explicit ``run-local`` command launches a
+bounded local argument vector. It never launches agents or approves an assignment.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import re
 import sys
 
 from state_store import StateError, StateStore, TASK_STATUSES, load_json, validate_state
+from budget_manager import BudgetExceeded, PersistentBudget, bounded_override, campaign_policy
 
 
 REPORT_FIELDS = (
@@ -48,7 +50,7 @@ def now() -> str:
 
 
 def identity(value) -> str:
-    value = str(value).strip()
+    value = str(value).strip().upper()
     return str(int(value.removeprefix("A"))) if re.fullmatch(r"A?\d+", value) else value
 
 
@@ -254,6 +256,13 @@ def get_task(state: dict, task_id: str | None) -> dict:
 def ready(state: dict, max_parallel: int) -> list[dict]:
     if max_parallel < 1 or max_parallel > 100:
         raise StateError("max_parallel must be between 1 and 100")
+    invalid = [
+        task["id"]
+        for task in state["tasks"].values()
+        if task["status"] == "completed" and not accepted(task)
+    ]
+    if invalid:
+        raise StateError("Completed tasks lack valid accepted evidence: " + ", ".join(invalid))
     try:
         from scheduler import ready_tasks
     except ImportError as exc:
@@ -286,8 +295,12 @@ def begin_attempt(task: dict, *, execution_kind=None, imported=False) -> dict:
 def claim(state: dict, task: dict, *, max_parallel: int, max_attempts: int) -> dict:
     if state["status"] != "running":
         raise StateError("Assignments can only be claimed in a running campaign")
-    if max_attempts < 1 or max_attempts > 100:
-        raise StateError("max_attempts must be between 1 and 100")
+    policy = campaign_policy(state, persist=True)
+    max_parallel = bounded_override(max_parallel, policy, "max_concurrent_agents")
+    max_attempts = bounded_override(max_attempts, policy, "max_attempts_per_task")
+    budget = PersistentBudget(state, policy)
+    budget.start_clock()
+    budget.check_task_allocation(task)
     if len(task["attempts"]) >= max_attempts:
         raise StateError(f"Attempt limit reached for {task['id']}")
     if task["status"] not in RETRYABLE:
@@ -318,6 +331,10 @@ def record_report(state: dict, args, report: dict | None, review: dict | None) -
     if state["status"] == "terminated":
         raise StateError("Terminated campaigns cannot ingest or promote new work")
     task = get_task(state, args.task_id)
+    if task["attempts"] and task["attempts"][-1].get("local_execution_active"):
+        raise StateError(
+            "Local execution or its orphan reservation is unresolved; finish or recover it first"
+        )
     if task["status"] == "completed":
         raise StateError("Accepted tasks are immutable; create a new assignment for changes")
     if report is None:
@@ -335,7 +352,12 @@ def record_report(state: dict, args, report: dict | None, review: dict | None) -
     current = task.get("report")
     is_new = current is None or digest(current) != report_digest
     if is_new:
-        if task["status"] != "running":
+        local_attempt = (
+            task["attempts"]
+            and task["attempts"][-1].get("command_result")
+            and not task["attempts"][-1]["reports"]
+        )
+        if task["status"] != "running" and not local_attempt:
             if not args.import_report:
                 raise StateError("Report requires an allocated task, or explicit --import")
             attempt = begin_attempt(task, execution_kind=report["execution_kind"], imported=True)
@@ -359,6 +381,8 @@ def record_report(state: dict, args, report: dict | None, review: dict | None) -
             finished_at=timestamp,
             status="reported",
         )
+        # Local process timing/outcome remains in command_result even when the
+        # engineering report describes a different overall assignment outcome.
         task["report"] = copy.deepcopy(report)
         task["review"] = None
         task["status"] = "awaiting_review" if report["status"] == "completed" else report["status"]
@@ -389,7 +413,7 @@ def record_report(state: dict, args, report: dict | None, review: dict | None) -
     return {"task_id": task["id"], "status": task["status"], "report_sha256": report_digest}
 
 
-def summary(state: dict) -> dict:
+def summary(state: dict, *, include_budget=True) -> dict:
     counts = {status: 0 for status in sorted(TASK_STATUSES)}
     for task in state["tasks"].values():
         counts[task["status"]] += 1
@@ -399,7 +423,7 @@ def summary(state: dict) -> dict:
         for attempt in task["attempts"]
         if attempt.get("reports") and attempt.get("execution_evidence") == "human_report"
     ]
-    return {
+    result = {
         "campaign_id": state["campaign_id"],
         "status": state["status"],
         "revision": state["revision"],
@@ -412,7 +436,20 @@ def summary(state: dict) -> dict:
         ),
         "accepted_assignments": sum(accepted(t) for t in state["tasks"].values()),
         "execution_count_basis": "Submitted human reports; allocations are not executions",
+        "observed_local_commands": sum(
+            bool(a.get("local_process_started"))
+            for task in state["tasks"].values()
+            for a in task["attempts"]
+        ),
+        "resource_policy": state.get("resource_policy"),
+        "resource_policy_sha256": state.get("resource_policy_sha256"),
+        "resource_accounting_coverage": state.get("resource_accounting_coverage", "not_adopted"),
     }
+    if include_budget and "local_execution_budget" in state:
+        result["local_execution_budget"] = PersistentBudget(
+            state, campaign_policy(state)
+        ).snapshot()
+    return result
 
 
 def audit(state: dict) -> dict:
@@ -421,6 +458,13 @@ def audit(state: dict) -> dict:
         validate_state(state)
         validate_dependencies(state["tasks"])
     except (StateError, KeyError, TypeError) as exc:
+        issues.append(str(exc))
+    try:
+        if "resource_policy" in state:
+            policy = campaign_policy(state)
+            if "local_execution_budget" in state:
+                PersistentBudget(state, policy).validate()
+    except (StateError, ValueError, KeyError, TypeError) as exc:
         issues.append(str(exc))
     for task in state["tasks"].values():
         task_id = task["id"]
@@ -457,7 +501,7 @@ def audit(state: dict) -> dict:
     return {
         "ok": not issues,
         "issues": issues,
-        "summary": summary(state),
+        "summary": summary(state, include_budget=False),
         "limitations": [
             "Human execution and review attestations are not cryptographically verified",
             "Audit checks stored evidence, not unrerun commands or working tree content",
@@ -470,6 +514,7 @@ def parser() -> argparse.ArgumentParser:
     common.add_argument("--state-dir", default=argparse.SUPPRESS)
     common.add_argument("--registry", default=argparse.SUPPRESS)
     common.add_argument("--campaign-id", default=argparse.SUPPRESS)
+    common.add_argument("--resource-limits", type=Path, default=argparse.SUPPRESS)
     result = argparse.ArgumentParser(
         description=__doc__, parents=[common], formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -484,8 +529,8 @@ def parser() -> argparse.ArgumentParser:
     )
     start.add_argument("--task-id")
     start.add_argument("--execution-kind", choices=sorted(EXECUTION_KINDS))
-    start.add_argument("--max-parallel", type=int, default=3)
-    start.add_argument("--max-attempts", type=int, default=3)
+    start.add_argument("--max-parallel", type=int)
+    start.add_argument("--max-attempts", type=int)
     for action in ("pause", "resume", "terminate"):
         control = commands.add_parser(action, parents=[common])
         control.add_argument("--reason", default="Human requested campaign control")
@@ -494,14 +539,32 @@ def parser() -> argparse.ArgumentParser:
     )
     following.add_argument("--claim", action="store_true")
     following.add_argument("--task-id")
-    following.add_argument("--max-parallel", type=int, default=3)
-    following.add_argument("--max-attempts", type=int, default=3)
+    following.add_argument("--max-parallel", type=int)
+    following.add_argument("--max-attempts", type=int)
     recording = commands.add_parser("record-report", parents=[common])
     recording.add_argument("--task-id", required=True)
     recording.add_argument("--report", type=Path)
     recording.add_argument("--review-file", type=Path)
     recording.add_argument("--import", dest="import_report", action="store_true")
     commands.add_parser("audit", parents=[common], help="Validate campaign evidence and invariants")
+    local = commands.add_parser("run-local", parents=[common], help="Run one bounded local command")
+    local.add_argument("--task-id", required=True)
+    local.add_argument("--cwd", type=Path, default=Path.cwd())
+    local.add_argument("--timeout-seconds", type=float)
+    local.add_argument("--output-limit-bytes", type=int)
+    local.add_argument("--max-parallel", type=int)
+    local.add_argument("--max-attempts", type=int)
+    local.add_argument("argv", nargs=argparse.REMAINDER, help="Argument vector after --")
+    recovery = commands.add_parser(
+        "recover-local", parents=[common], help="Recover an orphan reservation"
+    )
+    recovery.add_argument("--task-id", required=True)
+    recovery.add_argument("--confirm-stopped", action="store_true")
+    recovery.add_argument("--reason", required=True)
+    exporting = commands.add_parser(
+        "export-state", parents=[common], help="Write derived state views"
+    )
+    exporting.add_argument("--output-dir", type=Path, required=True)
     return result
 
 
@@ -510,6 +573,7 @@ def execute(args) -> tuple[dict, int]:
         ("state_dir", ".agents/state"),
         ("registry", ".agents/config/agent_registry.yaml"),
         ("campaign_id", None),
+        ("resource_limits", None),
     ):
         if not hasattr(args, name):
             setattr(args, name, default)
@@ -532,9 +596,38 @@ def execute(args) -> tuple[dict, int]:
             "current_wave": min(t["wave"] for t in tasks.values()),
             "events": [],
         }
+        policy = campaign_policy(state, args.resource_limits, persist=True)
+        PersistentBudget(state, policy)
         event(state, "campaign_initialized", registered_assignments=len(tasks), executed_agents=0)
         return summary(store.initialize(state)), 0
-    if args.command in {"status", "audit"} or (args.command == "next" and not args.claim):
+    if args.command == "run-local":
+        from execution_adapter import run_local
+
+        return run_local(
+            store,
+            args.task_id,
+            args.argv[1:] if args.argv[:1] == ["--"] else args.argv,
+            args.cwd,
+            config_path=args.resource_limits,
+            campaign_id=args.campaign_id,
+            timeout_seconds=args.timeout_seconds,
+            output_limit_bytes=args.output_limit_bytes,
+            max_parallel=args.max_parallel,
+            max_attempts=args.max_attempts,
+        )
+    if args.command == "recover-local":
+        from execution_adapter import recover_local
+
+        return recover_local(
+            store,
+            args.task_id,
+            confirm_stopped=args.confirm_stopped,
+            reason=args.reason,
+            campaign_id=args.campaign_id,
+        ), 0
+    if args.command in {"status", "audit", "export-state"} or (
+        args.command == "next" and not args.claim
+    ):
         state = store.read()
         check_campaign(state, args.campaign_id)
         if args.command == "audit":
@@ -542,9 +635,17 @@ def execute(args) -> tuple[dict, int]:
             return result, 0 if result["ok"] else 1
         if args.command == "status":
             return state if args.full else summary(state), 0
+        if args.command == "export-state":
+            from state_views import export_state
+
+            return export_state(state, args.output_dir), 0
         if state["status"] != "running":
             raise StateError("Campaign must be running to schedule assignments")
-        choices = ready(state, args.max_parallel)
+        policy = campaign_policy(state, args.resource_limits)
+        parallel = bounded_override(args.max_parallel, policy, "max_concurrent_agents")
+        bounded_override(args.max_attempts, policy, "max_attempts_per_task")
+        PersistentBudget(state, policy).check()
+        choices = ready(state, parallel)
         if args.task_id:
             get_task(state, args.task_id)
             choices = [task for task in choices if task["id"] == args.task_id]
@@ -558,6 +659,13 @@ def execute(args) -> tuple[dict, int]:
 
     def mutate(state):
         check_campaign(state, args.campaign_id)
+        policy = campaign_policy(state, args.resource_limits, persist=True)
+        budget = PersistentBudget(state, policy)
+        if state["status"] == "running":
+            budget.start_clock()
+        if args.command in {"start", "next"}:
+            args.max_parallel = bounded_override(args.max_parallel, policy, "max_concurrent_agents")
+            args.max_attempts = bounded_override(args.max_attempts, policy, "max_attempts_per_task")
         if args.command == "record-report":
             return record_report(state, args, report, review)
         if args.command == "start":
@@ -567,8 +675,21 @@ def execute(args) -> tuple[dict, int]:
                 if args.execution_kind is None:
                     raise StateError("Task start requires explicit --execution-kind attestation")
                 task = get_task(state, args.task_id)
+                budget.check()
                 if task["status"] == "running":
                     attempt = task["attempts"][-1]
+                    if attempt.get("local_run_id"):
+                        raise StateError(
+                            "Local execution cannot be replaced by a start attestation"
+                        )
+                    active = sum(
+                        t["status"] in {"running", "awaiting_review"}
+                        for t in state["tasks"].values()
+                    )
+                    if attempt["number"] > args.max_attempts or active > args.max_parallel:
+                        raise StateError(
+                            "Allocated attempt exceeds requested retry or concurrency cap"
+                        )
                     if promotion_blockers(state, task):
                         raise StateError("Task dependencies or previous wave are not accepted")
                 else:
@@ -598,16 +719,21 @@ def execute(args) -> tuple[dict, int]:
                     "Only initialized campaigns can start; paused campaigns use resume"
                 )
             state["status"] = "running"
+            budget.start_clock()
             event(state, "campaign_started")
         elif args.command == "pause":
             if state["status"] != "running":
                 raise StateError("Only running campaigns can pause")
             state["status"] = "paused"
+            from execution_adapter import request_local_cancellation
+
+            cancelled = request_local_cancellation(state, "campaign_paused: " + args.reason)
             event(
                 state,
                 "campaign_paused",
                 reason=args.reason,
-                note="External workers are not killed; no new allocations are permitted",
+                local_cancellation_requests=cancelled,
+                note="Owned local runners poll cancellation; external workers require their owner",
             )
         elif args.command == "resume":
             if state["status"] != "paused":
@@ -617,6 +743,9 @@ def execute(args) -> tuple[dict, int]:
         elif args.command == "terminate":
             if state["status"] in {"terminated", "completed"}:
                 raise StateError("Campaign is already terminal")
+            from execution_adapter import request_local_cancellation
+
+            cancelled = request_local_cancellation(state, "campaign_terminated: " + args.reason)
             for task in state["tasks"].values():
                 if task["status"] == "running":
                     task["status"] = "blocked"
@@ -628,7 +757,8 @@ def execute(args) -> tuple[dict, int]:
                 state,
                 "campaign_terminated",
                 reason=args.reason,
-                note="External processes require their owner's explicit termination",
+                local_cancellation_requests=cancelled,
+                note="Owned local runners poll cancellation; external processes require their owner",
             )
         elif args.command == "next":
             if state["status"] != "running":
@@ -665,12 +795,14 @@ def main(argv=None) -> int:
         result, code = execute(parser().parse_args(argv))
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
         return code
-    except (StateError, OSError, ValueError, KeyError, TypeError) as exc:
+    except (StateError, BudgetExceeded, OSError, ValueError, KeyError, TypeError) as exc:
         print(json.dumps({"error": str(exc)}, sort_keys=True), file=sys.stderr)
         return 2
     except KeyboardInterrupt:
         print(
-            json.dumps({"error": "Interrupted; no partial state snapshot committed"}),
+            json.dumps(
+                {"error": "Interrupted; inspect durable state and unresolved local reservations"}
+            ),
             file=sys.stderr,
         )
         return 130
