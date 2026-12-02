@@ -1,0 +1,920 @@
+{
+  "schema_version": 1,
+  "experiment_id": "A044-multiscale-candidate-v1",
+  "comparison_status": "not_run_no_promotion",
+  "purpose": "Aligned bounded CPU correctness candidate; analytic branch-removal evidence is not a reconstruction-quality comparison.",
+  "candidates": [
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "full",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 2,
+      "parameter_count": 16892,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 12,
+          "pixel_shuffle_scale": 2,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    },
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "no_fine",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 2,
+      "parameter_count": 16892,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "half",
+          "quarter"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 12,
+          "pixel_shuffle_scale": 2,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    },
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "no_half",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 2,
+      "parameter_count": 16892,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "fine",
+          "quarter"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 12,
+          "pixel_shuffle_scale": 2,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    },
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "no_quarter",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 2,
+      "parameter_count": 16892,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "fine",
+          "half"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 12,
+          "pixel_shuffle_scale": 2,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    },
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "full",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 4,
+      "parameter_count": 22112,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 48,
+          "pixel_shuffle_scale": 4,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    },
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "no_fine",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 4,
+      "parameter_count": 22112,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "half",
+          "quarter"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 48,
+          "pixel_shuffle_scale": 4,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    },
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "no_half",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 4,
+      "parameter_count": 22112,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "fine",
+          "quarter"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 48,
+          "pixel_shuffle_scale": 4,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    },
+    {
+      "schema_version": 1,
+      "architecture": "MS16-B3-F124-R",
+      "variant": "no_quarter",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 4,
+      "parameter_count": 22112,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "branch_order": [
+          "fine",
+          "half",
+          "quarter"
+        ],
+        "branch_factors": [
+          1,
+          2,
+          4
+        ],
+        "enabled_branches": [
+          "fine",
+          "half"
+        ],
+        "branch_convolutions": 2,
+        "branch_residual_scaling": 0.1,
+        "activation": "relu_between_branch_convolutions_only",
+        "post_add_activation": null,
+        "shared_weights": false,
+        "downsampling": {
+          "method": "box_mean",
+          "kernel_equals_stride": true,
+          "padding": "replicate_bottom_right_to_factor_multiple",
+          "coarse_center_lr": "factor*k+(factor-1)/2"
+        },
+        "branch_expansion": {
+          "method": "bilinear",
+          "size": "factor*coarse_size_then_crop_bottom_right",
+          "coarse_coordinate": "(j+0.5)/factor-0.5",
+          "align_corners": false,
+          "antialias": false,
+          "border": "edge_clamp"
+        },
+        "fusion": {
+          "input_channels": 48,
+          "kernel_size": 1,
+          "padding": 0,
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true,
+          "fusion_scaling": 0.1,
+          "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+          "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "stride": 1,
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+          "non_head_bias": 0.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0,
+          "allocation_order_independent_of_variant": true
+        },
+        "reconstruction": {
+          "head_channels": 48,
+          "pixel_shuffle_scale": 4,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      },
+      "budgets": {
+        "max_parameters": 24000,
+        "max_batch_size": 4,
+        "max_input_side": 64,
+        "max_input_pixels_including_batch": 4096,
+        "max_output_pixels_including_batch": 65536,
+        "max_optimizer_updates": 32,
+        "max_training_wall_seconds": 60,
+        "training_budget_enforcement": "caller"
+      },
+      "evidence_status": "experimental_unpromoted"
+    }
+  ],
+  "comparison_budget": {
+    "max_parameters_per_candidate": 24000,
+    "max_optimizer_updates_per_candidate": 32,
+    "max_training_wall_seconds_per_candidate": 60,
+    "max_batch_size": 4,
+    "max_input_side": 64,
+    "max_input_pixels_including_batch": 4096,
+    "max_output_pixels_including_batch": 65536,
+    "device": "cpu",
+    "dtype": "float32",
+    "external_data": false,
+    "external_weights": false,
+    "paid_api": false,
+    "gpu_seconds": 0,
+    "enforcement": "Model enforces parameter and input geometry bounds. A separately reviewed comparison runner must enforce update and wall ceilings before comparison."
+  },
+  "ablation_protocol": {
+    "reference_variant": "full",
+    "removed_branch_variants": {
+      "no_fine": "fine",
+      "no_half": "half",
+      "no_quarter": "quarter"
+    },
+    "allocation": "All variants keep every parameter with identical names, shapes, ordering and allocation count. Disabled branch execution is skipped and its fusion input slot is zero.",
+    "matching": "Copy the same complete state_dict before branch-isolation checks. Shared stem skip, fusion and reconstruction remain identical. Use matched seeds, source-disjoint split identities, optimizer, updates and evaluation inputs for any later training comparison.",
+    "interpretation": "Removal identifies the branch contribution conditional on shared weights; the shared stem skip remains active. It does not estimate quality gains or reduced-model parameter cost.",
+    "checkpoint_identity": "State dictionaries alone do not distinguish variants. Verify the trusted full config hash before restoring an ablation checkpoint."
+  },
+  "alignment_protocol": {
+    "downsample": "Replicate bottom/right to factor multiples, then average anchored factor-by-factor boxes.",
+    "coarse_center_lr": "factor*k+(factor-1)/2",
+    "upsample": "Bilinear half-pixel at integer factor to padded extent, then crop bottom/right to original LR size.",
+    "odd_size_guard": "Never resize coarse tensors directly to the original odd size; that stretches the anchored grid.",
+    "fine_path": "Factor one preserves the original LR grid.",
+    "border_limit": "Replication and coarse edge clamping flatten ramps at borders; ramp preservation is only expected between coarse centers away from replicated boxes.",
+    "tiling": "Not implemented. Any future tiler must preserve global factor-four origin and border handling; accepted Plain/Res halos cannot be reused silently."
+  },
+  "promotion": "Unpromoted. Requires a separate matched fixed-budget original-data quality/latency study and independent review; correctness tests are not S1/A1/O1."
+}

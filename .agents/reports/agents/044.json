@@ -1,0 +1,200 @@
+{
+  "alternatives_considered": [
+    "Direct coarse-to-original resize rejected because odd shapes stretch coarse centers; analytic5-wide witness distinguishes it.",
+    "Deleting disabled branches would reduce allocated parameters and alter initialization order. Fixed allocation and zero slots support controlled functional isolation; deployment-size ablations remain separate work.",
+    "A post-fusion 3x3 refinement would raise this 16-channel three-branch 4x model above the preferred 24,000-parameter budget; the 1x1 fusion alone keeps 22,112 parameters.",
+    "Full comparison/promotion and a new experiment runner are outside this scope; only bounded original-fixture correctness updates ran."
+  ],
+  "limitations": [
+    "No quality comparison, parameter/latency ranking, learned perceptual quality, S1/A1/O1 promotion, GPU use, paid API, external dataset or pretrained-weight acquisition occurred.",
+    "CPU eager behavior only. Export/tracing, other devices and cross-environment bitwise reproducibility are unestablished.",
+    "The32-update/60-second comparison ceilings require a separately reviewed runner. Stateless forward cannot account for cumulative optimizer updates or training time.",
+    "Replication and coarse edge clamping flatten border ramps. Alignment means the documented anchored sampling grid, not lossless detail recovery or ramp preservation outside the interior coarse-center interval.",
+    "Disabled branches retain allocated parameters. Counts are matched allocated counts; this is not a reduced-memory deployment claim.",
+    "No tiled inference adapter is provided. Future tiling must preserve the global factor-four grid origin and border handling; accepted Plain/Res halos cannot be silently reused.",
+    "Configuration identity must accompany checkpoints because branch variants share state-dictionary shapes. Color-profile/exposure metadata cannot be proven from tensor values.",
+    "Report completion describes authored scoped implementation and observed checks; independent acceptance and main integration remain coordinator responsibilities."
+  ],
+  "next_tasks": [
+    "Coordinator independently inspect scoped commit, rerun focused tests, validate report binding and integrate on main only if accepted.",
+    "Future controlled studies must retain full config hashes, matched initial shared state, source-disjoint original fixtures and actual budget accounting before any quality conclusion."
+  ],
+  "technical_debt": [
+    "A048/A049 need an explicitly reviewed adapter/runner to enforce training/time budgets and matched data/seed/comparison evidence.",
+    "Any tiled or exported multiscale backend needs its own phase/border/numerical validation."
+  ],
+  "files_created": [
+    "src/repixel/models/experimental/multiscale.py",
+    "configs/experiments/multiscale.json",
+    "tests/test_multiscale.py",
+    ".agents/reports/agents/044.json",
+    ".agents/reports/agents/044.md"
+  ],
+  "test_results": [
+    {
+      "environment": {
+        "python": "3.12.16",
+        "torch": "2.15.0+cpu",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "device": "cpu",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "CUDA_VISIBLE_DEVICES": ""
+      }
+    },
+    "Focused pytest passed on its first run:10 tests and294subtests, no skips or failures. It emitted one existing anyio pytest plugin deprecation warning about CallSpec2; no project warning or behavior failure.",
+    "32 physical optimizer steps in the focused suite: 4 per config (two initial updates plus one update on original and restored copies). Each logical trajectory reached 3 updates. These are correctness/checkpoint operations, not the predeclared quality comparison.",
+    "Temporary checkpoint/data fixtures were created under TMPDIR=/workspace/scratch/20cc09e585fc/tmp-a044 outside the repository worktree and cleaned by TemporaryDirectory.",
+    "Final static/report verification passed: Ruff check, both files formatted, full JSON Schema, 23 array fields and exact Markdown rendering."
+  ],
+  "tools_used": [
+    "functions.exec",
+    "exec_command",
+    "apply_patch",
+    "Git read/status/diff and scoped commit",
+    "Python3.12",
+    "NumPy",
+    "optional CPU PyTorch",
+    "pytest",
+    "Ruff",
+    "jsonschema",
+    "scripts/report_assignment.py"
+  ],
+  "benchmark_results": [],
+  "research_conducted": [
+    "Local-source derivation only; no external literature, assets or weights acquired.",
+    "Derived the anchored box center f*k+(f-1)/2 and inverse half-pixel coarse coordinate (j+0.5)/f-0.5. Bottom/right replication completes partial boxes; expansion to the integer padded extent precedes cropping.",
+    "Derived parameter count: 448 stem +3*4640 branch +784 fusion +435*s^2 head = 16,892 at 2x and 22,112 at 4x, including allocated disabled branches."
+  ],
+  "implementation_details": [
+    "default_config(scale,variant=\"full\"), build_model(config), MultiscaleSR(scale,variant=\"full\"), model.to_config(). Every nested key/value/type is fixed; incomplete/extra/mismatched configs reject before allocating parameters or consuming RNG. Boolean, coercible and IntEnum scales reject.",
+    "Factor 2/4 paths replicate-pad bottom/right, use fixed-factor average pooling, execute learned residual blocks, bilinearly expand at the same integer factor then crop. Factor 1 keeps the original LR lattice.",
+    "All three branch parameters and fusion weights remain allocated across variants. Active residuals enter the same channel slots; the shared stem skip is always active.",
+    "Checkpoint tests use the existing atomic pickle-free checkpoint implementation and actual original manifested ramp/box-degraded pairs. Trusted expected config hashes reject wrong-variant identities despite shape-compatible weights."
+  ],
+  "benchmark_methodology": [],
+  "problems_encountered": [
+    "One initial source-read command used paths outside the spatial subpackage and failed; corrected to the existing shared source before implementation.",
+    "PyTorch Module already defines half(); internal branch module keys use fine_branch/half_branch/quarter_branch so public branch labels can remain fine/half/quarter. Addressed before the first executed test.",
+    "The environment emits one anyio pytest compatibility deprecation warning; focused tests passed."
+  ],
+  "tests_executed": [
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' TMPDIR=/workspace/scratch/20cc09e585fc/tmp-a044 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q -s tests/test_multiscale.py",
+      "tests": 10,
+      "subtests": 294,
+      "actual_optimizer_updates": 32,
+      "result": "passed",
+      "pytest_seconds": 4.57
+    },
+    "Analytic checks at actual branch conv1 inputs, fusion input slots and final nonzero-head predictions: 52 ramp/impulse fixtures across both scales at 1x1,1x3,3x1,2x3,3x5,5x7,7x9. FP64 independent sums/interpolation/shuffle; coarse/merge atol 1e-7, final prediction atol 2e-7.",
+    "Odd-width factor-2 ramp witness: [0.5,1,2,2.875,3.625], which differs by >0.3 from direct interpolation of coarse means to length 5.",
+    "Six branch-removal cases(three branches  by two scales) copy identical state and verify disabled forward is not called, its fusion slot is exactly zero, other slots are unchanged and full-minus-ablated output matches an independently calculated nonzero branch contribution(atol 2e-6).",
+    "All eight configs: native output shape and exact zerohead baseline on singleton/odd/noncontiguous input; parameter budgets; fresh config roundtrip; exact shared initialization; optional dependency refusal; malformed and over-budget rejection before convolution/value scans.",
+    "Eight manifested original ramp cases: two Adam/MSE updates, zero trunk gradients on first zerohead backward, finite/nonzero active gradients on second, absent disabled-branch gradients and zero disabled fusion-column gradients, nonzero input gradients; exact pickle-free save/load and original/restored next-update agreement; wrong config/manifest/scale and corrupted BODY rejection.",
+    "Final Ruff check/format check, complete Draft 2020-12 report schema validation, all 23 list-valued fields and exact Markdown renderer comparison passed."
+  ],
+  "handoff_instructions": [
+    "Import repixel.models.experimental.multiscale directly. Instantiate default_config(2 or 4, variant) and build_model(config); selected spatial factories intentionally remain unchanged.",
+    "Variants full/no_fine/no_half/no_quarter map to explicit settings.enabled_branches and retain shared stem skip and allocation count. Preserve strict full identity when saving or restoring.",
+    "Review alignment tests and the odd-width witness before changing pooling, padding, interpolation sizing or branch slot order.",
+    "Run focused pytest with stated CPU/thread/TMPDIR environment; do not interpret 32 test updates or test elapsed time as a quality/latency benchmark."
+  ],
+  "files_modified": [],
+  "problems_investigated": [
+    "Resizing a ceil-divided coarse grid directly to odd original dimensions stretches its sampling coordinates; output shape alone cannot detect the phase error.",
+    "Zero reconstruction heads mask learned branch behavior unless alignment, nonzero branch contribution and post-head-update gradients are examined separately.",
+    "Branch-removal experiments require matched common weights, stable fusion slots and full checkpoint/config identity because state dictionaries share shapes."
+  ],
+  "failed_approaches": [],
+  "commands_executed": [
+    {
+      "command": "git status --short && git rev-parse HEAD",
+      "outcome": "Clean detached checkout at 8f799d8f4626c7f97a12285fd5dc79a5e8b560b7"
+    },
+    {
+      "command": "cat src/repixel/models/upsampling.py src/repixel/models/cnn.py",
+      "outcome": "Read attempt exit1: these historical guesses did not exist; corrected to src/repixel/models/spatial/upsampling.py. No files changed."
+    },
+    {
+      "command": "Local Python heredoc generated configs/experiments/multiscale.json from default_config for four variants at both scales before executing tests.",
+      "outcome": "Eight complete candidate configs and declared comparison/alignment/ablation boundaries written; counts16892/22112."
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format src/repixel/models/experimental/multiscale.py tests/test_multiscale.py",
+      "outcome": "One file reformatted, one unchanged."
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff check src/repixel/models/experimental/multiscale.py tests/test_multiscale.py",
+      "outcome": "All checks passed."
+    },
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' TMPDIR=/workspace/scratch/20cc09e585fc/tmp-a044 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q -s tests/test_multiscale.py",
+      "outcome": "Exit0;10passed,294subtests passed;32 actual optimizer updates;pytest4.57s;tool wall5.493825191s."
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/044.json",
+      "outcome": "Rendered required Markdown counterpart; checked during final report validation."
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format --check src/repixel/models/experimental/multiscale.py tests/test_multiscale.py",
+      "outcome": "Exit 0; both files already formatted."
+    },
+    {
+      "command": "Python jsonschema.Draft202012Validator(.agents/schemas/report.schema.json).validate(report); compare 044.md byte-for-byte with scripts.report_assignment.render(report); count schema array fields.",
+      "outcome": "Exit 0; complete Draft 2020-12 report validation, exact rendering and all 23 list fields passed."
+    },
+    {
+      "command": "git diff --check && git status --short",
+      "outcome": "Exit 0; exactly five new task-scoped files, no existing-file modifications."
+    }
+  ],
+  "completion_evidence": [
+    {
+      "paths_sha256": {
+        "src/repixel/models/experimental/multiscale.py": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+        "configs/experiments/multiscale.json": "37853dce7cc0af80be6de7088db7455701ee8021d21fc17259e7f64981382998",
+        "tests/test_multiscale.py": "55a3b641ee7575da0c8d42435ca4dfcad547461182ee7c939780ae9cd3cef2e4"
+      }
+    },
+    "First focused run passed 10 tests/294 subtests and 32 actual CPU optimizer updates. Detailed analytic and checkpoint checks are in tests/test_multiscale.py.",
+    "Eight complete experiment configurations declare 22,112 maximum actual parameters against 24,000 cap and 32-update/60-second ceilings; comparison_status remains not_run_no_promotion."
+  ],
+  "decisions": [
+    "Distinct architecture MS16-B3-F124-R: 16-channel linear stem; parallel fine/half/quarter residual blocks, each with two learned replicate-padded 3x3 convolutions and 0.1 residual scaling; ordered concatenation; learned 1x1 fusion scaled 0.1 plus stem skip; shared zero native reconstruction head.",
+    "Four variants full/no_fine/no_half/no_quarter, each at 2x/4x. Removal zeroes exactly one 16-channel fusion slot and skips branch execution while retaining every allocated parameter and stable initialization order.",
+    "Predeclared strict complete configs, parameter cap 24,000, batch<=4, side<=64, summed batch LR pixels<=4096, summed output pixels<=65536. Comparison ceilings 32 updates/60 seconds per candidate are caller duties; the stateless model enforces parameter and geometry bounds.",
+    "Preserve finite NCHW FP32 linear-SDR RGB inputs [0,1], unclipped predictions, CPU FP32 construction, zerohead initialization, one bilinear baseline addition and one native shuffle. Do not widen selected factories."
+  ],
+  "commit_references": [
+    {
+      "base_commit": "8f799d8f4626c7f97a12285fd5dc79a5e8b560b7",
+      "worker_commit": "Recorded in worker handoff after committing; omitted here to avoid self-reference."
+    }
+  ],
+  "next_acceptance_criteria": [
+    "Independent source review and focused reproduction confirm native 2x/4x shape and coordinate alignment at actual branch merges.",
+    "All three branch-removal configurations isolate their contribution with matched common weights; active learned gradients and config/checkpoint/input/parameter limits remain enforced.",
+    "Complete schema/23 list fields, renderer output, exact five-file scope and tested-source hashes pass coordinator review."
+  ],
+  "context_received": [
+    "Parent assignment /root/a044, exact five-file scope; no state/factory/branch ownership and no child workers. Parent owns independent acceptance and integration.",
+    "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, .agents/reports/contexts/A044.json, A044 registry entry and .agents/reports/handoffs/wave_04_context.json.",
+    ".agents/reports/waves/04_audit.json records approved independent Wave 4 transition with original CPU/resource/authorization boundaries. Historical HANDOFF/PROJECT_STATUS prose predates that approval.",
+    "Read shared upsampling source, residual-dense example/config/tests, report renderer and full report schema. Parent provided original-data CPU execution authorization, command ceiling 180 seconds, worker ceiling 1,800 seconds, no external data/weights/GPU/paid API."
+  ],
+  "agent_id": "044",
+  "specialization": "Aligned multiscale feature and reconstruction fusion",
+  "objective": "Implement a bounded native 2x/4x multiscale candidate with analytic merge-alignment evidence and explicit branch-removal ablations.",
+  "initial_repository_state": {
+    "base_commit": "8f799d8f4626c7f97a12285fd5dc79a5e8b560b7",
+    "worktree": "/workspace/scratch/20cc09e585fc/worktrees/a044",
+    "checkout": "detached",
+    "initial_git_status": "clean",
+    "selected_factories": "Unchanged; accepted Plain24-R and Res16x3-R factories remain closed to experimental candidates."
+  },
+  "reasoning": "Integer-factor downsample/expand geometry provides one explicit coordinate system for branch merges on even, odd and singleton inputs. Independently calculated box sums and half-pixel interpolation, observed at actual convolution and fusion inputs, make alignment errors visible even with zero-initialized reconstruction heads. Matched allocation isolates each branch contribution without silently changing the common trunk or reconstruction. Bounded synthetic correctness work establishes implementation behavior, not quality or promotion.",
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

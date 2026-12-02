@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "reviewer": "review05_models",
+  "reviewer_execution_identity": "/root/review05_models",
+  "execution_kind": "independent_agent",
+  "review_kind": "independent_support_review_not_numbered_assignment",
+  "reviewed_at": "2026-12-02T03:14:55.491923+00:00",
+  "decision": "approved",
+  "tests_passed": true,
+  "blockers": [],
+  "scope": "Independently review A044 multiscale implementation and authored evidence, plus A041-A044 strict model/config/input composition for a future bounded search. No selected factory, implementation, policy or canonical state changes.",
+  "reviewed_source": {
+    "commit": "ed53e27ae3ea99d8916ef33563df1a9491620977",
+    "tree": "b0dfa5d84d3cbfd2810f4faab8af23f2924e5241",
+    "parent_public_commit": "74591aa555833a75a86fa07aeda00160f768f51f",
+    "original_a044_commit": "eaef940ee6f1536860bf51b253d13a068f7ce9f3",
+    "worktree": "/workspace/scratch/20cc09e585fc/reviews/models05",
+    "initial_status": "clean detached checkout",
+    "exact_original_worker_bytes": true
+  },
+  "context_inspected": [
+    "AGENTS.md",
+    "HANDOFF.md",
+    "PROJECT_STATUS.md",
+    ".agents/state/project_state.json (revision 107; A044 running)",
+    ".agents/config/agent_registry.yaml (A044 scope and acceptance criteria)",
+    ".agents/reports/contexts/A044.json",
+    ".agents/reports/handoffs/wave_04_context.json",
+    ".agents/reports/waves/04_audit.json"
+  ],
+  "approval_basis": [
+    "A044 fixed factor-1/2/4 branches use bottom/right replication to a factor multiple, anchored box pooling, integer-factor half-pixel bilinear expansion, and only then crop. Direct odd-size stretching is absent.",
+    "The analytic FP64 box/interpolation/phase oracles observe actual branch conv1 inputs and actual fusion inputs, then check nonzero-head end-to-end predictions at both native scales. Border and interior impulses, ramps, singleton axes and odd shapes are exercised; the five-pixel witness separately detects stretched interpolation.",
+    "Removal variants preserve all allocation names/shapes/order and the shared stem skip. Tests copy identical full state, assert disabled forward is never called, check the removed fusion slot is exactly zero and surviving slots unchanged, and independently compute each nonzero output delta through fusion/convolution/shuffle.",
+    "All eight A044 scale/variant combinations perform actual Adam updates. Tests require initially zero trunk gradients from the zero head, finite nonzero active gradients after a head update, absent inactive branch gradients, zero inactive fusion-column gradients, and changed active parameters. The suite executes 32 physical optimizer steps across original/resumed copies (four per configuration, three logical steps per trajectory). This is correctness plumbing, not quality comparison.",
+    "Safe checkpoint tests check the REPIXEL-CKPT-1 body digest, trusted complete config/manifest identities, exact model/optimizer restoration, exact next-update agreement, wrong variant/manifest/scale refusal and corrupted body refusal. The reviewer inspected these assertions and reran their containing focused suite.",
+    "Full report JSON Schema validation, all 23 list-valued fields, exact generated Markdown, source bindings, original worker file-byte equivalence and exact registered five-file scope passed independently.",
+    "Across all 18 predeclared configurations in four model families, complete JSON identities roundtrip, parameter counts match and stay within 24,000, protocol/input/reconstruction contracts match, and all full-config hashes are unique. Foreign factories and altered identity fields reject without consuming RNG.",
+    "Common CPU FP32 singleton/odd/strided/boundary inputs produce exact initialized bilinear predictions at native 2x/4x. Invalid values/types/shapes reject before convolution; each model-specific oversized geometry rejects before value scanning or convolution. Unclipped outputs are preserved."
+  ],
+  "commands_executed": [
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' timeout 180 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_multiscale.py",
+      "exit_code": 0,
+      "result": "10 passed, 294 subtests passed, 1 external anyio pytest-plugin deprecation warning, no skips",
+      "pytest_seconds": 4.86,
+      "actual_optimizer_steps": 32,
+      "optimizer_step_count_basis": "Inspected passing test loop: eight configurations; two pre-checkpoint updates plus one update each on original/restored copies. Pytest captured the success-path counter print."
+    },
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' TMPDIR=/workspace/scratch/20cc09e585fc/tmp-review05 timeout 180 /workspace/scratch/20cc09e585fc/.venv/bin/python /workspace/scratch/20cc09e585fc/tmp-review05/crosscheck.py",
+      "exit_code": 0,
+      "result": "All cross-model and A044 report/scope/source assertions passed. Complete executable script is embedded below.",
+      "measured_script_body_seconds": 0.55888,
+      "counts": {
+        "experiment_config_sets": 4,
+        "roundtrip_unique_full_identity_and_parameter_budget": 18,
+        "foreign_factory_rejection_without_rng": 54,
+        "identity_mutation_rejection_without_rng": 54,
+        "shared_shape_boundary_strided_baseline": 72,
+        "common_invalid_input_rejected_before_stem": 144,
+        "per_model_oversize_rejected_before_scan_and_stem": 52,
+        "unclipped_prediction": 18,
+        "strict_scale_rejection_without_rng": 44
+      }
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff check src/repixel/models/experimental/multiscale.py tests/test_multiscale.py && /workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format --check src/repixel/models/experimental/multiscale.py tests/test_multiscale.py && git diff --check",
+      "exit_code": 0,
+      "result": "All checks passed; two files already formatted; diff check passed."
+    }
+  ],
+  "cross_model_evidence": {
+    "configs": [
+      {
+        "module": "residual_dense",
+        "scale": 2,
+        "variant": "dense",
+        "architecture": "RD16-G8-L3-B2-R",
+        "parameters": 16764,
+        "config_sha256": "96926d821791e093a42abf1167783c1dfa71d3efa1e964a0ea060ee3d3613ea5"
+      },
+      {
+        "module": "residual_dense",
+        "scale": 2,
+        "variant": "no_dense",
+        "architecture": "RD16-G8-L3-B2-R",
+        "parameters": 10492,
+        "config_sha256": "18521c47d203a98e87ed314e64b15e6e825791d95c6ec3cfe17b0afeddcfdb3c"
+      },
+      {
+        "module": "residual_dense",
+        "scale": 4,
+        "variant": "dense",
+        "architecture": "RD16-G8-L3-B2-R",
+        "parameters": 21984,
+        "config_sha256": "3aa2021a422e97b1fdc7f453a734779e346838c37a8fc205bc0c715e4384f562"
+      },
+      {
+        "module": "residual_dense",
+        "scale": 4,
+        "variant": "no_dense",
+        "architecture": "RD16-G8-L3-B2-R",
+        "parameters": 15712,
+        "config_sha256": "7b80d1df10735e37d319059b8c4eba9cefa485938806a1f12c67421254324644"
+      },
+      {
+        "module": "attention",
+        "scale": 2,
+        "variant": false,
+        "architecture": "Attn16x3-None-R",
+        "parameters": 16108,
+        "config_sha256": "6391cc8a9b144bd07c232fba0c0b1c7bef921e9d25e4c5f14c35c149aca70186"
+      },
+      {
+        "module": "attention",
+        "scale": 2,
+        "variant": true,
+        "architecture": "Attn16x3-SE-R",
+        "parameters": 16552,
+        "config_sha256": "ff98caa4f1348a39b54fb8eb902fe631c69c2ead4f6563b2e2ff5983b4a43ac0"
+      },
+      {
+        "module": "attention",
+        "scale": 4,
+        "variant": false,
+        "architecture": "Attn16x3-None-R",
+        "parameters": 21328,
+        "config_sha256": "703f86c6245031365d5c0e113a2aa238540fbce41f297862b2e426d76b9832d6"
+      },
+      {
+        "module": "attention",
+        "scale": 4,
+        "variant": true,
+        "architecture": "Attn16x3-SE-R",
+        "parameters": 21772,
+        "config_sha256": "07c70acf88c68f775b99d3692fccf88118e88d1d30b2e04f097de3d133b7d0f8"
+      },
+      {
+        "module": "window_transformer",
+        "scale": 2,
+        "variant": null,
+        "architecture": "Window16x2-W4-R",
+        "parameters": 9152,
+        "config_sha256": "2eb482756f49cb791759d436b88b7b3dd3fa7cdba9001b924a66841cc8997501"
+      },
+      {
+        "module": "window_transformer",
+        "scale": 4,
+        "variant": null,
+        "architecture": "Window16x2-W4-R",
+        "parameters": 14372,
+        "config_sha256": "a4612fe75170e74a6f8174fb28f47bd52d956f4bdd8d705f24da302c5f002034"
+      },
+      {
+        "module": "multiscale",
+        "scale": 2,
+        "variant": "full",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 16892,
+        "config_sha256": "0686c22d1bf8fae78d268213c2a6ef60645b7286b5a3245a989de3dcb9907f47"
+      },
+      {
+        "module": "multiscale",
+        "scale": 2,
+        "variant": "no_fine",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 16892,
+        "config_sha256": "f1b419d3c5005cb12fb7ce6fed203e00275550a8166d4529a0b372e9de876d86"
+      },
+      {
+        "module": "multiscale",
+        "scale": 2,
+        "variant": "no_half",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 16892,
+        "config_sha256": "7b196947191d7fb6368098261538c0937d67cb99d9e8ca78b01b9bf5ec8c518a"
+      },
+      {
+        "module": "multiscale",
+        "scale": 2,
+        "variant": "no_quarter",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 16892,
+        "config_sha256": "21be728d29323d1733244a67b7ce0073bc7742ee30870858bb6d729f1d5a08b4"
+      },
+      {
+        "module": "multiscale",
+        "scale": 4,
+        "variant": "full",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 22112,
+        "config_sha256": "776c387a6547297e0fbd59fcf69f334f838489cfffd73edd95203067598081cd"
+      },
+      {
+        "module": "multiscale",
+        "scale": 4,
+        "variant": "no_fine",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 22112,
+        "config_sha256": "9e71f2f40963156ffd3b28fa12596c548f6d8f6e18780e74ab051da214a892c1"
+      },
+      {
+        "module": "multiscale",
+        "scale": 4,
+        "variant": "no_half",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 22112,
+        "config_sha256": "d6d680e4dd889aa4729eea239cdf1dc6c2d66d1719f702f75fe3437b2b435baf"
+      },
+      {
+        "module": "multiscale",
+        "scale": 4,
+        "variant": "no_quarter",
+        "architecture": "MS16-B3-F124-R",
+        "parameters": 22112,
+        "config_sha256": "ea8f819ed49028a8ddf40c74de7b7a341757af25e660d3de2e351e5e2fb2353e"
+      }
+    ],
+    "check_counts": {
+      "experiment_config_sets": 4,
+      "roundtrip_unique_full_identity_and_parameter_budget": 18,
+      "foreign_factory_rejection_without_rng": 54,
+      "identity_mutation_rejection_without_rng": 54,
+      "shared_shape_boundary_strided_baseline": 72,
+      "common_invalid_input_rejected_before_stem": 144,
+      "per_model_oversize_rejected_before_scan_and_stem": 52,
+      "unclipped_prediction": 18,
+      "strict_scale_rejection_without_rng": 44
+    },
+    "shared_validated_boundary_examples": [
+      "N=4,H=32,W=32 (4096 LR pixels, 65536 HR pixels at 4x)",
+      "N=1,H=64,W=64 (4096 LR pixels, 65536 HR pixels at 4x)"
+    ],
+    "common_input_contract": {
+      "layout": "NCHW",
+      "dtype": "float32",
+      "channels": 3,
+      "color_profile": "linear_srgb_d65_sdr_v1",
+      "exposure": 1.0,
+      "finite_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "shared_protocol": "ReplicateResidual-SDR-v1",
+    "maximum_actual_parameters": 22112
+  },
+  "report_and_scope": {
+    "schema": "Draft202012Validator passed",
+    "array_fields": 23,
+    "renderer_exact": true,
+    "declared_source_bindings_match": true,
+    "scope": {
+      "assignment": "A044",
+      "base": "74591aa555833a75a86fa07aeda00160f768f51f",
+      "head": "ed53e27ae3ea99d8916ef33563df1a9491620977",
+      "changed_files": [
+        ".agents/reports/agents/044.json",
+        ".agents/reports/agents/044.md",
+        "configs/experiments/multiscale.json",
+        "src/repixel/models/experimental/multiscale.py",
+        "tests/test_multiscale.py"
+      ],
+      "scope_violations": [],
+      "passed": true
+    },
+    "original_worker_bytes_equal": true
+  },
+  "source_bindings": {
+    ".agents/reports/agents/044.json": {
+      "sha256": "31f334749a0ab627740e298f81d757ed94d41d3a94d726ad0bd34b3becca6eef",
+      "bytes": 16783
+    },
+    ".agents/reports/agents/044.md": {
+      "sha256": "6a05e96ddb6221071e70a86ed6018d22b6d469196c79d7905a0488c68ebe078b",
+      "bytes": 15988
+    },
+    "configs/experiments/multiscale.json": {
+      "sha256": "37853dce7cc0af80be6de7088db7455701ee8021d21fc17259e7f64981382998",
+      "bytes": 29067
+    },
+    "src/repixel/models/experimental/multiscale.py": {
+      "sha256": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+      "bytes": 12034
+    },
+    "tests/test_multiscale.py": {
+      "sha256": "55a3b641ee7575da0c8d42435ca4dfcad547461182ee7c939780ae9cd3cef2e4",
+      "bytes": 31189
+    },
+    "src/repixel/models/experimental/residual_dense.py": {
+      "sha256": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+      "bytes": 10615
+    },
+    "src/repixel/models/experimental/attention.py": {
+      "sha256": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+      "bytes": 12595
+    },
+    "src/repixel/models/experimental/window_transformer.py": {
+      "sha256": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+      "bytes": 14186
+    },
+    "configs/experiments/residual_dense.json": {
+      "sha256": "b3a44ed79142580677393c1474597629eac5029f23113dcfee71fda9943e4135",
+      "bytes": 12684
+    },
+    "configs/experiments/attention.json": {
+      "sha256": "ca5387fa3782d6d44624c090dd0f6a7fcca3875a13de3a7542fc13c0f35f8697",
+      "bytes": 11742
+    },
+    "configs/experiments/window_transformer.json": {
+      "sha256": "719fd33cfb08e255dda0628b910acc8c6da6ff2223e87fc26f8f2d0a49c9b03b",
+      "bytes": 8457
+    },
+    "src/repixel/models/spatial/upsampling.py": {
+      "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+      "bytes": 7361
+    },
+    "src/repixel/training/checkpoint.py": {
+      "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4",
+      "bytes": 24038
+    }
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threads": 1
+  },
+  "future_search_integration_notes": [
+    "A future adapter should dispatch by explicit model family and pass each complete JSON config through that module build_model. Constructor options differ intentionally: dense/no_dense strings, keyword attention boolean, no transformer variant, and full/no_fine/no_half/no_quarter strings.",
+    "Experiment containers differ: residual_dense and multiscale use candidates lists; attention uses a models list; window_transformer uses a scale-keyed models object. The review normalized these structures explicitly and verified all entries against the factories. Do not assume one container schema or treat architecture alone as variant identity.",
+    "Full canonical config hashes must accompany checkpoints. A044 removal variants have intentionally identical state_dict shapes and names. Architecture plus scale alone also fails to distinguish A041 dense/no_dense.",
+    "A future common runner must declare and enforce matched data, split identities, seeds, optimizer, updates, wall time and total campaign limits. A041/A043/A044 have separate 32-update/60-second proposals; A042 has correctness/overhead protocols rather than that same comparison schema. The model API review does not execute or authorize a combined search.",
+    "Intersect input limits rather than using the looser A042 pixel cap or A043 padded-token cap for every family. N<=4, each side<=64, total LR pixels<=4096 and total HR pixels<=65536 are a shared admitted envelope at 2x/4x; 24,000 parameters covers all currently declared candidates.",
+    "Do not inherit accepted CNN tiling equivalence. A042 learned global pooling needs global descriptors; A043 windows require the full-image origin; A044 requires the factor-four lattice origin and its border contract.",
+    "A044 matched allocated parameters isolate functional branch removal, not a reduced parameter/memory model. A041 no_dense and A042 no-attention change counts. Common parameter caps do not imply matched capacity."
+  ],
+  "limitations": [
+    "Focused A044 tests and independent cross-model assertions only; the full repository suite and A041-A043 focused suites were not repeated.",
+    "Local CPU FP32 eager evidence only. No GPU, export, useful trained reconstruction quality, real-time claim or cross-host reproducibility established.",
+    "No external data/weights, paid API, new child agents, public branch/ref mutation or policy/canonical-state changes.",
+    "No common experiment runner or production dispatcher was implemented; the integration notes are explicit follow-up requirements, not a claim that such a runner exists.",
+    "Geometry and named attention tensor bounds are not a total process-RSS or optimizer-memory bound. Color-profile/exposure provenance remains the enclosing input/checkpoint contract."
+  ],
+  "tooling_incidents": [
+    {
+      "action": "Read compact experiment budget metadata",
+      "result": "One exec-server transport disconnection prevented process creation; a subsequent pwd and the identical read succeeded. No assertion, source or test failure."
+    }
+  ],
+  "reproducibility": {
+    "crosscheck_script_sha256": "53d924ab5530f7916fdf1de284ec370757695f09c3665754e7b163294b31367e",
+    "crosscheck_script": "import copy\nfrom enum import IntEnum\nimport hashlib\nimport json\nfrom pathlib import Path\nimport platform\nimport subprocess\nimport sys\nimport time\nfrom unittest.mock import patch\nimport numpy as np\nimport torch\nimport jsonschema\nfrom repixel.models.experimental import residual_dense, attention, window_transformer, multiscale\nfrom repixel.models.spatial.upsampling import bilinear_baseline\n\nROOT=Path.cwd()\nsys.path.insert(0,str(ROOT))\nfrom scripts.report_assignment import render, validate, ARRAY_FIELDS\nfrom scripts.validate_scope import inspect\nstart=time.monotonic()\ntorch.set_num_threads(1)\ntorch.manual_seed(20261202)\nmodules=[residual_dense,attention,window_transformer,multiscale]\nconfigs={\n 'residual_dense':[residual_dense.default_config(s,v) for s in (2,4) for v in ('dense','no_dense')],\n 'attention':[attention.default_config(s,attention=v) for s in (2,4) for v in (False,True)],\n 'window_transformer':[window_transformer.default_config(s) for s in (2,4)],\n 'multiscale':[multiscale.default_config(s,v) for s in (2,4) for v in ('full','no_fine','no_half','no_quarter')],\n}\ncounts={}\ndef count(name): counts[name]=counts.get(name,0)+1\ndef rejects(fn,rng=False):\n before=torch.get_rng_state().clone()\n try: fn()\n except (TypeError,ValueError): pass\n else: raise AssertionError('unexpected acceptance')\n if rng: assert torch.equal(before,torch.get_rng_state())\n\nreceipts=[]\nhashes=set()\ninput_identity=configs['multiscale'][0]['settings']['input']\ncommon_protocol=configs['multiscale'][0]['protocol']\nfor mod in modules:\n name=mod.__name__.rsplit('.',1)[-1]\n declared=json.loads((ROOT/f'configs/experiments/{name}.json').read_text())\n declared_configs=declared.get('candidates',declared.get('models'))\n if isinstance(declared_configs,dict): declared_configs=list(declared_configs.values())\n assert sorted(map(lambda v:json.dumps(v,sort_keys=True),declared_configs))==sorted(map(lambda v:json.dumps(v,sort_keys=True),configs[name]))\n count('experiment_config_sets')\n for config in configs[name]:\n  c=json.loads(json.dumps(config))\n  model=mod.build_model(c)\n  assert model.to_config()==c\n  digest=hashlib.sha256(json.dumps(c,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()\n  assert digest not in hashes\n  hashes.add(digest)\n  assert c['protocol']==common_protocol\n  assert c['settings']['input']==input_identity\n  assert c['settings']['reconstruction']==multiscale.default_config(c['scale'])['settings']['reconstruction']\n  assert sum(p.numel() for p in model.parameters())==c['parameter_count']<=24000\n  assert all(p.dtype==torch.float32 and p.device.type=='cpu' for p in model.parameters())\n  c['settings']['input']['range'][0]=-999\n  assert model.to_config()==config\n  count('roundtrip_unique_full_identity_and_parameter_budget')\n  for target_mod in modules:\n   if target_mod is not mod:\n    rejects(lambda:target_mod.build_model(config),rng=True)\n    count('foreign_factory_rejection_without_rng')\n  for mutation in ('architecture','protocol','scale'):\n   bad=copy.deepcopy(config)\n   bad[mutation]=True if mutation=='scale' else config[mutation]+'-changed'\n   rejects(lambda:mod.build_model(bad),rng=True)\n   count('identity_mutation_rejection_without_rng')\n  for shape in ((1,3,1,1),(2,3,3,5),(4,3,32,32),(1,3,64,64)):\n   rgb=torch.linspace(0,1,steps=int(np.prod(shape))).reshape(shape).transpose(-1,-2)\n   with torch.no_grad(): actual=model(rgb)\n   assert actual.shape==(shape[0],3,shape[3]*config['scale'],shape[2]*config['scale'])\n   assert torch.equal(actual,bilinear_baseline(rgb,config['scale']))\n   count('shared_shape_boundary_strided_baseline')\n  invalid=[None,torch.zeros(1,3,1,1,dtype=torch.float64),torch.zeros(1,4,1,1),torch.zeros(0,3,1,1),torch.zeros(1,3,1,1,device='meta'),torch.full((1,3,1,1),float('nan')),torch.full((1,3,1,1),-0.1),torch.full((1,3,1,1),1.1)]\n  with patch.object(model.stem,'forward',side_effect=AssertionError('invalid data reached convolution')):\n   for rgb in invalid:\n    rejects(lambda:model(rgb))\n    count('common_invalid_input_rejected_before_stem')\n  oversizes={\n   'residual_dense':[(5,1,1),(1,65,1),(2,64,64)],\n   'attention':[(1,513,513),(1,262145,1)],\n   'window_transformer':[(5,1,1),(1,257,1),(1,129,128),(1,127,129)],\n   'multiscale':[(5,1,1),(1,65,1),(2,64,64)],\n  }[name]\n  for n,h,w in oversizes:\n   rgb=torch.zeros(1).view(1,1,1,1).expand(n,3,h,w)\n   with patch.object(model.stem,'forward',side_effect=AssertionError('oversize reached convolution')), patch('torch.isfinite',side_effect=AssertionError('oversize scanned values')):\n    rejects(lambda:model(rgb))\n   count('per_model_oversize_rejected_before_scan_and_stem')\n  with torch.no_grad():\n   model.head.conv.bias.fill_(2.)\n   actual=model(torch.zeros(1,3,1,1))\n   assert torch.equal(actual,torch.full_like(actual,2.))\n  count('unclipped_prediction')\n  receipts.append({'module':name,'scale':config['scale'],'variant':config.get('variant',config.get('attention')),'architecture':config['architecture'],'parameters':config['parameter_count'],'config_sha256':digest})\nclass Scale(IntEnum): TWO=2\nfor mod in modules:\n for s in (True,False,2.0,'2',None,np.int64(2),Scale.TWO,0,1,3,-2):\n  rejects(lambda:mod.default_config(s),rng=True)\n  count('strict_scale_rejection_without_rng')\n\nreport=json.loads((ROOT/'.agents/reports/agents/044.json').read_text())\nschema=json.loads((ROOT/'.agents/schemas/report.schema.json').read_text())\njsonschema.Draft202012Validator(schema).validate(report)\nvalidate(report)\nassert len(ARRAY_FIELDS)==23 and all(isinstance(report[k],list) for k in ARRAY_FIELDS)\nassert render(report)==(ROOT/'.agents/reports/agents/044.md').read_text()\nfor p,h in report['completion_evidence'][0]['paths_sha256'].items():\n assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h\nscope=inspect(ROOT,'A044','HEAD^','HEAD')\nassert scope['passed'] and len(scope['changed_files'])==5\nexpected=set(next(t['scope'] for t in json.loads((ROOT/'.agents/config/agent_registry.yaml').read_text())['tasks'] if t['id']=='A044'))\nassert set(scope['changed_files'])==expected\noriginal='eaef940ee6f1536860bf51b253d13a068f7ce9f3'\nsource_bindings={}\nfor p in sorted(expected):\n data=(ROOT/p).read_bytes()\n assert subprocess.check_output(['git','show',original+':'+p])==data\n source_bindings[p]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}\nfor p in [*(f'src/repixel/models/experimental/{n}.py' for n in configs),*(f'configs/experiments/{n}.json' for n in configs),'src/repixel/models/spatial/upsampling.py','src/repixel/training/checkpoint.py']:\n data=(ROOT/p).read_bytes()\n source_bindings[p]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}\nresult={'status':'passed','source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'source_tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),'original_a044_commit':original,'environment':{'python':sys.version,'torch':torch.__version__,'platform':platform.platform(),'threads':torch.get_num_threads()},'elapsed_seconds':round(time.monotonic()-start,6),'check_counts':counts,'configs':receipts,'a044_report':{'schema':'Draft202012Validator passed','array_fields':23,'renderer_exact':True,'declared_source_bindings_match':True,'scope':scope,'original_worker_bytes_equal':True},'source_bindings':source_bindings}\nPath('/workspace/scratch/20cc09e585fc/tmp-review05/crosscheck-result.json').write_text(json.dumps(result,indent=2)+'\\n')\nprint(json.dumps({k:v for k,v in result.items() if k not in ('source_bindings','configs')},indent=2))\n",
+    "scratch_outputs": "Private scripts/results outside checkout; no deliverable relies on their persistence."
+  },
+  "files_created": [
+    ".agents/reports/audits/wave05-model-crosschecks.json"
+  ],
+  "files_modified": [],
+  "handoff": "Approve source-bound A044 acceptance subject to coordinator integration. This support review adds no numbered-assignment completion and does not change canonical acceptance itself."
+}

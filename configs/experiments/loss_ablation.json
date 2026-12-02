@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "experiment_id": "A045-fixed-proxy-plumbing-v1",
+  "status": "diagnostic_only_not_S1_or_quality_promotion",
+  "loss_protocol": "FixedRGBPyramidProxy-v1",
+  "variants": [
+    {
+      "id": "mse",
+      "loss": {
+        "schema_version": 1,
+        "protocol": "FixedRGBPyramidProxy-v1",
+        "interpretation": "original_fixed_feature_diagnostic_not_learned_perceptual_quality",
+        "provenance": {
+          "source": "original_RePixel_A045_formula_and_coefficients",
+          "source_file": "src/repixel/training/losses/perceptual.py",
+          "license": "Apache-2.0",
+          "license_file": "LICENSE",
+          "external_assets": [],
+          "learned_weights": false
+        },
+        "input": {
+          "layout": "NCHW_RGB",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "device": "cpu",
+          "dtypes": [
+            "float32",
+            "float64"
+          ],
+          "target_range": [
+            0.0,
+            1.0
+          ],
+          "prediction_envelope": [
+            -4.0,
+            4.0
+          ],
+          "clipping": false,
+          "normalization": "identity_no_encoding_or_channel_standardization",
+          "target_gradient": "detached",
+          "max_batch": 4,
+          "max_dimension": 512,
+          "max_batch_pixels": 65536
+        },
+        "features": {
+          "box_sizes": [
+            3,
+            5
+          ],
+          "box_coefficients": [
+            0.1111111111111111,
+            0.04
+          ],
+          "padding": "replicate",
+          "stride": 1,
+          "bands": [
+            "box3",
+            "box5",
+            "identity_minus_box3"
+          ],
+          "squared_error_weights": [
+            0.5,
+            0.375,
+            0.125
+          ],
+          "reduction": "mean_N_C_H_W_per_band_then_weighted_sum",
+          "trainable_parameters": 0
+        },
+        "objective": {
+          "mse_weight": 1.0,
+          "proxy_weight": 0.0
+        }
+      }
+    },
+    {
+      "id": "mixed",
+      "loss": {
+        "schema_version": 1,
+        "protocol": "FixedRGBPyramidProxy-v1",
+        "interpretation": "original_fixed_feature_diagnostic_not_learned_perceptual_quality",
+        "provenance": {
+          "source": "original_RePixel_A045_formula_and_coefficients",
+          "source_file": "src/repixel/training/losses/perceptual.py",
+          "license": "Apache-2.0",
+          "license_file": "LICENSE",
+          "external_assets": [],
+          "learned_weights": false
+        },
+        "input": {
+          "layout": "NCHW_RGB",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "device": "cpu",
+          "dtypes": [
+            "float32",
+            "float64"
+          ],
+          "target_range": [
+            0.0,
+            1.0
+          ],
+          "prediction_envelope": [
+            -4.0,
+            4.0
+          ],
+          "clipping": false,
+          "normalization": "identity_no_encoding_or_channel_standardization",
+          "target_gradient": "detached",
+          "max_batch": 4,
+          "max_dimension": 512,
+          "max_batch_pixels": 65536
+        },
+        "features": {
+          "box_sizes": [
+            3,
+            5
+          ],
+          "box_coefficients": [
+            0.1111111111111111,
+            0.04
+          ],
+          "padding": "replicate",
+          "stride": 1,
+          "bands": [
+            "box3",
+            "box5",
+            "identity_minus_box3"
+          ],
+          "squared_error_weights": [
+            0.5,
+            0.375,
+            0.125
+          ],
+          "reduction": "mean_N_C_H_W_per_band_then_weighted_sum",
+          "trainable_parameters": 0
+        },
+        "objective": {
+          "mse_weight": 1.0,
+          "proxy_weight": 1.0
+        }
+      }
+    },
+    {
+      "id": "proxy_only",
+      "loss": {
+        "schema_version": 1,
+        "protocol": "FixedRGBPyramidProxy-v1",
+        "interpretation": "original_fixed_feature_diagnostic_not_learned_perceptual_quality",
+        "provenance": {
+          "source": "original_RePixel_A045_formula_and_coefficients",
+          "source_file": "src/repixel/training/losses/perceptual.py",
+          "license": "Apache-2.0",
+          "license_file": "LICENSE",
+          "external_assets": [],
+          "learned_weights": false
+        },
+        "input": {
+          "layout": "NCHW_RGB",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "device": "cpu",
+          "dtypes": [
+            "float32",
+            "float64"
+          ],
+          "target_range": [
+            0.0,
+            1.0
+          ],
+          "prediction_envelope": [
+            -4.0,
+            4.0
+          ],
+          "clipping": false,
+          "normalization": "identity_no_encoding_or_channel_standardization",
+          "target_gradient": "detached",
+          "max_batch": 4,
+          "max_dimension": 512,
+          "max_batch_pixels": 65536
+        },
+        "features": {
+          "box_sizes": [
+            3,
+            5
+          ],
+          "box_coefficients": [
+            0.1111111111111111,
+            0.04
+          ],
+          "padding": "replicate",
+          "stride": 1,
+          "bands": [
+            "box3",
+            "box5",
+            "identity_minus_box3"
+          ],
+          "squared_error_weights": [
+            0.5,
+            0.375,
+            0.125
+          ],
+          "reduction": "mean_N_C_H_W_per_band_then_weighted_sum",
+          "trainable_parameters": 0
+        },
+        "objective": {
+          "mse_weight": 0.0,
+          "proxy_weight": 1.0
+        }
+      }
+    }
+  ],
+  "model": "Plain24-R",
+  "scales": [
+    2,
+    4
+  ],
+  "seeds": [
+    45,
+    46
+  ],
+  "initialization": "one_native_model_per_scale_seed_deepcopied_for_every_variant",
+  "fixtures": {
+    "source": "original_RePixel_A045_analytic_RGB",
+    "license": "Apache-2.0",
+    "lr_shape": [
+      2,
+      3,
+      6,
+      8
+    ],
+    "train_phases": [
+      0,
+      1
+    ],
+    "heldout_phases": [
+      2,
+      3
+    ],
+    "formula": "H=6*s,W=8*s; y=i/(H-1),x=j/(W-1); c=((j+phase)//3+(i+phase)//2)%2; R=.15+.45*x+.15*c; G=.15+.45*y+.15*(1-c); B=.2+.2*x+.2*y+.15*((j+2*phase)>=W//2); LR=nonoverlapping_s_by_s_HR_block_mean",
+    "reuse": "identical_train_and_heldout_tensors_across_variants_and_seeds_per_scale"
+  },
+  "optimizer": {
+    "name": "SGD",
+    "learning_rate": 0.04,
+    "momentum": 0.0,
+    "weight_decay": 0.0,
+    "steps_per_trial": 12
+  },
+  "budget": {
+    "trials": 12,
+    "max_total_optimizer_updates": 144,
+    "max_parameters_per_model": 21504,
+    "max_batch_hr_pixels": 1536,
+    "max_trial_wall_seconds": 10.0,
+    "max_study_wall_seconds": 60.0,
+    "external_command_timeout_seconds": 180,
+    "device": "cpu",
+    "dtype": "float32",
+    "intraop_threads": 1
+  },
+  "measurement": {
+    "splits": [
+      "train",
+      "heldout_analytic"
+    ],
+    "metrics": [
+      "mse",
+      "psnr_db",
+      "fixed_feature_proxy",
+      "overshoot_values"
+    ],
+    "aggregation": "mean_over_all_batch_RGB_elements_then_PSNR_peak_1",
+    "prediction_clipping": false,
+    "crop_border": 0,
+    "identities": "sha256_names_shapes_dtypes_and_contiguous_raw_tensor_bytes",
+    "timing": "wall_and_process_CPU_training_loop_only; not_inference_latency",
+    "limitations": [
+      "Small related analytic fixtures are not representative or perceptually validated.",
+      "Mixed loss changes gradient magnitude; identical SGD rate is not retuned.",
+      "No learned perceptual score, model promotion, GPU or deferred S1 execution."
+    ]
+  }
+}

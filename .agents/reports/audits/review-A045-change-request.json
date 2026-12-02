@@ -1,0 +1,22 @@
+{
+  "reviewer": "root-coordinator-20261202",
+  "status": "changes_requested_before_acceptance",
+  "source_commit": "d124ef459f82a8a75c3de7e7297ad5235a760ac4",
+  "source_file": "src/repixel/training/losses/perceptual.py",
+  "source_sha256": "d5e2c4dbdc820e987409505d78326098c87fd78da28d1e53298c5f5cff38fdbb",
+  "finding": "Diagnostic fixture acquisition used FP32 reduction, whereas the frozen box acquisition requires FP64 accumulation of stored FP32 HR followed by one FP32 narrowing.",
+  "observed_fixture_differences": [
+    {
+      "scale": 2,
+      "different_values": 33,
+      "max_abs_difference": 5.960464477539063e-08
+    },
+    {
+      "scale": 4,
+      "different_values": 54,
+      "max_abs_difference": 5.960464477539063e-08
+    }
+  ],
+  "required_correction": "Use FP64 box accumulation and add a distinguishing regression; preserve original study with correct provenance, rerun identical fixed budget once, and report additional updates separately.",
+  "assignment_accepted": false
+}
