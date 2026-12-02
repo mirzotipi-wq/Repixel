@@ -1,0 +1,22 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "report_sha256": "3aea2dbfa7a18cb598da6d36bb74fb843d04f2b532121ed595337c5c3df3764c",
+  "source_commit": "5fc83b016bb2337ae657160ddf449b4fbdfb9d91",
+  "evidence": [
+    "Read the full NumPy implementation and declared protocol: explicit CHW linear-SDR contracts, full-input validation before crop, unclipped finite predictions, pooled FP64 MSE/PSNR and named Gaussian11 population SSIM.",
+    "Independent final focused run:30 tests and94 subtests passed in0.31s, including analytic and60-digit Decimal references, range/domain mismatches, extreme FP32 inputs, valid-window/tiny-image behavior and JSON-safe infinity versus unavailable results.",
+    "Root reproduced an exact-identity last-bit discrepancy at RNG seed24; author aligned covariance multiplication order with variance and added the exact regression. Final source passes without clamping or changing the SSIM equation.",
+    "Verified row-bounded SSIM scratch, documented O(CHW*121) work, complete metadata and separate per-image aggregation semantics.",
+    "Strict report schema, exact Markdown parity and five-file registered scope passed; author Ruff lint/format gates passed."
+  ],
+  "limitations": [
+    "Numerical correctness is tested on original analytic fixtures, not representative image/game data or perceptual ratings. SSIM linear RGB/full-resolution behavior is an explicitly named diagnostic, not original grayscale/database equivalence.",
+    "Only selected little-endian CHW FP32 linear SDR RGB, nominal range0..1/exposure1 is supported. No batches, alternate ranges, HDR, image decoding, alpha, masks or implicit transforms.",
+    "Callers must truthfully bind contract metadata to source/checkpoint provenance. Arrays and metric records do not authenticate that provenance.",
+    "SSIM is unavailable when either retained extent is below11. Optional crops change the measurement and do not match S1 full-frame PSNR.",
+    "Dataset/seed/family aggregation and fair-comparison gates belong to later consumers. Per-image SSE/counts are provided; no implicit dataset averaging is chosen.",
+    "The CPU reference has O(CHW*121) SSIM work and row-bounded scratch. No latency, GPU, quality or real-time claim is made; callers must bound image sizes and invocation resources."
+  ]
+}

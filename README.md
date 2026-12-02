@@ -4,7 +4,7 @@ RePixel is a Linux research project building vendor-independent neural graphics 
 
 ## Active continuation
 
-**30/100 assignments accepted.** Ten distinct continuation workers have been dispatched and independently accepted. A021–A030 implement and verify the original-data/CPU-training/checkpoint/lineage workflow. The frozen P0 experiment passed both worker and independent coordinator runs. The complete Wave 3 handoff and next-wave contexts still require transition review before spatial-model dispatch. Canonical state is authoritative for later progress; registration, dispatch, authored completion and independent acceptance remain different records.
+**33/100 assignments accepted.** Sixteen distinct continuation workers have been dispatched; thirteen are independently accepted. A033–A035 provide tested reconstruction layers, interpolation baselines and explicit spatial metrics. A031, A032 and A036 are implementing the selected CNN, residual network and optional perceptual adapter. A021–A030 provide the accepted original-data/CPU-training/checkpoint/lineage workflow, including independently reproduced frozen P0 results. The complete Wave 3 handoff and next-wave contexts have independent transition approval. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion and independent acceptance remain different records.
 
 `main` is the only repository branch. Each worker uses a scoped detached checkout; tested changes receive an independent report-bound review before integration. The original twenty-assignment pause and previous research/foundation evidence remain preserved in the [wave closeouts](.agents/reports/handoffs/).
 
@@ -20,6 +20,8 @@ RePixel is a Linux research project building vendor-independent neural graphics 
 | CPU training | Real FP32 optimizer updates, weighted gradient accumulation, cooperative cancellation/deadlines and accurate failure counts |
 | Checkpoint recovery | Bounded pickle-free atomic files with model/optimizer/scheduler/RNG/cursor and source/config/manifest identities; exact CPU resume tests |
 | Experiment history | Immutable planned/running/terminal records, measured clock domains, actual steps and parent checkpoint lineage |
+| Spatial reconstruction primitives | CPU FP32 residual head and exact shuffle phases, plus NumPy bilinear/Keys-cubic/Lanczos-3 with explicit numerical conventions |
+| Spatial metrics | Explicit linear-SDR contracts, unclipped pooled PSNR and named Gaussian-window SSIM; JSON-safe exact reconstruction and unavailable results |
 | Native SDK foundation | C/C++ CPU buffer-layout validation and explicit capability flags; no native image processing yet |
 
 There is no released trained RePixel model, useful reconstruction-quality result, temporal reconstruction backend, real-time Vulkan inference, renderer, or game integration at this checkpoint. Tiny scalar CPU training establishes numerical behavior and recovery plumbing. It does not establish image quality or hardware performance.
@@ -29,6 +31,8 @@ There is no released trained RePixel model, useful reconstruction-quality result
 The [twenty-nine-assignment source checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/06b18bb74f34e37afa4b2b43c3b3caf342d097b4) passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46775810546): standard-library governance, lightweight references, and actual CPU PyTorch tests. The CPU-neural job passed **339 tests and 753 subtests**, with only the optional JSON Schema validator skipped. Actual multiprocess tensor loading ran on that hosted runner. Source-bound results live in [CI evidence](.agents/reports/audits/continuation-hosted-ci.json).
 
 The new thirty-assignment integrated local source passed **340 tests and 753 subtests**, with one explicit AF_UNIX tensor-transport skip caused by the sandbox. Standard-library governance passed 145 tests. Independent P0 reproduction performed exactly twelve scalar updates, matched uninterrupted/repeated/resumed state and predictions, preserved parent history, and verified cleanup. It measured 4.035 seconds supervisor wall and 338,976,768 bytes child peak RSS. These are CPU plumbing checks. [Continuation checks](.agents/reports/audits/continuation-30-checks.json) retain the exact source, commands, environment and limits. That published runtime source subsequently passed Ubuntu CI run 46779794269: 340 CPU-neural tests and 753 subtests, with only optional JSON Schema validation skipped. A subsequent report-format correction and stricter standard-library array validation preserve all runtime source hashes; their five focused tests and governance checks are separately recorded.
+
+The [corrected thirty-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/b90ca21ae39b00c341839b1c46205a81fe073663) also passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46782098513): **345 CPU-neural tests and 783 subtests**, with only the optional JSON Schema validator skipped; 145 standard-library governance tests and all lint/format checks passed. This includes the five report-correction regressions. The source-bound receipt distinguishes this result from earlier checkpoints.
 
 ## Work with the repository
 

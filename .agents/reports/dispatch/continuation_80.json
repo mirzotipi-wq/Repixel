@@ -98,6 +98,57 @@
       "evidence": "Actual collaboration.spawn_agent call in owner continuation session",
       "worker_commit": "edccf02dab8af89053aff72900db17f4becde635",
       "implementation_commit": "2d4199fe4e47906ecfd9eb3919d4f1d8cac548c5"
+    },
+    {
+      "assignment": "A033",
+      "worker_task": "/root/a033",
+      "worktree": "worktrees/a033",
+      "base_commit": "5580a73f22c368abab5caa0944afb8b34b635c63",
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call in owner continuation session after approved Wave3 transition",
+      "worker_commit": "d7dd1dff5977e2ebdbea138c348e8bad884de98a"
+    },
+    {
+      "assignment": "A034",
+      "worker_task": "/root/a034",
+      "worktree": "worktrees/a034",
+      "base_commit": "5580a73f22c368abab5caa0944afb8b34b635c63",
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call in owner continuation session after approved Wave3 transition",
+      "worker_commit": "1c08122e07247f0eb488bacb4312a4b443fe18f1"
+    },
+    {
+      "assignment": "A035",
+      "worker_task": "/root/a035",
+      "worktree": "worktrees/a035",
+      "base_commit": "5580a73f22c368abab5caa0944afb8b34b635c63",
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call in owner continuation session after approved Wave3 transition",
+      "worker_commit": "5fc83b016bb2337ae657160ddf449b4fbdfb9d91"
+    },
+    {
+      "assignment": "A031",
+      "worker_task": "/root/a031",
+      "worktree": "worktrees/a031",
+      "base_commit": "6046079347cd21fc79e701ddde2cd0987f2ba6ac",
+      "status": "dispatched",
+      "evidence": "Actual collaboration.spawn_agent call after independent A033 helper acceptance"
+    },
+    {
+      "assignment": "A036",
+      "worker_task": "/root/a036",
+      "worktree": "worktrees/a036",
+      "base_commit": "fbaefc77b4ac9f80085f86ab81d0b13b9d588c38",
+      "status": "dispatched",
+      "evidence": "Actual collaboration.spawn_agent call after independent A035 metric acceptance"
+    },
+    {
+      "assignment": "A032",
+      "worker_task": "/root/a032",
+      "worktree": "worktrees/a032",
+      "base_commit": "64783370d045cb4e442529f833bfd352c7396d7b",
+      "status": "dispatched",
+      "evidence": "Actual collaboration.spawn_agent call after independent A034 acceptance, consuming accepted A033 reconstruction API"
     }
   ],
   "counts_are_not_acceptance": true

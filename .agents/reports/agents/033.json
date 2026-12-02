@@ -1,0 +1,1044 @@
+{
+  "agent_id": "033",
+  "specialization": "Pixel shuffle and reconstruction layers",
+  "objective": "Implement native 2x and 4x shared upsampling/reconstruction helpers with the frozen ReplicateResidual-SDR-v1 initialization, shape, phase and border contracts.",
+  "initial_repository_state": {
+    "base_commit": "5580a73f22c368abab5caa0944afb8b34b635c63",
+    "checkout": "/workspace/scratch/6182f1039fa3/worktrees/a033",
+    "detached": true,
+    "working_tree_clean_before_edits": true,
+    "accepted_assignments": 30,
+    "wave": 4,
+    "observed_state_revision": 75,
+    "transition": "Wave 3 transition independently approved; A033 is one of three initially dispatched Wave 4 workers.",
+    "scope": [
+      "src/repixel/models/spatial/upsampling.py",
+      "tests/test_upsampling.py",
+      ".agents/reports/agents/033.json",
+      ".agents/reports/agents/033.md"
+    ]
+  },
+  "context_received": [
+    "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, latest Wave 3 closeout, full A033 context including its complete concise handoff, approved 03_audit.json, the exact A033 registry entry and research/implementation_spec.md.",
+    "Coordinator /root assigned this genuinely distinct worker /root/a033 only A033, prohibited other-worker/state/shared-doc/ref changes, and reserved A031/A032 until the helper API is independently accepted.",
+    "Coordinator accepted the proposed five public helpers/classes and public .conv attribute, required explicit FP32 CPU parameter construction even under changed global defaults, and confirmed features may be signed/unbounded finite while RGB alone must lie in [0,1].",
+    {
+      "source_bindings": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+          "bytes": 3932
+        },
+        {
+          "path": "PROJECT_STATUS.md",
+          "sha256": "b6573eb18fa8afd68d51e9d49a48f0994b3b056952842c635550c331346ed74b",
+          "bytes": 7480
+        },
+        {
+          "path": "HANDOFF.md",
+          "sha256": "9acee2b8118e1dc0bc76123377ae1e11dc1e376e68bfd806a6ece1a8daea1cf0",
+          "bytes": 5945
+        },
+        {
+          "path": ".agents/reports/handoffs/wave_03_closeout.md",
+          "sha256": "f122ca09ad6f408d520a1a97fdea236ec95085987de16df559bc6f3be50a2c7e",
+          "bytes": 2511
+        },
+        {
+          "path": ".agents/reports/contexts/A033.json",
+          "sha256": "8a4b3fcf724955c7f3f001c49dba374da351ab509358a1f94e17135fc0a3fd42",
+          "bytes": 31324
+        },
+        {
+          "path": ".agents/reports/waves/03_audit.json",
+          "sha256": "6d1d004c0092485e64ce98ea1a1df62d7415090cf217af82b0df1d485b63f3cd",
+          "bytes": 31774
+        },
+        {
+          "path": ".agents/config/agent_registry.yaml",
+          "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+          "bytes": 165544
+        },
+        {
+          "path": "research/implementation_spec.md",
+          "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+          "bytes": 18495
+        },
+        {
+          "path": "research/subpixel_upsampling.md",
+          "sha256": "1ec80e90f5a4a0918f4fb4adacda5c40b6ffde3577330bf1869fb38375f63eee",
+          "bytes": 24245
+        },
+        {
+          "path": "research/references/subpixel_upsampling.json",
+          "sha256": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+          "bytes": 7621
+        },
+        {
+          "path": "configs/research/experiment_matrix.json",
+          "sha256": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+          "bytes": 33066
+        },
+        {
+          "path": "research/license_register.json",
+          "sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+          "bytes": 86210
+        },
+        {
+          "path": "src/repixel/models/spatial/upsampling.py",
+          "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+          "bytes": 7361
+        },
+        {
+          "path": "tests/test_upsampling.py",
+          "sha256": "5008a2300c9afd89242c038ff876737570a3c498ddbff36b818fd9ad802d7d79",
+          "bytes": 24476
+        }
+      ],
+      "binding_note": "SHA256 binds actual local bytes. License register and reference manifest identities are recorded without any new external acquisition or renewed license assessment."
+    }
+  ],
+  "problems_investigated": [
+    "Native pixel-shuffle phase ordering can be shape-correct while swapping color/row/column phases; independent handwritten fixtures and scalar indexing are required.",
+    "Half-pixel interpolation and learned convolution have separate edge behavior, including singleton and odd input dimensions.",
+    "Selected residual models require exactly zero final weights and biases; nonzero ICNR would violate the selected initial-baseline identity.",
+    "CPU FP32 parameter construction must not inherit ambient float64 or meta/GPU defaults.",
+    "Missing optional Torch must be reported distinctly from an installed-but-broken dependency; tests must not hide genuine import defects."
+  ],
+  "research_conducted": [
+    "Used the accepted local ReplicateResidual-SDR-v1 specification and A013 operator derivations/fixtures as implementation requirements; no new external empirical claims, downloads, copied implementation assets or weights.",
+    "Reconciled Conv2d padding_mode='replicate' with the selected explicit edge-extension-before-padding-zero-convolution semantics and verified its effect with handwritten border values.",
+    "Compared FP32 bilinear results against an independently accumulated scalar float64 half-pixel oracle, retaining the observed rounding discrepancy and a justified absolute numerical tolerance."
+  ],
+  "decisions": [
+    "Provide validate_scale(scale), bilinear_baseline(rgb, scale), make_conv3x3(in_channels, out_channels, *, zero_init=False), pixel_shuffle(features, scale), and ResidualReconstructionHead(in_channels, scale). Head forward(features, rgb) adds the shared baseline.",
+    "Enforce nonempty NCHW FP32 tensor inputs, native integer scales 2/4, positive integer feature widths, finite materialized strided tensors, RGB range [0,1], and matching feature/source grids/devices; reject coercions, bool scales, nonfinite values and implicit casts.",
+    "Construct every convolution explicitly on CPU with float32 parameters, stride/dilation/groups1, bias, replication padding1, Gaussian non-head weights std sqrt(2/(9*Cin)), and zero biases.",
+    "Use one native 4x head with 48 phase channels, not chained 2x models. Final reconstruction weights and biases are exactly zero and output remains unclipped after updates.",
+    "Keep eager validation in the shared operators. Export, tracing and GPU execution remain unverified and outside this assignment.",
+    "Use a two-FP32-epsilon (2.384185791015625e-7) absolute tolerance only for the independently accumulated float64 oracle on unit-range input; handwritten dyadic geometry and initial head/baseline equality remain exact."
+  ],
+  "alternatives_considered": [
+    "Nonzero ICNR is a deferred direct-output experiment and cannot preserve the selected residual baseline at initialization.",
+    "Reflection or zero convolution padding violates the frozen border behavior; replication works for 1x1 inputs without shape exceptions.",
+    "Two sequential 2x reconstruction stages are a different architecture and were not substituted for the selected native4x head.",
+    "Silent CHW batching, dtype coercion, input/output clipping or automatic device fallback would hide contract mismatches and were rejected."
+  ],
+  "tools_used": [
+    "functions.exec and exec_command for bounded shell/Python checks",
+    "apply_patch for the four owned files",
+    "Python 3.12.16, Torch 2.15.0+cpu, unittest and pytest",
+    "Ruff lint and formatter",
+    "Local report schema/renderer and Git scope validation"
+  ],
+  "files_created": [
+    "src/repixel/models/spatial/upsampling.py",
+    "tests/test_upsampling.py",
+    ".agents/reports/agents/033.json",
+    ".agents/reports/agents/033.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    {
+      "public_api": {
+        "PROTOCOL_ID": "ReplicateResidual-SDR-v1",
+        "validate_scale": "validate_scale(scale: int) -> int",
+        "bilinear_baseline": "bilinear_baseline(rgb: Tensor, scale: int) -> Tensor",
+        "make_conv3x3": "make_conv3x3(in_channels: int, out_channels: int, *, zero_init: bool = False) -> nn.Conv2d",
+        "pixel_shuffle": "pixel_shuffle(features: Tensor, scale: int) -> Tensor",
+        "ResidualReconstructionHead": "ResidualReconstructionHead(in_channels: int, scale: int); forward(features: Tensor, rgb: Tensor) -> Tensor; public .conv final convolution, .scale and .in_channels."
+      }
+    },
+    "Bilinear sampling passes explicit size=(s*H,s*W), mode='bilinear', align_corners=False and antialias=False. Pixel shuffle follows Y[n,c,s*y+a,s*x+b]=Z[n,c*s*s+a*s+b,y,x].",
+    "Head state_dict has conv.weight and conv.bias. Its parameter count is 3*s*s*(9*Cin+1): 1,740/6,960 at Cin16 and 2,604/10,416 at Cin24 for 2x/4x.",
+    "Original tests include handwritten 2x/4x order fixtures, RGB impulses, all phase/channel/batch positions on 3x5 tensors, noncontiguous shuffle parity, scalar interpolation oracle, exact border values, constant/gradient checks, invalid-input rejection, state_dict restoration, explicit unclipped excursions, and global-default construction regression.",
+    "The two-scale gradient test performs two tiny SGD steps per scale (four total): first trunk gradients are exactly zero, head gradients and updates are nonzero, and subsequent trunk/head gradients are finite and nonzero. This is bounded correctness plumbing, not useful-quality training.",
+    "Opt-in benchmark is housed in the owned test file and runs only with --benchmark; ordinary test collection does not benchmark or access a GPU."
+  ],
+  "reasoning": "A shared small operator module lets both selected architectures inherit exactly the same phase, interpolation, padding and initialization semantics. Explicit hand-computed fixtures separate ordering and boundary correctness from framework calls, while the scalar oracle captures general odd/singleton geometry. Zero-head gradient behavior is checked across an actual update so expected initial trunk zeros cannot be misclassified as a broken gradient path. CPU measurements bind exact code and declared settings, preserving raw outliers without extending them to full-model, quality, GPU or real-time claims.",
+  "commands_executed": [
+    "git status --short; git rev-parse HEAD (read-only initial inspection at 5580a73f22c368abab5caa0944afb8b34b635c63).",
+    "python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state",
+    "python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/models/spatial/upsampling.py tests/test_upsampling.py",
+    {
+      "command": "env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 45s /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_upsampling.py",
+      "invocations": 2,
+      "first_exit_code": 1,
+      "final_exit_code": 0,
+      "first_result": "One scalar-oracle subtest exceeded the initially over-tight 1e-7 tolerance by one FP32 epsilon; details retained in failed_approaches.",
+      "final_result": "20 passed, 132 subtests passed, 1 external pytest-plugin deprecation warning; 4.91 seconds pytest elapsed."
+    },
+    {
+      "command": "env PYTHONPATH=src timeout 15s python3 -m unittest discover -s tests -p test_upsampling.py -v",
+      "exit_code": 0,
+      "result": "20 tests discovered: 2 optional-import checks passed and 18 neural tests explicitly skipped because system Python lacks Torch; 0.014 seconds unittest elapsed."
+    },
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/models/spatial/upsampling.py tests/test_upsampling.py",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/models/spatial/upsampling.py tests/test_upsampling.py",
+    "git diff --check",
+    {
+      "command": "env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 30s /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python tests/test_upsampling.py --benchmark",
+      "exit_code": 0,
+      "wall_time_seconds": 3.84105732
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python - <<'PY'\nimport hashlib\nimport json\nfrom pathlib import Path\nimport statistics\nfrom jsonschema import Draft202012Validator\nroot=Path('.')\nreport=json.loads((root/'.agents/reports/agents/033.json').read_text())\nschema=json.loads((root/'.agents/schemas/report.schema.json').read_text())\nDraft202012Validator.check_schema(schema)\nDraft202012Validator(schema).validate(report)\nassert len(report)==30\narrays=[key for key,value in schema['properties'].items() if value.get('type')=='array']\nassert len(arrays)==23 and all(isinstance(report[key],list) for key in arrays)\nreceipt=report['benchmark_results'][0]['receipt']\nfor path,digest in receipt['source_sha256'].items():\n assert hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path\nfor binding in report['context_received'][-1]['source_bindings']:\n assert hashlib.sha256((root/binding['path']).read_bytes()).hexdigest()==binding['sha256'],binding['path']\nconfig_bytes=json.dumps(receipt['configuration'],sort_keys=True,separators=(',',':')).encode()\nassert hashlib.sha256(config_bytes).hexdigest()==receipt['configuration_sha256']\nassert report['benchmark_methodology'][0]['configuration']==receipt['configuration']\nassert len(receipt['cpu'])==12\nassert sum(len(row['samples_ns']) for row in receipt['cpu'])==180\nfor row in receipt['cpu']:\n samples=row['samples_ns']\n assert len(samples)==15 and all(isinstance(v,int) and v>0 for v in samples)\n assert row['median_ms']==statistics.median(samples)/1e6\n assert row['minimum_ms']==min(samples)/1e6\n assert row['maximum_ms']==max(samples)/1e6\n assert row['mean_ms']==statistics.mean(samples)/1e6\nassert receipt['gpu']['status']=='unavailable' and receipt['gpu']['timings'] is None\nprint('PASS: Draft 2020-12 report schema, all 30 fields/23 arrays, exact source/research/context/config hashes, 12 cases/180 raw CPU timings and unavailable GPU result')\nPY",
+      "exit_code": 0,
+      "result": "PASS: Draft 2020-12 report schema, all 30 fields/23 arrays, exact source/research/context/config hashes, 12 cases/180 raw CPU timings and unavailable GPU result"
+    },
+    "python3 scripts/report_assignment.py .agents/reports/agents/033.json",
+    {
+      "command": "python3 scripts/validate_scope.py A033 5580a73f22c368abab5caa0944afb8b34b635c63 HEAD",
+      "exit_code": 0,
+      "result": "Passed: exactly the four registered A033 paths, no scope violations. Exact final commit identity is supplied separately to avoid report self-reference."
+    },
+    "Python runpy scripts/report_assignment.py render equality check against .agents/reports/agents/033.md: passed."
+  ],
+  "tests_executed": [
+    "Focused CPU pytest suite: 20 tests plus 132 subtests, including genuine forward/backward and four tiny optimizer updates across both native scales.",
+    "System-Python unittest discovery with no Torch: two import-behavior tests run, neural checks explicitly unavailable.",
+    "Scoped Ruff lint and format --check; git diff --check.",
+    "Read-only campaign status/audit: 30 accepted assignments, Wave4 running with three workers, audit ok.",
+    "Full local Draft202012 report schema plus 30-field/23-array, exact source/context/research/config hash and 12-case/180-sample benchmark receipt verification.",
+    "Exact validate_scope.py A033 BASE HEAD and generated Markdown equality check."
+  ],
+  "test_results": [
+    {
+      "suite": "tests/test_upsampling.py on optional CPU Torch",
+      "passed": 20,
+      "subtests_passed": 132,
+      "skipped": 0,
+      "exit_code": 0,
+      "pytest_elapsed_seconds": 4.91,
+      "warning": "Installed anyio pytest plugin imports deprecated _pytest.python.CallSpec2; no runtime or fixture failure remains."
+    },
+    {
+      "suite": "tests/test_upsampling.py on system Python without Torch",
+      "discovered": 20,
+      "passed": 2,
+      "skipped": 18,
+      "exit_code": 0,
+      "skip_reason": "optional PyTorch is absent; CPU neural checks unavailable"
+    },
+    "Known 2x/4x shuffle outputs, sparse RGB impulse locations and all tested N/C/H/W/phase values match exactly.",
+    "Handwritten half-pixel edge fixtures, preserved constants, and zero-head baseline identity match exactly; general scalar interpolation agrees within two FP32 epsilons on unit-range inputs.",
+    "Initial trunk gradients are exactly zero; first head updates and second trunk gradients are finite/nonzero at both scales.",
+    "Explicit float64/meta global defaults do not alter CPU FP32 parameter allocation; no GPU allocation or job was initiated.",
+    "Ruff check and format --check pass for both owned Python files.",
+    "PASS: Draft202012 report schema, every required field/list, exact source and configuration identities, raw timing summary recomputation, and explicit unavailable GPU result.",
+    "Exact Git scope check passed for all four registered paths with no violations; generated Markdown equals the canonical renderer."
+  ],
+  "benchmark_methodology": [
+    {
+      "command": "env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 30s /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python tests/test_upsampling.py --benchmark",
+      "execution_kind": "actual bounded CPU microbenchmark",
+      "configuration": {
+        "protocol": "ReplicateResidual-SDR-v1",
+        "device": "cpu",
+        "dtype": "float32",
+        "layout": "contiguous NCHW",
+        "scales": [
+          2,
+          4
+        ],
+        "feature_shapes": [
+          [
+            1,
+            16,
+            3,
+            5
+          ],
+          [
+            1,
+            24,
+            31,
+            47
+          ]
+        ],
+        "warmups_per_case": 3,
+        "timed_repeats_per_case": 15,
+        "intraop_threads": 1,
+        "interop_threads": 1,
+        "seed": 33,
+        "grad_mode": "inference_mode",
+        "initialization": "zero residual head",
+        "timer": "time.perf_counter_ns",
+        "checked_wall_limit_seconds_after_import": 20.0,
+        "measurement": "One call per sample, including eager validation/allocation; excludes setup."
+      },
+      "configuration_sha256": "da06fb2b550f024a8ed4042268f8c9f3dedeff080bcf23b4a40612114576c8f2",
+      "outer_wall_timeout_seconds": 30,
+      "maximum_cases": 12,
+      "actual_cases": 12,
+      "warmups_per_case": 3,
+      "repeats_per_case": 15,
+      "total_warmup_calls": 36,
+      "total_timed_calls": 180,
+      "limits": "Finite tiny tensor shapes; checked 20-second post-import deadline and outer 30-second process timeout. RSS is measured for the full process, not enforced as a separate per-operator memory cap."
+    },
+    "Timers measure one eager operator call including validation and allocation under inference_mode; tensor/head setup, exact initial-baseline assertion and warmups are outside timed samples. Inputs/features are original generated tensors; no external data/weights or benchmark training.",
+    "One fixed case order on a shared CPU host; raw samples and minimum/median/mean/maximum are retained. No percentile or throughput extrapolation, baseline superiority, full-model, game-resolution or useful-quality conclusion."
+  ],
+  "benchmark_results": [
+    {
+      "execution": {
+        "command": "env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 30s /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python tests/test_upsampling.py --benchmark",
+        "exit_code": 0,
+        "wall_time_seconds": 3.84105732
+      },
+      "receipt": {
+        "configuration": {
+          "protocol": "ReplicateResidual-SDR-v1",
+          "device": "cpu",
+          "dtype": "float32",
+          "layout": "contiguous NCHW",
+          "scales": [
+            2,
+            4
+          ],
+          "feature_shapes": [
+            [
+              1,
+              16,
+              3,
+              5
+            ],
+            [
+              1,
+              24,
+              31,
+              47
+            ]
+          ],
+          "warmups_per_case": 3,
+          "timed_repeats_per_case": 15,
+          "intraop_threads": 1,
+          "interop_threads": 1,
+          "seed": 33,
+          "grad_mode": "inference_mode",
+          "initialization": "zero residual head",
+          "timer": "time.perf_counter_ns",
+          "checked_wall_limit_seconds_after_import": 20.0,
+          "measurement": "One call per sample, including eager validation/allocation; excludes setup."
+        },
+        "configuration_sha256": "da06fb2b550f024a8ed4042268f8c9f3dedeff080bcf23b4a40612114576c8f2",
+        "source_sha256": {
+          "src/repixel/models/spatial/upsampling.py": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+          "tests/test_upsampling.py": "5008a2300c9afd89242c038ff876737570a3c498ddbff36b818fd9ad802d7d79",
+          "research/implementation_spec.md": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+          "configs/research/experiment_matrix.json": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+          "research/references/subpixel_upsampling.json": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c"
+        },
+        "environment": {
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "python": "3.12.16",
+          "torch": "2.15.0+cpu",
+          "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "torch_cuda_build": null,
+          "intraop_threads": 1,
+          "interop_threads": 1,
+          "deterministic_algorithms": true
+        },
+        "cpu": [
+          {
+            "operator": "pixel_shuffle",
+            "scale": 2,
+            "feature_shape": [
+              1,
+              16,
+              3,
+              5
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              3,
+              5
+            ],
+            "phase_shape": [
+              1,
+              12,
+              3,
+              5
+            ],
+            "output_shape": [
+              1,
+              3,
+              6,
+              10
+            ],
+            "samples_ns": [
+              10592,
+              10463,
+              9659,
+              9696,
+              10173,
+              9801,
+              9494,
+              9547,
+              127586,
+              17582,
+              10262,
+              1079390,
+              117582,
+              11473,
+              9830
+            ],
+            "minimum_ms": 0.009494,
+            "median_ms": 0.010262,
+            "mean_ms": 0.09687533333333333,
+            "maximum_ms": 1.07939
+          },
+          {
+            "operator": "bilinear_baseline",
+            "scale": 2,
+            "feature_shape": [
+              1,
+              16,
+              3,
+              5
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              3,
+              5
+            ],
+            "phase_shape": [
+              1,
+              12,
+              3,
+              5
+            ],
+            "output_shape": [
+              1,
+              3,
+              6,
+              10
+            ],
+            "samples_ns": [
+              21549,
+              21465,
+              20118,
+              20196,
+              20204,
+              20050,
+              20832,
+              20511,
+              20092,
+              20178,
+              19812,
+              19990,
+              20145,
+              19985,
+              20334
+            ],
+            "minimum_ms": 0.019812,
+            "median_ms": 0.020178,
+            "mean_ms": 0.020364066666666666,
+            "maximum_ms": 0.021549
+          },
+          {
+            "operator": "residual_head_with_baseline",
+            "scale": 2,
+            "feature_shape": [
+              1,
+              16,
+              3,
+              5
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              3,
+              5
+            ],
+            "phase_shape": [
+              1,
+              12,
+              3,
+              5
+            ],
+            "output_shape": [
+              1,
+              3,
+              6,
+              10
+            ],
+            "samples_ns": [
+              80024,
+              266952,
+              72183,
+              64347,
+              62633,
+              60754,
+              58950,
+              62106,
+              270059,
+              115138,
+              70280,
+              210921,
+              66804,
+              61998,
+              276719
+            ],
+            "minimum_ms": 0.05895,
+            "median_ms": 0.07028,
+            "mean_ms": 0.11999119999999999,
+            "maximum_ms": 0.276719
+          },
+          {
+            "operator": "pixel_shuffle",
+            "scale": 4,
+            "feature_shape": [
+              1,
+              16,
+              3,
+              5
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              3,
+              5
+            ],
+            "phase_shape": [
+              1,
+              48,
+              3,
+              5
+            ],
+            "output_shape": [
+              1,
+              3,
+              12,
+              20
+            ],
+            "samples_ns": [
+              12396,
+              11896,
+              12175,
+              11961,
+              11904,
+              58413,
+              14850,
+              12143,
+              19549,
+              12982,
+              12013,
+              11866,
+              11779,
+              11695,
+              11696
+            ],
+            "minimum_ms": 0.011695,
+            "median_ms": 0.012013,
+            "mean_ms": 0.0158212,
+            "maximum_ms": 0.058413
+          },
+          {
+            "operator": "bilinear_baseline",
+            "scale": 4,
+            "feature_shape": [
+              1,
+              16,
+              3,
+              5
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              3,
+              5
+            ],
+            "phase_shape": [
+              1,
+              48,
+              3,
+              5
+            ],
+            "output_shape": [
+              1,
+              3,
+              12,
+              20
+            ],
+            "samples_ns": [
+              23139,
+              24265,
+              22641,
+              22634,
+              63312,
+              25528,
+              23076,
+              22642,
+              22921,
+              22888,
+              23020,
+              22587,
+              22208,
+              22600,
+              24616
+            ],
+            "minimum_ms": 0.022208,
+            "median_ms": 0.022921,
+            "mean_ms": 0.0258718,
+            "maximum_ms": 0.063312
+          },
+          {
+            "operator": "residual_head_with_baseline",
+            "scale": 4,
+            "feature_shape": [
+              1,
+              16,
+              3,
+              5
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              3,
+              5
+            ],
+            "phase_shape": [
+              1,
+              48,
+              3,
+              5
+            ],
+            "output_shape": [
+              1,
+              3,
+              12,
+              20
+            ],
+            "samples_ns": [
+              67281,
+              66080,
+              178686,
+              83357,
+              114106,
+              148132,
+              90587,
+              70096,
+              67457,
+              66572,
+              65203,
+              65698,
+              64523,
+              64980,
+              63954
+            ],
+            "minimum_ms": 0.063954,
+            "median_ms": 0.067281,
+            "mean_ms": 0.08511413333333333,
+            "maximum_ms": 0.178686
+          },
+          {
+            "operator": "pixel_shuffle",
+            "scale": 2,
+            "feature_shape": [
+              1,
+              24,
+              31,
+              47
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              31,
+              47
+            ],
+            "phase_shape": [
+              1,
+              12,
+              31,
+              47
+            ],
+            "output_shape": [
+              1,
+              3,
+              62,
+              94
+            ],
+            "samples_ns": [
+              76992,
+              71732,
+              101050,
+              75509,
+              71406,
+              73577,
+              71403,
+              71315,
+              72401,
+              71044,
+              71329,
+              71196,
+              72284,
+              155256,
+              213466
+            ],
+            "minimum_ms": 0.071044,
+            "median_ms": 0.072284,
+            "mean_ms": 0.08933066666666667,
+            "maximum_ms": 0.213466
+          },
+          {
+            "operator": "bilinear_baseline",
+            "scale": 2,
+            "feature_shape": [
+              1,
+              24,
+              31,
+              47
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              31,
+              47
+            ],
+            "phase_shape": [
+              1,
+              12,
+              31,
+              47
+            ],
+            "output_shape": [
+              1,
+              3,
+              62,
+              94
+            ],
+            "samples_ns": [
+              104246,
+              166402,
+              214439,
+              360441,
+              145702,
+              105895,
+              102941,
+              451559,
+              1314795,
+              130093,
+              148652,
+              116993,
+              189129,
+              149710,
+              106373
+            ],
+            "minimum_ms": 0.102941,
+            "median_ms": 0.148652,
+            "mean_ms": 0.25382466666666664,
+            "maximum_ms": 1.314795
+          },
+          {
+            "operator": "residual_head_with_baseline",
+            "scale": 2,
+            "feature_shape": [
+              1,
+              24,
+              31,
+              47
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              31,
+              47
+            ],
+            "phase_shape": [
+              1,
+              12,
+              31,
+              47
+            ],
+            "output_shape": [
+              1,
+              3,
+              62,
+              94
+            ],
+            "samples_ns": [
+              888432,
+              607908,
+              689545,
+              533119,
+              645815,
+              518379,
+              510711,
+              533897,
+              546015,
+              715573,
+              529779,
+              1766041,
+              592503,
+              464337,
+              634076
+            ],
+            "minimum_ms": 0.464337,
+            "median_ms": 0.592503,
+            "mean_ms": 0.6784086666666667,
+            "maximum_ms": 1.766041
+          },
+          {
+            "operator": "pixel_shuffle",
+            "scale": 4,
+            "feature_shape": [
+              1,
+              24,
+              31,
+              47
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              31,
+              47
+            ],
+            "phase_shape": [
+              1,
+              48,
+              31,
+              47
+            ],
+            "output_shape": [
+              1,
+              3,
+              124,
+              188
+            ],
+            "samples_ns": [
+              365993,
+              283031,
+              277074,
+              310810,
+              273263,
+              277441,
+              305271,
+              631193,
+              1441699,
+              299616,
+              274614,
+              305222,
+              281872,
+              277573,
+              287579
+            ],
+            "minimum_ms": 0.273263,
+            "median_ms": 0.287579,
+            "mean_ms": 0.39281673333333333,
+            "maximum_ms": 1.441699
+          },
+          {
+            "operator": "bilinear_baseline",
+            "scale": 4,
+            "feature_shape": [
+              1,
+              24,
+              31,
+              47
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              31,
+              47
+            ],
+            "phase_shape": [
+              1,
+              48,
+              31,
+              47
+            ],
+            "output_shape": [
+              1,
+              3,
+              124,
+              188
+            ],
+            "samples_ns": [
+              303156,
+              322633,
+              328348,
+              298968,
+              288575,
+              286930,
+              648830,
+              346939,
+              413968,
+              346964,
+              300300,
+              415528,
+              349663,
+              352724,
+              423156
+            ],
+            "minimum_ms": 0.28693,
+            "median_ms": 0.346939,
+            "mean_ms": 0.3617788,
+            "maximum_ms": 0.64883
+          },
+          {
+            "operator": "residual_head_with_baseline",
+            "scale": 4,
+            "feature_shape": [
+              1,
+              24,
+              31,
+              47
+            ],
+            "rgb_shape": [
+              1,
+              3,
+              31,
+              47
+            ],
+            "phase_shape": [
+              1,
+              48,
+              31,
+              47
+            ],
+            "output_shape": [
+              1,
+              3,
+              124,
+              188
+            ],
+            "samples_ns": [
+              2298906,
+              1210111,
+              1128529,
+              1147788,
+              1161598,
+              1140381,
+              1459537,
+              1532459,
+              1474164,
+              1294108,
+              1205855,
+              1134639,
+              1135308,
+              1570671,
+              3825197
+            ],
+            "minimum_ms": 1.128529,
+            "median_ms": 1.210111,
+            "mean_ms": 1.5146167333333334,
+            "maximum_ms": 3.825197
+          }
+        ],
+        "measured_wall_seconds_after_import": 0.08705822500269278,
+        "process_peak_rss_bytes": 318967808,
+        "gpu": {
+          "status": "unavailable",
+          "timings": null,
+          "reason": "Only the declared CPU path is measured; no GPU benchmark authorized or executed."
+        },
+        "limitations": [
+          "Tiny synthetic operator-only cases; no complete model, training-quality or real-time claim.",
+          "Timing includes eager validation and allocation, with one fixed case order on a shared host.",
+          "Checked deadline is cooperative; invoking command must also enforce an outer wall timeout.",
+          "Peak RSS covers the whole process, including imports, and is not per-operator memory."
+        ]
+      }
+    },
+    "GPU timings are explicitly unavailable (null). Measured Torch is 2.15.0+cpu and torch.version.cuda is null; no GPU benchmark was authorized or executed, and physical GPU inventory was not probed."
+  ],
+  "problems_encountered": [
+    "One general 4x interpolation fixture differed from its float64 scalar oracle by 1.1920928955078125e-7 at index (0,0,6,17). This is normal separate FP32 weighted-sum rounding and was larger than the initial 1e-7 test bound.",
+    "The runtime's external anyio pytest plugin emits a CallSpec2 deprecation warning; all final assertions pass.",
+    "System Python does not include Torch; the shared project venv is required to execute neural checks and timing.",
+    "The first report-binding verifier caught JSON transport normalizing the benchmark configuration wall limit from 20.0 to 20, which changes canonical JSON bytes. The original float representation was restored to match the benchmark generator and its original stored configuration SHA256; no timing or runtime source changed."
+  ],
+  "failed_approaches": [
+    {
+      "attempt": "Initial scalar-oracle tolerance of absolute 1e-7",
+      "observed_maximum_error": 1.1920928955078125e-07,
+      "location": {
+        "scale": 4,
+        "input_size": [
+          3,
+          5
+        ],
+        "output_index": [
+          0,
+          0,
+          6,
+          17
+        ]
+      },
+      "mismatched_elements": 1,
+      "compared_elements": 1440,
+      "resolution": "Use 2*torch.finfo(torch.float32).eps = 2.384185791015625e-7 for the FP64-oracle comparison on unit-range input. Coordinator independently agreed this is numeric parity tolerance, not a quality-threshold change. Exact dyadic and zero-head identity checks were retained."
+    },
+    {
+      "attempt": "Initial report-binding verification after JavaScript JSON transport",
+      "result": "Report schema, all 30 fields/23 arrays and all file bindings passed; canonical configuration hash assertion failed because 20.0 had become 20.",
+      "resolution": "Restore checked_wall_limit_seconds_after_import to float 20.0 in both repeated configurations, as declared by the unchanged Python benchmark generator; preserve the original configuration SHA256 and all raw timings.",
+      "command_exit_note": "The initial multiline shell ended with successful render/diff commands and therefore reported exit0 despite the verifier traceback. The failed assertion is retained here and subsequent verification uses a standalone command."
+    }
+  ],
+  "limitations": [
+    "Only CPU FP32 eager execution was tested. No GPU timing, CUDA execution, trained useful-quality model, temporal inference, renderer, real-time or production capability is established.",
+    "Eager validation converts tensor conditions to Python bool and iterates shape metadata; export/tracing/compilation of these checks is not established and may require a separately reviewed validation boundary.",
+    "Tensor inputs cannot authenticate RGB primaries, transfer function, exposure, protocol/source manifest, or provenance. Callers must validate that metadata before passing linear-SDR tensors.",
+    "Helpers accept batched NCHW only; CHW samples must be batched by the accepted data path. There is no hidden batch insertion, color conversion, clipping, datatype cast, device migration or fallback.",
+    "Raw nn.Conv2d returned by make_conv3x3 retains ordinary PyTorch forward behavior; RGB validation is provided by bilinear_baseline/ResidualReconstructionHead rather than by every trunk convolution.",
+    "Timings are tiny operator measurements on one shared host and include outliers; zero initialization does not establish useful reconstruction quality. Peak RSS includes imports and is not model memory.",
+    "Optional missing Torch skips are evidence of unavailability only, not neural test passes. Installed broken imports fail clearly.",
+    "Independent acceptance, integration and publication are coordinator responsibilities; this report records the worker's completed implementation and measured evidence."
+  ],
+  "technical_debt": [
+    "A later export owner must explicitly decide how to preserve or externalize eager input validation for tracing/export without weakening user-facing validation.",
+    "Hardware execution, representative resolutions, useful-quality training, memory ceilings and cross-environment performance/reproducibility require their separately assigned evidence.",
+    "No helper-level RNG argument is exposed; construction consumes the caller's CPU Torch RNG. Configure accepted reproducibility controls before construction and restore saved RNG after reconstruction when resuming."
+  ],
+  "next_tasks": [
+    "Coordinator independently review/accept this source-bound A033 commit, then dispatch A031/A032 against the agreed shared API.",
+    "A031/A032 compose their exact frozen architectures using make_conv3x3 and ResidualReconstructionHead, preserving independent scale-specific initialization and baseline/parameter-count contracts.",
+    "Later inference/evaluation owners validate complete source/config/protocol metadata and keep selected MSE plumbing distinct from the deferred S1 L1 experiment."
+  ],
+  "handoff_instructions": [
+    "Import the shared API directly from repixel.models.spatial.upsampling. Both models should compute their LR features and call head(features, rgb); the head itself adds the common baseline.",
+    "Use make_conv3x3 for every selected learned trunk convolution; do not reinitialize the final .conv with a generic whole-model initializer after construction.",
+    "Initial final-head weights and biases are zero; test a real head update before requiring nonzero trunk gradients.",
+    "Keep source RGB finite FP32 [0,1] while allowing signed finite feature tensors and unclipped predictions. Native 4x is one 48-channel RGB head and one shuffle4.",
+    "The coordinator must run exact final validate_scope.py A033 BASE HEAD and independent focused checks before integration. Final commit identity is supplied separately so this report does not embed its own SHA."
+  ],
+  "next_acceptance_criteria": [
+    "Independent coordinator execution confirms the exact four-file registered scope, full 30-field report schema and 23 list-valued array fields, rendered Markdown parity, focused CPU tests, and Ruff lint/format.",
+    "A031/A032 retain the selected parameter counts, native2x/4x dimensions, replication borders, exact initial baseline and finite two-step gradient behavior.",
+    "No GPU, export, useful-quality or real-time claim is inferred from the actual CPU microbenchmarks."
+  ],
+  "commit_references": [
+    {
+      "role": "base",
+      "sha": "5580a73f22c368abab5caa0944afb8b34b635c63"
+    },
+    "Final worker and integration commit identities are supplied outside the self-referential report by the worker/coordinator."
+  ],
+  "completion_evidence": [
+    "Owned runtime module and original test harness implement every A033 selected helper with actual CPU test evidence.",
+    {
+      "test_receipt": "20 passed, 132 subtests passed; no neural skips on Torch 2.15.0+cpu",
+      "runtime_source_sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+      "tests_source_sha256": "5008a2300c9afd89242c038ff876737570a3c498ddbff36b818fd9ad802d7d79"
+    },
+    {
+      "benchmark_receipt": "12 CPU cases, 36 warmups and 180 actual timed calls; complete raw nanosecond samples retained in benchmark_results",
+      "configuration_sha256": "da06fb2b550f024a8ed4042268f8c9f3dedeff080bcf23b4a40612114576c8f2",
+      "measured_wall_seconds_after_import": 0.08705822500269278,
+      "exec_command_wall_seconds": 3.84105732,
+      "process_peak_rss_bytes": 318967808,
+      "gpu_status": "unavailable"
+    },
+    "No frozen P0 rerun, unrelated suite, external data/weights, GPU job, other-worker change, canonical-state edit, branch creation or public-ref mutation occurred.",
+    "Coordinator /root independently inspected the complete runtime/fixture source and reproduced 20 passing tests plus 132 passing subtests in 3.37 seconds before this report was finalized, with exact source/test hashes captured. That separate reproduction is a coordinator attestation, not another worker-run claim.",
+    "Full report schema/23-array, source/config bindings, raw benchmark-summary arithmetic, renderer parity and four-file scope gates pass; final commit SHA is provided outside the report."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

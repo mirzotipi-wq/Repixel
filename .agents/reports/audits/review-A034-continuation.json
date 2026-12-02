@@ -1,0 +1,20 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "report_sha256": "9a7dabb01c823e23de903e8350280c63b9440c0f9afd648655fc06bb82a94747",
+  "source_commit": "1c08122e07247f0eb488bacb4312a4b443fe18f1",
+  "evidence": [
+    "Read the implementation, independent fixed-reference tests and complete mathematical/numerical protocol. Verified half-pixel geometry, normalized full taps with clamped indices, FP64 separable execution and preserved excursions.",
+    "Independent focused run passed 18 tests and 199 subtests in 1.70 seconds. Final source and test SHA256 values exactly match the files tested; no unreviewed runtime edits followed.",
+    "Fixed original step/impulse and rational Hermite fixtures, tiny/odd/strided/read-only inputs, input rejection and allocation limits passed. Actual optional Torch CPU bilinear comparison passed, with measured maximum discrepancy 1.1920928955078125e-7 rather than a bit-identity claim.",
+    "Recomputed all six author CPU timing medians and linear 95th percentiles from the retained raw samples. These are source-bound author measurements, not coordinator timing reruns.",
+    "Strict full report schema, all 23 required list fields, exact Markdown rendering, five-file registered scope and clean author commit passed."
+  ],
+  "limitations": [
+    "NumPy CPU reference supports native 2x and 4x CHW little-endian FP32 linear SDR RGB only. No arbitrary scales, batching, autograd, GPU or streaming support.",
+    "Output limits bound component allocations, not measured total process RSS. Shared-host microbenchmarks use nine tiny-image samples per case and do not establish real-time behavior or representative image quality.",
+    "Predictions remain unclipped, including negative and above-one Lanczos/cubic excursions. Downstream metrics must preserve them and explicitly distinguish display conversion.",
+    "No equality to Pillow or Torch bicubic/Lanczos is asserted. Cross-version sinc bit identity is not guaranteed. Caller-owned source manifests must establish color/layout provenance."
+  ]
+}

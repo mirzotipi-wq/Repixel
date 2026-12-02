@@ -167,6 +167,81 @@
           ]
         }
       ]
+    },
+    {
+      "head_sha": "b90ca21ae39b00c341839b1c46205a81fe073663",
+      "workflow_run_id": 46782098513,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46782098513",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143122638282,
+          "name": "reference-and-lint",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "313 passed, 33 skipped, 751 subtests passed in 10.95s",
+            "115 files already formatted"
+          ],
+          "skip_reasons": [
+            "SKIPPED [1] tests/test_checkpoint.py:466: optional CPU Torch not installed",
+            "SKIPPED [1] tests/test_checkpoint.py:502: optional CPU Torch not installed",
+            "SKIPPED [1] tests/test_checkpoint.py:480: optional CPU Torch not installed",
+            "SKIPPED [1] tests/test_dataset_loader.py:455: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:492: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:351: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:420: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:334: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:376: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:309: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:406: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:528: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:437: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable",
+            "SKIPPED [1] tests/test_reproducibility.py:257: optional CPU PyTorch/NumPy is unavailable",
+            "SKIPPED [1] tests/test_reproducibility.py:263: optional CPU PyTorch/NumPy is unavailable",
+            "SKIPPED [1] tests/test_tracking.py:468: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:239: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:368: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:300: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:276: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:337: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:312: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:350: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:268: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:183: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:422: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:380: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:400: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:212: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:255: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:231: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_integration.py:742: P0 requires Linux and optional NumPy/CPU PyTorch"
+          ]
+        },
+        {
+          "id": 143122638605,
+          "name": "governance",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "Ran 145 tests in 9.388s"
+          ],
+          "skip_reasons": []
+        },
+        {
+          "id": 143122638640,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "345 passed, 1 skipped, 783 subtests passed in 21.53s"
+          ],
+          "skip_reasons": [
+            "SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable"
+          ]
+        }
+      ]
     }
   ]
 }

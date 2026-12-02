@@ -1,0 +1,38 @@
+{
+  "source_commit": "c2ccdf51b019462ea630cc21ec5847bf2cd53c8b",
+  "source_tree": "9677e9a6ccdbf336292a3061efe19620b8bfb346",
+  "recorded_at_utc": "2026-12-02T01:15:36.761304+00:00",
+  "commands": [
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_upsampling.py tests/test_baselines.py tests/test_spatial_metrics.py",
+      "exit_code": 0,
+      "result": "68 passed, 425 subtests passed in 3.37 seconds; no skips; one unrelated installed AnyIO pytest-plugin deprecation warning"
+    },
+    {
+      "command": "python3 scripts/validate_repository.py all",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "command": "Ruff check and format --check on the six listed implementation/test files",
+      "exit_code": 0,
+      "result": "All checks passed; 6 files already formatted"
+    }
+  ],
+  "file_sha256": {
+    "src/repixel/models/spatial/upsampling.py": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+    "src/repixel/baselines.py": "3bcdb2b24a379fb52f18dca7941b31aee798273f3598155b7c7bcc874ca85a3d",
+    "src/repixel/evaluation/spatial_metrics.py": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+    "tests/test_upsampling.py": "5008a2300c9afd89242c038ff876737570a3c498ddbff36b818fd9ad802d7d79",
+    "tests/test_baselines.py": "e432777447540ae279fd7fe2f01af2800b78686775f71d7b80708dfd4f5668af",
+    "tests/test_spatial_metrics.py": "dce54373dc5c3877f76c076a7d656eafa1ab7cfc521e65eb580141af65de3a7e"
+  },
+  "limitations": [
+    "Component integration only; full Wave 4 end-to-end validation is pending.",
+    "Actual CPU checks use original analytic fixtures. No quality, GPU, real-time or external-data claim.",
+    "Initial Ruff invocation used a nonexistent metrics path; corrected to the observed src/repixel/evaluation/spatial_metrics.py before recording these passing checks."
+  ]
+}

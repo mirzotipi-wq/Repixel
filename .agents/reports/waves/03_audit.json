@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "wave": 3,
+  "transition_review": {
+    "status": "approved",
+    "reviewer": "030",
+    "reviewer_execution_identity": "/root/a030",
+    "execution_kind": "independent_agent",
+    "continuation_of_assignment": "A030",
+    "reviewed_at": "2026-12-02T00:48:31.949742+00:00",
+    "reviewed_root_commit": "f95107982705398d3c530f6e7bda433b72208df0",
+    "decision": "Approve the actual source-bound Wave 3 archive, concise handoff and all ten Wave 4 contexts at revision 71. The current owner continuation and independently reviewed migrated policy authorize bounded Wave 4 work within remaining resources after integration of this review. The historical Wave 2 pause is not a current prohibition. This same-worker review does not itself dispatch workers, mutate state, reset attempts or authorize a new experiment stage.",
+    "dispatch_authorized": true,
+    "dispatch_conditions": [
+      "Use the reviewed current state and policy; recheck remaining resources at dispatch without resetting the original clock, attempts or accounting.",
+      "Initial distinct workers are A033, A034 and A035, within concurrency three and their exact registered scopes. A031 and A032 wait for accepted A033 APIs.",
+      "Continue bounded original-data CPU implementation checks under the existing owner authorization. Paid API, external datasets or weights, GPU jobs and expensive training remain outside that authorization.",
+      "Keep A026 MSE plumbing separate from the deferred S1 L1 experiment and its promotion criteria. Same-worker follow-ups and this review are not additional executions."
+    ],
+    "source_state": {
+      "path": ".agents/reports/handoffs/wave_03_state.json",
+      "revision": 71,
+      "canonical_sha256": "bc089b54920e1dcd29caca9e1650b249ca1666a3fa8c02011c0a5df4492d521f",
+      "file_sha256": "9d6ada55d6f7edc59d1eb0d5514f5ce34d129baa87f6a43b222b67925bd143fe",
+      "bytes": 1251446,
+      "status": "running"
+    },
+    "full_evidence": {
+      "path": ".agents/reports/handoffs/wave_03.json",
+      "sha256": "1d192a5adb24e94d9ecde128b2c5bce426342a28de38e94dece8e80c4b9ef801",
+      "bytes": 171196
+    },
+    "full_markdown": {
+      "path": ".agents/reports/handoffs/wave_03.md",
+      "sha256": "197afd33b21ff6766e295c60c897b9f4696e309ba6c4fe9a2a375d37a4047951",
+      "bytes": 166165
+    },
+    "concise_handoff": {
+      "path": ".agents/reports/handoffs/wave_03_context.json",
+      "sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+      "bytes": 24784
+    },
+    "concise_markdown": {
+      "path": ".agents/reports/handoffs/wave_03_context.md",
+      "sha256": "49a8686d0edf95b02e89619d6d70b61aceb616506b3df4560c4558c94cdc7836",
+      "bytes": 28148
+    },
+    "context_validation": {
+      "path": ".agents/reports/handoffs/wave_03_context_validation.json",
+      "sha256": "54cfdba7e2ab74f248f4cfe78ee2cafdb2af38a163013cd60a6b3f6f4bcbac3e",
+      "bytes": 5002
+    },
+    "registry_sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+    "registry_canonical_sha256": "e638da9d0faa7ed44b55868f009a615341182f3ff8393b2e1351fe0f0fedbb7f",
+    "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+    "source_snapshot_commit": "6ca181a2cb97903ee4836f60449a0c497868f115",
+    "source_snapshot_boundary": "Only generated handoff/context artifacts differ between the concise preparation source commit and the reviewed final commit.",
+    "selected_contract": {
+      "name": "ReplicateResidual-SDR-v1",
+      "source": "research/implementation_spec.md and configs/research/experiment_matrix.json",
+      "plain": "Plain24-R: replication-padded Conv3->24/ReLU, Conv24->24/ReLU, Conv24->24/ReLU, Conv24->3s^2, PixelShuffle(s), add identical half-pixel bilinear RGB baseline. Params 13692 at2x and21504 at4x.",
+      "residual": "Res16x3-R: linear Conv3->16 stem; three independent f+0.1*Conv16->16(ReLU(Conv16->16(f))) blocks; Conv16->3s^2 head; shuffle and add same baseline. No stem ReLU, normalization, dropout or post-add activation. Params16108/21328.",
+      "initialization": "Each learned3x3 uses replication padding1, stride1,dilation1,groups1,bias. Non-head weights Normal(0,sqrt(2/(9*Cin))), biases0. Head weights/biases0. Initial prediction is exactly baseline; first update has zero trunk gradient, so verify head updates before expecting trunk gradients.",
+      "geometry": "FP32 RGB linearSDR inputs0..1; predictions remain unclipped for loss/metrics. Native scales2or4. Bilinear input coordinate (output_index+0.5)/scale-0.5 with edge clamping and align_corners=False.",
+      "temporal": "Backward jitter-free normalized UV; previous raw coordinates subtract previous jitter, output history never subtracts jitter twice. Positive axial depth meters and predicted previous-view depth are distinct. Validate every positive-weight interpolation tap and reset conservatively. HDR and useful game-quality evidence remain deferred."
+    },
+    "selected_source_bindings": [
+      {
+        "path": "research/implementation_spec.md",
+        "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+        "bytes": 18495
+      },
+      {
+        "path": "configs/research/experiment_matrix.json",
+        "sha256": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+        "bytes": 33066
+      },
+      {
+        "path": "research/license_register.json",
+        "sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+        "bytes": 86210
+      },
+      {
+        "path": ".agents/config/agent_registry.yaml",
+        "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+        "bytes": 165544
+      }
+    ],
+    "reviewed_document_bindings": [
+      {
+        "path": "README.md",
+        "sha256": "0c3aa56f05c42815704c1821f95e7ccec8d7e6906e56460c3a7731f569a3e004",
+        "bytes": 6815
+      },
+      {
+        "path": "PROJECT_STATUS.md",
+        "sha256": "2fdd95b3995ed9e87255ddc8aacce515027542b326d329edb14ad39c007f8f83",
+        "bytes": 7425
+      },
+      {
+        "path": "HANDOFF.md",
+        "sha256": "5f58c9954e07e92cd17c685a7efe659157f2fdb8d99a86a1685c1297ab51c332",
+        "bytes": 5916
+      },
+      {
+        "path": "NEXT_WAVE.md",
+        "sha256": "492402528dc5e816e6906de3605e86c558657c2dd7179ba7618ea7214ada9ad8",
+        "bytes": 3695
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "sha256": "f72621f95aa55940c02ed1d81ee43b06010363130b7745aa690047b7a2cb74a7",
+        "bytes": 18303
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+        "bytes": 3932
+      },
+      {
+        "path": "docs/CONTINUATION_80.md",
+        "sha256": "6ed2947d8d141cd9bd0ed930ea3904e4044c30a9b61343b205c987b3525d86f5",
+        "bytes": 3457
+      },
+      {
+        "path": ".agents/config/continuation_20261201.json",
+        "sha256": "950efe429a4e4ceaa847f2e9230d707ff130ecc54902aaaa4752a80f4c35beef",
+        "bytes": 1324
+      },
+      {
+        "path": ".agents/config/system.yaml",
+        "sha256": "69984935884b08d33b7cf12fe19891b46e0c291ab44f5fdba735a7584d4a0d99",
+        "bytes": 3871
+      },
+      {
+        "path": ".agents/state/capability_matrix.json",
+        "sha256": "5b311d5af9b1eed30858c41e3991119f3b2da170484820e6951aa21e315a3b70",
+        "bytes": 6599
+      }
+    ],
+    "contexts": [
+      {
+        "task_id": "A031",
+        "path": ".agents/reports/contexts/A031.json",
+        "sha256": "f1a689c9b6ec9c2c96ff17cb61e8d9f4b2fc2bac0efe4006c6e95ccdfb2b2fbc",
+        "bytes": 31361,
+        "serialized_bytes": 31360,
+        "estimated_tokens": 7840,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A032",
+        "path": ".agents/reports/contexts/A032.json",
+        "sha256": "a27a0ce25c06ee84174ba4c2d9b5d085c5145584df223e77845b3dce3c7858bd",
+        "bytes": 31344,
+        "serialized_bytes": 31343,
+        "estimated_tokens": 7836,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A033",
+        "path": ".agents/reports/contexts/A033.json",
+        "sha256": "8a4b3fcf724955c7f3f001c49dba374da351ab509358a1f94e17135fc0a3fd42",
+        "bytes": 31324,
+        "serialized_bytes": 31323,
+        "estimated_tokens": 7831,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A034",
+        "path": ".agents/reports/contexts/A034.json",
+        "sha256": "26ecc655ec01a61ecdd466fe4a9aebfc97594a10042361b4e37efb47dc95da76",
+        "bytes": 31327,
+        "serialized_bytes": 31326,
+        "estimated_tokens": 7832,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A035",
+        "path": ".agents/reports/contexts/A035.json",
+        "sha256": "a6914faf1af0f881c7cadb6c268d3bf7c3727b0e5797dc0b4d28f7b6a55e5456",
+        "bytes": 31358,
+        "serialized_bytes": 31357,
+        "estimated_tokens": 7840,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A036",
+        "path": ".agents/reports/contexts/A036.json",
+        "sha256": "3490e127eb5322b25a61a2e31827629f410a5c1992d788c28338df56f4ecafd1",
+        "bytes": 31395,
+        "serialized_bytes": 31394,
+        "estimated_tokens": 7849,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A037",
+        "path": ".agents/reports/contexts/A037.json",
+        "sha256": "020094c48b339e13ba3f1c281facf59f33a938f67302b68cd36e9f3856504280",
+        "bytes": 31363,
+        "serialized_bytes": 31362,
+        "estimated_tokens": 7841,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A038",
+        "path": ".agents/reports/contexts/A038.json",
+        "sha256": "69431c2f1344a1bb8e8c8d6806a30ace52004b78fa19ad5bf30ae7695b5d0760",
+        "bytes": 31401,
+        "serialized_bytes": 31400,
+        "estimated_tokens": 7850,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A039",
+        "path": ".agents/reports/contexts/A039.json",
+        "sha256": "b5abd1ce765b1ce5acda0c9fd00072708dc019fd3688c1156da61825a0fe1ce4",
+        "bytes": 31459,
+        "serialized_bytes": 31458,
+        "estimated_tokens": 7865,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A040",
+        "path": ".agents/reports/contexts/A040.json",
+        "sha256": "674c7f3c214a86ef3a901e6bc3d276612c08592e9295a9ec1cd145d21f17d203",
+        "bytes": 31390,
+        "serialized_bytes": 31389,
+        "estimated_tokens": 7848,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      }
+    ],
+    "context_budget": {
+      "max_bytes": 32768,
+      "max_estimated_tokens": 8000,
+      "limits_changed": false,
+      "serialized_bytes_range": [
+        31323,
+        31458
+      ],
+      "estimated_tokens_range": [
+        7831,
+        7865
+      ],
+      "complete_AGENTS_bytes": 3932,
+      "complete_concise_bytes": 24784,
+      "all_selected_contents_untruncated": true,
+      "omitted_file_count": 0,
+      "file_serialization_note": "Each context file includes one final LF beyond the compact serialized-byte accounting; actual file bytes also remain below the byte cap."
+    },
+    "schema_verification": {
+      "schema_definitions_checked": 5,
+      "handoffs": 2,
+      "state": 1,
+      "registry": 1,
+      "accepted_reports": 30,
+      "local_reference_resolution_only": true
+    },
+    "accepted_report_bindings": [
+      {
+        "task_id": "A001",
+        "report_sha256": "0422aa474a25220a2208b67f6e747a79624420a56361271b99fc69bf426bff41",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A002",
+        "report_sha256": "4536292bc025d49f4ccca1e9d01b4a32e87670f1238c103f0d598fd6dfab48db",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A003",
+        "report_sha256": "e2af58e196809a0cae8f93dd7edd6f63e4036432519e64117e2d91035e62fde0",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A004",
+        "report_sha256": "0a8ef288c17854cd98e8b3cec2a10ba30826d3ab396d2968c217c1e9d4b1b59b",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A005",
+        "report_sha256": "8d178802b263511627d4efb87ba759157b28a4791608b99cdb4391d27ed43e69",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A006",
+        "report_sha256": "bc969897da70a065608b2075b0f3a3da630cf3ede5c917ebbd6debfa64bb3246",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A007",
+        "report_sha256": "9898e2bffe0721d6d3cc1dc7a9568c93c7aa5ac5fbc20221f135f23b9cfa6347",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A008",
+        "report_sha256": "0ff2544d36d9e2c4f87a0a0fb296bdda85337eb87aaaa517008c40a55385aa8e",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A009",
+        "report_sha256": "da4b9e5c7d525fba946eebe9265a2673ac968ef8914c6e1cc471fc099782ea41",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A010",
+        "report_sha256": "c5f040e0e65d81c82670ca6628ddfcc714d10dc9dbde05425405e044373355f0",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A011",
+        "report_sha256": "b855d965053f0a14c650425c40d119b55d906562d4a6c25fad0a56015430f054",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A012",
+        "report_sha256": "9999161de9c86771b05e09ddf94b5678289d10dba7f04d129824907a43b7bbdb",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A013",
+        "report_sha256": "81a9e80fedf75bb8d366ddeecbad9a375b21953d3861be8f50ba3be7c205c701",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A014",
+        "report_sha256": "0aa8dedf4b58a62c57d0ffdce6c134f0676e4f4084c6bc8561799f9810e29b57",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A015",
+        "report_sha256": "becc1f5b8da2272a87ada80cf6eb4eee569950635abaa99cf7ef31a25069f0ef",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A016",
+        "report_sha256": "e8438a68223f4114d5cc404ab3d0849e3238437c90492a28c2492576a47221e7",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A017",
+        "report_sha256": "66bc3e9ba62fd3cc18cc69e56e99073767e9307ef3bb432d22e356049fd390a5",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A018",
+        "report_sha256": "660efb529be931d6bac74ea2887ff2e5243fe808432a0aee7fabeef779b24663",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A019",
+        "report_sha256": "1cb9bb669c05b075ffb9b80f937644815c9eba716d06ed7cb072ffa2a8c33ee8",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A020",
+        "report_sha256": "23bc43efdd7ea93c31171526d86095f1f45dc4b18fca16833724ab4c7baa1636",
+        "reviewer": "coordinator"
+      },
+      {
+        "task_id": "A021",
+        "report_sha256": "827a86a1fba5b464ea8340e3e8bb4384255786fe2c286408cabe805bf60f168b",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A022",
+        "report_sha256": "d941a0326d1a6e28d18aa993d5e69d8afd3671bdb4a12b7909bc2560a087431d",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A023",
+        "report_sha256": "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A024",
+        "report_sha256": "f117f332fffe9ae33353068ff150e1dab0859b7682f85044049dbcb815be4fb3",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A025",
+        "report_sha256": "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A026",
+        "report_sha256": "1f304eab969872d7fad03db9e0287dcffc6e4426a738c2ba4c98849e8c6c8c7d",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A027",
+        "report_sha256": "ce0764af3a55cbaf5c116a822269065fa33afc93b886c4a1ba82283e4a97640b",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A028",
+        "report_sha256": "ee51d48a351106cf387642a7853a1e38dbf58fbca2a549c95873f3b64dd3179d",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A029",
+        "report_sha256": "3e3aaa2723c5d4daa95956ac1adfd58fc90ecc9d170b753c96a218e88bd5d296",
+        "reviewer": "root-coordinator"
+      },
+      {
+        "task_id": "A030",
+        "report_sha256": "059a579235d188e2df803cb7646a49daa7138e70883da3fb06cfe9cbc380c82f",
+        "reviewer": "root-coordinator"
+      }
+    ],
+    "state_acceptance": {
+      "accepted_assignments": 30,
+      "current_wave": 4,
+      "pending_assignments": 70,
+      "pending_attempts": 0,
+      "audit_ok": true,
+      "audit_issues": [],
+      "meaning": "Current wave identifies the next pending wave. No Wave 4 assignment has started in the reviewed state."
+    },
+    "metadata_correction": {
+      "review": {
+        "path": ".agents/reports/audits/a029-format-migration-review.json",
+        "sha256": "f77d0107e594e29e1fb1e9a463492d1685552f539508e36d794b0375e59ab3c6",
+        "bytes": 5816
+      },
+      "original_state_archive": {
+        "path": ".agents/reports/audits/a029-format-original-state.json",
+        "sha256": "adcebb18d562f9a924a91730be8b8f2438deb90fb17d654d43a4c8be4903a704",
+        "bytes": 1237339
+      },
+      "original_reviewed_commit": "5c9a8ef0bec4e9c7ca632c851034a4a76b91d1ce",
+      "finding": "Strict schema validation found A029 benchmark_results as an object instead of the existing required array; the initial revision 69 transition was not approved.",
+      "resolution": "A029 wrapped only that mapping in a one-element list. The independently reviewed exact maintenance migration appended a corrected snapshot/review to the same attempt, preserved original raw evidence and approvals, and strengthened the existing 23 array-field checks without changing schemas.",
+      "original_report_sha256": "5c8bc06a1565e2437f7a7ab93efed112f43d22d06d38085899c23ce3e224f8e7",
+      "corrected_report_sha256": "3e3aaa2723c5d4daa95956ac1adfd58fc90ecc9d170b753c96a218e88bd5d296",
+      "original_history_and_resource_preservation_verified": true,
+      "same_attempt_count": 1,
+      "additional_executions": 0,
+      "same_worker_resumption_record": {
+        "task_ids": [
+          "A030"
+        ],
+        "occurrence_count": 2,
+        "additional_distinct_workers": 0,
+        "history_preserved": true
+      },
+      "current_projections_schema_valid": true,
+      "historical_original_report_still_nonconforming": true
+    },
+    "runtime_evidence_boundaries": {
+      "root_acceptance_receipt": {
+        "path": ".agents/reports/audits/continuation-30-checks.json",
+        "sha256": "87e872765d7d734a55af3d60872247fc3d037141c083daf6fb7b88cf1e7dbe4c",
+        "bytes": 28155
+      },
+      "root_acceptance_source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+      "root_p0_recorded": {
+        "total_actual_updates": 12,
+        "exact_final_parameter_optimizer_rng_cursor_equality": true,
+        "supervised_wall_seconds_including_startup_cleanup": 4.035200045000238,
+        "peak_child_rss_bytes": 338976768,
+        "retained_artifact_bytes_before_cleanup": 957014,
+        "retained_artifact_bytes_after_cleanup": 0,
+        "cleanup_verified": true
+      },
+      "root_p0_source_hashes_verified_unchanged": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "configs/research/experiment_matrix.json": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+        "research/implementation_spec.md": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+        "research/license_register.json": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+        "research/references/attention.json": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9",
+        "research/references/cnn_residual.json": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+        "research/references/flow_antialiasing.json": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3",
+        "research/references/hdr_depth.json": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+        "research/references/spatial_sampling.json": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498",
+        "research/references/subpixel_upsampling.json": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+        "research/references/temporal_reconstruction.json": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b",
+        "src/repixel/data/acquisition.py": "791cf1545d60a277aae754ce399ad74cf2dd89b1b3478adb6fb071c64fc03c4a",
+        "src/repixel/data/augmentation.py": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb",
+        "src/repixel/data/dataset.py": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2",
+        "src/repixel/data/degradation.py": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+        "src/repixel/data/manifests.py": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+        "src/repixel/data/synthetic.py": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+        "src/repixel/training/checkpoint.py": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4",
+        "src/repixel/training/engine.py": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b",
+        "src/repixel/training/reproducibility.py": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316",
+        "src/repixel/training/tracking.py": "0d6e111586329f8bc1b2b4a9b08e66d281581383240f293e1f7710ae558c33f6",
+        "tests/test_training_integration.py": "0add988699d023e0ea048cb87c35539cd157ee1789f3a6084b28d9093bf1184a"
+      },
+      "hosted_ci_receipt": {
+        "path": ".agents/reports/audits/continuation-hosted-ci.json",
+        "sha256": "a5c1c6a322f5d0bdd0d873cf29a5aa0aedd3445a87caf20d762f0913ea6d9a95",
+        "bytes": 6108
+      },
+      "recorded_hosted_source_commit": "5fef5667d6ffacf8a0e99a7b864b13082db90e38",
+      "recorded_hosted_run_id": 46779794269,
+      "publication_receipt": {
+        "path": ".agents/reports/audits/continuation-publications.json",
+        "sha256": "ec4bde589117177d0415e233d14d4b20fe7a16d948b86c200a179f256e861540",
+        "bytes": 11059
+      },
+      "A030_publication_blobs_verified": 4,
+      "reviewed_governance_changes_since_root_runtime_tests": [
+        ".agents/orchestration/orchestrator.py",
+        "scripts/correct_a029_report_format.py",
+        "scripts/report_assignment.py",
+        "scripts/validate_repository.py",
+        "tests/test_report_format_correction.py"
+      ],
+      "interpretation": "The stored local and hosted receipts belong to their exact earlier runtime source checkpoints. The separate metadata/stdlib validation correction has its own five-test independent review. This transition review did not rerun training or query hosted CI."
+    },
+    "resource_observation": {
+      "observed_at": "2026-12-02T00:48:31.949742+00:00",
+      "policy": {
+        "schema_version": 1,
+        "max_concurrent_agents": 3,
+        "max_attempts_per_task": 2,
+        "agent_timeout_seconds": 1800,
+        "max_campaign_tasks": 100,
+        "max_campaign_tokens": 200000,
+        "max_campaign_api_cost_usd": 0,
+        "max_campaign_compute_seconds": 14400,
+        "max_campaign_wall_seconds": 43200,
+        "max_campaign_gpu_seconds": 0,
+        "max_campaign_gpu_cost_usd": 0,
+        "max_command_output_bytes": 65536
+      },
+      "original_clock": {
+        "boot_id": "ed8d93f0-b0b7-4b1d-9455-c2a1b6567e02",
+        "monotonic_seconds": 4291.572965538,
+        "wall_seconds": 1796158816.5614464
+      },
+      "remaining_wall_seconds_at_check": 29504.700302919002,
+      "owned_local_ledger_spent": {
+        "api_cost_usd": 0,
+        "compute_seconds": 0,
+        "gpu_cost_usd": 0,
+        "gpu_seconds": 0,
+        "tokens": 0
+      },
+      "owned_local_ledger_reserved": {
+        "tokens": 0,
+        "api_cost_usd": 0,
+        "compute_seconds": 0,
+        "gpu_seconds": 0,
+        "gpu_cost_usd": 0
+      },
+      "breaches": [],
+      "coverage": "Owned local commands after policy adoption; earlier and external usage is unmeasured",
+      "limitation": "Zero counters describe only this owned-local ledger. Manual, external and session totals remain unknown; these counters do not mean zero actual usage."
+    },
+    "checks": [
+      "Frozen root and detached review checkout were clean at the exact reviewed commit; all bound files match Git blobs and each other. Canonical state equals the preserved revision 71 handoff snapshot.",
+      "Five local schema definitions validated; both handoffs, current state, 100-task registry and all 30 current accepted reports passed Draft 2020-12 validation with local references and format checking.",
+      "Runtime state audit passed; all 30 current report hashes equal their independent reviews, preserved snapshots and disk reports. Seventy pending assignments have no attempts or reports.",
+      "Full handoff rebuilt exactly after ignoring only generated_at; both full and concise Markdown twins are byte-equivalent to render_handoff output.",
+      "Every A031-A040 context was parsed and rebuilt byte for byte; registry objectives, scopes, dependencies and acceptance criteria match both handoffs. Complete AGENTS and concise content, hashes, counts and independent byte/token calculations match all ten validation entries.",
+      "Read current README, PROJECT_STATUS, HANDOFF, NEXT_WAVE and full ARCHITECTURE. Checked selected research/model/source/license pins, half-pixel baseline, replication padding, native scale, zero-head initialization and MSE versus deferred S1 L1 boundaries.",
+      "All 22 stored P0 source hashes match the actual tested commit and reviewed source; the exact recorded configuration, approved protocol row, twelve-update counts, loss/parameter trajectories, parent lineage, final equality, resource bounds and cleanup are internally consistent. These are previously executed receipts, not new executions.",
+      "The four A030 publication blob identities match actual accessible local Git objects at the recorded public checkpoint and current files. Current CI text keeps the recorded hosted runtime source separate from subsequent governance changes.",
+      "The original report-format defect is resolved only in current projections; historical raw state/report/review evidence is retained. Two same-worker resumption observations add no workers or attempts. Policy, original clock and all other task state remain unchanged.",
+      "No neural/data runtime was imported, no training was executed, and no canonical state or publication was changed by this transition review."
+    ],
+    "limitations": [
+      "This is continuation of the original independent worker /root/a030, not another worker. The original A030 assignment report remains unchanged.",
+      "P0 is scalar CPU plumbing. Spatially constant LR cannot establish general interpolation geometry, useful image quality or neural-model generalization; zero-momentum SGD does not test momentum-state tensors. No GPU, renderer or production capability is inferred.",
+      "A026 currently supports CPU FP32 MSE only. S1 remains a separately deferred L1 experiment; a MSE run cannot establish S1 acceptance or trigger further training automatically.",
+      "The full archive retains the explicitly dated 2026-12-01 capability matrix assessment. PROJECT_STATUS labels it historical pending A097; current concise maturity is limited to observed CPU plumbing.",
+      "The full archive intentionally contains a 16,384-byte ARCHITECTURE excerpt marked truncated=true. The complete 18,303-byte file was independently read and its full hash is bound above. All mandatory selected AGENTS and concise context content is complete.",
+      "Historical raw A029 report snapshots retain the original list-type defect for evidence integrity. Strict report-schema claims apply to all 30 current projections; the enclosing state schema permits archived raw objects.",
+      "Review identities and runtime/CI reports are attestations, not cryptographic authentication. This review verified stored source bindings and local Git blobs; it did not rerun recorded suites, query CI or reconstruct deleted temporary P0 checkpoints.",
+      "The first final verifier attempt stopped on its own assumption that all historical hosted receipts used the same key shape. Only the scratch receipt reader was corrected; the subsequent complete verification passed without repository changes.",
+      "Context condensation occurred before this final review. Approval covers the final exact content, regeneration and unchanged caps; the earlier refused generation is not represented as a successful context package.",
+      "Remaining resource observations are time-specific. Dispatch must recheck them and preserve the original allowance and unknown external/session usage."
+    ],
+    "commands_executed": [
+      "git diff 0137e8c310a1b2d1b79db12dbd0f3e3d74d7b8ac f95107982705398d3c530f6e7bda433b72208df0 -- AGENTS.md README.md PROJECT_STATUS.md HANDOFF.md .agents/reports/dispatch/continuation_80.json .agents/reports/audits/continuation-hosted-ci.json .agents/reports/audits/continuation-publications.json",
+      "Read actual full/concise/state/validation files, all ten context files, current documentation, registered assignments, research source pins and source-bound local/hosted receipts.",
+      "python3 -B /workspace/scratch/6182f1039fa3/a030-evidence/transition_verify.py --target f95107982705398d3c530f6e7bda433b72208df0 --revision 71",
+      "git diff --check; exact authorized one-file change check before commit."
+    ],
+    "verification_receipt": {
+      "exit_code": 0,
+      "elapsed_seconds": 1.056638086996827,
+      "timed_out": false,
+      "verifier_path": "/workspace/scratch/6182f1039fa3/a030-evidence/transition_verify.py",
+      "verifier_sha256": "6f45ee0caf71fc1fe467a2668b36710729b0a05afa46c236e7d80bed79e5123d",
+      "scratch_log_sha256": "58e750f097a201fd0fd20c8d79c49a7db351018751f141459215d25e475c10f4",
+      "scratch_result_sha256": "d9e2e12b7c65f89366bb5beae718680ac0e849971b7304b34a869a4ac6e96e25",
+      "no_training_imports": true,
+      "canonical_state_unchanged": true
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Current work
 
-The owner requested eighty distinct workers to complete A021–A100 after the original twenty accepted assignments. This continuation is active. **A001–A030 are independently accepted; the Wave 3 transition review is pending.** Read canonical state for subsequent progress. The previous twenty-assignment pause is historical and remains preserved in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md).
+The owner requested eighty distinct workers to complete A021–A100 after the original twenty accepted assignments. This continuation is active. **A001–A030 and A033–A035 are independently accepted; A031, A032 and A036 are running under the approved Wave 3 transition.** Read canonical state for subsequent progress. The previous twenty-assignment pause is historical and remains preserved in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md).
 
 The current implementation includes source and split validation, original synthetic fixtures, exact paired degradation, aligned tensor loading, bounded real CPU optimizer updates, atomic pickle-free checkpoint recovery, and immutable local experiment history. Exact deterministic CPU resumption is tested. These capabilities establish data/training plumbing, not useful reconstruction quality, a complete RePixel neural model, GPU inference, or game integration.
 
@@ -27,11 +27,11 @@ Three independent workers can run concurrently alongside the coordinator. Paid A
 
 Pausing, resuming, restarting, replacing state or creating a new campaign does not renew an exhausted allowance. Read [continuation method and evidence](docs/CONTINUATION_80.md) for the migration and publication details.
 
-## Finish the current wave
+## Current spatial implementation
 
-A029 verified seeded CPU repeats and explicitly disabled GPU memory estimates. A030 composed every accepted public data/training API from a clean checkout under frozen P0: sixteen original examples, three four-update trajectories, twelve actual updates, exact final parameter/optimizer/RNG/cursor equality, and unchanged parent checkpoint/history. Worker and independent root invocations both passed; each invocation independently respects the ninety-second, one-GiB-RSS and thirty-two-MiB-artifact ceilings. The scalar result is plumbing evidence only. P0's constant LR and zero-momentum SGD do not establish general interpolation geometry, useful neural quality or momentum-buffer coverage.
+Wave 3 is closed with thirty accepted assignments. The full archive, revision71 snapshot, complete concise handoff and all A031–A040 contexts were independently reviewed by A030; the exact approval is in .agents/reports/waves/03_audit.json. Thirteen distinct continuation workers are now dispatched, including A033 reconstruction helpers, A034 interpolation baselines and A035 metrics. A031/A032 follow accepted A033 APIs; A036 optional perceptual evaluation, A037 training adapter and A038 inference complete the first eight before A039 evaluation and A040 independent acceptance.
 
-All ten Wave 3 assignments are accepted. Generate the full archive and a source-state snapshot. Prepare a complete concise handoff under the unchanged 32,768-byte and 8,000-estimated-token context limits. Have the independent wave auditor verify the archive, state, concise handoff and all next-wave contexts by hash before dispatching A031–A040. Preserve unresolved limitations and use the registry's exact scopes/dependencies.
+Preserve the selected ReplicateResidual-SDR-v1 geometry, replication padding and zero residual heads. The current engine supports MSE only; deferred S1 specifies L1 and has not run. P0 proved scalar data/training/recovery composition, with constant-LR and zero-momentum limitations. The A029 schema correction changed one report container only, preserved original raw history, and added no execution. All23 schema array fields now require lists.
 
 ## Publication and recovery
 

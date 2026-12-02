@@ -289,6 +289,25 @@
           "path": ".agents/reports/agents/029.md",
           "blob_sha": "4327292c9427c44eff06f47670043896c0e646ab"
         }
+      ],
+      "report_format_corrections": [
+        {
+          "local_worker_commit": "5f7c6e17c72be092b367acf64d4230cd3fe64f7b",
+          "public_source_checkpoint": "b90ca21ae39b00c341839b1c46205a81fe073663",
+          "all_worker_file_blobs_verified_equal": true,
+          "files": [
+            {
+              "path": ".agents/reports/agents/029.json",
+              "blob_sha": "ab4aaa8453416f868620e8071ac5458fea07a4e3"
+            },
+            {
+              "path": ".agents/reports/agents/029.md",
+              "blob_sha": "e643c02ccb463e6e8f126a4d361348a4bdc7697f"
+            }
+          ],
+          "original_evidence_preserved": true,
+          "additional_executions": 0
+        }
       ]
     },
     {

@@ -2,20 +2,23 @@
 
 ## Active continuation
 
-**30/100 assignments accepted.** Ten distinct continuation workers have been dispatched and independently accepted. A021–A030 implement and verify the original-data/CPU-training/checkpoint/lineage workflow. The frozen P0 experiment passed both worker and independent coordinator runs. The complete Wave 3 handoff and next-wave contexts still require transition review before spatial-model dispatch. Canonical state is authoritative for later progress; registration, dispatch, authored completion and independent acceptance remain different records.
+**33/100 assignments accepted.** Sixteen distinct continuation workers have been dispatched; thirteen are independently accepted. A033–A035 provide tested reconstruction layers, interpolation baselines and explicit spatial metrics. A031, A032 and A036 are implementing the selected CNN, residual network and optional perceptual adapter. A021–A030 provide the accepted original-data/CPU-training/checkpoint/lineage workflow, including independently reproduced frozen P0 results. The complete Wave 3 handoff and next-wave contexts have independent transition approval. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion and independent acceptance remain different records.
 
 | Wave | State at this checkpoint | Scope |
 | --- | --- | --- |
 | 1: A001–A010 | Accepted, transition reviewed | Engineering foundation and governance |
 | 2: A011–A020 | Accepted, transition reviewed | Numerical, architecture, temporal and provenance research |
-| 3: A021–A030 | Ten accepted; transition review pending | Data, CPU training, recovery and evidence |
-| 4–10: A031–A100 | Pending | Spatial/temporal models, runtime, renderer/SDK, robustness and final audits |
+| 3: A021–A030 | Ten accepted; transition independently approved | Data, CPU training, recovery and evidence |
+| 4: A031–A040 | Three accepted, three running | Spatial models, interpolation and evaluation |
+| 5–10: A041–A100 | Pending | Advanced/temporal models, runtime, renderer/SDK, robustness and final audits |
 
 ## Current capability
 
 The data toolkit validates full source/license/attribution/content/split records, generates original spatial and analytic temporal fixtures, builds exact native 2x/4x LR/HR pairs, and loads/augments aligned tensors. Source identity and runtime-transformed samples remain distinct. External acquisitions remain blocked under the current approved data scope.
 
 The training engine performs real CPU FP32 MSE updates with accumulation, cooperative cancellation and accurate actual-step accounting. Atomic pickle-free checkpoints include model/optimizer/scheduler/RNG, a mid-input-batch cursor, and embedded config/manifest/source identities. Deterministic uninterrupted, repeated and resumed scalar runs agree exactly in the tested environment. Immutable run records preserve terminal state, parent checkpoint lineage, prior measurements, UTC/monotonic timing and explicit unknown usage.
+
+The spatial primitives now implement the frozen zero-initialized reconstruction head, exact pixel-shuffle channel phases, three classical interpolation modes and explicit PSNR/SSIM contracts. Independent focused runs passed 20 helper tests / 132 subtests, 18 baseline tests / 199 subtests and 30 metric tests / 94 subtests. Reports and source-bound coordinator reviews preserve each actual command and numerical limitation; these are focused component results, with integrated wave validation still to come.
 
 These are experimental CPU data/training capabilities. No complete learned RePixel architecture or useful-quality trained model, temporal reconstruction backend, Vulkan inference engine, renderer, or game integration is accepted yet. Analytic motion fixtures are not a temporal reconstruction implementation. Existing C/C++ code still validates buffer layouts rather than processing pixels.
 
@@ -34,9 +37,11 @@ The thirty-assignment local integrated source passed 340 tests and 753 subtests,
 | `.agents/reports/handoffs/` | Full wave archives, concise contexts, source snapshots and closeouts |
 | `.agents/reports/audits/continuation-publications.json` | Exact worker-file mappings to accessible GitHub source checkpoints |
 
+The [corrected thirty-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/b90ca21ae39b00c341839b1c46205a81fe073663) also passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46782098513): **345 CPU-neural tests and 783 subtests**, with only the optional JSON Schema validator skipped; 145 standard-library governance tests and all lint/format checks passed. This includes the five report-correction regressions. The source-bound receipt distinguishes this result from earlier checkpoints.
+
 ## Current gate and limits
 
-All ten Wave 3 assignments are accepted. Independently review the full/concise handoff and every next-wave context before spatial-model dispatch. The [continuation migration](.agents/config/continuation_20261201.json) extends the original campaign to 43,200 total wall seconds and 14,400 owned-local command seconds while preserving history. Context caps and three-worker concurrency remain unchanged; API/GPU allowances remain zero. [Handoff](HANDOFF.md) gives the active clock and continuation procedure.
+All ten Wave 3 assignments, the full/concise handoff and all ten next-wave contexts have independent approval. Begin bounded spatial implementation in the reviewed dependency order. The [continuation migration](.agents/config/continuation_20261201.json) extends the original campaign to 43,200 total wall seconds and 14,400 owned-local command seconds while preserving history. Context caps and three-worker concurrency remain unchanged; API/GPU allowances remain zero. [Handoff](HANDOFF.md) gives the active clock and continuation procedure.
 
 External/session token usage, worker compute and billing remain unknown. A zero owned-local ledger charge does not mean zero session resource use. Current acceptance is not a production-readiness claim. The versioned capability matrix is a dated earlier assessment; A097 will reassess all subsystems against the final implementation evidence.
 
