@@ -3,8 +3,8 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 126,
-  "source_state_sha256": "cdd9b776c5ad78be04983b93ed2b517d5afa54c7d469d3c1a084eb62a5fc28d8",
+  "source_state_revision": 135,
+  "source_state_sha256": "26e5c40ec0993c6c489ed685d907ba6b3aa9743626e6e0586966252846c56765",
   "view_kind": "wave_status",
   "waves": [
     {
@@ -153,8 +153,12 @@
       "wave": 5
     },
     {
-      "accepted_task_ids": [],
-      "status": "pending",
+      "accepted_task_ids": [
+        "A051",
+        "A052",
+        "A053"
+      ],
+      "status": "in_progress",
       "task_ids": [
         "A051",
         "A052",
@@ -168,9 +172,6 @@
         "A060"
       ],
       "unaccepted_task_ids": [
-        "A051",
-        "A052",
-        "A053",
         "A054",
         "A055",
         "A056",

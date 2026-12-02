@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "owner_request": "Get mirzotipi-wq/Repixel to 70/100 truly end to end.",
+  "public_base_commit": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+  "target_accepted_assignments": 70,
+  "initial_accepted_assignments": 50,
+  "transition05_review": ".agents/reports/waves/05_audit.json",
+  "main_only": true,
+  "resource_policy_changed": false,
+  "paid_api_or_gpu_work": false,
+  "workers": [
+    {
+      "identity": "/root/a051_state",
+      "assignment": "A051",
+      "execution_kind": "independent_agent",
+      "role": "history state and accumulation"
+    },
+    {
+      "identity": "/root/a052_reprojection",
+      "assignment": "A052",
+      "execution_kind": "independent_agent",
+      "role": "motion reprojection"
+    },
+    {
+      "identity": "/root",
+      "assignment": "A053",
+      "execution_kind": "sequential_assignment",
+      "role": "optional original translation flow"
+    },
+    {
+      "identity": "/root/a054_rejection",
+      "assignment": "A054",
+      "execution_kind": "independent_agent",
+      "role": "depth/surface history rejection"
+    },
+    {
+      "identity": "/root",
+      "assignment": "A055",
+      "execution_kind": "sequential_assignment",
+      "role": "history clipping and tradeoff diagnostics"
+    },
+    {
+      "identity": "/root/a058_metrics",
+      "assignment": "A058",
+      "execution_kind": "independent_agent",
+      "role": "temporal metrics and original sequences"
+    }
+  ],
+  "support_workers": [
+    {
+      "identity": "/root/transition05_review",
+      "role": "independent transition review, then independent A053 review"
+    },
+    {
+      "identity": "/root/transition05_review/context_semantics",
+      "role": "independent frozen-context and fixture semantic check"
+    },
+    {
+      "identity": "/root/environment70",
+      "role": "isolated CPU/native toolchain and clean baseline"
+    }
+  ],
+  "created_at": "2026-12-02T10:45:21.530697+00:00",
+  "notes": [
+    "Dispatch is separate from acceptance. Actual source-bound report/review records determine progress.",
+    "Three registered assignments active in this batch. Support workers do not increment the acceptance count.",
+    "Previous accepted reports and resource policy remain immutable; current updates use the reviewed orchestration entrypoints."
+  ]
+}

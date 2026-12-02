@@ -1,0 +1,329 @@
+{
+  "agent_id": "052",
+  "specialization": "Motion-vector reprojection",
+  "objective": "Implement reprojection with documented units, direction and sample coordinates.",
+  "initial_repository_state": {
+    "base_commit": "a2f9680d8af747eac53cc738741253e7fbfae842",
+    "worktree": "/workspace/scratch/37d827b2587d/worktrees/a052",
+    "mode": "detached worktree; main-only integration belongs to the coordinator",
+    "scope": [
+      "src/repixel/temporal/reprojection.py",
+      "tests/test_reprojection.py",
+      ".agents/reports/agents/052.json",
+      ".agents/reports/agents/052.md"
+    ],
+    "context": "Wave 5 transition approved at base; root dispatched and started A052 in canonical state. Historical milestone status prose at this base still describes the prior pending transition. No campaign state or unassigned source was modified by this worker."
+  },
+  "context_received": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+      "bytes": 3932
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "a15b27686407cf617ac0c68f4da089a34d711b975cd4c9b2019f4184304850d6",
+      "bytes": 7945
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "6448b96dde3c87139f190716d9b28e2defa779958428d6ad00bad22ea30b47d2",
+      "bytes": 4638
+    },
+    {
+      "path": ".agents/reports/handoffs/wave_05_context.md",
+      "sha256": "83635a88a8d1e13dc55744ad40a8a3669f1e5d8b810713d7bf18cf056f6b98b3",
+      "bytes": 18760
+    },
+    {
+      "path": ".agents/reports/contexts/A052.json",
+      "sha256": "4c550a0a06ddfe303529a5146c255e334d1b23cc4916dff269b2f89450dfb965",
+      "bytes": 26431
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_interface_plan.json",
+      "sha256": "ea3aedc3162b2189756da4932f8b63fbb48e0abcc4ff2449c5770f7578178dc8",
+      "bytes": 32932
+    },
+    {
+      "path": "research/temporal_reconstruction.md",
+      "sha256": "8d1df75ad9887ad794d73ebefac0631dd5987bbda2bfe6b1ea331e2c8143d13b",
+      "bytes": 18918
+    },
+    {
+      "path": "research/implementation_spec.md",
+      "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+      "bytes": 18495
+    },
+    {
+      "path": "src/repixel/data/synthetic.py",
+      "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "bytes": 24889
+    },
+    {
+      "path": "src/repixel/baselines.py",
+      "sha256": "3bcdb2b24a379fb52f18dca7941b31aee798273f3598155b7c7bcc874ca85a3d",
+      "bytes": 8425
+    },
+    "Direct A051 coordination fixed HistoryState attributes color/valid/age/depth/surface_id/output_extent and shared 1,048,576 pixel / 16,384 side caps. Frame mappings retain the existing auxiliary names and missing fields.",
+    {
+      "path": "src/repixel/temporal/state.py",
+      "source_commit": "e9edc066a347ba463521b9930b2f2d5fe4911eed",
+      "read_from": "/workspace/scratch/37d827b2587d/worktrees/a051/src/repixel/temporal/state.py",
+      "sha256": "a9236fd5e8736d6cf0d1a72b836ef5d642ea38a7df1cc1c7abbec2cbe0d1c4c4",
+      "purpose": "A051 final interface and explicit None auxiliary compatibility check without importing its commit into this worktree"
+    }
+  ],
+  "problems_investigated": [
+    "Different sampling rules are required for replicated current color versus visibility-backed temporal history.",
+    "Normalized backward jitter-free motion, current raw owners, accumulated output history, and raw previous-frame coordinates must remain distinct.",
+    "Averaging history depth or surface IDs before rejection can conceal a wrong surface.",
+    "Exact integer centers must not read or reject zero-weight neighboring taps; singleton axes require exact center support.",
+    "NaN/Inf and huge finite vectors must not be converted into unsafe integer indices or propagate through zero-weight arithmetic."
+  ],
+  "research_conducted": [
+    "Implemented the accepted local A015/A020 temporal equations and source-bound interface plan; no new external material, data, or pretrained weights were retrieved.",
+    "Inspected existing FrameRecord-v1 generation and the frozen spatial bilinear implementation; reused both in interoperability/parity tests.",
+    "Checked algebraically equivalent extent-ratio coordinate evaluation to preserve exact zero-motion identity on odd output dimensions without an epsilon."
+  ],
+  "decisions": [
+    "Use float64 coordinate/weight arithmetic and float32 returned RGB; canonical auxiliary arrays retain float32/int64/bool dtypes.",
+    "Expose HistoryWarp with all four individual tap depths, IDs, validity, finite-color masks, depth-valid masks, ages, active footprint, in-bounds masks, weights, and reason masks.",
+    "Separate support_valid from depth and identity acceptance: A054 must validate every tap_active tap before accumulating color.",
+    "Use the same clamped nearest owner floor(q+0.5) for every present auxiliary; ties choose the larger index and absent fields remain absent. Explicit None auxiliary values also remain None, matching A051 final validation semantics.",
+    "Reject the entire history footprint if any contributing tap is outside, invalid, has nonfinite RGB, or has age outside 1..8; never clamp, wrap, or renormalize partial history.",
+    "Use an explicit closed center-hull test and no tolerance or snapping; positive factor masks are computed before weight multiplication so floating underflow cannot erase required support.",
+    "Read only active in-bounds taps, sanitize invalid color before multiplication, and fill invalid returned color/age with finite zero.",
+    "Preserve surface ID zero as valid; unread IDs use -1, and nonfinite/nonpositive depths use zero plus tap_depth_valid=False."
+  ],
+  "alternatives_considered": [
+    "Rejected current-style history replication and partial-support weight renormalization because they manufacture visibility at newly exposed borders.",
+    "Rejected bilinear mixing of current motion/depth/ID ownership and averaging depth prior to rejection because surface correspondence would be obscured.",
+    "Rejected pointwise forward-flow negation and applying raw-frame jitter correction to unjittered accumulated history.",
+    "Rejected implicit coordinate epsilon/snapping; stored float32 vector quantization can cause conservative boundary rejection and is documented/tested explicitly.",
+    "Used a structural HistoryState protocol rather than a second persistent history class or importing unfinished sibling modules."
+  ],
+  "tools_used": [
+    "functions.exec / exec_command",
+    "apply_patch",
+    "collaboration messages to A051 and coordinator",
+    "Python 3.12.16 unittest",
+    "NumPy 2.3.5",
+    "Ruff",
+    "system Python jsonschema Draft202012Validator",
+    "git detached worktree"
+  ],
+  "files_created": [
+    "src/repixel/temporal/reprojection.py",
+    "tests/test_reprojection.py",
+    ".agents/reports/agents/052.json",
+    ".agents/reports/agents/052.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    {
+      "api": "current_coordinates(render_extent, output_extent, jitter_xy)",
+      "result": "float64 [2,OH,OW], R*(p+0.5)/O-J-0.5; WH extents and xy sample jitter in [-0.5,0.5)."
+    },
+    {
+      "api": "reconstruct_current(current_chw, coordinates)",
+      "result": "float32 [3,OH,OW] finite RGB, replicated bilinear borders, no color clipping."
+    },
+    {
+      "api": "select_current_auxiliary(frame, coordinates)",
+      "result": "Dictionary with int64 owner_xy [2,OH,OW] and original present auxiliary fields sampled at the shared nearest raw owner. Missing keys and explicit None buffers retain their absence representation."
+    },
+    {
+      "api": "reproject_history(history, backward_uv_output, output_extent)",
+      "result": "HistoryWarp; history identity compatibility is a caller precondition, while current-owner and per-tap depth/ID rejection are caller postconditions."
+    },
+    {
+      "history_warp": [
+        "color float32 [3,H,W]",
+        "support_valid bool [1,H,W]",
+        "min_age uint8 [1,H,W]",
+        "tap_weights float64 [4,1,H,W]",
+        "tap_active/tap_in_bounds/tap_valid/tap_finite/tap_depth_valid bool [4,1,H,W]",
+        "tap_depth float32 [4,1,H,W]",
+        "tap_surface_id int64 [4,1,H,W]",
+        "tap_age uint8 [4,1,H,W]",
+        "reason_masks values bool [1,H,W]"
+      ],
+      "tap_order": "top-left, top-right, bottom-left, bottom-right",
+      "reason_keys": [
+        "nonfinite_motion",
+        "nonfinite_coordinates",
+        "out_of_bounds",
+        "invalid_history",
+        "nonfinite_history_color",
+        "invalid_history_age"
+      ]
+    },
+    {
+      "api": "backward_pixel_motion_to_uv(backward_pixels, producer_extent)",
+      "result": "float64 [2,H,W]; explicit declared producer-pixel units, not inferred from array size."
+    },
+    {
+      "api": "observed_backward_flow_to_uv(observed_backward_pixels, render_extent, jitter_xy, previous_jitter_xy)",
+      "result": "float64 [2,H,W]; equal raw extents only, (flow-J_current+J_previous)/R."
+    },
+    {
+      "api": "raw_previous_coordinates(backward_uv, render_extent, previous_render_extent, jitter_xy, previous_jitter_xy)",
+      "result": "float64 [2,H,W]; distinct raw-image coordinate formula with both jitters and independently normalized extents."
+    },
+    "All allocations are bounded by per-plane 1,048,576 pixels and 16,384 per side. Malformed shapes/dtypes/extents/jitter raise ValueError before sampling; returned arrays do not alias source storage."
+  ],
+  "reasoning": "Current reconstruction may extend borders as a spatial assumption, but history reuse requires evidence for every contributing old sample. Shared nearest owners preserve categorical surface identity. Keeping support, depth/ID acceptance, and accumulation separate lets the downstream rejection layer inspect contradictory depths instead of accepting a blended value. Float64 evaluation improves determinism without weakening the strict valid-center hull.",
+  "commands_executed": [
+    {
+      "command": "git worktree add --detach /workspace/scratch/37d827b2587d/worktrees/a052 a2f9680",
+      "outcome": "created scoped detached worktree at the supplied approved base"
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nPYTHONPATH=src timeout 120s python -m unittest discover -s tests -p test_reprojection.py -v",
+      "outcome": "initial run failed importing nonexistent bilinear_resize; corrected the test to the observed public upscale(..., mode=\"bilinear\") API"
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nPYTHONPATH=src timeout 120s python -m unittest discover -s tests -p test_reprojection.py -v",
+      "outcome": "33 tests passed in 0.063 seconds before two additional strict numerical-support regression cases"
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nruff format src/repixel/temporal/reprojection.py tests/test_reprojection.py",
+      "outcome": "two scoped files formatted"
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nPYTHONPATH=src timeout 120s python -m unittest discover -s tests -p test_reprojection.py -v",
+      "outcome": "35 tests passed in 0.061 seconds; exit 0"
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nruff check src/repixel/temporal/reprojection.py tests/test_reprojection.py\nruff format --check src/repixel/temporal/reprojection.py tests/test_reprojection.py\ngit diff --check",
+      "outcome": "all lint checks passed, two files already formatted, diff whitespace clean; exit 0"
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nruff format src/repixel/temporal/reprojection.py tests/test_reprojection.py\nPYTHONPATH=src timeout 120s python -m unittest discover -s tests -p test_reprojection.py -v\nruff check src/repixel/temporal/reprojection.py tests/test_reprojection.py",
+      "outcome": "After final A051 None-auxiliary alignment, 35 tests passed in 0.115 seconds, two files left unchanged by formatter, Ruff passed; exit 0"
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nPYTHONPATH=src timeout 120s python - <<'PY'\nimport importlib.util\nimport sys\nimport numpy as np\nfrom repixel.data.synthetic import generate_sequence\nfrom repixel.temporal.reprojection import current_coordinates, reconstruct_current, select_current_auxiliary, reproject_history\nstate_path = '/workspace/scratch/37d827b2587d/worktrees/a051/src/repixel/temporal/state.py'\nspec = importlib.util.spec_from_file_location('a051_state_receipt', state_path)\nstate = importlib.util.module_from_spec(spec)\nsys.modules[spec.name] = state\nspec.loader.exec_module(state)\nframes = generate_sequence({'render_extent': [3, 2], 'scale': 2, 'frames': 2, 'seed': 52, 'objects': [], 'jitter_sequence': [[-0.25, 0.25], [0.25, -0.25]]})\nfirst, second = [state.validate_frame(frame) for frame in frames]\ncoords = current_coordinates(first['render_extent'], first['output_extent'], first['jitter_xy'])\ncurrent = reconstruct_current(first['lr'], coords)\nowner = select_current_auxiliary(first, coords)\nshape = owner['z_current_m'].shape\nold = state.commit_history(first, current, np.ones(shape, dtype=bool), np.ones(shape, dtype=np.uint8), owner['z_current_m'], owner['surface_id'])\nassert state.history_compatibility(old, second) == []\ncoords = current_coordinates(second['render_extent'], second['output_extent'], second['jitter_xy'])\nowner = select_current_auxiliary(second, coords)\nwarp = reproject_history(old, owner['backward_uv'], second['output_extent'])\nassert warp.support_valid.all()\nnp.testing.assert_array_equal(warp.color, old.color)\nmissing = dict(frames[1], z_pred_prev_m=None)\nassert select_current_auxiliary(state.validate_frame(missing), coords)['z_pred_prev_m'] is None\nprint('PASS: actual A051 immutable FrameRecord/HistoryState, changing jitter, output-history identity, and explicit None auxiliary interoperate')\nPY",
+      "outcome": "PASS: actual A051 immutable FrameRecord/HistoryState, changing jitter, output-history identity, and explicit None auxiliary interoperate; exit 0"
+    },
+    {
+      "command": "python3 scripts/report_assignment.py .agents/reports/agents/052.json",
+      "outcome": "rendered complete Markdown from JSON using repository renderer"
+    },
+    {
+      "command": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator\nschema = json.loads(Path('.agents/schemas/report.schema.json').read_text())\nreport = json.loads(Path('.agents/reports/agents/052.json').read_text())\nDraft202012Validator.check_schema(schema)\nDraft202012Validator(schema).validate(report)\nprint('PASS: A052 complete report validates against report.schema.json')\nPY",
+      "outcome": "full Draft 2020-12 schema validation passed using available system jsonschema"
+    }
+  ],
+  "tests_executed": [
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nPYTHONPATH=src timeout 120s python -m unittest discover -s tests -p test_reprojection.py -v",
+      "timeout_seconds": 120,
+      "tests": 35,
+      "runner_seconds": 0.115,
+      "exit_code": 0,
+      "environment": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    "Current sampling: frozen 2x/4x bilinear parity including odd and singleton extents; asymmetric jitter sign; extreme finite replicated coordinates; four-tap analytic interpolation; shared nearest owner and tie behavior; missing/None auxiliary preservation; original synthetic FrameRecord compatibility.",
+    "History sampling: exact zero-motion identity, integer/x/y/diagonal/subpixel translation, wrong-sign negative control, exact borders/singletons, strict subnormal hull excursions, positive-factor underflow, float32 vector quantization, every invalid tap, NaN/Inf/extreme motion, unaveraged per-tap depth/IDs/minimum age, independent scalar random-field oracle, no input mutation/aliasing.",
+    "Adapters and validation: declared producer pixel units, raw jitter removal and moving-flow equality, differing raw extents, separate unjittered history behavior, retained nonfinite invalidity, malformed extents/jitter/shapes/dtypes/metadata.",
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh\nPYTHONPATH=src timeout 120s python - <<'PY'\nimport importlib.util\nimport sys\nimport numpy as np\nfrom repixel.data.synthetic import generate_sequence\nfrom repixel.temporal.reprojection import current_coordinates, reconstruct_current, select_current_auxiliary, reproject_history\nstate_path = '/workspace/scratch/37d827b2587d/worktrees/a051/src/repixel/temporal/state.py'\nspec = importlib.util.spec_from_file_location('a051_state_receipt', state_path)\nstate = importlib.util.module_from_spec(spec)\nsys.modules[spec.name] = state\nspec.loader.exec_module(state)\nframes = generate_sequence({'render_extent': [3, 2], 'scale': 2, 'frames': 2, 'seed': 52, 'objects': [], 'jitter_sequence': [[-0.25, 0.25], [0.25, -0.25]]})\nfirst, second = [state.validate_frame(frame) for frame in frames]\ncoords = current_coordinates(first['render_extent'], first['output_extent'], first['jitter_xy'])\ncurrent = reconstruct_current(first['lr'], coords)\nowner = select_current_auxiliary(first, coords)\nshape = owner['z_current_m'].shape\nold = state.commit_history(first, current, np.ones(shape, dtype=bool), np.ones(shape, dtype=np.uint8), owner['z_current_m'], owner['surface_id'])\nassert state.history_compatibility(old, second) == []\ncoords = current_coordinates(second['render_extent'], second['output_extent'], second['jitter_xy'])\nowner = select_current_auxiliary(second, coords)\nwarp = reproject_history(old, owner['backward_uv'], second['output_extent'])\nassert warp.support_valid.all()\nnp.testing.assert_array_equal(warp.color, old.color)\nmissing = dict(frames[1], z_pred_prev_m=None)\nassert select_current_auxiliary(state.validate_frame(missing), coords)['z_pred_prev_m'] is None\nprint('PASS: actual A051 immutable FrameRecord/HistoryState, changing jitter, output-history identity, and explicit None auxiliary interoperate')\nPY",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "scope": "One direct A051/A052 interface smoke using A051 source e9edc066; no depth rejection, accumulation, training, or full-engine claim"
+    }
+  ],
+  "test_results": [
+    {
+      "status": "passed",
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "runner_seconds": 0.115
+    },
+    "Ruff scoped checks and format verification passed.",
+    "Full report schema validation uses system Python jsonschema; the isolated execution environment lacks that optional package and is not modified.",
+    "Direct immutable A051 FrameRecord/HistoryState interoperability passed, including ordinary jitter changes and explicit None auxiliary fallback representation."
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "An initial parity test guessed a nonexistent bilinear_resize symbol; inspecting the existing module identified its public upscale(..., mode=\"bilinear\") API, and all reruns passed.",
+    "A051 final handoff clarified that explicit None auxiliary values represent missing buffers. The selector and fixture were aligned to preserve None, then the complete focused suite and actual sibling-state smoke passed."
+  ],
+  "failed_approaches": [
+    "Initial test import only; no implementation fallback, skipped acceptance test, or relaxed validity gate was used."
+  ],
+  "limitations": [
+    "This assignment implements bounded CPU numerical primitives; no renderer integration, representative-scene quality, neural training, GPU execution, throughput, or useful temporal-quality claim follows.",
+    "A051 state lifecycle, A054 current-mask/depth/identity rejection, A056 composition, and A059 end-to-end integration are separate owners. A direct smoke composes A051 validation/commit/compatibility with A052 sampling; it does not exercise the yet-unimplemented rejection/accumulation pipeline or claim a completed temporal engine.",
+    "support_valid is sampling support only. Callers must never use it alone as the final accepted-history mask; they must apply current correspondence/masks and every active tap depth/surface-ID check.",
+    "Strict no-tolerance history support can conservatively reject a boundary when canonical float32 motion slightly misses an ideal exact endpoint; this behavior is tested and deliberate.",
+    "Nearest current auxiliary ownership is piecewise constant and can over-reject or approximate thin-edge correspondence; no visual-quality sufficiency is asserted.",
+    "Raw observed-flow conversion supports equal extents; different-resolution endpoint conversion is left to the producer. Forward-flow inversion is not provided.",
+    "History coordinate math can inspect differing extents diagnostically, but it does not authorize dynamic-resolution history retention; the state baseline resets resize.",
+    "No external data/weights/API spending or physical-GPU work occurred. Test runner elapsed time is a correctness receipt, not a performance benchmark. Local Linux execution is not Ubuntu CI execution."
+  ],
+  "technical_debt": [
+    "The vectorized all-tap reference allocates multiple bounded temporary arrays; any future throughput implementation needs its own memory/performance evidence and parity validation.",
+    "HistoryWarp owns new mutable arrays while the dataclass attributes are frozen; downstream consumers should treat the returned snapshot as immutable."
+  ],
+  "next_tasks": [
+    "Coordinator independently review and integrate the scoped commit.",
+    "A054 consumes per-tap metadata and current owners for strict geometry/depth/identity acceptance.",
+    "A056/A059 compose this reference with A051 state/accumulation and retain raw versus accumulated-jitter tests."
+  ],
+  "handoff_instructions": [
+    "Use the A051 HistoryState attributes directly. No competing state implementation or mandatory transform fields were introduced.",
+    "Reconstruct current from current_coordinates + reconstruct_current; call select_current_auxiliary with the same coordinates so all motion/depth/masks/IDs share one owner.",
+    "Pass selected backward_uv into reproject_history after history identity compatibility; absent motion or required geometry fields must take explicit current-only fallback in the composer. Explicit None auxiliary keys also require current-only fallback, matching validate_frame.",
+    "A054 must inspect tap_active, not infer support from color/depth numerical zeros. tap_finite means finite RGB; tap_depth_valid means finite positive axial meters; unread ID is -1 and surface ID zero is valid.",
+    "Per-tap arrays are [4,1,H,W] in TL/TR/BL/BR order. Rejected output color and min_age are zero. Return next current depth/ID from selected owners, never averaged history depth.",
+    "Read reason_masks for finite-motion/coordinates, bounds, stored validity, finite RGB and age diagnostics. Depth/identity reasons belong to A054.",
+    "Canonical campaign state and acceptance/integration SHA are coordinator-owned; base commit is recorded here without a self-referential final hash."
+  ],
+  "next_acceptance_criteria": [
+    "Independent rerun of the exact bounded 35-test suite and scoped Ruff checks.",
+    "Independent review of strict positive-tap/no-history-clamp semantics and current/raw/output jitter formulas.",
+    "Verify downstream A054/A056 never treat support_valid alone as accepted history and test composed A051 metadata/reset behavior during integration."
+  ],
+  "commit_references": [
+    {
+      "kind": "base",
+      "sha": "a2f9680d8af747eac53cc738741253e7fbfae842"
+    }
+  ],
+  "completion_evidence": [
+    {
+      "criterion": "Known integer and subpixel translations verify outputs.",
+      "evidence": "Integer signed x/y/diagonal shifts, wrong-sign control, half-pixel analytic averages, four-tap interpolation, and independent scalar random-motion oracle all pass."
+    },
+    {
+      "criterion": "Invalid vectors, borders and out-of-bounds history have tests.",
+      "evidence": "NaN/Inf/huge vector controls, strict center-hull/subnormal/singleton checks, exact-center zero-weight exclusion, each invalid contributing record, and no partial-support renormalization all pass."
+    },
+    {
+      "path": "src/repixel/temporal/reprojection.py",
+      "sha256": "2a4981ea98bbc9816cee1d0cfba9d8deed4eb7799c70c1d7a9163a9a858d1445",
+      "bytes": 18428
+    },
+    {
+      "path": "tests/test_reprojection.py",
+      "sha256": "925335529cae1a0598c733f7582d210e5293ee409b56eb224018f886a7c66574",
+      "bytes": 25094
+    },
+    "A051 final-source immutable history and FrameRecord interoperability smoke passes with both ordinary jitter changes and explicit None auxiliary preservation."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

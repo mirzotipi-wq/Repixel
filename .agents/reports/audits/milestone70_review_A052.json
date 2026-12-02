@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "task_id": "A052",
+  "status": "approved",
+  "reviewer": "/root/transition05_review",
+  "execution_kind": "independent_agent",
+  "reviewed_at": "2026-12-02T10:54:03.574111+00:00",
+  "source_commit": "048d57fd3cc3b16c9e4c667de87263ba61613b29",
+  "source_tree": "6e669113116d8f67e26d090f26821638825746ad",
+  "base_commit": "a2f9680d8af747eac53cc738741253e7fbfae842",
+  "report_sha256": "650040517db02b3c233d9053ede485234585a74ff90fdb26096b1d2bc4c7c463",
+  "tests_passed": true,
+  "decision": "Approve the scoped bounded CPU reprojection implementation. Both registered criteria are met by the final-source focused suite, independently coded scalar and geometry-tap probes, and verified report/source bindings. No unresolved correctness or scope finding remains. Sampling support remains distinct from final depth/identity/photometric history acceptance.",
+  "evidence": [
+    "Read the complete four-file scope and final explicit-None auxiliary alignment. Scope validation confirms only the two implementation/test files and two assignment report files changed from the declared base.",
+    "Final source passes 35 tests and 95 subtests in 0.22 seconds, scoped Ruff check/format, whitespace validation, complete report JSON Schema validation, renderer equality and completion-evidence hashes.",
+    "Independent scalar history oracle checked 35 cases across equal, unequal, odd and singleton extents: 707 output pixels, all nine per-tap arrays, exact support/minimum-age equality and zero maximum float32 RGB difference.",
+    "Independent checks cover 63 current-reconstruction/owner pixels, 15 unequal-resolution raw-coordinate pixels, mixed nonfinite/huge motion, producer units, no input mutation/output aliasing and rejection before invalid-sized grid allocation.",
+    "All ten supported explicit None auxiliary fields remain None in final source. The structural history interface matches the observed A051 color/valid/age/depth/surface_id/output_extent attributes; the author separately retains an actual sibling-state smoke command and source hash."
+  ],
+  "source_bindings": [
+    {
+      "path": "src/repixel/temporal/reprojection.py",
+      "sha256": "2a4981ea98bbc9816cee1d0cfba9d8deed4eb7799c70c1d7a9163a9a858d1445",
+      "bytes": 18428
+    },
+    {
+      "path": "tests/test_reprojection.py",
+      "sha256": "925335529cae1a0598c733f7582d210e5293ee409b56eb224018f886a7c66574",
+      "bytes": 25094
+    },
+    {
+      "path": ".agents/reports/agents/052.json",
+      "sha256": "79a7ebbf1c67fb7560b419771e1bc39543fb695491063b973cf97b0958f90f98",
+      "bytes": 25222
+    },
+    {
+      "path": ".agents/reports/agents/052.md",
+      "sha256": "91b0bb65bcffa99e9157f41bdcf1aa308a8e88a9d17ac7ef0c9772f7333b4147",
+      "bytes": 23679
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion": "Known integer and subpixel translations verify outputs.",
+      "result": "passed",
+      "details": "Signed x/y/diagonal and half-pixel controls, wrong-sign control, frozen spatial bilinear parity, random scalar histories and independent unequal-extent per-tap verification pass."
+    },
+    {
+      "criterion": "Invalid vectors, borders and out-of-bounds history have tests.",
+      "result": "passed",
+      "details": "NaN/Inf/overflow/huge finite vectors, strict hull support, exact centers, zero-weight neighbors, subnormal excursions, underflow-positive footprints, singleton dimensions and invalid contributing colors/validity/ages reject correctly."
+    }
+  ],
+  "findings": [],
+  "unresolved_findings": [],
+  "reviewed_contracts": [
+    "Canonical motion is previous-minus-current normalized jitter-free UV. Current raw lookup subtracts current sample jitter; raw-previous lookup uses both jitters; accumulated output history applies no second jitter correction.",
+    "Current RGB uses replicated bilinear borders. History accepts every active positive-factor tap only when in bounds, stored-valid, finite in RGB and age 1..8. It never wraps, expands borders, snaps motion or renormalizes partial support.",
+    "A closed center-hull test handles tiny outside excursions. tap_active is computed from positive x/y factors before their product, so an underflowed numerical weight cannot erase required support.",
+    "Per-tap depth, depth-valid flags, categorical IDs and ages remain separate; surface ID zero is preserved. Invalid depth is finite zero plus false depth validity and does not silently become accepted geometry.",
+    "All current auxiliary fields share the same nearest owner, with larger-index half ties. Absent fields and explicit None values remain distinguishable missing-buffer representations.",
+    "Only active, in-bounds coordinates are converted to indices and read. Invalid color is sanitized before multiplication; invalid outputs carry finite zero color/age and separate false support."
+  ],
+  "independent_probe_results": {
+    "source_commit": "048d57fd3cc3b16c9e4c667de87263ba61613b29",
+    "scalar_history_cases": 35,
+    "scalar_output_pixels": 707,
+    "per_tap_arrays_checked": 9,
+    "max_history_color_abs_error": 0.0,
+    "current_pixels_checked": 63,
+    "raw_coordinate_pixels_checked": 15,
+    "seed": 9052,
+    "passed": true,
+    "checks": [
+      "unequal/equal/odd/singleton extents",
+      "all nine per-tap geometry/support/weight arrays",
+      "invalid validity/age/RGB and independently invalid depth",
+      "unclipped colors and surface ID zero",
+      "no input mutation or output aliasing",
+      "mixed NaN/infinity/huge motion preserves valid neighbors",
+      "independent current bilinear sampling and common nearest auxiliary owner",
+      "separate raw/current/history jitter semantics",
+      "producer units independent of stored-grid dimensions",
+      "oversize rejection before grid allocation"
+    ]
+  },
+  "independent_probe_program": {
+    "filename_hint": "repixel_a052_review_probes.py",
+    "sha256": "6c55e410de38bb89108463bc84eea89d595cc20ac709ab52a5104866fce29bc3",
+    "purpose": "Retained reviewer-written scalar/tap and coordinate probes, executed against the exact approved commit with seed 9052. Extract source_utf8 to a task-owned temporary Python file to reproduce under the recorded environment.",
+    "source_utf8": "import json\nimport math\nimport subprocess\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom unittest.mock import patch\n\nimport numpy as np\n\nfrom repixel.temporal.reprojection import (\n    backward_pixel_motion_to_uv,\n    current_coordinates,\n    observed_backward_flow_to_uv,\n    raw_previous_coordinates,\n    reconstruct_current,\n    reproject_history,\n    select_current_auxiliary,\n)\n\n\ndef scalar(old, flow, output):\n    pw, ph = old.output_extent\n    ow, oh = output\n    color = np.zeros((3, oh, ow), np.float32)\n    valid = np.zeros((1, oh, ow), bool)\n    age = np.zeros((1, oh, ow), np.uint8)\n    names = {\n        \"tap_weights\": (np.float64, 0),\n        \"tap_active\": (bool, False),\n        \"tap_in_bounds\": (bool, False),\n        \"tap_valid\": (bool, False),\n        \"tap_finite\": (bool, False),\n        \"tap_depth\": (np.float32, 0),\n        \"tap_depth_valid\": (bool, False),\n        \"tap_surface_id\": (np.int64, -1),\n        \"tap_age\": (np.uint8, 0),\n    }\n    taps = {k: np.full((4, 1, oh, ow), fill, dtype) for k, (dtype, fill) in names.items()}\n    for y in range(oh):\n        for x in range(ow):\n            qx = (x + 0.5) * (pw / ow) - 0.5 + pw * float(flow[0, y, x])\n            qy = (y + 0.5) * (ph / oh) - 0.5 + ph * float(flow[1, y, x])\n            if not math.isfinite(qx) or not math.isfinite(qy):\n                continue\n            x0, y0 = math.floor(qx), math.floor(qy)\n            fx, fy = qx - x0, qy - y0\n            accepted = 0 <= qx <= pw - 1 and 0 <= qy <= ph - 1\n            samples, ages = [], []\n            for i, (dx, dy) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):\n                wx, wy = (fx if dx else 1 - fx), (fy if dy else 1 - fy)\n                at = (i, 0, y, x)\n                taps[\"tap_weights\"][at] = wx * wy\n                active = wx > 0 and wy > 0\n                taps[\"tap_active\"][at] = active\n                if not active:\n                    continue\n                xx, yy = x0 + dx, y0 + dy\n                if not (0 <= xx < pw and 0 <= yy < ph):\n                    accepted = False\n                    continue\n                taps[\"tap_in_bounds\"][at] = True\n                taps[\"tap_valid\"][at] = old.valid[0, yy, xx]\n                finite = all(math.isfinite(float(v)) for v in old.color[:, yy, xx])\n                taps[\"tap_finite\"][at] = finite\n                z = float(old.depth[0, yy, xx])\n                depth_ok = math.isfinite(z) and z > 0\n                taps[\"tap_depth_valid\"][at] = depth_ok\n                taps[\"tap_depth\"][at] = z if depth_ok else 0\n                taps[\"tap_surface_id\"][at] = old.surface_id[0, yy, xx]\n                taps[\"tap_age\"][at] = old.age[0, yy, xx]\n                a = int(old.age[0, yy, xx])\n                accepted &= bool(old.valid[0, yy, xx]) and finite and 1 <= a <= 8\n                samples.append((old.color[:, yy, xx], wx * wy))\n                ages.append(a)\n            if accepted:\n                valid[0, y, x] = True\n                age[0, y, x] = min(ages)\n                color[:, y, x] = [\n                    sum(float(sample[c]) * weight for sample, weight in samples) for c in range(3)\n                ]\n    return color, valid, age, taps\n\n\nrng = np.random.default_rng(9052)\nscalar_cases, scalar_pixels, max_error = 0, 0, 0.0\nfor previous, output in [((8, 4), (4, 8)), ((5, 3), (7, 4)), ((7, 5), (7, 5)), ((1, 5), (1, 3)), ((5, 1), (3, 1))]:\n    pw, ph = previous\n    ow, oh = output\n    for _ in range(7):\n        old = SimpleNamespace(\n            color=rng.normal(size=(3, ph, pw)).astype(np.float32),\n            valid=rng.random((1, ph, pw)) > 0.13,\n            age=rng.integers(0, 10, (1, ph, pw), dtype=np.uint8),\n            depth=rng.uniform(-1, 5, (1, ph, pw)).astype(np.float32),\n            surface_id=rng.integers(-1, 6, (1, ph, pw), dtype=np.int64),\n            output_extent=previous,\n        )\n        old.depth[0, 0, 0] = np.nan\n        if pw > 1 and ph > 1:\n            old.color[1, -1, -1] = np.inf\n        originals = {k: getattr(old, k).copy() for k in (\"color\", \"valid\", \"age\", \"depth\", \"surface_id\")}\n        flow = rng.integers(-10, 11, (2, oh, ow)).astype(np.float64) / 32\n        with np.errstate(invalid=\"raise\", over=\"raise\"):\n            got = reproject_history(old, flow, output)\n        color, valid, age, taps = scalar(old, flow, output)\n        np.testing.assert_array_equal(got.support_valid, valid)\n        np.testing.assert_array_equal(got.min_age, age)\n        np.testing.assert_allclose(got.color, color, rtol=0, atol=1e-7)\n        max_error = max(max_error, float(np.max(np.abs(got.color - color))))\n        for name, expected in taps.items():\n            if name == \"tap_weights\":\n                np.testing.assert_allclose(getattr(got, name), expected, rtol=0, atol=1e-14)\n            else:\n                np.testing.assert_array_equal(getattr(got, name), expected)\n        for key, before in originals.items():\n            np.testing.assert_array_equal(getattr(old, key), before)\n            for out_array in [got.color, got.min_age, *[getattr(got, name) for name in taps]]:\n                assert not np.shares_memory(out_array, getattr(old, key))\n        scalar_cases += 1\n        scalar_pixels += ow * oh\n\n# Mixed invalid/overflowing motion must not poison valid neighbors.\nold = SimpleNamespace(color=np.arange(30, dtype=np.float32).reshape(3, 2, 5), valid=np.ones((1, 2, 5), bool), age=np.full((1, 2, 5), 4, np.uint8), depth=np.ones((1, 2, 5), np.float32), surface_id=np.zeros((1, 2, 5), np.int64), output_extent=(5, 2))\nflow = np.zeros((2, 2, 5), np.float64)\nflow[0, 0] = [np.nan, np.inf, -np.inf, 1e300, np.finfo(np.float64).max]\nwith np.errstate(invalid=\"raise\", over=\"raise\"):\n    mixed = reproject_history(old, flow, (5, 2))\nassert not mixed.support_valid[0, 0].any() and mixed.support_valid[0, 1].all()\nnp.testing.assert_array_equal(mixed.color[:, 1], old.color[:, 1])\nassert mixed.reason_masks[\"nonfinite_motion\"][0, 0, :3].all()\nassert mixed.reason_masks[\"out_of_bounds\"][0, 0, 3]\nassert mixed.reason_masks[\"nonfinite_coordinates\"][0, 0, 4]\nassert np.isfinite(mixed.color).all() and np.isfinite(mixed.tap_depth).all()\n\n# Independent scalar current-image sampling and same-owner geometry on an odd grid.\nrender, output, jitter = (3, 5), (7, 9), (-0.375, 0.125)\ncoords = current_coordinates(render, output, jitter)\nsource = rng.normal(size=(3, 5, 3)).astype(np.float32)\nexpected = np.empty((3, 9, 7), np.float32)\nids = np.arange(15, dtype=np.int64).reshape(1, 5, 3)\nframe = {\"render_extent\": render, \"output_extent\": output, \"surface_id\": ids, \"z_current_m\": (ids + 1).astype(np.float32), \"z_pred_prev_m\": (ids + 10).astype(np.float32), \"backward_uv\": np.concatenate((ids, -ids)).astype(np.float32), \"geometry_valid\": ids % 2 == 0, \"correspondence_valid\": ids % 3 == 0, \"photometric_compatible\": ids % 5 != 0, \"reactive\": ids % 4 == 0}\nselected = select_current_auxiliary(frame, coords)\nfor y in range(9):\n    for x in range(7):\n        q = [render[i] * (([x, y][i] + .5) / output[i]) - jitter[i] - .5 for i in range(2)]\n        np.testing.assert_allclose(coords[:, y, x], q, rtol=0, atol=1e-15)\n        owner = [min(max(math.floor(q[i] + .5), 0), render[i] - 1) for i in range(2)]\n        np.testing.assert_array_equal(selected[\"owner_xy\"][:, y, x], owner)\n        for key, value in frame.items():\n            if isinstance(value, np.ndarray):\n                np.testing.assert_array_equal(selected[key][:, y, x], value[:, owner[1], owner[0]])\n        qx, qy = min(max(q[0], 0), 2), min(max(q[1], 0), 4)\n        x0, y0 = math.floor(qx), math.floor(qy)\n        fx, fy = qx - x0, qy - y0\n        for ch in range(3):\n            expected[ch, y, x] = sum(float(source[ch, min(y0+dy, 4), min(x0+dx, 2)]) * (fy if dy else 1-fy) * (fx if dx else 1-fx) for dy in range(2) for dx in range(2))\nnp.testing.assert_allclose(reconstruct_current(source[:, ::-1, ::-1][:, ::-1, ::-1], coords), expected, rtol=0, atol=1e-6)\n\n# Raw/current/history coordinates stay distinct under unequal extents and jitter.\nmotion = rng.normal(0, .05, (2, 3, 5)).astype(np.float64)\nraw = raw_previous_coordinates(motion, (5, 3), (7, 4), (.25, -.25), (-.125, .375))\nfor y in range(3):\n    for x in range(5):\n        expected_raw = [([7, 4][i]) * (([x, y][i] + .5 + [.25, -.25][i]) / [5, 3][i] + motion[i, y, x]) - [-.125, .375][i] - .5 for i in range(2)]\n        np.testing.assert_allclose(raw[:, y, x], expected_raw, rtol=0, atol=2e-15)\nobserved = np.broadcast_to(np.array([.5, -.5])[:, None, None], (2, 3, 5)).copy()\nnp.testing.assert_array_equal(observed_backward_flow_to_uv(observed, (5, 3), (.25, -.25), (-.25, .25)), 0)\nproducer = backward_pixel_motion_to_uv(np.ones((2, 3, 5), np.float32), (10, 6))\nnp.testing.assert_array_equal(producer[:, 0, 0], [1/10, 1/6])\n\n# Reject bounds before grid allocation, including enormous logical views.\nwith patch(\"repixel.temporal.reprojection._grid\", side_effect=AssertionError(\"invalid extent allocated\")):\n    for extent in [(16385, 1), (1025, 1025), (2**64-1, 1)]:\n        try:\n            current_coordinates((1, 1), extent, (0, 0))\n        except ValueError:\n            pass\n        else:\n            raise AssertionError(\"invalid extent accepted\")\nhuge = np.broadcast_to(np.float32(1), (3, 1, 16385))\ntry:\n    reconstruct_current(huge, np.zeros((2, 1, 1)))\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"oversized source accepted\")\n\nresult = {\"source_commit\": subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], text=True).strip(), \"scalar_history_cases\": scalar_cases, \"scalar_output_pixels\": scalar_pixels, \"per_tap_arrays_checked\": 9, \"max_history_color_abs_error\": max_error, \"current_pixels_checked\": 63, \"raw_coordinate_pixels_checked\": 15, \"seed\": 9052, \"passed\": True, \"checks\": [\"unequal/equal/odd/singleton extents\", \"all nine per-tap geometry/support/weight arrays\", \"invalid validity/age/RGB and independently invalid depth\", \"unclipped colors and surface ID zero\", \"no input mutation or output aliasing\", \"mixed NaN/infinity/huge motion preserves valid neighbors\", \"independent current bilinear sampling and common nearest auxiliary owner\", \"separate raw/current/history jitter semantics\", \"producer units independent of stored-grid dimensions\", \"oversize rejection before grid allocation\"]}\nPath(\"/tmp/repixel_a052_review_probes.json\").write_text(json.dumps(result, indent=2) + \"\\n\")\nprint(json.dumps(result, indent=2))\n"
+  },
+  "commands_executed": [
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && PYTHONPATH=src python -B -m pytest -q tests/test_reprojection.py",
+      "exit_code": 0,
+      "tests": 35,
+      "subtests": 95,
+      "seconds": 0.22
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && python -B -m ruff check src/repixel/temporal/reprojection.py tests/test_reprojection.py",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && python -B -m ruff format --check src/repixel/temporal/reprojection.py tests/test_reprojection.py",
+      "exit_code": 0,
+      "result": "Two files already formatted."
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && PYTHONPATH=src python -B /tmp/repixel_a052_review_probes.py",
+      "exit_code": 0,
+      "result": "All retained independent scalar/tap, current/raw coordinate, invalid-motion, ownership and bounds probes passed on the approved source."
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && PYTHONPATH=src python -B -",
+      "stdin_description": "Construct a frame with all ten supported auxiliary names explicitly None, select with valid current coordinates, and assert every key remains present and None.",
+      "exit_code": 0,
+      "result": "All ten explicit None auxiliary buffers preserved."
+    },
+    {
+      "command": "python3 -B scripts/validate_scope.py A052 a2f9680 HEAD",
+      "exit_code": 0,
+      "result": "Four registered files changed; scope_violations=[]."
+    },
+    {
+      "command": "python3 -B -",
+      "stdin_description": "System Draft202012Validator/FormatChecker, report renderer equality, completion-evidence SHA-256/byte sizes, exact source/tree/report digest and unchanged canonical-state binding checks.",
+      "exit_code": 0,
+      "result": "All checks passed; source_bindings and canonical report_sha256 recorded."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "jsonschema": "4.26.0 in existing system interpreter",
+    "execution": "Local CPU, env70.sh for numerical tests; existing system Python for JSON Schema validation. No dependency installations."
+  },
+  "limitations": [
+    "support_valid proves sampling support only. A054 must apply current masks and every tap_active depth/surface-ID check; A056/A059 own complete composition and integration.",
+    "A051 source fields and the author-bound interoperability receipt were inspected. This reviewer did not rerun the author sibling-state smoke or independently accept A051; its separate review remains coordinator-owned.",
+    "Strict history support can conservatively reject an ideal boundary after float32 motion quantization. This is documented and tested; no epsilon or snapping was added to hide it.",
+    "Different output extents are supported by numerical helpers for diagnostics; this does not authorize retaining history across resolution changes under the baseline state contract.",
+    "Bounded original-data CPU correctness evidence only; no temporal quality, trained model, renderer, GPU, throughput, Ubuntu CI or production-readiness claim.",
+    "HistoryWarp arrays are newly owned but mutable. The dataclass freezes attributes, not NumPy buffers; callers should treat the returned snapshot as immutable.",
+    "The reviewer made no implementation, canonical-state, policy, acceptance-ledger or dispatch changes. Root owns integration and report-bound acceptance."
+  ],
+  "canonical_state_sha256_unchanged": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6"
+}

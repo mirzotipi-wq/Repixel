@@ -19,9 +19,9 @@ The original ten-wave plan is retained below as a dependency framework. Each han
 
 ## Immediate priority
 
-A001–A050 are independently accepted. The complete CPU data/training/spatial pipeline and advanced architecture evidence have been freshly verified; see [the 50-assignment milestone](docs/MILESTONE_50.md). The architecture study supports no model promotion.
+A001–A053 are independently accepted. The owner-requested milestone is70 accepted assignments. The Wave5 transition is approved, temporal state/reprojection/optional flow are accepted, and the remaining temporal components, sequence training and independent audit are in progress. Wave7 then adds actual C++ runtime and software Vulkan parity evidence under a separate reviewed transition.
 
-The next step is independent review of the complete Wave 5 handoff, followed by the registered temporal assignments A051–A060 once the transition and resource gates permit. Their priorities are history lifecycle, motion-vector reprojection, depth-aware rejection, ghosting/jitter behavior, a bounded temporal prototype and independent correctness review. See [Next wave](NEXT_WAVE.md) for exact objectives and evidence requirements. Runtime, renderer integration, robustness and final audits remain later waves.
+The [50-assignment verification](docs/MILESTONE_50.md) remains the preserved historical baseline. No model is promoted by completion of the engineering assignments; useful quality and hardware performance still require representative evidence.
 
 ## Scope beyond the current campaign
 

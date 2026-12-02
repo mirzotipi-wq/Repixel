@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "role": "session-local environment preparation; no A051+ implementation or acceptance",
+  "generated_at_utc": "2026-12-02T10:39:54.028076+00:00",
+  "repository": "/workspace/scratch/37d827b2587d/Repixel",
+  "initial_source_commit": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+  "host": {
+    "distribution": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+      "NAME": "\"Debian GNU/Linux\"",
+      "VERSION_ID": "\"13\"",
+      "VERSION": "\"13 (trixie)\"",
+      "VERSION_CODENAME": "trixie",
+      "DEBIAN_VERSION_FULL": "13.7",
+      "ID": "debian",
+      "HOME_URL": "\"https://www.debian.org/\"",
+      "SUPPORT_URL": "\"https://www.debian.org/support\"",
+      "BUG_REPORT_URL": "\"https://bugs.debian.org/\""
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64"
+  },
+  "python": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "torch": "2.15.0+cpu",
+    "torch_cuda_built": false,
+    "torch_cuda_version": null,
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "packages": {
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "onnxscript": "0.7.2",
+      "onnx_ir": "1.1.0",
+      "protobuf": "7.36.2",
+      "ml_dtypes": "0.7.0",
+      "flatbuffers": "25.12.19"
+    }
+  },
+  "paths": {
+    "environment_script": "/workspace/scratch/37d827b2587d/tools/env70.sh",
+    "python": "/workspace/scratch/37d827b2587d/tools/venv/bin/python",
+    "native_prefix": "/workspace/scratch/37d827b2587d/tools/native/usr",
+    "vulkan_include": "/workspace/scratch/37d827b2587d/tools/native/usr/include",
+    "vulkan_loader": "/workspace/scratch/37d827b2587d/tools/native/usr/lib/x86_64-linux-gnu/libvulkan.so",
+    "software_vulkan_icd": "/workspace/scratch/37d827b2587d/tools/lvp-task-local.json",
+    "cmake": "/workspace/scratch/37d827b2587d/tools/native/usr/bin/cmake",
+    "glslangValidator": "/workspace/scratch/37d827b2587d/tools/native/usr/bin/glslangValidator",
+    "spirv-val": "/workspace/scratch/37d827b2587d/tools/native/usr/bin/spirv-val",
+    "vulkaninfo": "/workspace/scratch/37d827b2587d/tools/native/usr/bin/vulkaninfo",
+    "logs": "/workspace/scratch/37d827b2587d/tools/logs"
+  },
+  "dependency_profiles": {
+    "requirements/dev.txt": {
+      "sha256": "fca957469f85e1227dbf6808c248fb7b50a3782d9803d661aecee1a8c81b1b9f",
+      "contents": "-r base.txt\n-r build.txt\n# Python 3.12/Linux test and lint toolchain, including pytest dependencies.\niniconfig==2.3.1\npluggy==1.7.0\nPygments==2.21.0\npytest==9.2.0\nruff==0.17.6\n"
+    },
+    "requirements/base.txt": {
+      "sha256": "a91dec31e2256dad763ae3e13b3eae3548cfb06335073f8d7a95991fd5ccd5c9",
+      "contents": "# Lightweight image reference paths. Orchestration itself needs no packages.\nnumpy==2.3.5\nPillow==13.0.0\n"
+    },
+    "requirements/build.txt": {
+      "sha256": "af5b8484c5a09f33bf868c934e555b616deae26e441808a9677d21d951cfbe70",
+      "contents": "# Python 3.12 build toolchain, including its transitive runtime dependencies.\nbuild==1.6.1\npackaging==26.4\npyproject_hooks==1.3.3\nsetuptools==84.2.1\nwheel==0.48.0\n"
+    },
+    "requirements/torch-support.txt": {
+      "sha256": "48a8245ecc149920397656eff886e8fdb44c57df54a2dda8b36196cd9129a961",
+      "contents": "# Install with dev.txt before the no-dependencies CPU wheel installation.\nfilelock==4.2.4\nfsspec==2026.9.0\nJinja2==3.1.6\nMarkupSafe==3.0.3\nmpmath==1.3.0\nnetworkx==3.7\nsympy==1.14.0\ntyping_extensions==4.16.0\n"
+    },
+    "requirements/torch-cpu.txt": {
+      "sha256": "31a8a2867e7090d08cdd79a64b12a044994b13578d2565dabffa29879010408d",
+      "contents": "# Install separately with --no-deps; never fall back to CUDA wheels on PyPI.\n--index-url https://download.pytorch.org/whl/cpu\ntorch==2.15.0+cpu\n"
+    }
+  },
+  "pip_freeze": [
+    "build==1.6.1",
+    "filelock==4.2.4",
+    "flatbuffers==25.12.19",
+    "fsspec==2026.9.0",
+    "iniconfig==2.3.1",
+    "Jinja2==3.1.6",
+    "MarkupSafe==3.0.3",
+    "ml_dtypes==0.7.0",
+    "mpmath==1.3.0",
+    "networkx==3.7",
+    "numpy==2.3.5",
+    "onnx==1.23.2",
+    "onnx-ir==1.1.0",
+    "onnxruntime==1.32.0",
+    "onnxscript==0.7.2",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pip==26.2.2",
+    "pluggy==1.7.0",
+    "protobuf==7.36.2",
+    "Pygments==2.21.0",
+    "pyproject_hooks==1.3.3",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "setuptools==84.2.1",
+    "sympy==1.14.0",
+    "torch==2.15.0+cpu",
+    "typing_extensions==4.16.0",
+    "wheel==0.48.0"
+  ],
+  "pip_check": "No broken requirements found.",
+  "native_packages": [
+    {
+      "filename": "cmake-data_3.31.6-2_all.deb",
+      "sha256": "d9060145be892f43cd1888024114ceab019c81479d4b0a3383fe14cebe2295cb",
+      "bytes": 2268208,
+      "metadata": "Package: cmake-data\nVersion: 3.31.6-2\nArchitecture: all\n"
+    },
+    {
+      "filename": "cmake_3.31.6-2_amd64.deb",
+      "sha256": "dee2fc94973325240604ffbca677a3f16b462fb6520946bd81be1ecbac770a02",
+      "bytes": 11969144,
+      "metadata": "Package: cmake\nVersion: 3.31.6-2\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "glslang-tools_15.1.0+1.4.309.0-1_amd64.deb",
+      "sha256": "c3025c4af63244296bc9d466746763c809d3f3f126408fc2c7b07070886a7759",
+      "bytes": 2329504,
+      "metadata": "Package: glslang-tools\nVersion: 15.1.0+1.4.309.0-1\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "libvulkan-dev_1.4.309.0-1_amd64.deb",
+      "sha256": "8d329d465e16168afff58b1bd0dd6db46aac2cc3f56054a481b25a04e90b345a",
+      "bytes": 1556388,
+      "metadata": "Package: libvulkan-dev\nVersion: 1.4.309.0-1\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "libvulkan1_1.4.309.0-1_amd64.deb",
+      "sha256": "f47da79cd140264fe21cceb08bc87a71bc7fec05819e4a421f3f518d21101a37",
+      "bytes": 130128,
+      "metadata": "Package: libvulkan1\nVersion: 1.4.309.0-1\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+      "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+      "bytes": 14185752,
+      "metadata": "Package: mesa-vulkan-drivers\nVersion: 25.0.7-2+deb13u1\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "spirv-tools_2025.1~rc1-1_amd64.deb",
+      "sha256": "2cc272ef1340cf0b47de6c5fcccaf91574d7a8f4061abb718d6c639463e85aab",
+      "bytes": 4260164,
+      "metadata": "Package: spirv-tools\nVersion: 2025.1~rc1-1\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "vulkan-tools_1.4.304.0+dfsg1-1_amd64.deb",
+      "sha256": "742d1cd78c333a94b8214e21ba455d47884dc32f110016ffe6998cf88f2a2f94",
+      "bytes": 304412,
+      "metadata": "Package: vulkan-tools\nVersion: 1.4.304.0+dfsg1-1\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "librhash1_1.4.5-1_amd64.deb",
+      "sha256": "9bf56d7d8ce3e7680a0dd8e3cfe8acdf50e0aa3b98b0a907cf744a4d1711af72",
+      "bytes": 132184,
+      "metadata": "Package: librhash1\nVersion: 1.4.5-1\nArchitecture: amd64\n"
+    },
+    {
+      "filename": "libuv1t64_1.50.0-2_amd64.deb",
+      "sha256": "5fec8035002e0c745b64d1c5b3e1dc42790d1a77574315b976cf3e4aab9ddc0a",
+      "bytes": 153752,
+      "metadata": "Package: libuv1t64\nVersion: 1.50.0-2\nArchitecture: amd64\n"
+    }
+  ],
+  "native_tool_versions": {
+    "cmake": {
+      "command": [
+        "cmake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "stderr": ""
+    },
+    "ctest": {
+      "command": [
+        "ctest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "ctest version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "stderr": ""
+    },
+    "compiler": {
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    "glslangValidator": {
+      "command": [
+        "glslangValidator",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Glslang Version: 11:15.2.0\nESSL Version: OpenGL ES GLSL 3.20 glslang Khronos. 15.2.0\nGLSL Version: 4.60 glslang Khronos. 15.2.0\nSPIR-V Version 0x00010600, Revision 1\nGLSL.std.450 Version 100, Revision 1\nKhronos Tool ID 8\nSPIR-V Generator Version 11\nGL_KHR_vulkan_glsl version 100\nARB_GL_gl_spirv version 100\n",
+      "stderr": ""
+    },
+    "spirv-val": {
+      "command": [
+        "spirv-val",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "SPIRV-Tools v2025.1 unknown hash, 2025-03-18T14:15:19+00:00\nTargets:\n  SPIR-V 1.0\n  SPIR-V 1.1\n  SPIR-V 1.2\n  SPIR-V 1.3\n  SPIR-V 1.4\n  SPIR-V 1.5\n  SPIR-V 1.6\n  SPIR-V 1.2 (under OpenCL 2.2 Full Profile semantics)\n  SPIR-V 1.0 (under Vulkan 1.0 semantics)\n  SPIR-V 1.3 (under Vulkan 1.1 semantics)\n  SPIR-V 1.4 (under Vulkan 1.1 semantics)\n  SPIR-V 1.5 (under Vulkan 1.2 semantics)\n  SPIR-V 1.6 (under Vulkan 1.3 semantics) SPIR-V 1.6 (under Vulkan 1.4 semantics)\n",
+      "stderr": ""
+    },
+    "spirv-opt": {
+      "command": [
+        "spirv-opt",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "SPIRV-Tools v2025.1 unknown hash, 2025-03-18T14:15:19+00:00\n\n"
+    }
+  },
+  "software_vulkan": {
+    "summary_log": "/workspace/scratch/37d827b2587d/tools/logs/vulkaninfo-summary.log",
+    "summary": "'DISPLAY' environment variable not set... skipping surface info\n==========\nVULKANINFO\n==========\n\nVulkan Instance Version: 1.4.309\n\n\nInstance Extensions: count = 18\n-------------------------------\nVK_EXT_debug_report                    : extension revision 10\nVK_EXT_debug_utils                     : extension revision 2\nVK_EXT_headless_surface                : extension revision 1\nVK_EXT_surface_maintenance1            : extension revision 1\nVK_EXT_swapchain_colorspace            : extension revision 5\nVK_KHR_device_group_creation           : extension revision 1\nVK_KHR_external_fence_capabilities     : extension revision 1\nVK_KHR_external_memory_capabilities    : extension revision 1\nVK_KHR_external_semaphore_capabilities : extension revision 1\nVK_KHR_get_physical_device_properties2 : extension revision 2\nVK_KHR_get_surface_capabilities2       : extension revision 1\nVK_KHR_portability_enumeration         : extension revision 1\nVK_KHR_surface                         : extension revision 25\nVK_KHR_surface_protected_capabilities  : extension revision 1\nVK_KHR_wayland_surface                 : extension revision 6\nVK_KHR_xcb_surface                     : extension revision 6\nVK_KHR_xlib_surface                    : extension revision 6\nVK_LUNARG_direct_driver_loading        : extension revision 1\n\nInstance Layers:\n----------------\n\nDevices:\n========\nGPU0:\n\tapiVersion         = 1.4.305\n\tdriverVersion      = 0.0.1\n\tvendorID           = 0x10005\n\tdeviceID           = 0x0000\n\tdeviceType         = PHYSICAL_DEVICE_TYPE_CPU\n\tdeviceName         = llvmpipe (LLVM 19.1.7, 256 bits)\n\tdriverID           = DRIVER_ID_MESA_LLVMPIPE\n\tdriverName         = llvmpipe\n\tdriverInfo         = Mesa 25.0.7-2+deb13u1 (LLVM 19.1.7)\n\tconformanceVersion = 1.3.1.1\n\tdeviceUUID         = 6d657361-3235-2e30-2e37-2d322b646500\n\tdriverUUID         = 6c6c766d-7069-7065-5555-494400000000\n",
+    "device_type": "PHYSICAL_DEVICE_TYPE_CPU",
+    "device_name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "driver_info": "Mesa 25.0.7-2+deb13u1 (LLVM 19.1.7)",
+    "api_version": "1.4.305",
+    "shader_dispatch_executed": false
+  },
+  "acquisition": {
+    "python_index": "https://pypi.org/simple",
+    "torch_index": "https://download.pytorch.org/whl/cpu",
+    "native_repository": "https://deb.debian.org/debian trixie main",
+    "native_validation": "APT verified Debian signed index and package hashes; .deb files extracted task-locally with dpkg-deb -x",
+    "host_packages_installed": false,
+    "external_data_or_model_weights_acquired": false,
+    "task_local_caches": true
+  },
+  "setup_issues_resolved": [
+    "Initial native download reused a per-command proxy port; retry used the current command HTTPS_PROXY via standard https_proxy. No network policy bypass.",
+    "librhash0 did not exist in Debian trixie; installed librhash1 required by CMake.",
+    "Initial tests lacked subprocess PYTHONPATH. env70.sh now resolves the current Git checkout and exports its src directory; it does not install one editable worktree into all workers.",
+    "Initial baseline source changed and became dirty while tests ran. A clean detached checkout at the initial source is used for the final baseline receipt."
+  ],
+  "limitations": [
+    "This host is Debian 13, not the Ubuntu 24.04 CI target.",
+    "Vulkan availability was verified by software-device enumeration only. Native operator or shader execution is outside this setup task.",
+    "Only CPU Torch is installed. No physical GPU, paid API or GPU work was performed.",
+    "Optional ONNX package versions are observed installed candidates; root owns reviewed repository pins and feature acceptance."
+  ],
+  "baseline_status": "passed in clean detached initial-source checkout",
+  "environment_script_sha256": "f37a32f33ee41a12fda4640b82b035cde14ad7f5cb1bdf3c814f686e4f03260b",
+  "baseline_attempt_initial": {
+    "source_commit_before": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+    "source_status_before": "",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-o",
+      "cache_dir=/workspace/scratch/37d827b2587d/tools/cache/pytest"
+    ],
+    "cwd": "/workspace/scratch/37d827b2587d/Repixel",
+    "started_at_utc": "2026-12-02T10:39:16.723504+00:00",
+    "timeout_seconds": 240,
+    "exit_code": 1,
+    "elapsed_seconds": 79.464,
+    "source_commit_after": "a2f9680d8af747eac53cc738741253e7fbfae842",
+    "source_status_after": " M .agents/state/project_state.json\n",
+    "log_path": "/workspace/scratch/37d827b2587d/tools/logs/baseline-pytest70.log",
+    "log_sha256": "ab17e06b83a0bd8b24aed8414f79e4cbcf07c62c09ce5a151c1807055ca46d95"
+  },
+  "onnx_package_smoke": {
+    "smoke_only": true,
+    "original_fixture": "torch.manual_seed(17); 3x4x2 linear-ReLU-linear; one literal input",
+    "onnx_checker": "passed",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "max_abs_difference": 0.0,
+    "actual": [
+      [
+        -0.30522119998931885,
+        0.2841774821281433
+      ]
+    ],
+    "expected": [
+      [
+        -0.30522119998931885,
+        0.2841774821281433
+      ]
+    ],
+    "log_path": "/workspace/scratch/37d827b2587d/tools/logs/onnx-smoke70.log",
+    "log_sha256": "9393e5bbe9d39667cb266e65e4603d8fcb04c30bb1435de0f53146d79d4d48de"
+  },
+  "cache_policy": {
+    "task_local_paths": [
+      "tools/apt",
+      "tools/cache/pip",
+      "tools/cache/pycache",
+      "tools/cache/torch",
+      "tools/cache/mesa",
+      "tools/cache/pytest",
+      "tools/tmp",
+      "tools/runtime"
+    ],
+    "python_user_site_disabled": true,
+    "pip_default_config_not_modified": true,
+    "apt_global_config_not_modified": true,
+    "repo_tracked_files_modified_by_setup": false
+  },
+  "baseline_clean": {
+    "source_commit_before": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+    "source_status_before": "",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra",
+      "-o",
+      "cache_dir=/workspace/scratch/37d827b2587d/tools/cache/pytest-clean-baseline"
+    ],
+    "cwd": "/workspace/scratch/37d827b2587d/tools/baseline-repixel70",
+    "pythonpath": "/workspace/scratch/37d827b2587d/tools/baseline-repixel70/src",
+    "started_at_utc": "2026-12-02T10:41:48.876990+00:00",
+    "timeout_seconds": 240,
+    "retry_reason": "First baseline lacked subprocess PYTHONPATH and main source changed during execution; this run uses an isolated clean detached initial checkout.",
+    "exit_code": 0,
+    "elapsed_seconds": 88.171,
+    "source_commit_after": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+    "source_status_after": "",
+    "log_path": "/workspace/scratch/37d827b2587d/tools/logs/baseline-clean-pytest70.log",
+    "log_sha256": "b492d8a8b8a17f3dc49ed76072e9340eaca6096ffb15b2031101a6acc07eb5c6",
+    "result_summary": "709 passed, 2 skipped, 1 warning, 3414 subtests passed in 87.20s",
+    "skips": [
+      "sandbox denies Unix sockets required for Torch tensor FD sharing",
+      "Optional JSON Schema validator unavailable"
+    ],
+    "warning": "Python multiprocessing fork issued a multi-threaded parent DeprecationWarning; test passed."
+  },
+  "completion_at_utc": "2026-12-02T10:43:42.298901+00:00",
+  "log_index": [
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/apt-native-deps-retry.log",
+      "sha256": "b3a8ef3ddd8cbe607eab759bc3e6baedf690bf84d10799dcdd6b3d0139314931",
+      "bytes": 208
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/apt-native-deps.log",
+      "sha256": "0501f8b454fd5bb34c5dc319d17b5c0bdf84103a16109ae449505ad35c245b64",
+      "bytes": 38
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/apt-native-download-retry.log",
+      "sha256": "3116ea2bfee75f3fa4be5f53895d8e80d018fb4a86ab0e885d318c6207081941",
+      "bytes": 800
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/apt-native-download.log",
+      "sha256": "a3ff8302223362617a54565e0e1030abf889f499e1daf88b55a84d2bec29820e",
+      "bytes": 3086
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/apt-update.log",
+      "sha256": "539315a755c41ca338d01d788c14ffaf8465f21b811a03acbb45d84ae28bbc8e",
+      "bytes": 267
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/baseline-clean-pytest70.log",
+      "sha256": "b492d8a8b8a17f3dc49ed76072e9340eaca6096ffb15b2031101a6acc07eb5c6",
+      "bytes": 1762
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/baseline-pytest70.log",
+      "sha256": "ab17e06b83a0bd8b24aed8414f79e4cbcf07c62c09ce5a151c1807055ca46d95",
+      "bytes": 15855
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/baseline-worktree70.log",
+      "sha256": "70f1f4cd5cdf4b0d5eb14b8503f2c7f4d76efef871dcaec032641523b6fc8dc5",
+      "bytes": 129
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/cmake-version.log",
+      "sha256": "f6e81c2559f3ce00c5fdad01d7b226c301f5d6b07ee04f65db6dbfdc1cc5970b",
+      "bytes": 91
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/compiler-version.log",
+      "sha256": "5f6798e87440f1e8b88bf6822c33bebe434f83374640a7f8ba967902ee1ea098",
+      "bytes": 232
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/ctest-version.log",
+      "sha256": "42e8719fdb276c17aa4ca6285e9a53c8b68553216f532b8a60643f76a1148b60",
+      "bytes": 91
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/glslangValidator-version.log",
+      "sha256": "625bd352de44f83029feed47d4d6f2049af695d789c8d8cb6def79d2ced2a6ca",
+      "bytes": 308
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/native-extraction.log",
+      "sha256": "063cfee40bd00ca25ee242c71db706b3dddc4016286b580dfa265c7b57c70d2e",
+      "bytes": 625
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/onnx-smoke70.log",
+      "sha256": "9393e5bbe9d39667cb266e65e4603d8fcb04c30bb1435de0f53146d79d4d48de",
+      "bytes": 1408
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/pip-check.log",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "bytes": 30
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/pip-dev-support.log",
+      "sha256": "b27fa8b5c08440dfba22f931c4b18de0f611784b54c6dbcc4c1ab14feaf882ec",
+      "bytes": 6217
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/pip-onnx.log",
+      "sha256": "dc1123f7c76d60addbdf8501bd8b5b395ab0b8ae7af931a424411527f8701f43",
+      "bytes": 4080
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/pip-torch-cpu.log",
+      "sha256": "8e2e5ab6e952815e9b382f259541aeb1df0604121b1ee67ce6cf70d5f1d32476",
+      "bytes": 535
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/spirv-opt-version.log",
+      "sha256": "9bff8ec355639203a43150c091d49d11ce0a2bef112b0d0da502b9bf0f5e4422",
+      "bytes": 61
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/spirv-val-version.log",
+      "sha256": "9141086275bff165ecd8e42834953c065be94a551a9304fb228489db06ae4450",
+      "bytes": 465
+    },
+    {
+      "path": "/workspace/scratch/37d827b2587d/tools/logs/vulkaninfo-summary.log",
+      "sha256": "54f210232706a24316be4b04f0aa3e97529a92175da35cfeb1dfe09e656def28",
+      "bytes": 1877
+    }
+  ]
+}

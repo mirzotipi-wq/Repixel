@@ -1,12 +1,10 @@
-# Next wave: temporal reconstruction
+# Current wave: temporal reconstruction
 
-**50/100 assignments accepted.** A001–A050 are complete with independent report-bound acceptance. A049's matched comparison and A050's architecture audit are accepted; neither promoted a model. The complete [Wave 5 handoff](.agents/reports/handoffs/wave_05_context.md) is ready for review. A051–A100 remain pending.
+**53/100 assignments accepted.** A001–A053 are independently accepted. The [Wave 5 transition](.agents/reports/waves/05_audit.json) is approved. A054/A055/A058 are active, with A056/A057 and then A059/A060 still to complete.
 
-## Transition required before implementation
+A051 owns state/accumulation; A052 supplies owner-aligned current data and separate history taps; A053 supplies optional original no-download global translation flow. Preserve their documented interfaces. The selected spatial models and prior comparison remain unchanged, with no quality promotion.
 
-The existing `.agents/reports/waves/04_audit.json` approved entry to Wave 5. Entry to Wave 6 requires its own independently reviewed Wave 5 transition. No `.agents/reports/waves/05_audit.json` exists at this milestone, and the fresh verification does not supply that approval or start temporal work.
-
-Review the frozen revision-126 archive, its concise context/source hashes and the next assignment contexts. Preserve the current selected model configuration: the original-data comparison supports no useful-quality or performance promotion. Inspect current resource availability before allocating work.
+Wave 7 remains pending until all temporal assignments pass independent acceptance and a separate frozen-handoff transition review. Its goal is actual native inference and tested software Vulkan execution, with physical GPU results explicitly unavailable unless separately observed.
 
 ## A051–A060: registered objectives
 

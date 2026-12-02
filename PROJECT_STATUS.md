@@ -1,50 +1,35 @@
 # Project status
 
-## Verified milestone
+## Current continuation
 
-**50/100 assignments accepted.** Exactly A001–A050 have completed reports and independent report-bound approval. The fresh [milestone verification](docs/MILESTONE_50.md) confirms the existing acceptance records and executable CPU workflow at public source `c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7`. No assignment was newly accepted or relabeled during this verification.
+**53/100 assignments accepted.** Exactly A001–A053 have report-bound independent acceptance. This continues the verified [50-assignment baseline](docs/MILESTONE_50.md) toward the owner-requested 70 assignments. Registration and active work do not count as acceptance.
 
-| Wave | Acceptance | Scope and next gate |
+| Wave | Acceptance | Current gate |
 | --- | --- | --- |
-| 1: A001–A010 | 10 accepted; transition approved | Engineering foundation and governance |
-| 2: A011–A020 | 10 accepted; transition approved | Numerical, architecture, temporal and provenance research |
-| 3: A021–A030 | 10 accepted; transition approved | Data, CPU training, recovery and evidence |
-| 4: A031–A040 | 10 accepted; transition approved | Spatial models, interpolation and evaluation |
-| 5: A041–A050 | 10 accepted; handoff ready for review | Advanced spatial candidates, objectives and evidence audit; transition approval is still pending |
-| 6–10: A051–A100 | 50 pending | Temporal models, runtime, renderer/SDK, robustness and final audits |
+| 1–4 | 40 accepted; transitions approved | Foundation, research, data/training and spatial reconstruction |
+| 5 | 10 accepted; transition approved | Advanced spatial experiments; no model promotion |
+| 6 | A051–A053 accepted | A054/A055/A058 active; remaining temporal composition, training and audit pending |
+| 7–10 | 40 pending | Runtime, renderer/SDK, robustness and final audits |
 
-Canonical state is revision 126 with campaign status `running` and zero active assignments. This status does not imply a worker or unattended service is running. Three actual independent review/reproduction workers were launched for this milestone verification; historical eighty-worker plans and dispatch counts remain in their original [dispatch records](.agents/reports/dispatch/).
+The [Wave 5 transition](.agents/reports/waves/05_audit.json) independently verifies all fifty prior reports and all ten complete temporal contexts. The [current dispatch record](.agents/reports/dispatch/milestone70_20261202.json) distinguishes actual assignment authors from supporting review/setup workers. Main is the only branch.
 
-## Current capability
+## Newly accepted components
 
-The data toolkit validates complete source/license/attribution/content/split records, generates original spatial and analytic temporal fixtures, builds exact native 2×/4× pairs, and loads aligned CPU tensors. The training engine performs real FP32 updates and supports accumulation, cancellation, immutable histories and atomic pickle-free checkpoints. Tested resume restores model and optimizer state, RNG and the committed sample cursor exactly within the recorded CPU environment.
+A051 provides owned immutable history, explicit reset compatibility, current-frame validation and bounded accumulation. A052 implements current reconstruction, owner-aligned auxiliary selection and strict backward-UV reprojection retaining all contributing geometry taps. A053 provides an opt-in original CPU global-translation estimator, measured confidence rejection and explicit unavailable states, with engine-vector precedence and no asset downloads.
 
-Plain24-R and Res16x3-R are selected experimental spatial architectures. Checkpoint-backed full-frame and halo-tiled inference validates complete model/run/manifest/input identities, and tested learned paths agree at both native scales. Four additional architecture families, fixed-feature/edge losses, artifact diagnostics and bounded comparisons are accepted as experimental implementations and diagnostics. The independent A050 audit supports no model promotion. Analytic temporal fixtures are available; temporal reconstruction itself remains pending.
+These components have independent source-bound reviews. Full depth-aware sequence reconstruction, temporal neural training, checkpoint continuation and native runtime execution remain in progress. No trained model or weights are promoted by this continuation.
 
-The installable Python core and the native buffer SDK are separately verified. The SDK validates C/C++ image-buffer layouts and advertises only implemented capabilities. It does not process pixels or run neural inference. Historical CPU software-Vulkan enumeration establishes preparation, without shader dispatch, physical-GPU correctness or acceleration evidence.
+## Environment and baseline
 
-There is no accepted useful-quality trained model, temporal backend, real-time runtime, renderer, game integration or supported GPU matrix. Implementation acceptance and model quality remain distinct.
+A clean checkout of initial public source `9e32a8106ae47b3f56bf4992156872504aeeffda` passed 709 tests and 3,414 subtests, with two explicit capability/dependency skips. The [baseline receipt](.agents/reports/audits/milestone70_baseline.json) and [environment inventory](.agents/reports/benchmarks/milestone70_environment.json) preserve the actual source and Debian host. The same initial source passed [Ubuntu Python CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46861061026).
 
-## Fresh verification
+CPU PyTorch and optional ONNX tools are available. Software Vulkan currently establishes CPU-device enumeration only; shader execution and runtime parity still require their own evidence. Physical-GPU performance, useful image quality, real-time behavior and game integration are unestablished.
 
-The [complete CPU regression receipt](.agents/reports/audits/milestone50_integrated.json) records **701 passing tests and 3,396 passing subtests** in 75.91 seconds, Ruff checks and repository validation. Two skips are explicit: this host denies Unix sockets required for Torch tensor file-descriptor sharing, and the optional JSON Schema validator is absent from the isolated pinned environment. The [existing Ubuntu CI run](https://github.com/mirzotipi-wq/Repixel/actions/runs/46812099584) passed all three Python jobs on the same public source; local Debian results are not described as Ubuntu execution.
+## Resources and evidence
 
-Independent milestone reviews verify acceptance bindings, the actual data-to-image workflow, architecture evidence, and native/package installation. The [milestone report](docs/MILESTONE_50.md) records their exact tests, original-data optimizer updates, immutable result identities, source versions and limits. Checkpoint recovery and failure behavior remain part of the complete regression suite. All prior source-bound results remain in the audit and handoff archives.
+The canonical state retains the original campaign clock and reviewed policy: 86,400 total wall seconds, ending 2026-12-02 21:00:16.561446 UTC, 28,800 cumulative owned-local command seconds, and three concurrent assignments. No policy renewal, paid API work, GPU training or external dataset/weight acquisition is part of this update. External/manual worker usage is not measured by the owned-command ledger; reported zero counters are not a zero-cost claim.
 
-## Current gate and resources
-
-The [Wave 5 handoff](.agents/reports/handoffs/wave_05_context.md) includes A041–A050 and a complete frozen revision-126 archive. It is `ready_for_review`; no `.agents/reports/waves/05_audit.json` exists. Starting Wave 6 requires a distinct review of this handoff, its source/context bindings and next-wave inputs. This milestone verification neither starts pending assignments nor grants transition approval.
-
-The reviewed continuation retains the original campaign clock, **86,400 total wall seconds**, **28,800 cumulative owned-local command seconds**, three-worker assignment concurrency, and unchanged context caps. The [renewal review](.agents/reports/audits/session_d483_continuation_final_review.json) and canonical migration records preserve the prior policy and usage. API/GPU allowances remain zero. External/session usage is unknown; local ledger totals do not measure that usage. Inspect remaining budget at any future allocation; verification, pauses and acceptance do not reset it.
-
-| Record | Meaning |
-| --- | --- |
-| `.agents/state/project_state.json` | Authoritative attempts, report snapshots/reviews, policy, original clock and local accounting |
-| `.agents/config/agent_registry.yaml` | Planned scopes, dependencies and acceptance criteria |
-| `.agents/state/capability_matrix.json` | Source-bound assessment of narrow implemented capabilities, distinct from task acceptance |
-| `.agents/reports/agents/` and `.agents/reports/audits/` | Actual author evidence and independent decisions |
-| `.agents/reports/handoffs/` | Preserved wave archives, contexts and closeouts |
-| `.agents/reports/dispatch/` | Actual worker dispatch separately from planned workers and accepted assignments |
+Read [HANDOFF.md](HANDOFF.md) and [NEXT_WAVE.md](NEXT_WAVE.md) before allocation. Accepted reports/reviews and frozen historical handoffs remain immutable. Each subsequent wave requires a distinct transition review.
 
 ## Maturity definitions
 

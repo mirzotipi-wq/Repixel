@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "task_id": "A053",
+  "status": "approved",
+  "reviewer": "/root/transition05_review",
+  "execution_kind": "independent_agent",
+  "reviewed_at": "2026-12-02T10:48:33.699806+00:00",
+  "author_execution_kind": "sequential_assignment",
+  "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+  "source_tree": "ff0ca28c4bbf6dac0bf7ebe807651ec6dbcff0c8",
+  "base_commit": "13b74c9c7a570651b003fa5eb42d7b6ec3a1f905",
+  "report_sha256": "ee82163fde38a817809c2fb61bcae7460f0e02076104d696bc8ae5ba3ef50403",
+  "tests_passed": true,
+  "decision": "Approve A053 as an optional original CPU global-translation diagnostic with engine-vector precedence and explicit confidence/availability. Both registered criteria are met. The malformed search-step issue found in independent review is fixed and retested at the final source. This does not approve general dense flow quality or downstream temporal integration.",
+  "evidence": [
+    "Read all five scoped files completely; exact base-to-final scope validation found no violations. Report passes JSON Schema validation, canonical digest binding, Markdown rendering and all completion-evidence hashes.",
+    "Final source passes 12 focused tests and 21 subtests in 0.31 seconds, Ruff check/format, ten additional malformed-step rejection probes and six valid real-scalar identity controls.",
+    "An independently coded scalar bilinear fixture exactly reproduced all five reported numerical controls, accepted-pixel counts and endpoint errors at f27c903; the reviewed final code changes only search-step validation, with no estimator arithmetic change.",
+    "Additional independent controls verify signed diagonal translations, a quarter-pixel step, complete endpoint support, exact work-budget cutoff, read-only/noncontiguous arrays, output ownership, no input mutation, engine precedence, inclusive confidence threshold and no engine jitter reconversion.",
+    "Implementation imports only dataclasses, math and NumPy; inspected code has no network, asset-loading or model-weight path. Original implementation is covered by the repository Apache-2.0 license; supplied engine-vector provenance remains caller-owned."
+  ],
+  "source_bindings": [
+    {
+      "path": "src/repixel/temporal/optical_flow.py",
+      "sha256": "dfad7ead707664c02a3d6a3d22cb55b9ee555ee83088aaf79233c3ace65ebb58",
+      "bytes": 12317
+    },
+    {
+      "path": "tests/test_optical_flow.py",
+      "sha256": "1f5f69be15ffa0f4490749f73b4c0a0176b43adb137bed7b1f77fa457ae7b0eb",
+      "bytes": 9321
+    },
+    {
+      "path": "research/flow_integration.md",
+      "sha256": "511cf7e87a9879f1aaf5767f785c51d60745a8f34e2205cfb9ff32808bf07c21",
+      "bytes": 3978
+    },
+    {
+      "path": ".agents/reports/agents/053.json",
+      "sha256": "797f6a3ba04213874683cdd25046bc26f50ed4bf5836f34fde884476b82a59cb",
+      "bytes": 7683
+    },
+    {
+      "path": ".agents/reports/agents/053.md",
+      "sha256": "d5447b327ddf849d02d2d36d0c1317fe9caf5bfad27ca7509bfa3439dd68f7a8",
+      "bytes": 6903
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion": "Synthetic translation tests measure error or explicitly report unavailable capability.",
+      "result": "passed",
+      "details": "Actual original-data integer/subpixel error measurements reproduced, with accepted counts exposed. Disabled/missing/budget-limited/insufficient-support branches return explicit unavailable status, false validity and zero confidence."
+    },
+    {
+      "criterion": "No implicit weight downloads occur and low-confidence flow is rejected.",
+      "result": "passed",
+      "details": "No download or weight-loading path exists. Estimation requires explicit opt-in; invalid supplied engine pixels remain rejected instead of silently switching estimators. Invalid outputs are finite zero sentinels with false validity."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A053-R1",
+      "severity": "malformed_input_validation",
+      "status": "resolved",
+      "found_at_commit": "f27c903f774a4456229364e7ab0cf999fa4d94a3",
+      "finding": "Complex and ndarray-valued search steps passed tuple-membership validation; complex/single-element array steps later raised incidental TypeError, while zero-dimensional arrays retained a mutable setting.",
+      "resolution_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "resolution": "Author added explicit real scalar type validation before membership, excluding bool, arrays, complex values and strings. Author source was not edited by the reviewer.",
+      "verification": "Final focused suite includes four new regression cases; independent post-fix probes reject ten malformed values and accept six valid Python/NumPy real scalars."
+    }
+  ],
+  "unresolved_findings": [],
+  "numerical_reproduction": {
+    "execution_source_commit": "f27c903f774a4456229364e7ab0cf999fa4d94a3",
+    "final_source_relationship": "Only FlowConfig step-type validation changed after these probes; inspected diff contains no numerical search, confidence, sampling, engine resolution or jitter conversion changes. Final focused tests and post-fix controls were rerun on the exact approved source.",
+    "reported_controls": [
+      {
+        "translation_pixels": [
+          -2,
+          0
+        ],
+        "accepted_pixels": 360,
+        "mean_epe_pixels": 5.9604644719879474e-08,
+        "max_epe_pixels": 5.9604644719879474e-08
+      },
+      {
+        "translation_pixels": [
+          1,
+          -1
+        ],
+        "accepted_pixels": 357,
+        "mean_epe_pixels": 3.071953075983099e-08,
+        "max_epe_pixels": 3.0719530759830994e-08
+      },
+      {
+        "translation_pixels": [
+          0,
+          2
+        ],
+        "accepted_pixels": 352,
+        "mean_epe_pixels": 1.490116130486996e-08,
+        "max_epe_pixels": 1.490116130486996e-08
+      },
+      {
+        "translation_pixels": [
+          0,
+          0
+        ],
+        "accepted_pixels": 396,
+        "mean_epe_pixels": 0.0,
+        "max_epe_pixels": 0.0
+      },
+      {
+        "translation_pixels": [
+          -1.5,
+          0.5
+        ],
+        "accepted_pixels": 340,
+        "observed": [
+          -1.5,
+          0.5
+        ],
+        "estimated_epe_pixels": 0.0,
+        "bidirectional_residual_pixels": 0.0
+      }
+    ],
+    "additional_controls": [
+      {
+        "translation_pixels": [
+          2,
+          2
+        ],
+        "accepted_pixels": 165,
+        "max_epe_pixels": 7.487740819651158e-08
+      },
+      {
+        "translation_pixels": [
+          -2,
+          -2
+        ],
+        "accepted_pixels": 165,
+        "max_epe_pixels": 7.487740819651158e-08
+      },
+      {
+        "translation_pixels": [
+          -1,
+          2
+        ],
+        "accepted_pixels": 176,
+        "max_epe_pixels": 7.459887998149424e-08
+      },
+      {
+        "translation_pixels": [
+          2,
+          -1
+        ],
+        "accepted_pixels": 180,
+        "max_epe_pixels": 3.799065580232053e-08
+      },
+      {
+        "translation_pixels": [
+          0.75,
+          -0.25
+        ],
+        "accepted_pixels": 357,
+        "observed": [
+          0.75,
+          -0.25
+        ],
+        "bidirectional_residual_pixels": 0.0
+      }
+    ],
+    "other_checks": [
+      "author endpoint errors and accepted counts reproduced exactly",
+      "four opposite-sign diagonal/max-radius controls",
+      "quarter-step bidirectional control",
+      "read-only negative strides and owned outputs",
+      "exact work-budget boundary before search",
+      "engine precedence and inclusive confidence boundary",
+      "no engine-vector jitter reconversion",
+      "no input mutation or output aliasing",
+      "oversized logical array rejected before full-array scan",
+      "singleton/insufficient search support",
+      "minimum one-pixel common support"
+    ]
+  },
+  "commands_executed": [
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && PYTHONPATH=src python -B -m pytest -q tests/test_optical_flow.py",
+      "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "exit_code": 0,
+      "tests": 12,
+      "subtests": 21,
+      "seconds": 0.31
+    },
+    {
+      "command": "python3 -B scripts/validate_scope.py A053 13b74c9 HEAD",
+      "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "exit_code": 0,
+      "result": "Exactly five registered files; scope_violations=[]."
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && python -B -m ruff check src/repixel/temporal/optical_flow.py tests/test_optical_flow.py",
+      "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "exit_code": 0,
+      "result": "All checks passed."
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && python -B -m ruff format --check src/repixel/temporal/optical_flow.py tests/test_optical_flow.py",
+      "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "exit_code": 0,
+      "result": "Two files already formatted."
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && PYTHONPATH=src python -B -",
+      "stdin_description": "Independent scalar bilinear fixture and numerical/edge probes enumerated in numerical_reproduction; result recorded in /tmp/repixel_a053_review_probes.json.",
+      "source_commit": "f27c903f774a4456229364e7ab0cf999fa4d94a3",
+      "exit_code": 0,
+      "result": "All original numerical controls reproduced exactly and all eleven independent edge-check categories passed."
+    },
+    {
+      "command": "source /workspace/scratch/37d827b2587d/tools/env70.sh && PYTHONPATH=src python -B -",
+      "stdin_description": "Post-fix FlowConfig rejection of complex(.5), np.complex64(.5), ndarray scalar/vector/two-vector, string, Python/NumPy bool, NaN and infinity; successful identity estimation with six valid Python/NumPy real scalar steps.",
+      "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "exit_code": 0,
+      "result": "Ten malformed values rejected with ValueError; six identity controls accepted with zero motion and full validity."
+    },
+    {
+      "command": "python3 -B -",
+      "stdin_description": "System-interpreter Draft202012Validator/FormatChecker, report renderer, completion-evidence SHA-256, exact source/working-tree and canonical-state binding checks.",
+      "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "exit_code": 0,
+      "result": "Passed; final canonical report digest and all five source bindings recorded."
+    },
+    {
+      "command": "git diff --check",
+      "source_commit": "93952a6503bf19645a37ef0e8c523088b2e28eef",
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "execution": "Local CPU only; prepared env70.sh interpreter.",
+    "schema_environment": {
+      "python": "3.12.16",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "verification_setup_notes": [
+    "The prepared numerical environment lacks jsonschema. Its first schema-validation invocation stopped with ModuleNotFoundError after scope/lint/format passed. Schema validation subsequently passed using the existing system interpreter with jsonschema4.26.0; no dependency installation or source change was needed."
+  ],
+  "limitations": [
+    "This fits one bounded global translation, not general dense motion. Independent objects, occlusion, rotation, scale changes and complex appearance can still yield wrong accepted vectors. Downstream A052/A054 support/depth/identity rejection remains mandatory.",
+    "Confidence is a declared heuristic, not a calibrated probability. The accepted raw-image support mask does not establish output-history validity or geometric visibility.",
+    "CPU original synthetic fixtures only; no external scene quality, learned weights, temporal end-to-end integration, GPU capability or real-time performance claim.",
+    "The executed estimator may return status available with every pixel rejected; callers must inspect validity as documented.",
+    "No canonical state/policy mutation, assignment acceptance or task dispatch was performed by the reviewer. Root owns integration and report-bound ledger acceptance."
+  ],
+  "canonical_state_sha256_unchanged": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6"
+}

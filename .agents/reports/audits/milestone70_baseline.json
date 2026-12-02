@@ -1,0 +1,24 @@
+{
+  "source_commit_before": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+  "source_status_before": "",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "-o",
+    "cache_dir=/workspace/scratch/37d827b2587d/tools/cache/pytest-clean-baseline"
+  ],
+  "cwd": "/workspace/scratch/37d827b2587d/tools/baseline-repixel70",
+  "pythonpath": "/workspace/scratch/37d827b2587d/tools/baseline-repixel70/src",
+  "started_at_utc": "2026-12-02T10:41:48.876990+00:00",
+  "timeout_seconds": 240,
+  "retry_reason": "First baseline lacked subprocess PYTHONPATH and main source changed during execution; this run uses an isolated clean detached initial checkout.",
+  "exit_code": 0,
+  "elapsed_seconds": 88.171,
+  "source_commit_after": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+  "source_status_after": "",
+  "log_path": "/workspace/scratch/37d827b2587d/tools/logs/baseline-clean-pytest70.log",
+  "log_sha256": "b492d8a8b8a17f3dc49ed76072e9340eaca6096ffb15b2031101a6acc07eb5c6"
+}

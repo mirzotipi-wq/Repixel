@@ -4,11 +4,11 @@ RePixel is a Linux research project building vendor-independent neural graphics 
 
 ## Verified milestone
 
-**50/100 assignments accepted.** A001–A050 have completed reports and independent acceptance. Waves 1–5 cover the engineering foundation, research, data and training, spatial reconstruction, and advanced architecture experiments. The [canonical acceptance state](.agents/state/project_state.json), [project status](PROJECT_STATUS.md), and [fresh milestone verification](docs/MILESTONE_50.md) distinguish completed assignments from model quality.
+**53/100 assignments accepted.** A001–A053 have completed reports and independent acceptance. The continuation toward 70 is implementing temporal reconstruction and the native inference runtime. The [canonical state](.agents/state/project_state.json), [current status](PROJECT_STATUS.md) and [independent reviews](.agents/reports/audits/) bind each acceptance to actual source and verification.
 
 A fresh checkout of `c660d06` passed **701 tests and 3,396 subtests**, with two explicitly recorded environment/dependency skips. Three independent workers reviewed acceptance integrity, reproduced the image pipeline and architecture comparison, and verified native/package installation. The existing public source passed all three [Ubuntu 24.04 Python CI jobs](https://github.com/mirzotipi-wq/Repixel/actions/runs/46812099584). Every result remains bound to its tested source; subsequent checks are recorded separately.
 
-Wave 6 has not started. The complete [Wave 5 handoff](.agents/reports/handoffs/wave_05_context.md) is ready for independent transition review. A051–A100 remain pending. Historical requests and actual worker counts remain in the [dispatch records](.agents/reports/dispatch/); planned workers are never counted as executed work.
+The [Wave 5 transition review](.agents/reports/waves/05_audit.json) is approved. A051–A053 add owned history/accumulation, strict motion reprojection and optional bounded translation flow. A054/A055/A058 are in progress; the remaining temporal composition and runtime assignments are unaccepted. Historical requests and actual worker counts remain in the [dispatch records](.agents/reports/dispatch/); planned workers are never counted as executed work.
 
 `main` is the only repository branch. Implementation changes use scoped detached worktrees, independent review, and testing before publication.
 
@@ -23,7 +23,8 @@ Wave 6 has not started. The complete [Wave 5 handoff](.agents/reports/handoffs/w
 | Experimental architectures | Residual-dense, channel-attention, window-transformer and multiscale models with explicit configurations and ablations |
 | Image inference | Checkpoint-backed full-frame or halo-tiled reconstruction with input and checkpoint identity checks |
 | Evaluation | Bilinear, Keys bicubic and Lanczos-3 controls; unclipped linear-SDR PSNR/SSIM; edge/artifact diagnostics and bounded architecture comparisons |
-| Installable Python core | Source distribution and wheel, all 25 reusable modules, and installed-core functional checks outside the checkout |
+| Installable Python core | Source distribution and wheel, the reusable modules, and installed-core functional checks outside the checkout |
+| Temporal components | Owned state/reset contracts, bounded accumulation, strict backward-UV history sampling and optional no-download global translation estimation; full sequence integration remains in progress |
 | Native SDK | C/C++ buffer-layout validation, capability flags, and an installed CMake package verified with separate C and C++ consumers |
 
 The [milestone report](docs/MILESTONE_50.md) links the executable checks and retained evidence. The [capability assessment](.agents/state/capability_matrix.json) rates each narrow subsystem separately.
