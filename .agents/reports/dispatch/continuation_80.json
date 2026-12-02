@@ -258,9 +258,11 @@
       "worker_task": "/root/a045",
       "worktree": "worktrees/a045",
       "base_commit": "8f799d8f4626c7f97a12285fd5dc79a5e8b560b7",
-      "status": "running",
+      "status": "accepted",
       "spawn_observed_at": "2026-12-02T02:59:12.978089+00:00",
-      "evidence": "Actual collaboration.spawn_agent call in this session"
+      "evidence": "Actual collaboration.spawn_agent call in this session",
+      "worker_commit": "26c954bc6d92a73b637eec75e932d14839337c57",
+      "independent_review": ".agents/reports/audits/review-A045-continuation.json"
     },
     {
       "assignment": "A046",
@@ -278,6 +280,15 @@
       "base_commit": "9399097d5045832566694d84a1b14a719afb06dd",
       "status": "running",
       "spawn_observed_at": "2026-12-02T03:16:38.892214+00:00",
+      "evidence": "Actual collaboration.spawn_agent call in this session"
+    },
+    {
+      "assignment": "A047",
+      "worker_task": "/root/a047",
+      "worktree": "worktrees/a047",
+      "base_commit": "c524d49815a168528247d9a70ffd3b5f9b228a11",
+      "status": "running",
+      "spawn_observed_at": "2026-12-02T03:22:12.147184+00:00",
       "evidence": "Actual collaboration.spawn_agent call in this session"
     }
   ],

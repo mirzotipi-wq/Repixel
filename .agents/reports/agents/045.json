@@ -7,15 +7,19 @@
     "worktree": "/workspace/scratch/20cc09e585fc/worktrees/a045",
     "detached": true,
     "git_status": "clean",
-    "policy": "Wave 4 transition independently approved in 04_audit.json; historical HANDOFF/PROJECT_STATUS pending-transition text predates approval. The approved pretrained-weight allowlist in A036 remains empty."
+    "policy": "Wave 4 transition independently approved in 04_audit.json; historical HANDOFF/PROJECT_STATUS pending-transition text predates approval. The approved pretrained-weight allowlist in A036 remains empty.",
+    "correction_base_commit": "d124ef459f82a8a75c3de7e7297ad5235a760ac4",
+    "correction_review_status": "Root requested source correction before acceptance; same spawned worker /root/a045 and same attempt."
   },
   "context_received": [
     "Spawned /root/a045 worker with exact five-file scope, no further delegation, CPU-only original-data authorization, each command <=180s and task command allowance <=1800s.",
     "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, .agents/reports/contexts/A045.json, A045 registry entry, Wave 4 concise handoff and independent 04_audit.json.",
     "Read accepted Plain24-R, reconstruction helper, prior A036 LPIPS adapter/protocol, current report schema/renderer and A042 report patterns.",
-    "Parent confirmed fixed-feature proxy scope and requested distinct held-out analytic fixtures or an explicit fitting-only limitation; this study uses train phases 0/1 and held-out phases 2/3."
+    "Parent confirmed fixed-feature proxy scope and requested distinct held-out analytic fixtures or an explicit fitting-only limitation; this study uses train phases 0/1 and held-out phases 2/3.",
+    "Root source review found FP32 fixture acquisition violating the frozen float64 accumulation/one-float32-narrowing contract. Root reported train mismatches 33 at2x and54 at4x, max abs5.960464477539063e-08, and required a distinguishing regression, preserved original study, one corrected 144-update rerun and explicit metric precision. This worker remains the same identity/attempt and is not independently accepted yet."
   ],
   "problems_investigated": [
+    "CORRECTED BEFORE ACCEPTANCE: the original _fixtures performed its block mean in FP32. Its 17-test suite used permissive comparisons and did not detect nonconformance with the frozen acquisition contract. The pre-correction study is retained but cannot establish contract-conforming acquisition.",
     "A real learned loss cannot be activated because no external pretrained artifact is approved; caller approval text or dummy learned weights cannot repair this.",
     "A differentiable feature diagnostic needs reproducible formulas, frozen coefficients, border behavior, mean reduction and color/range contracts.",
     "Shared identical initial states and training/held-out fixtures are needed to isolate objective changes within a fixed optimizer/update budget.",
@@ -24,7 +28,8 @@
   "research_conducted": [
     "Repository-only inspection of accepted model, normalization, provenance and asset policies. No external research, code, data, pretrained weights or downloads were needed or acquired.",
     "Derived and checked scalar replicated box-filter formulas and exact constant-error normalization independently of PyTorch pooling.",
-    "Read the repository Apache-2.0 LICENSE. The new formulas, frozen coefficients and analytic fixture generator are original RePixel source under that license."
+    "Read the repository Apache-2.0 LICENSE. The new formulas, frozen coefficients and analytic fixture generator are original RePixel source under that license.",
+    "During correction, read exact_box_mean_v1 in accepted src/repixel/data/degradation.py, its FP64 regression, frozen research/implementation_spec.md and accepted FP64-before-arithmetic spatial_metrics.py PSNR implementation."
   ],
   "decisions": [
     "Use FixedRGBPyramidProxy-v1, explicitly an original fixed-feature diagnostic and never LPIPS or a learned perceptual quality score.",
@@ -32,7 +37,11 @@
     "Admit CPU FP32/FP64 NCHW RGB targets [0,1] and unclipped predictions [-4,4]; reject outside the safety envelope rather than silently clip. Detach supervision and preserve prediction gradients.",
     "Keep the loss, strict standalone runner and config isolated from shared engine/factories/checkpoints and campaign state.",
     "Predeclare MSE (1,0), mixed (1,1), and proxy-only (0,1) objective coefficients, seeds 45/46, native scales 2/4 and 12 SGD updates per trial; no retuning after inspecting results.",
-    "Use two original optimization images and two distinct held-out analytic images per scale, with all formulas and tensor identities retained."
+    "Use two original optimization images and two distinct held-out analytic images per scale, with all formulas and tensor identities retained.",
+    "Correct only fixture acquisition and declared metric precision: accumulate stored FP32 HR blocks in FP64 and narrow once to FP32. HR formulas, split phases, model, objectives, seeds, initialization and optimizer/update/time/input budgets are unchanged.",
+    "Use experiment identity A045-fixed-proxy-plumbing-v2 to distinguish the corrected acquisition and FP64 reporting convention. The loss identity FixedRGBPyramidProxy-v1 and FP32 training objectives are unchanged.",
+    "Evaluation casts both FP32 images to FP64 before subtraction, filtering, squaring and mean reduction. This matches the accepted MSE/PSNR precision convention; a regression verifies accepted PSNR and independent scalar MSE/proxy agreement.",
+    "Preserve v1 raw receipt, source bindings, methodology and results verbatim within a historical object, explicitly marking its FP32 acquisition defect and FP32 metric reductions. Execute the corrected v2 study exactly once (+144 updates), for 288 actual worker study updates total, without retuning or promotion."
   ],
   "alternatives_considered": [
     "Real LPIPS/VGG learned losses remain deferred until artifact-specific authorization, source/license review and independently accepted provider integration exist.",
@@ -61,13 +70,18 @@
     "Loss geometry cap is batch <=4, each spatial dimension <=512 and total batch pixels <=65536. CPU-only FP32/FP64, matching shape/dtype, finite/range checks run before feature extraction. Targets are detached; prediction overshoot in the declared envelope remains differentiable.",
     "Fixed runner makes one Plain24-R initialization per scale/seed then deepcopies it for each objective. It checks initial-state hash equality, finite losses/parameter gradients, actual updates and cooperative time budgets, and restores caller CPU RNG. The external timeout bounds noncooperative native calls.",
     "Study measures training and held-out analytic MSE, PSNR at peak 1, proxy and overshoot counts without clipping. PSNR exact match would be null plus psnr_exact_match=true; no exact match occurred.",
-    "The runner has no checkpoint/tracker integration and does not alter persistent model weights or the selected production factories."
+    "The runner has no checkpoint/tracker integration and does not alter persistent model weights or the selected production factories.",
+    "Acquisition now calls the HR block mean with dtype=torch.float64 and then .to(torch.float32) exactly once. This operates on the same stored FP32 HR values, and matches accepted make_pair outputs exactly on all train and held-out fixtures at both scales.",
+    "An independent Python math.fsum scalar oracle constructs every LR value from stored HR values and narrows once by FP32 tensor construction. Exact equality is required, and the test also requires a nonzero difference from the old FP32 mean. The former approximate spot check now requires exact FP64-contract equality.",
+    "Reported diagnostics now validate original inputs, detach and cast both to FP64 before all error/filter arithmetic. Each measurement records arithmetic_dtype=float64; the receipt records acquisition and full measurement contracts. Training loss computation stays FP32.",
+    "Corrected default config changes only the experiment revision ID, explicit acquisition formula/precision fields and explicit diagnostic/training precision fields. Exact comparison against immutable d124ef config verified all optimizer, objective, seeds, model, budgets and split choices unchanged."
   ],
   "reasoning": [
     "A fixed analytic feature loss is inspectable and executable without bypassing the empty learned-weight allowlist. Its numerical validity can be checked without claiming human perceptual calibration.",
     "Replicated borders admit singleton/odd images and match the accepted spatial model boundary convention. Finite input/range/geometry bounds keep admitted feature values and gradients bounded.",
     "Identical source tensors, parameter counts, initial states, seeds and update counts isolate the selected objective. The mixed objective changes gradient magnitude; fixed SGD is therefore a controlled diagnostic, not a tuned optimizer or quality ranking.",
-    "Distinct held-out phases expose the training-fit/held-out mismatch: all 4x trained variants worsen held-out measures despite better training fits. This is retained as measured failure rather than retuned away."
+    "Distinct held-out phases expose the training-fit/held-out mismatch: all 4x trained variants worsen held-out measures despite better training fits. This is retained as measured failure rather than retuned away.",
+    "The small numerical acquisition mismatch is still a contract defect: prior passing tests did not establish exact agreement. Preserve its source-bound evidence and rerun the fixed experiment after correction rather than relabel old data. FP64 diagnostic arithmetic is independently verified and separated from unchanged FP32 optimization."
   ],
   "commands_executed": [
     "Read-only pwd/rg/cat/sed/git status --short/git rev-parse HEAD inspected the contract, scope, handoff, registry, prior adapter, selected model and report machinery. Initial detached base was clean.",
@@ -82,7 +96,17 @@
     "git diff --check; git status --short",
     "/workspace/scratch/20cc09e585fc/.venv/bin/python /workspace/scratch/20cc09e585fc/a045-tmp/write_report.py",
     "/workspace/scratch/20cc09e585fc/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/045.json",
-    "Python heredoc: Draft202012Validator(report.schema.json).validate(report); scripts.report_assignment.validate; assert all 23 ARRAY_FIELDS are lists; exact Markdown render reproduction."
+    "Python heredoc: Draft202012Validator(report.schema.json).validate(report); scripts.report_assignment.validate; assert all 23 ARRAY_FIELDS are lists; exact Markdown render reproduction.",
+    "Correction: git status --short; git rev-parse HEAD confirmed clean detached d124ef459f82a8a75c3de7e7297ad5235a760ac4. Read current loss/tests/report, exact acquisition implementation/tests, frozen spec and accepted spatial metrics.",
+    "Correction pre-check Python heredoc: regenerate original fixtures without training, compare old FP32 means with FP64 means narrowed once, and print differing value counts/witnesses for both splits/scales; inspect scalar FP32-versus-FP64 MSE witness.",
+    "apply_patch updated only scoped loss/tests; Python serialized corrected default_ablation_config() to configs/experiments/loss_ablation.json before the corrected study.",
+    "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format src/repixel/training/losses/perceptual.py tests/test_perceptual_loss.py",
+    "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff check src/repixel/training/losses/perceptual.py tests/test_perceptual_loss.py",
+    "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_perceptual_loss.py",
+    "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m repixel.training.losses.perceptual --ablation configs/experiments/loss_ablation.json --output /workspace/scratch/20cc09e585fc/a045-tmp/ablation-corrected.json",
+    "Correction Python heredoc: git show d124ef459f82a8a75c3de7e7297ad5235a760ac4:src/repixel/training/losses/perceptual.py; execute its original fixture/config functions only (zero optimizer calls), compare corrected source fixtures/config, prove HR equality, differing LR counts, same initial weight hashes and unchanged trial budgets, and write correction-audit.json outside checkout.",
+    "/workspace/scratch/20cc09e585fc/.venv/bin/python /workspace/scratch/20cc09e585fc/a045-tmp/correct_report.py",
+    "Correction final validation: full Draft2020-12 report schema, all23 array fields, exact renderer output, current source-file SHA256 bindings, git-show verification of every historical source binding, exact equality of preserved v1 methodology/results to immutable d124ef, corrected FP64 metric declarations and144+144 update accounting; Ruff check/format --check; git diff --check."
   ],
   "tests_executed": [
     {
@@ -92,34 +116,61 @@
       "subtests": 98,
       "pytest_seconds": 2.42,
       "supervisor_wall_seconds": 3.315707388,
-      "skips": 0
+      "skips": 0,
+      "source_commit": "d124ef459f82a8a75c3de7e7297ad5235a760ac4",
+      "qualification": "Pre-correction suite passed but lacked a distinguishing acquisition regression."
     },
     "Ruff check and format --check on both scoped Python files; git diff --check.",
     "Receipt assertions: 12 trials each with 12 actual updates, total 144; all three variants share one exact initial-state hash and before metrics per scale/seed; four unique train/held-out tensor hashes; all 12 final states differ; no evaluated overshoot.",
-    "Complete Draft2020-12 report schema, all 23 array-container fields, required report renderer and exact JSON-to-Markdown reproduction."
+    "Complete Draft2020-12 report schema, all 23 array-container fields, required report renderer and exact JSON-to-Markdown reproduction.",
+    {
+      "phase": "after_source_correction",
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_perceptual_loss.py",
+      "exit_code": 0,
+      "tests": 19,
+      "subtests": 102,
+      "pytest_seconds": 2.5,
+      "supervisor_wall_seconds": 3.4649810309999998,
+      "skips": 0,
+      "optimizer_updates": 0
+    },
+    "Correction audit asserts stored HR arrays unchanged, exact scalar and accepted-helper FP64 acquisition, old/new hyperparameter equality, same initial-state hashes per trial, 144 additional updates exactly, and 12 distinct corrected final states."
   ],
   "test_results": [
-    "17 tests and 98 subtests passed with no skips or implementation failures. One unrelated installed anyio plugin warning reports the deprecated pytest CallSpec2 alias.",
+    "Corrected source:19 tests and102 subtests passed in2.50s with no skips; same external anyio CallSpec2 deprecation warning. Tests performed zero optimizer updates.",
+    "New independent scalar acquisition regression checks every LR element for train/held-out phases at both scales and requires exact equality; all four fixtures differ from FP32 reduction and match accepted make_pair exactly.",
+    "FP64 MSE witness is .3166666668322353 versus FP32 .3166666626930237. Reported MSE/proxy match independent scalar oracles; PSNR matches accepted measure_psnr within declared numerical tolerance.",
+    "The corrected single study performed144 additional SGD updates with finite gradients at every update. Worker study total is288 (144 pre-correction +144 corrected); tests and fixture/source audit performed0 optimizer updates.",
+    "The initial17/98 suite passed at immutable d124ef but did not detect incorrect FP32 acquisition. That passing result is historical evidence only, not acquisition conformance.",
     "Independent scalar replicated-box oracles, constant/DC normalization, singleton/odd/border/impulse cases, identity zero loss/gradient and FP64 gradcheck passed.",
     "Target detach, mean batch reduction, coefficient combination, no trainable parameters/RNG consumption/asset opening, fresh config, noncontiguous inputs and disabled CPU autocast precision passed.",
     "Strict config, unsupported dtype/device/layout/shape, finite/range/geometry rejection and pre-feature allocation budget checks passed.",
     "Both native models produce finite proxy losses and all parameter gradients with a nonzero head gradient; tests perform zero optimizer updates.",
-    "Distinct deterministic original paired fixtures and changed study budgets/protocol rejection passed; forced study timeout stops before optimizer creation and restores RNG.",
-    "Actual bounded study performed 144 SGD optimizer updates once, with finite parameter gradients at every update; those updates are separate from pytest.",
-    "Full report schema, all23 lists and exact renderer reproduction passed before submission."
+    "Full report schema, all23 lists and exact renderer reproduction passed before submission.",
+    "Corrected report validation passed: all23 list fields, full schema, exact rendered Markdown, current source hashes and byte-derived historical source hashes. Preserved original methodology/results compare exactly to immutable d124ef; corrected receipt has144 additional updates and FP64 arithmetic declarations on every recorded metric."
   ],
   "benchmark_methodology": [
     {
+      "phase": "corrected_v2",
       "predeclared_config_path": "configs/experiments/loss_ablation.json",
-      "config_file_sha256": "8776c6a453b3d555a4530f4f9dc66fae2ad867c2d72afc2f77a79043d423eafe",
-      "canonical_config_sha256": "c3ae1ef11449b6240531c53585f8e2f03e4d998e4731b34155a58700fb876469",
+      "config_file_sha256": "4036855ba8d6da4b6cffe29bea48edb85f92a5b8e7a056212cc569deb3a661ee",
+      "canonical_config_sha256": "ccc442893b99b2cb5706a4368156529c66e80f94603e35714b139a78b1404b47",
       "defined_before_execution": true,
-      "study_invocations": 1
+      "corrected_study_invocations": 1,
+      "worker_total_study_invocations": 2,
+      "update_accounting": {
+        "precorrection_updates": 144,
+        "additional_corrected_updates": 144,
+        "worker_total_updates": 288,
+        "corrected_study_invocations": 1,
+        "test_optimizer_updates": 0
+      }
     },
     "12 trials = 2 scales x 2 seeds x 3 objectives, 12 SGD updates each; hard maximum 144 updates. SGD lr .04, momentum 0 and weight decay 0; identical full train batch at every update; no data augmentation, scheduling, early stopping or retuning.",
     "Plain24-R parameter counts are 13,692 at 2x and 21,504 at 4x; loss adds zero parameters. CPU FP32, intraop threads 1; observed interop threads 9 are recorded and unchanged. GPU disabled via CUDA_VISIBLE_DEVICES. Native HR outputs 12x16 and 24x32 from LR6x8, batch2.",
     "Hard study limits: <=21,504 model parameters, <=1,536 batch HR pixels, <=10s per trial, <=60s cooperative total study wall and external timeout180s. Every actual study/pytest command finished under180s; paid API/GPU use and external acquisitions were zero.",
     {
+      "phase": "corrected_v2",
       "fixture_formula": {
         "source": "original_RePixel_A045_analytic_RGB",
         "license": "Apache-2.0",
@@ -137,7 +188,14 @@
           2,
           3
         ],
-        "formula": "H=6*s,W=8*s; y=i/(H-1),x=j/(W-1); c=((j+phase)//3+(i+phase)//2)%2; R=.15+.45*x+.15*c; G=.15+.45*y+.15*(1-c); B=.2+.2*x+.2*y+.15*((j+2*phase)>=W//2); LR=nonoverlapping_s_by_s_HR_block_mean",
+        "formula": "H=6*s,W=8*s; y=i/(H-1),x=j/(W-1); c=((j+phase)//3+(i+phase)//2)%2; R=.15+.45*x+.15*c; G=.15+.45*y+.15*(1-c); B=.2+.2*x+.2*y+.15*((j+2*phase)>=W//2); LR=float32(nonoverlapping_s_by_s_stored_FP32_HR_block_mean_in_float64)",
+        "acquisition": {
+          "method": "exact_box_mean_v1",
+          "stored_hr_dtype": "float32",
+          "accumulation_dtype": "float64",
+          "output_dtype": "float32",
+          "narrowings_after_accumulation": 1
+        },
         "reuse": "identical_train_and_heldout_tensors_across_variants_and_seeds_per_scale"
       },
       "identities": [
@@ -156,7 +214,7 @@
             12,
             16
           ],
-          "sha256": "fdb370dc055d82bed3375f4c638a6a258a823557a66a618f336d58a5e4bb8e9c"
+          "sha256": "b427c7f51e830e40e22edd544614f4c27414d1ae7ea001860d64a08054edd5f9"
         },
         {
           "scale": 2,
@@ -173,7 +231,7 @@
             12,
             16
           ],
-          "sha256": "ec190ecb4c7f7c6b05fd98e4106e8e3da2590d4042e44d4670dcb737d2d6a290"
+          "sha256": "8118644800d667060265a5233aa7d91cfea695e6081a8c1cb8b73bfa235340a5"
         },
         {
           "scale": 4,
@@ -190,7 +248,7 @@
             24,
             32
           ],
-          "sha256": "cab930b6d8bf54cf323e3e65f5a383085d2d84cbdafa0840fab330501b21ee9d"
+          "sha256": "713c17eb8874abfb0c55619b86a826c99b4c4ccebb05c52e13255084efdbc4f6"
         },
         {
           "scale": 4,
@@ -207,29 +265,31 @@
             24,
             32
           ],
-          "sha256": "530d87753dbe30e32a60a63355938e8d0acfa85bc56becdde8bc6295f34f05ec"
+          "sha256": "0734d6a19e89f4457a63335e7f42892472502c58700314be916659066dae8e57"
         }
       ]
     },
     "Train phases 0/1 and held-out phases 2/3 are distinct original analytic arrays generated before fitting, with the same arrays across all variants and seeds at each scale. They share a narrow construction family; this is not a representative validation set.",
-    "Per-trial before/after metrics reduce all batch RGB elements with full borders and no clipping. PSNR=-10*log10(MSE) at peak1. Aggregate tables average two per-seed metrics, including PSNR after its log; raw per-seed results are preserved.",
+    "Corrected v2 acquisition: stored FP32 HR -> FP64 block sum/mean -> one FP32 LR narrowing, exactly matching the frozen exact_box_mean_v1 convention. HR values and original split definitions are unchanged from v1.",
+    "Corrected v2 evaluation casts both stored FP32 predictions and targets to FP64 before subtraction, box filtering, squaring and full-batch mean reduction. No clipping or border crop. Peak1 PSNR uses -10*log10(FP64 MSE). Aggregate seed tables average the two per-seed metrics, including PSNR after log. Training objectives remain FP32.",
     "Training-loop wall/process CPU intervals include forward/backward/loss/validation/optimizer steps and exclude fixture/model/optimizer construction and final measurement. Total study wall includes setup. These are execution receipts, not inference-latency or peak-memory benchmarks.",
     {
+      "phase": "corrected_v2",
       "source_bindings": [
         {
           "path": "src/repixel/training/losses/perceptual.py",
-          "sha256": "d5e2c4dbdc820e987409505d78326098c87fd78da28d1e53298c5f5cff38fdbb",
-          "bytes": 19749
+          "sha256": "bc8c60d7ca733d47cae7442b03ef92552f5f67d6f985dbc995c9c20bef0337a2",
+          "bytes": 21033
         },
         {
           "path": "configs/experiments/loss_ablation.json",
-          "sha256": "8776c6a453b3d555a4530f4f9dc66fae2ad867c2d72afc2f77a79043d423eafe",
-          "bytes": 7631
+          "sha256": "4036855ba8d6da4b6cffe29bea48edb85f92a5b8e7a056212cc569deb3a661ee",
+          "bytes": 8003
         },
         {
           "path": "tests/test_perceptual_loss.py",
-          "sha256": "9533e0baae5351499f901eab19682ba07a8941d8839a335a2825b18456e85b33",
-          "bytes": 14742
+          "sha256": "0d834df91b6591e9903325cd2c6d37ef33489003fc13101b656346880a56d7e3",
+          "bytes": 18414
         },
         {
           "path": "src/repixel/models/spatial/cnn.py",
@@ -260,17 +320,34 @@
           "path": ".agents/reports/waves/04_audit.json",
           "sha256": "71396d2aa366cb80917dadc86d84d210b9d34d1d6715c6739ae4c2362d282b7d",
           "bytes": 17585
+        },
+        {
+          "path": "src/repixel/data/degradation.py",
+          "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+          "bytes": 5392
+        },
+        {
+          "path": "src/repixel/evaluation/spatial_metrics.py",
+          "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+          "bytes": 13067
+        },
+        {
+          "path": "research/implementation_spec.md",
+          "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+          "bytes": 18495
         }
       ]
     },
-    "Exact reproduction command is the recorded study invocation; supply a fresh task-local output path. Reproduction executes another 144 updates and must be separately accounted. No rerun was used to select the presented outcome."
+    "The corrected study was rerun exactly once after root-required precision correction; model, initial-state seeds, optimizer/hyperparameters, split phases and144-update budget were unchanged. No metric-driven retuning or best-run selection occurred.",
+    "The historical v1 object below preserves the original full receipt/methodology/source bindings at immutable d124ef. Its acquisition used FP32 rather than required FP64 accumulation and its reported MSE/proxy reduced in FP32; it must not be relabeled as corrected or contract-conforming evidence.",
+    "Further reproduction of v2 requires separate accounting of another144 updates. No additional rerun beyond the single correction invocation was performed by this worker."
   ],
   "benchmark_results": [
     {
-      "kind": "actual_full_study_receipt",
+      "kind": "corrected_v2_actual_full_study_receipt",
       "receipt": {
-        "experiment_id": "A045-fixed-proxy-plumbing-v1",
-        "config_sha256": "c3ae1ef11449b6240531c53585f8e2f03e4d998e4731b34155a58700fb876469",
+        "experiment_id": "A045-fixed-proxy-plumbing-v2",
+        "config_sha256": "ccc442893b99b2cb5706a4368156529c66e80f94603e35714b139a78b1404b47",
         "environment": {
           "python": "3.12.16",
           "torch": "2.15.0+cpu",
@@ -296,7 +373,7 @@
               12,
               16
             ],
-            "sha256": "fdb370dc055d82bed3375f4c638a6a258a823557a66a618f336d58a5e4bb8e9c"
+            "sha256": "b427c7f51e830e40e22edd544614f4c27414d1ae7ea001860d64a08054edd5f9"
           },
           {
             "scale": 2,
@@ -313,7 +390,7 @@
               12,
               16
             ],
-            "sha256": "ec190ecb4c7f7c6b05fd98e4106e8e3da2590d4042e44d4670dcb737d2d6a290"
+            "sha256": "8118644800d667060265a5233aa7d91cfea695e6081a8c1cb8b73bfa235340a5"
           },
           {
             "scale": 4,
@@ -330,7 +407,7 @@
               24,
               32
             ],
-            "sha256": "cab930b6d8bf54cf323e3e65f5a383085d2d84cbdafa0840fab330501b21ee9d"
+            "sha256": "713c17eb8874abfb0c55619b86a826c99b4c4ccebb05c52e13255084efdbc4f6"
           },
           {
             "scale": 4,
@@ -347,9 +424,40 @@
               24,
               32
             ],
-            "sha256": "530d87753dbe30e32a60a63355938e8d0acfa85bc56becdde8bc6295f34f05ec"
+            "sha256": "0734d6a19e89f4457a63335e7f42892472502c58700314be916659066dae8e57"
           }
         ],
+        "acquisition": {
+          "method": "exact_box_mean_v1",
+          "stored_hr_dtype": "float32",
+          "accumulation_dtype": "float64",
+          "output_dtype": "float32",
+          "narrowings_after_accumulation": 1
+        },
+        "measurement": {
+          "splits": [
+            "train",
+            "heldout_analytic"
+          ],
+          "metrics": [
+            "mse",
+            "psnr_db",
+            "fixed_feature_proxy",
+            "overshoot_values"
+          ],
+          "aggregation": "mean_over_all_batch_RGB_elements_then_PSNR_peak_1",
+          "arithmetic_dtype": "float64_cast_before_subtraction_filtering_and_reduction",
+          "training_objective_dtype": "float32",
+          "prediction_clipping": false,
+          "crop_border": 0,
+          "identities": "sha256_names_shapes_dtypes_and_contiguous_raw_tensor_bytes",
+          "timing": "wall_and_process_CPU_training_loop_only; not_inference_latency",
+          "limitations": [
+            "Small related analytic fixtures are not representative or perceptually validated.",
+            "Mixed loss changes gradient magnitude; identical SGD rate is not retuned.",
+            "No learned perceptual score, model promotion, GPU or deferred S1 execution."
+          ]
+        },
         "trials": [
           {
             "scale": 2,
@@ -357,42 +465,46 @@
             "variant": "mse",
             "parameter_count": 13692,
             "initial_state_sha256": "dc1354f8c9d54ba48f55f1f224b80ac2765300d88d1f195a71c2a7c54ad29d28",
-            "final_state_sha256": "7a6a43b706324706ff9cb48137fd11eb8517c70492f516600084385b7b23d993",
+            "final_state_sha256": "e137834c646d59726cf3e665a65ace954c98d261aa7b0006a9539354222c1402",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0029791253618896008,
-                "psnr_db": 25.25911221245724,
+                "mse": 0.0029791255205598713,
+                "psnr_db": 25.259111981149008,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003667243872769177,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003667243352233467,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029791255947202444,
-                "psnr_db": 25.259111873038623,
+                "mse": 0.0029791254950161795,
+                "psnr_db": 25.259112018386393,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003681221278384328,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000368122077805449,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.0029656405095010996,
-                "psnr_db": 25.27881494643507,
+                "mse": 0.0029656404530493227,
+                "psnr_db": 25.27881502910421,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036145042395219207,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003614504295130035,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.002966303378343582,
-                "psnr_db": 25.277844336169167,
+                "mse": 0.002966303170002604,
+                "psnr_db": 25.277844641199803,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036352555616758764,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003635255255258717,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.03303024300112156,
-            "train_cpu_seconds": 0.033029160000000335
+            "train_wall_seconds": 0.038347008001437644,
+            "train_cpu_seconds": 0.03834672699999997
           },
           {
             "scale": 2,
@@ -400,42 +512,46 @@
             "variant": "mixed",
             "parameter_count": 13692,
             "initial_state_sha256": "dc1354f8c9d54ba48f55f1f224b80ac2765300d88d1f195a71c2a7c54ad29d28",
-            "final_state_sha256": "4ab1c56499ba893f56c266e97a3530d7a317da6d11c6a28e69f80abedecfd822",
+            "final_state_sha256": "ee05f70b0f3bbe1be7719e5e230f091caba8acdbd945d936cfa561b181adf109",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0029791253618896008,
-                "psnr_db": 25.25911221245724,
+                "mse": 0.0029791255205598713,
+                "psnr_db": 25.259111981149008,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003667243872769177,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003667243352233467,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029791255947202444,
-                "psnr_db": 25.259111873038623,
+                "mse": 0.0029791254950161795,
+                "psnr_db": 25.259112018386393,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003681221278384328,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000368122077805449,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.0029650949873030186,
-                "psnr_db": 25.27961389382086,
+                "mse": 0.0029650948124631746,
+                "psnr_db": 25.27961414990703,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036094040842726827,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000360940364549266,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029658207204192877,
-                "psnr_db": 25.27855104988635,
+                "mse": 0.00296582054203179,
+                "psnr_db": 25.278551311104795,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036309927236288786,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003630992754251001,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.0224270919970877,
-            "train_cpu_seconds": 0.022427808000000216
+            "train_wall_seconds": 0.03160081399983028,
+            "train_cpu_seconds": 0.03160268199999994
           },
           {
             "scale": 2,
@@ -443,42 +559,46 @@
             "variant": "proxy_only",
             "parameter_count": 13692,
             "initial_state_sha256": "dc1354f8c9d54ba48f55f1f224b80ac2765300d88d1f195a71c2a7c54ad29d28",
-            "final_state_sha256": "120c52bd74e840ccaf36ea5b537efcb515cf7c827e30aa24d0f7dd29d10fae5e",
+            "final_state_sha256": "c091b3503c5ebd01447913ee7becbd4aa77dfde686c7f5ae13f870301452ca33",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0029791253618896008,
-                "psnr_db": 25.25911221245724,
+                "mse": 0.0029791255205598713,
+                "psnr_db": 25.259111981149008,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003667243872769177,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003667243352233467,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029791255947202444,
-                "psnr_db": 25.259111873038623,
+                "mse": 0.0029791254950161795,
+                "psnr_db": 25.259112018386393,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003681221278384328,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000368122077805449,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.0029687408823519945,
-                "psnr_db": 25.274277068416847,
+                "mse": 0.0029687409726630704,
+                "psnr_db": 25.274276936301572,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036196611472405493,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003619660955579061,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029685134068131447,
-                "psnr_db": 25.274609853123472,
+                "mse": 0.002968513244961236,
+                "psnr_db": 25.27461008991335,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003637914196588099,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00036379139314071283,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.024364608998439508,
-            "train_cpu_seconds": 0.024353585000000066
+            "train_wall_seconds": 0.03387017999921227,
+            "train_cpu_seconds": 0.033870975999999775
           },
           {
             "scale": 2,
@@ -486,42 +606,46 @@
             "variant": "mse",
             "parameter_count": 13692,
             "initial_state_sha256": "d9a252c2c6c78cb2b4c6e8172766456d22bd57fdb6110122de7664d4ee5c5d0c",
-            "final_state_sha256": "4b77e5c48d4f4cf289260052d3e06d3a995dd546b54e8364a616031487668641",
+            "final_state_sha256": "3750d1e0faf008a935e62b1868622200079d23435c0b0b8fbc25a1eec32f6132",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0029791253618896008,
-                "psnr_db": 25.25911221245724,
+                "mse": 0.0029791255205598713,
+                "psnr_db": 25.259111981149008,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003667243872769177,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003667243352233467,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029791255947202444,
-                "psnr_db": 25.259111873038623,
+                "mse": 0.0029791254950161795,
+                "psnr_db": 25.259112018386393,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003681221278384328,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000368122077805449,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.0029651252552866936,
-                "psnr_db": 25.279569560835743,
+                "mse": 0.0029651255988318113,
+                "psnr_db": 25.279569057653827,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036137449205853045,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00036137448473666934,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.002966473810374737,
-                "psnr_db": 25.277594814947197,
+                "mse": 0.002966473674253925,
+                "psnr_db": 25.277595014229316,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003636229084804654,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003636228915450028,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.02793886399740586,
-            "train_cpu_seconds": 0.027939480000000128
+            "train_wall_seconds": 0.03327795699806302,
+            "train_cpu_seconds": 0.033261732000000155
           },
           {
             "scale": 2,
@@ -529,42 +653,46 @@
             "variant": "mixed",
             "parameter_count": 13692,
             "initial_state_sha256": "d9a252c2c6c78cb2b4c6e8172766456d22bd57fdb6110122de7664d4ee5c5d0c",
-            "final_state_sha256": "bc9bee5f8e24bf984485825da9dce4c8bab36f99213a6c4ecba384964c7b0420",
+            "final_state_sha256": "4ae2fa6f20e79635a929110f8acc505e205d2af49c3affbcb73833e9e0029d73",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0029791253618896008,
-                "psnr_db": 25.25911221245724,
+                "mse": 0.0029791255205598713,
+                "psnr_db": 25.259111981149008,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003667243872769177,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003667243352233467,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029791255947202444,
-                "psnr_db": 25.259111873038623,
+                "mse": 0.0029791254950161795,
+                "psnr_db": 25.259112018386393,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003681221278384328,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000368122077805449,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.002964590210467577,
-                "psnr_db": 25.28035329831686,
+                "mse": 0.0029645900390177613,
+                "psnr_db": 25.28035354948045,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036091075162403286,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00036091073159475937,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.002966094994917512,
-                "psnr_db": 25.278149439658193,
+                "mse": 0.0029660948364471115,
+                "psnr_db": 25.27814967168995,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003632764855865389,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00036327645228025816,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.02553923600135022,
-            "train_cpu_seconds": 0.025539675000000095
+            "train_wall_seconds": 0.030339610002556583,
+            "train_cpu_seconds": 0.03034019999999993
           },
           {
             "scale": 2,
@@ -572,42 +700,46 @@
             "variant": "proxy_only",
             "parameter_count": 13692,
             "initial_state_sha256": "d9a252c2c6c78cb2b4c6e8172766456d22bd57fdb6110122de7664d4ee5c5d0c",
-            "final_state_sha256": "edd09e08a09f3557df26287cd77f842f06e037bf74e2fbe65b72afa34c556903",
+            "final_state_sha256": "691bc5eeca5439f9d5d37f5dfcf66d686c974f6cab5a7cd14594b7c6af018779",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0029791253618896008,
-                "psnr_db": 25.25911221245724,
+                "mse": 0.0029791255205598713,
+                "psnr_db": 25.259111981149008,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003667243872769177,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0003667243352233467,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.0029791255947202444,
-                "psnr_db": 25.259111873038623,
+                "mse": 0.0029791254950161795,
+                "psnr_db": 25.259112018386393,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003681221278384328,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000368122077805449,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.0029692533425986767,
-                "psnr_db": 25.273527459544056,
+                "mse": 0.0029692533615373615,
+                "psnr_db": 25.273527431843597,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0003611775173339993,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00036117752926558965,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.002969639841467142,
-                "psnr_db": 25.272962188134475,
+                "mse": 0.002969639686690419,
+                "psnr_db": 25.272962414487445,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00036357546923682094,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00036357546659277455,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.02567530500164139,
-            "train_cpu_seconds": 0.025676491000000023
+            "train_wall_seconds": 0.030220728996937396,
+            "train_cpu_seconds": 0.030220739999999857
           },
           {
             "scale": 4,
@@ -615,42 +747,46 @@
             "variant": "mse",
             "parameter_count": 21504,
             "initial_state_sha256": "312326d9cb1c598539b18e7d8473c67ff1b0588703875f6f7383672722175ae1",
-            "final_state_sha256": "5bc0778a6ca82875c8b0e52dedf36b4a75af642d5e56ef64e2a4a2c2302ece14",
+            "final_state_sha256": "93a4cb8e95cb07e5961bda015eef2274add975721f05d4152f2b8d0420b4387a",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0039034071378409863,
-                "psnr_db": 24.08556148053605,
+                "mse": 0.003903407357430445,
+                "psnr_db": 24.08556123622003,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004928701091557741,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004928700986412196,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.00390850193798542,
-                "psnr_db": 24.079896683669205,
+                "mse": 0.003908502453066153,
+                "psnr_db": 24.07989611133559,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004888045368716121,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004888045091956172,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.0037396391853690147,
-                "psnr_db": 24.271702981638196,
+                "mse": 0.00373963926987889,
+                "psnr_db": 24.271702883494576,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00046452475362457335,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004645247647914838,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.004175517242401838,
-                "psnr_db": 23.79289718597868,
+                "mse": 0.004175517274113336,
+                "psnr_db": 23.792897152995636,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0005306412931531668,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0005306413507647301,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.03359335799905239,
-            "train_cpu_seconds": 0.03359409800000002
+            "train_wall_seconds": 0.0395703889989818,
+            "train_cpu_seconds": 0.03954568800000002
           },
           {
             "scale": 4,
@@ -658,42 +794,46 @@
             "variant": "mixed",
             "parameter_count": 21504,
             "initial_state_sha256": "312326d9cb1c598539b18e7d8473c67ff1b0588703875f6f7383672722175ae1",
-            "final_state_sha256": "9ba813426637f476fa297de7b8fa6b771e2a15185c82b07c7a4393f46b99026e",
+            "final_state_sha256": "11fb46e9c1c192846e571dce1a288cf84fb1998616bea3c66806acf42618ccab",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0039034071378409863,
-                "psnr_db": 24.08556148053605,
+                "mse": 0.003903407357430445,
+                "psnr_db": 24.08556123622003,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004928701091557741,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004928700986412196,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.00390850193798542,
-                "psnr_db": 24.079896683669205,
+                "mse": 0.003908502453066153,
+                "psnr_db": 24.07989611133559,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004888045368716121,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004888045091956172,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.003729476360604167,
-                "psnr_db": 24.283521412917008,
+                "mse": 0.003729476298332817,
+                "psnr_db": 24.283521485431493,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00046190747525542974,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000461907504309301,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.004210278857499361,
-                "psnr_db": 23.756891387813074,
+                "mse": 0.004210279108173513,
+                "psnr_db": 23.75689112924018,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0005353379528969526,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0005353379874941514,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.03748577900114469,
-            "train_cpu_seconds": 0.03437299500000002
+            "train_wall_seconds": 0.03365770600066753,
+            "train_cpu_seconds": 0.03365903999999986
           },
           {
             "scale": 4,
@@ -701,42 +841,46 @@
             "variant": "proxy_only",
             "parameter_count": 21504,
             "initial_state_sha256": "312326d9cb1c598539b18e7d8473c67ff1b0588703875f6f7383672722175ae1",
-            "final_state_sha256": "0442a9dc8d41bd5b143b8465e4cbb9d8696acd8bbf4ccd1f3b7aa7bfccb3decd",
+            "final_state_sha256": "7cff440d0b710ad63e8383c769ee2296471c6ac7e795e3966bb0db3c555e84e7",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0039034071378409863,
-                "psnr_db": 24.08556148053605,
+                "mse": 0.003903407357430445,
+                "psnr_db": 24.08556123622003,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004928701091557741,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004928700986412196,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.00390850193798542,
-                "psnr_db": 24.079896683669205,
+                "mse": 0.003908502453066153,
+                "psnr_db": 24.07989611133559,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004888045368716121,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004888045091956172,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.003856004448607564,
-                "psnr_db": 24.13862473730669,
+                "mse": 0.0038560044275759153,
+                "psnr_db": 24.138624760994233,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004835117724724114,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004835117519087391,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.003954170271754265,
-                "psnr_db": 24.02944633330104,
+                "mse": 0.003954170509368481,
+                "psnr_db": 24.029446072324568,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004946141270920634,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.000494614127955311,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.031385602000227664,
-            "train_cpu_seconds": 0.03138560099999976
+            "train_wall_seconds": 0.03371674499794608,
+            "train_cpu_seconds": 0.03371686699999987
           },
           {
             "scale": 4,
@@ -744,42 +888,46 @@
             "variant": "mse",
             "parameter_count": 21504,
             "initial_state_sha256": "28b427aa5a4aeacff37109ec97f3bddd61e8f277e4a6785d18b818188f3ad8fe",
-            "final_state_sha256": "c690a6c9cafc2ceaad1ecdd13901968f2292b208a5b6632dc800249d26b4f723",
+            "final_state_sha256": "8ebe645b6f8d9fb664cf614730156a63051428d41458163e6ee17e6be8d3137a",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0039034071378409863,
-                "psnr_db": 24.08556148053605,
+                "mse": 0.003903407357430445,
+                "psnr_db": 24.08556123622003,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004928701091557741,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004928700986412196,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.00390850193798542,
-                "psnr_db": 24.079896683669205,
+                "mse": 0.003908502453066153,
+                "psnr_db": 24.07989611133559,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004888045368716121,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004888045091956172,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.003700719913467765,
-                "psnr_db": 24.31713782950933,
+                "mse": 0.0037007202276485803,
+                "psnr_db": 24.317137460805426,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004569817683659494,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004569817634142478,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.00440430361777544,
-                "psnr_db": 23.561227498775335,
+                "mse": 0.0044043033954397764,
+                "psnr_db": 23.56122771801352,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.000566813163459301,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0005668131733988141,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.03276337699935539,
-            "train_cpu_seconds": 0.03274163200000002
+            "train_wall_seconds": 0.03424145499957376,
+            "train_cpu_seconds": 0.034242840999999746
           },
           {
             "scale": 4,
@@ -787,42 +935,46 @@
             "variant": "mixed",
             "parameter_count": 21504,
             "initial_state_sha256": "28b427aa5a4aeacff37109ec97f3bddd61e8f277e4a6785d18b818188f3ad8fe",
-            "final_state_sha256": "af6d9e05f67fd49b262b1fc290fce7c2ecb88ebe1355a5ea208c9b7c6fd97e03",
+            "final_state_sha256": "b249e8490e038e489a20576376d7e4ae1f6e03adf4b3f25b673d5109ac7cfb4e",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0039034071378409863,
-                "psnr_db": 24.08556148053605,
+                "mse": 0.003903407357430445,
+                "psnr_db": 24.08556123622003,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004928701091557741,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004928700986412196,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.00390850193798542,
-                "psnr_db": 24.079896683669205,
+                "mse": 0.003908502453066153,
+                "psnr_db": 24.07989611133559,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004888045368716121,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004888045091956172,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.003699745051562786,
-                "psnr_db": 24.31828202017951,
+                "mse": 0.0036997448543849643,
+                "psnr_db": 24.318282251636653,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.00045567535562440753,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00045567534708914535,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.004429779015481472,
-                "psnr_db": 23.536179385062276,
+                "mse": 0.0044297793350062216,
+                "psnr_db": 23.536179071800984,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0005698047461919487,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0005698047270958392,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.030701820000103908,
-            "train_cpu_seconds": 0.03070259100000028
+            "train_wall_seconds": 0.046512087999872165,
+            "train_cpu_seconds": 0.046513094000000255
           },
           {
             "scale": 4,
@@ -830,42 +982,46 @@
             "variant": "proxy_only",
             "parameter_count": 21504,
             "initial_state_sha256": "28b427aa5a4aeacff37109ec97f3bddd61e8f277e4a6785d18b818188f3ad8fe",
-            "final_state_sha256": "9c18a1350975b7b4afa79509f18a89d9cc283f037b3977c84ea5ca3f6de534b3",
+            "final_state_sha256": "35c017237f67d01c78884a551bb4cb2577e6d831f729ed642d77ecc33f0e8ceb",
             "actual_updates": 12,
             "before": {
               "train": {
-                "mse": 0.0039034071378409863,
-                "psnr_db": 24.08556148053605,
+                "mse": 0.003903407357430445,
+                "psnr_db": 24.08556123622003,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004928701091557741,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004928700986412196,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.00390850193798542,
-                "psnr_db": 24.079896683669205,
+                "mse": 0.003908502453066153,
+                "psnr_db": 24.07989611133559,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004888045368716121,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0004888045091956172,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
             "after": {
               "train": {
-                "mse": 0.003799495520070195,
-                "psnr_db": 24.202740632237646,
+                "mse": 0.003799495572340334,
+                "psnr_db": 24.202740572491205,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0004723054589703679,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.00047230544725906216,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               },
               "heldout_analytic": {
-                "mse": 0.004033731296658516,
-                "psnr_db": 23.94293035291622,
+                "mse": 0.004033731457969894,
+                "psnr_db": 23.942930179239212,
                 "psnr_exact_match": false,
-                "fixed_feature_proxy": 0.0005056491354480386,
-                "overshoot_values": 0
+                "fixed_feature_proxy": 0.0005056490722666225,
+                "overshoot_values": 0,
+                "arithmetic_dtype": "float64"
               }
             },
-            "train_wall_seconds": 0.03347443200254929,
-            "train_cpu_seconds": 0.03347541800000009
+            "train_wall_seconds": 0.038454171997727826,
+            "train_cpu_seconds": 0.03845461199999978
           }
         ],
         "actual_updates": 144,
@@ -874,205 +1030,1227 @@
           "value": null,
           "reason": "no_approved_learned_weights; original_proxy_only"
         },
-        "study_wall_seconds": 1.496226839000883,
+        "study_wall_seconds": 1.8744038340009865,
         "status": "completed_diagnostic_only"
       }
     },
     {
-      "kind": "two_seed_aggregates",
+      "kind": "corrected_v2_two_seed_aggregates",
       "rows": [
         {
           "scale": 2,
           "variant": "mse",
-          "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+          "aggregation": "arithmetic mean of two seed-level FP64 full-batch metrics; PSNR averaged after per-seed log",
           "before": {
             "train": {
-              "mse": 0.0029791253618896008,
-              "psnr_db": 25.25911221245724,
-              "fixed_feature_proxy": 0.0003667243872769177
+              "mse": 0.0029791255205598713,
+              "psnr_db": 25.259111981149008,
+              "fixed_feature_proxy": 0.0003667243352233467
             },
             "heldout_analytic": {
-              "mse": 0.0029791255947202444,
-              "psnr_db": 25.259111873038623,
-              "fixed_feature_proxy": 0.0003681221278384328
+              "mse": 0.0029791254950161795,
+              "psnr_db": 25.259112018386393,
+              "fixed_feature_proxy": 0.000368122077805449
             }
           },
           "after": {
             "train": {
-              "mse": 0.0029653828823938966,
-              "psnr_db": 25.279192253635408,
-              "fixed_feature_proxy": 0.00036141245800536126
+              "mse": 0.002965383025940567,
+              "psnr_db": 25.27919204337902,
+              "fixed_feature_proxy": 0.00036141245712483644
             },
             "heldout_analytic": {
-              "mse": 0.0029663885943591595,
-              "psnr_db": 25.27771957555818,
-              "fixed_feature_proxy": 0.0003635742323240265
+              "mse": 0.0029663884221282646,
+              "psnr_db": 25.27771982771456,
+              "fixed_feature_proxy": 0.00036357420853543726
             }
           }
         },
         {
           "scale": 2,
           "variant": "mixed",
-          "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+          "aggregation": "arithmetic mean of two seed-level FP64 full-batch metrics; PSNR averaged after per-seed log",
           "before": {
             "train": {
-              "mse": 0.0029791253618896008,
-              "psnr_db": 25.25911221245724,
-              "fixed_feature_proxy": 0.0003667243872769177
+              "mse": 0.0029791255205598713,
+              "psnr_db": 25.259111981149008,
+              "fixed_feature_proxy": 0.0003667243352233467
             },
             "heldout_analytic": {
-              "mse": 0.0029791255947202444,
-              "psnr_db": 25.259111873038623,
-              "fixed_feature_proxy": 0.0003681221278384328
+              "mse": 0.0029791254950161795,
+              "psnr_db": 25.259112018386393,
+              "fixed_feature_proxy": 0.000368122077805449
             }
           },
           "after": {
             "train": {
-              "mse": 0.0029648425988852978,
-              "psnr_db": 25.27998359606886,
-              "fixed_feature_proxy": 0.00036092558002565056
+              "mse": 0.0029648424257404677,
+              "psnr_db": 25.27998384969374,
+              "fixed_feature_proxy": 0.0003609255480720127
             },
             "heldout_analytic": {
-              "mse": 0.0029659578576684,
-              "psnr_db": 25.27835024477227,
-              "fixed_feature_proxy": 0.0003631878789747134
+              "mse": 0.002965957689239451,
+              "psnr_db": 25.278350491397372,
+              "fixed_feature_proxy": 0.0003631878638526791
             }
           }
         },
         {
           "scale": 2,
           "variant": "proxy_only",
-          "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+          "aggregation": "arithmetic mean of two seed-level FP64 full-batch metrics; PSNR averaged after per-seed log",
           "before": {
             "train": {
-              "mse": 0.0029791253618896008,
-              "psnr_db": 25.25911221245724,
-              "fixed_feature_proxy": 0.0003667243872769177
+              "mse": 0.0029791255205598713,
+              "psnr_db": 25.259111981149008,
+              "fixed_feature_proxy": 0.0003667243352233467
             },
             "heldout_analytic": {
-              "mse": 0.0029791255947202444,
-              "psnr_db": 25.259111873038623,
-              "fixed_feature_proxy": 0.0003681221278384328
+              "mse": 0.0029791254950161795,
+              "psnr_db": 25.259112018386393,
+              "fixed_feature_proxy": 0.000368122077805449
             }
           },
           "after": {
             "train": {
-              "mse": 0.0029689971124753356,
-              "psnr_db": 25.273902263980453,
-              "fixed_feature_proxy": 0.0003615718160290271
+              "mse": 0.0029689971671002157,
+              "psnr_db": 25.273902184072583,
+              "fixed_feature_proxy": 0.0003615718124117479
             },
             "heldout_analytic": {
-              "mse": 0.0029690766241401434,
-              "psnr_db": 25.273786020628975,
-              "fixed_feature_proxy": 0.0003636834444478154
+              "mse": 0.0029690764658258277,
+              "psnr_db": 25.273786252200395,
+              "fixed_feature_proxy": 0.0003636834298667437
             }
           }
         },
         {
           "scale": 4,
           "variant": "mse",
-          "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+          "aggregation": "arithmetic mean of two seed-level FP64 full-batch metrics; PSNR averaged after per-seed log",
           "before": {
             "train": {
-              "mse": 0.0039034071378409863,
-              "psnr_db": 24.08556148053605,
-              "fixed_feature_proxy": 0.0004928701091557741
+              "mse": 0.003903407357430445,
+              "psnr_db": 24.08556123622003,
+              "fixed_feature_proxy": 0.0004928700986412196
             },
             "heldout_analytic": {
-              "mse": 0.00390850193798542,
-              "psnr_db": 24.079896683669205,
-              "fixed_feature_proxy": 0.0004888045368716121
+              "mse": 0.003908502453066153,
+              "psnr_db": 24.07989611133559,
+              "fixed_feature_proxy": 0.0004888045091956172
             }
           },
           "after": {
             "train": {
-              "mse": 0.00372017954941839,
-              "psnr_db": 24.294420405573764,
-              "fixed_feature_proxy": 0.00046075326099526137
+              "mse": 0.003720179748763735,
+              "psnr_db": 24.29442017215,
+              "fixed_feature_proxy": 0.0004607532641028658
             },
             "heldout_analytic": {
-              "mse": 0.004289910430088639,
-              "psnr_db": 23.677062342377006,
-              "fixed_feature_proxy": 0.0005487272283062339
+              "mse": 0.004289910334776556,
+              "psnr_db": 23.677062435504578,
+              "fixed_feature_proxy": 0.000548727262081772
             }
           }
         },
         {
           "scale": 4,
           "variant": "mixed",
-          "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+          "aggregation": "arithmetic mean of two seed-level FP64 full-batch metrics; PSNR averaged after per-seed log",
           "before": {
             "train": {
-              "mse": 0.0039034071378409863,
-              "psnr_db": 24.08556148053605,
-              "fixed_feature_proxy": 0.0004928701091557741
+              "mse": 0.003903407357430445,
+              "psnr_db": 24.08556123622003,
+              "fixed_feature_proxy": 0.0004928700986412196
             },
             "heldout_analytic": {
-              "mse": 0.00390850193798542,
-              "psnr_db": 24.079896683669205,
-              "fixed_feature_proxy": 0.0004888045368716121
+              "mse": 0.003908502453066153,
+              "psnr_db": 24.07989611133559,
+              "fixed_feature_proxy": 0.0004888045091956172
             }
           },
           "after": {
             "train": {
-              "mse": 0.0037146107060834765,
-              "psnr_db": 24.30090171654826,
-              "fixed_feature_proxy": 0.00045879141543991864
+              "mse": 0.0037146105763588904,
+              "psnr_db": 24.300901868534073,
+              "fixed_feature_proxy": 0.00045879142569922317
             },
             "heldout_analytic": {
-              "mse": 0.0043200289364904165,
-              "psnr_db": 23.646535386437677,
-              "fixed_feature_proxy": 0.0005525713495444506
+              "mse": 0.0043200292215898675,
+              "psnr_db": 23.64653510052058,
+              "fixed_feature_proxy": 0.0005525713572949953
             }
           }
         },
         {
           "scale": 4,
           "variant": "proxy_only",
-          "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+          "aggregation": "arithmetic mean of two seed-level FP64 full-batch metrics; PSNR averaged after per-seed log",
           "before": {
             "train": {
-              "mse": 0.0039034071378409863,
-              "psnr_db": 24.08556148053605,
-              "fixed_feature_proxy": 0.0004928701091557741
+              "mse": 0.003903407357430445,
+              "psnr_db": 24.08556123622003,
+              "fixed_feature_proxy": 0.0004928700986412196
             },
             "heldout_analytic": {
-              "mse": 0.00390850193798542,
-              "psnr_db": 24.079896683669205,
-              "fixed_feature_proxy": 0.0004888045368716121
+              "mse": 0.003908502453066153,
+              "psnr_db": 24.07989611133559,
+              "fixed_feature_proxy": 0.0004888045091956172
             }
           },
           "after": {
             "train": {
-              "mse": 0.0038277499843388796,
-              "psnr_db": 24.170682684772167,
-              "fixed_feature_proxy": 0.00047790861572138965
+              "mse": 0.0038277499999581246,
+              "psnr_db": 24.17068266674272,
+              "fixed_feature_proxy": 0.00047790859958390063
             },
             "heldout_analytic": {
-              "mse": 0.00399395078420639,
-              "psnr_db": 23.98618834310863,
-              "fixed_feature_proxy": 0.000500131631270051
+              "mse": 0.003993950983669187,
+              "psnr_db": 23.98618812578189,
+              "fixed_feature_proxy": 0.0005001316001109668
             }
           }
         }
       ]
     },
-    "At 2x, held-out mean MSE: MSE .0029663885943591595, mixed .0029659578576684, proxy-only .0029690766241401434; proxy: .0003635742323240265, .0003631878789747134, .0003636834444478154. Mixed improvement is tiny; proxy-only is worse in the two-seed mean.",
-    "At 4x, held-out mean MSE: MSE .004289910430088639, mixed .0043200289364904165, proxy-only .00399395078420639; proxy: .0005487272283062339, .0005525713495444506, .000500131631270051. Proxy-only changes the amount of overfitting in this tiny fixed-step diagnostic, not established perceptual quality.",
-    "All 4x trained variants worsen held-out distortion/proxy versus the common initial bilinear output (MSE .00390850193798542, PSNR24.079896683669205, proxy .0004888045368716121), despite lower training errors. Mixed worsens held-out PSNR versus MSE by .030526955939329dB on average.",
-    "The study completed in 1.496226839000883s monotonic wall (CLI supervisor3.544493408s) with 144 actual optimizer updates; all evaluated outputs remained in [0,1], with no clipping performed. No representative quality or learned perceptual gain is established."
+    {
+      "kind": "source_correction_and_update_accounting",
+      "audit": {
+        "precorrection_source_commit": "d124ef459f82a8a75c3de7e7297ad5235a760ac4",
+        "precorrection_source_sha256": "d5e2c4dbdc820e987409505d78326098c87fd78da28d1e53298c5f5cff38fdbb",
+        "fixture_changes": [
+          {
+            "scale": 2,
+            "split": "train",
+            "stored_hr_unchanged": true,
+            "stored_hr_sha256": "62f9775bb04715c30a29a694b55602e8db71b563a0becd1fc0d4fe64df98622f",
+            "changed_lr_values": 33,
+            "maximum_lr_abs_difference": 5.960464477539063e-08,
+            "old_combined_sha256": "fdb370dc055d82bed3375f4c638a6a258a823557a66a618f336d58a5e4bb8e9c",
+            "corrected_combined_sha256": "b427c7f51e830e40e22edd544614f4c27414d1ae7ea001860d64a08054edd5f9"
+          },
+          {
+            "scale": 2,
+            "split": "heldout_analytic",
+            "stored_hr_unchanged": true,
+            "stored_hr_sha256": "52e38972235816e24f6b1b3c7aac3e98036466e526d42df4f044967a858198c9",
+            "changed_lr_values": 30,
+            "maximum_lr_abs_difference": 5.960464477539063e-08,
+            "old_combined_sha256": "ec190ecb4c7f7c6b05fd98e4106e8e3da2590d4042e44d4670dcb737d2d6a290",
+            "corrected_combined_sha256": "8118644800d667060265a5233aa7d91cfea695e6081a8c1cb8b73bfa235340a5"
+          },
+          {
+            "scale": 4,
+            "split": "train",
+            "stored_hr_unchanged": true,
+            "stored_hr_sha256": "478d73ba992cec1f7b5e24e0b6687ef46f2819482dc804490e6f7a1f931f496c",
+            "changed_lr_values": 54,
+            "maximum_lr_abs_difference": 5.960464477539063e-08,
+            "old_combined_sha256": "cab930b6d8bf54cf323e3e65f5a383085d2d84cbdafa0840fab330501b21ee9d",
+            "corrected_combined_sha256": "713c17eb8874abfb0c55619b86a826c99b4c4ccebb05c52e13255084efdbc4f6"
+          },
+          {
+            "scale": 4,
+            "split": "heldout_analytic",
+            "stored_hr_unchanged": true,
+            "stored_hr_sha256": "d71e3bd84648a720db0af49ce9465bf36dcfeb7e83b093bd95ed0fe874c356d6",
+            "changed_lr_values": 65,
+            "maximum_lr_abs_difference": 5.960464477539063e-08,
+            "old_combined_sha256": "530d87753dbe30e32a60a63355938e8d0acfa85bc56becdde8bc6295f34f05ec",
+            "corrected_combined_sha256": "0734d6a19e89f4457a63335e7f42892472502c58700314be916659066dae8e57"
+          }
+        ],
+        "unchanged_hyperparameters_and_initial_states": true,
+        "study_update_accounting": {
+          "precorrection_updates": 144,
+          "additional_corrected_updates": 144,
+          "worker_total_updates": 288,
+          "corrected_study_invocations": 1,
+          "test_optimizer_updates": 0
+        }
+      }
+    },
+    "Corrected v2 2x held-out two-seed means: mse: MSE=0.0029663884221282646, PSNR=25.27771982771456dB, proxy=0.00036357420853543726; mixed: MSE=0.002965957689239451, PSNR=25.278350491397372dB, proxy=0.0003631878638526791; proxy_only: MSE=0.0029690764658258277, PSNR=25.273786252200395dB, proxy=0.0003636834298667437.",
+    "Corrected v2 4x held-out two-seed means: mse: MSE=0.004289910334776556, PSNR=23.677062435504578dB, proxy=0.000548727262081772; mixed: MSE=0.0043200292215898675, PSNR=23.64653510052058dB, proxy=0.0005525713572949953; proxy_only: MSE=0.003993950983669187, PSNR=23.98618812578189dB, proxy=0.0005001316001109668.",
+    "All corrected4x variants still worsen held-out distortion and proxy versus their common initial bilinear output: {'mse': 0.003908502453066153, 'psnr_db': 24.07989611133559, 'fixed_feature_proxy': 0.0004888045091956172}. Better training fits did not establish held-out quality gains. The numerical conclusions are unchanged; no objective is promoted.",
+    "Corrected study wall=1.8744038340009865s; CLI supervisor wall=4.105244076s; additional actual updates144. Every corrected evaluated output remained in[0,1], with zero clipping and zero observed overshoot. Worker cumulative study updates288.",
+    {
+      "kind": "preserved_pre_correction_v1_evidence",
+      "source_commit": "d124ef459f82a8a75c3de7e7297ad5235a760ac4",
+      "limitation": "NONCONFORMING ACQUISITION: original fixtures reduced stored FP32 HR in FP32 instead of required FP64 then one FP32 narrowing. Original diagnostic MSE/proxy also used FP32 arithmetic. This historical evidence is preserved without relabeling and is superseded for contract conformance by corrected v2. No original trial was discarded.",
+      "original_report_path": ".agents/reports/agents/045.json",
+      "original_report_sha256": "f9d6dba754e1303ca8fcfe3947d4c643ec313647c560b97ab4252936e00eb511",
+      "raw_receipt_canonical_sha256": "08212ef00f3bed5a939fb7d8fd591a21de7ae279f43ec67b02e090b28b1e5dde",
+      "original_benchmark_methodology": [
+        {
+          "predeclared_config_path": "configs/experiments/loss_ablation.json",
+          "config_file_sha256": "8776c6a453b3d555a4530f4f9dc66fae2ad867c2d72afc2f77a79043d423eafe",
+          "canonical_config_sha256": "c3ae1ef11449b6240531c53585f8e2f03e4d998e4731b34155a58700fb876469",
+          "defined_before_execution": true,
+          "study_invocations": 1
+        },
+        "12 trials = 2 scales x 2 seeds x 3 objectives, 12 SGD updates each; hard maximum 144 updates. SGD lr .04, momentum 0 and weight decay 0; identical full train batch at every update; no data augmentation, scheduling, early stopping or retuning.",
+        "Plain24-R parameter counts are 13,692 at 2x and 21,504 at 4x; loss adds zero parameters. CPU FP32, intraop threads 1; observed interop threads 9 are recorded and unchanged. GPU disabled via CUDA_VISIBLE_DEVICES. Native HR outputs 12x16 and 24x32 from LR6x8, batch2.",
+        "Hard study limits: <=21,504 model parameters, <=1,536 batch HR pixels, <=10s per trial, <=60s cooperative total study wall and external timeout180s. Every actual study/pytest command finished under180s; paid API/GPU use and external acquisitions were zero.",
+        {
+          "fixture_formula": {
+            "source": "original_RePixel_A045_analytic_RGB",
+            "license": "Apache-2.0",
+            "lr_shape": [
+              2,
+              3,
+              6,
+              8
+            ],
+            "train_phases": [
+              0,
+              1
+            ],
+            "heldout_phases": [
+              2,
+              3
+            ],
+            "formula": "H=6*s,W=8*s; y=i/(H-1),x=j/(W-1); c=((j+phase)//3+(i+phase)//2)%2; R=.15+.45*x+.15*c; G=.15+.45*y+.15*(1-c); B=.2+.2*x+.2*y+.15*((j+2*phase)>=W//2); LR=nonoverlapping_s_by_s_HR_block_mean",
+            "reuse": "identical_train_and_heldout_tensors_across_variants_and_seeds_per_scale"
+          },
+          "identities": [
+            {
+              "scale": 2,
+              "split": "train",
+              "lr_shape": [
+                2,
+                3,
+                6,
+                8
+              ],
+              "hr_shape": [
+                2,
+                3,
+                12,
+                16
+              ],
+              "sha256": "fdb370dc055d82bed3375f4c638a6a258a823557a66a618f336d58a5e4bb8e9c"
+            },
+            {
+              "scale": 2,
+              "split": "heldout_analytic",
+              "lr_shape": [
+                2,
+                3,
+                6,
+                8
+              ],
+              "hr_shape": [
+                2,
+                3,
+                12,
+                16
+              ],
+              "sha256": "ec190ecb4c7f7c6b05fd98e4106e8e3da2590d4042e44d4670dcb737d2d6a290"
+            },
+            {
+              "scale": 4,
+              "split": "train",
+              "lr_shape": [
+                2,
+                3,
+                6,
+                8
+              ],
+              "hr_shape": [
+                2,
+                3,
+                24,
+                32
+              ],
+              "sha256": "cab930b6d8bf54cf323e3e65f5a383085d2d84cbdafa0840fab330501b21ee9d"
+            },
+            {
+              "scale": 4,
+              "split": "heldout_analytic",
+              "lr_shape": [
+                2,
+                3,
+                6,
+                8
+              ],
+              "hr_shape": [
+                2,
+                3,
+                24,
+                32
+              ],
+              "sha256": "530d87753dbe30e32a60a63355938e8d0acfa85bc56becdde8bc6295f34f05ec"
+            }
+          ]
+        },
+        "Train phases 0/1 and held-out phases 2/3 are distinct original analytic arrays generated before fitting, with the same arrays across all variants and seeds at each scale. They share a narrow construction family; this is not a representative validation set.",
+        "Per-trial before/after metrics reduce all batch RGB elements with full borders and no clipping. PSNR=-10*log10(MSE) at peak1. Aggregate tables average two per-seed metrics, including PSNR after its log; raw per-seed results are preserved.",
+        "Training-loop wall/process CPU intervals include forward/backward/loss/validation/optimizer steps and exclude fixture/model/optimizer construction and final measurement. Total study wall includes setup. These are execution receipts, not inference-latency or peak-memory benchmarks.",
+        {
+          "source_bindings": [
+            {
+              "path": "src/repixel/training/losses/perceptual.py",
+              "sha256": "d5e2c4dbdc820e987409505d78326098c87fd78da28d1e53298c5f5cff38fdbb",
+              "bytes": 19749
+            },
+            {
+              "path": "configs/experiments/loss_ablation.json",
+              "sha256": "8776c6a453b3d555a4530f4f9dc66fae2ad867c2d72afc2f77a79043d423eafe",
+              "bytes": 7631
+            },
+            {
+              "path": "tests/test_perceptual_loss.py",
+              "sha256": "9533e0baae5351499f901eab19682ba07a8941d8839a335a2825b18456e85b33",
+              "bytes": 14742
+            },
+            {
+              "path": "src/repixel/models/spatial/cnn.py",
+              "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+              "bytes": 7388
+            },
+            {
+              "path": "src/repixel/models/spatial/upsampling.py",
+              "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+              "bytes": 7361
+            },
+            {
+              "path": "src/repixel/evaluation/perceptual.py",
+              "sha256": "d206324d6c6ab00c7d3ec2dddf165d929531f08a6e5d7733241baa34bf5c0e69",
+              "bytes": 19642
+            },
+            {
+              "path": "LICENSE",
+              "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+              "bytes": 11358
+            },
+            {
+              "path": ".agents/reports/contexts/A045.json",
+              "sha256": "87e454a086cc8b4cb1cbc2ff3c024a9d49b13cc181b390f0bac4ae30bc51532a",
+              "bytes": 29692
+            },
+            {
+              "path": ".agents/reports/waves/04_audit.json",
+              "sha256": "71396d2aa366cb80917dadc86d84d210b9d34d1d6715c6739ae4c2362d282b7d",
+              "bytes": 17585
+            }
+          ]
+        },
+        "Exact reproduction command is the recorded study invocation; supply a fresh task-local output path. Reproduction executes another 144 updates and must be separately accounted. No rerun was used to select the presented outcome."
+      ],
+      "original_benchmark_results": [
+        {
+          "kind": "actual_full_study_receipt",
+          "receipt": {
+            "experiment_id": "A045-fixed-proxy-plumbing-v1",
+            "config_sha256": "c3ae1ef11449b6240531c53585f8e2f03e4d998e4731b34155a58700fb876469",
+            "environment": {
+              "python": "3.12.16",
+              "torch": "2.15.0+cpu",
+              "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+              "device": "cpu",
+              "dtype": "float32",
+              "intraop_threads": 1,
+              "interop_threads": 9
+            },
+            "fixtures": [
+              {
+                "scale": 2,
+                "split": "train",
+                "lr_shape": [
+                  2,
+                  3,
+                  6,
+                  8
+                ],
+                "hr_shape": [
+                  2,
+                  3,
+                  12,
+                  16
+                ],
+                "sha256": "fdb370dc055d82bed3375f4c638a6a258a823557a66a618f336d58a5e4bb8e9c"
+              },
+              {
+                "scale": 2,
+                "split": "heldout_analytic",
+                "lr_shape": [
+                  2,
+                  3,
+                  6,
+                  8
+                ],
+                "hr_shape": [
+                  2,
+                  3,
+                  12,
+                  16
+                ],
+                "sha256": "ec190ecb4c7f7c6b05fd98e4106e8e3da2590d4042e44d4670dcb737d2d6a290"
+              },
+              {
+                "scale": 4,
+                "split": "train",
+                "lr_shape": [
+                  2,
+                  3,
+                  6,
+                  8
+                ],
+                "hr_shape": [
+                  2,
+                  3,
+                  24,
+                  32
+                ],
+                "sha256": "cab930b6d8bf54cf323e3e65f5a383085d2d84cbdafa0840fab330501b21ee9d"
+              },
+              {
+                "scale": 4,
+                "split": "heldout_analytic",
+                "lr_shape": [
+                  2,
+                  3,
+                  6,
+                  8
+                ],
+                "hr_shape": [
+                  2,
+                  3,
+                  24,
+                  32
+                ],
+                "sha256": "530d87753dbe30e32a60a63355938e8d0acfa85bc56becdde8bc6295f34f05ec"
+              }
+            ],
+            "trials": [
+              {
+                "scale": 2,
+                "seed": 45,
+                "variant": "mse",
+                "parameter_count": 13692,
+                "initial_state_sha256": "dc1354f8c9d54ba48f55f1f224b80ac2765300d88d1f195a71c2a7c54ad29d28",
+                "final_state_sha256": "7a6a43b706324706ff9cb48137fd11eb8517c70492f516600084385b7b23d993",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0029791253618896008,
+                    "psnr_db": 25.25911221245724,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003667243872769177,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029791255947202444,
+                    "psnr_db": 25.259111873038623,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003681221278384328,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.0029656405095010996,
+                    "psnr_db": 25.27881494643507,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036145042395219207,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.002966303378343582,
+                    "psnr_db": 25.277844336169167,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036352555616758764,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.03303024300112156,
+                "train_cpu_seconds": 0.033029160000000335
+              },
+              {
+                "scale": 2,
+                "seed": 45,
+                "variant": "mixed",
+                "parameter_count": 13692,
+                "initial_state_sha256": "dc1354f8c9d54ba48f55f1f224b80ac2765300d88d1f195a71c2a7c54ad29d28",
+                "final_state_sha256": "4ab1c56499ba893f56c266e97a3530d7a317da6d11c6a28e69f80abedecfd822",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0029791253618896008,
+                    "psnr_db": 25.25911221245724,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003667243872769177,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029791255947202444,
+                    "psnr_db": 25.259111873038623,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003681221278384328,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.0029650949873030186,
+                    "psnr_db": 25.27961389382086,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036094040842726827,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029658207204192877,
+                    "psnr_db": 25.27855104988635,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036309927236288786,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.0224270919970877,
+                "train_cpu_seconds": 0.022427808000000216
+              },
+              {
+                "scale": 2,
+                "seed": 45,
+                "variant": "proxy_only",
+                "parameter_count": 13692,
+                "initial_state_sha256": "dc1354f8c9d54ba48f55f1f224b80ac2765300d88d1f195a71c2a7c54ad29d28",
+                "final_state_sha256": "120c52bd74e840ccaf36ea5b537efcb515cf7c827e30aa24d0f7dd29d10fae5e",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0029791253618896008,
+                    "psnr_db": 25.25911221245724,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003667243872769177,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029791255947202444,
+                    "psnr_db": 25.259111873038623,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003681221278384328,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.0029687408823519945,
+                    "psnr_db": 25.274277068416847,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036196611472405493,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029685134068131447,
+                    "psnr_db": 25.274609853123472,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003637914196588099,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.024364608998439508,
+                "train_cpu_seconds": 0.024353585000000066
+              },
+              {
+                "scale": 2,
+                "seed": 46,
+                "variant": "mse",
+                "parameter_count": 13692,
+                "initial_state_sha256": "d9a252c2c6c78cb2b4c6e8172766456d22bd57fdb6110122de7664d4ee5c5d0c",
+                "final_state_sha256": "4b77e5c48d4f4cf289260052d3e06d3a995dd546b54e8364a616031487668641",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0029791253618896008,
+                    "psnr_db": 25.25911221245724,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003667243872769177,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029791255947202444,
+                    "psnr_db": 25.259111873038623,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003681221278384328,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.0029651252552866936,
+                    "psnr_db": 25.279569560835743,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036137449205853045,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.002966473810374737,
+                    "psnr_db": 25.277594814947197,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003636229084804654,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.02793886399740586,
+                "train_cpu_seconds": 0.027939480000000128
+              },
+              {
+                "scale": 2,
+                "seed": 46,
+                "variant": "mixed",
+                "parameter_count": 13692,
+                "initial_state_sha256": "d9a252c2c6c78cb2b4c6e8172766456d22bd57fdb6110122de7664d4ee5c5d0c",
+                "final_state_sha256": "bc9bee5f8e24bf984485825da9dce4c8bab36f99213a6c4ecba384964c7b0420",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0029791253618896008,
+                    "psnr_db": 25.25911221245724,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003667243872769177,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029791255947202444,
+                    "psnr_db": 25.259111873038623,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003681221278384328,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.002964590210467577,
+                    "psnr_db": 25.28035329831686,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036091075162403286,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.002966094994917512,
+                    "psnr_db": 25.278149439658193,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003632764855865389,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.02553923600135022,
+                "train_cpu_seconds": 0.025539675000000095
+              },
+              {
+                "scale": 2,
+                "seed": 46,
+                "variant": "proxy_only",
+                "parameter_count": 13692,
+                "initial_state_sha256": "d9a252c2c6c78cb2b4c6e8172766456d22bd57fdb6110122de7664d4ee5c5d0c",
+                "final_state_sha256": "edd09e08a09f3557df26287cd77f842f06e037bf74e2fbe65b72afa34c556903",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0029791253618896008,
+                    "psnr_db": 25.25911221245724,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003667243872769177,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.0029791255947202444,
+                    "psnr_db": 25.259111873038623,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003681221278384328,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.0029692533425986767,
+                    "psnr_db": 25.273527459544056,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0003611775173339993,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.002969639841467142,
+                    "psnr_db": 25.272962188134475,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00036357546923682094,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.02567530500164139,
+                "train_cpu_seconds": 0.025676491000000023
+              },
+              {
+                "scale": 4,
+                "seed": 45,
+                "variant": "mse",
+                "parameter_count": 21504,
+                "initial_state_sha256": "312326d9cb1c598539b18e7d8473c67ff1b0588703875f6f7383672722175ae1",
+                "final_state_sha256": "5bc0778a6ca82875c8b0e52dedf36b4a75af642d5e56ef64e2a4a2c2302ece14",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0039034071378409863,
+                    "psnr_db": 24.08556148053605,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004928701091557741,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.00390850193798542,
+                    "psnr_db": 24.079896683669205,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004888045368716121,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.0037396391853690147,
+                    "psnr_db": 24.271702981638196,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00046452475362457335,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.004175517242401838,
+                    "psnr_db": 23.79289718597868,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0005306412931531668,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.03359335799905239,
+                "train_cpu_seconds": 0.03359409800000002
+              },
+              {
+                "scale": 4,
+                "seed": 45,
+                "variant": "mixed",
+                "parameter_count": 21504,
+                "initial_state_sha256": "312326d9cb1c598539b18e7d8473c67ff1b0588703875f6f7383672722175ae1",
+                "final_state_sha256": "9ba813426637f476fa297de7b8fa6b771e2a15185c82b07c7a4393f46b99026e",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0039034071378409863,
+                    "psnr_db": 24.08556148053605,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004928701091557741,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.00390850193798542,
+                    "psnr_db": 24.079896683669205,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004888045368716121,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.003729476360604167,
+                    "psnr_db": 24.283521412917008,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00046190747525542974,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.004210278857499361,
+                    "psnr_db": 23.756891387813074,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0005353379528969526,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.03748577900114469,
+                "train_cpu_seconds": 0.03437299500000002
+              },
+              {
+                "scale": 4,
+                "seed": 45,
+                "variant": "proxy_only",
+                "parameter_count": 21504,
+                "initial_state_sha256": "312326d9cb1c598539b18e7d8473c67ff1b0588703875f6f7383672722175ae1",
+                "final_state_sha256": "0442a9dc8d41bd5b143b8465e4cbb9d8696acd8bbf4ccd1f3b7aa7bfccb3decd",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0039034071378409863,
+                    "psnr_db": 24.08556148053605,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004928701091557741,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.00390850193798542,
+                    "psnr_db": 24.079896683669205,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004888045368716121,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.003856004448607564,
+                    "psnr_db": 24.13862473730669,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004835117724724114,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.003954170271754265,
+                    "psnr_db": 24.02944633330104,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004946141270920634,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.031385602000227664,
+                "train_cpu_seconds": 0.03138560099999976
+              },
+              {
+                "scale": 4,
+                "seed": 46,
+                "variant": "mse",
+                "parameter_count": 21504,
+                "initial_state_sha256": "28b427aa5a4aeacff37109ec97f3bddd61e8f277e4a6785d18b818188f3ad8fe",
+                "final_state_sha256": "c690a6c9cafc2ceaad1ecdd13901968f2292b208a5b6632dc800249d26b4f723",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0039034071378409863,
+                    "psnr_db": 24.08556148053605,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004928701091557741,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.00390850193798542,
+                    "psnr_db": 24.079896683669205,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004888045368716121,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.003700719913467765,
+                    "psnr_db": 24.31713782950933,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004569817683659494,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.00440430361777544,
+                    "psnr_db": 23.561227498775335,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.000566813163459301,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.03276337699935539,
+                "train_cpu_seconds": 0.03274163200000002
+              },
+              {
+                "scale": 4,
+                "seed": 46,
+                "variant": "mixed",
+                "parameter_count": 21504,
+                "initial_state_sha256": "28b427aa5a4aeacff37109ec97f3bddd61e8f277e4a6785d18b818188f3ad8fe",
+                "final_state_sha256": "af6d9e05f67fd49b262b1fc290fce7c2ecb88ebe1355a5ea208c9b7c6fd97e03",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0039034071378409863,
+                    "psnr_db": 24.08556148053605,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004928701091557741,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.00390850193798542,
+                    "psnr_db": 24.079896683669205,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004888045368716121,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.003699745051562786,
+                    "psnr_db": 24.31828202017951,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.00045567535562440753,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.004429779015481472,
+                    "psnr_db": 23.536179385062276,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0005698047461919487,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.030701820000103908,
+                "train_cpu_seconds": 0.03070259100000028
+              },
+              {
+                "scale": 4,
+                "seed": 46,
+                "variant": "proxy_only",
+                "parameter_count": 21504,
+                "initial_state_sha256": "28b427aa5a4aeacff37109ec97f3bddd61e8f277e4a6785d18b818188f3ad8fe",
+                "final_state_sha256": "9c18a1350975b7b4afa79509f18a89d9cc283f037b3977c84ea5ca3f6de534b3",
+                "actual_updates": 12,
+                "before": {
+                  "train": {
+                    "mse": 0.0039034071378409863,
+                    "psnr_db": 24.08556148053605,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004928701091557741,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.00390850193798542,
+                    "psnr_db": 24.079896683669205,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004888045368716121,
+                    "overshoot_values": 0
+                  }
+                },
+                "after": {
+                  "train": {
+                    "mse": 0.003799495520070195,
+                    "psnr_db": 24.202740632237646,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0004723054589703679,
+                    "overshoot_values": 0
+                  },
+                  "heldout_analytic": {
+                    "mse": 0.004033731296658516,
+                    "psnr_db": 23.94293035291622,
+                    "psnr_exact_match": false,
+                    "fixed_feature_proxy": 0.0005056491354480386,
+                    "overshoot_values": 0
+                  }
+                },
+                "train_wall_seconds": 0.03347443200254929,
+                "train_cpu_seconds": 0.03347541800000009
+              }
+            ],
+            "actual_updates": 144,
+            "learned_perceptual_measurement": {
+              "available": false,
+              "value": null,
+              "reason": "no_approved_learned_weights; original_proxy_only"
+            },
+            "study_wall_seconds": 1.496226839000883,
+            "status": "completed_diagnostic_only"
+          }
+        },
+        {
+          "kind": "two_seed_aggregates",
+          "rows": [
+            {
+              "scale": 2,
+              "variant": "mse",
+              "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+              "before": {
+                "train": {
+                  "mse": 0.0029791253618896008,
+                  "psnr_db": 25.25911221245724,
+                  "fixed_feature_proxy": 0.0003667243872769177
+                },
+                "heldout_analytic": {
+                  "mse": 0.0029791255947202444,
+                  "psnr_db": 25.259111873038623,
+                  "fixed_feature_proxy": 0.0003681221278384328
+                }
+              },
+              "after": {
+                "train": {
+                  "mse": 0.0029653828823938966,
+                  "psnr_db": 25.279192253635408,
+                  "fixed_feature_proxy": 0.00036141245800536126
+                },
+                "heldout_analytic": {
+                  "mse": 0.0029663885943591595,
+                  "psnr_db": 25.27771957555818,
+                  "fixed_feature_proxy": 0.0003635742323240265
+                }
+              }
+            },
+            {
+              "scale": 2,
+              "variant": "mixed",
+              "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+              "before": {
+                "train": {
+                  "mse": 0.0029791253618896008,
+                  "psnr_db": 25.25911221245724,
+                  "fixed_feature_proxy": 0.0003667243872769177
+                },
+                "heldout_analytic": {
+                  "mse": 0.0029791255947202444,
+                  "psnr_db": 25.259111873038623,
+                  "fixed_feature_proxy": 0.0003681221278384328
+                }
+              },
+              "after": {
+                "train": {
+                  "mse": 0.0029648425988852978,
+                  "psnr_db": 25.27998359606886,
+                  "fixed_feature_proxy": 0.00036092558002565056
+                },
+                "heldout_analytic": {
+                  "mse": 0.0029659578576684,
+                  "psnr_db": 25.27835024477227,
+                  "fixed_feature_proxy": 0.0003631878789747134
+                }
+              }
+            },
+            {
+              "scale": 2,
+              "variant": "proxy_only",
+              "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+              "before": {
+                "train": {
+                  "mse": 0.0029791253618896008,
+                  "psnr_db": 25.25911221245724,
+                  "fixed_feature_proxy": 0.0003667243872769177
+                },
+                "heldout_analytic": {
+                  "mse": 0.0029791255947202444,
+                  "psnr_db": 25.259111873038623,
+                  "fixed_feature_proxy": 0.0003681221278384328
+                }
+              },
+              "after": {
+                "train": {
+                  "mse": 0.0029689971124753356,
+                  "psnr_db": 25.273902263980453,
+                  "fixed_feature_proxy": 0.0003615718160290271
+                },
+                "heldout_analytic": {
+                  "mse": 0.0029690766241401434,
+                  "psnr_db": 25.273786020628975,
+                  "fixed_feature_proxy": 0.0003636834444478154
+                }
+              }
+            },
+            {
+              "scale": 4,
+              "variant": "mse",
+              "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+              "before": {
+                "train": {
+                  "mse": 0.0039034071378409863,
+                  "psnr_db": 24.08556148053605,
+                  "fixed_feature_proxy": 0.0004928701091557741
+                },
+                "heldout_analytic": {
+                  "mse": 0.00390850193798542,
+                  "psnr_db": 24.079896683669205,
+                  "fixed_feature_proxy": 0.0004888045368716121
+                }
+              },
+              "after": {
+                "train": {
+                  "mse": 0.00372017954941839,
+                  "psnr_db": 24.294420405573764,
+                  "fixed_feature_proxy": 0.00046075326099526137
+                },
+                "heldout_analytic": {
+                  "mse": 0.004289910430088639,
+                  "psnr_db": 23.677062342377006,
+                  "fixed_feature_proxy": 0.0005487272283062339
+                }
+              }
+            },
+            {
+              "scale": 4,
+              "variant": "mixed",
+              "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+              "before": {
+                "train": {
+                  "mse": 0.0039034071378409863,
+                  "psnr_db": 24.08556148053605,
+                  "fixed_feature_proxy": 0.0004928701091557741
+                },
+                "heldout_analytic": {
+                  "mse": 0.00390850193798542,
+                  "psnr_db": 24.079896683669205,
+                  "fixed_feature_proxy": 0.0004888045368716121
+                }
+              },
+              "after": {
+                "train": {
+                  "mse": 0.0037146107060834765,
+                  "psnr_db": 24.30090171654826,
+                  "fixed_feature_proxy": 0.00045879141543991864
+                },
+                "heldout_analytic": {
+                  "mse": 0.0043200289364904165,
+                  "psnr_db": 23.646535386437677,
+                  "fixed_feature_proxy": 0.0005525713495444506
+                }
+              }
+            },
+            {
+              "scale": 4,
+              "variant": "proxy_only",
+              "aggregation": "arithmetic mean of two seed-level full-batch metrics; PSNR averaged after per-seed log",
+              "before": {
+                "train": {
+                  "mse": 0.0039034071378409863,
+                  "psnr_db": 24.08556148053605,
+                  "fixed_feature_proxy": 0.0004928701091557741
+                },
+                "heldout_analytic": {
+                  "mse": 0.00390850193798542,
+                  "psnr_db": 24.079896683669205,
+                  "fixed_feature_proxy": 0.0004888045368716121
+                }
+              },
+              "after": {
+                "train": {
+                  "mse": 0.0038277499843388796,
+                  "psnr_db": 24.170682684772167,
+                  "fixed_feature_proxy": 0.00047790861572138965
+                },
+                "heldout_analytic": {
+                  "mse": 0.00399395078420639,
+                  "psnr_db": 23.98618834310863,
+                  "fixed_feature_proxy": 0.000500131631270051
+                }
+              }
+            }
+          ]
+        },
+        "At 2x, held-out mean MSE: MSE .0029663885943591595, mixed .0029659578576684, proxy-only .0029690766241401434; proxy: .0003635742323240265, .0003631878789747134, .0003636834444478154. Mixed improvement is tiny; proxy-only is worse in the two-seed mean.",
+        "At 4x, held-out mean MSE: MSE .004289910430088639, mixed .0043200289364904165, proxy-only .00399395078420639; proxy: .0005487272283062339, .0005525713495444506, .000500131631270051. Proxy-only changes the amount of overfitting in this tiny fixed-step diagnostic, not established perceptual quality.",
+        "All 4x trained variants worsen held-out distortion/proxy versus the common initial bilinear output (MSE .00390850193798542, PSNR24.079896683669205, proxy .0004888045368716121), despite lower training errors. Mixed worsens held-out PSNR versus MSE by .030526955939329dB on average.",
+        "The study completed in 1.496226839000883s monotonic wall (CLI supervisor3.544493408s) with 144 actual optimizer updates; all evaluated outputs remained in [0,1], with no clipping performed. No representative quality or learned perceptual gain is established."
+      ]
+    }
   ],
   "problems_encountered": [
+    "Root review found that the original fixture helper violated frozen acquisition precision. The previous permissive test did not catch it. Corrected FP64 accumulation changes33/54 training LR values at2x/4x and30/65 held-out values; max absolute difference5.960464477539063e-08, with all HR arrays bitwise unchanged.",
     "Pretrained learned perceptual artifacts are unavailable by policy. The accepted implementation scope is the explicitly original diagnostic proxy; learned perceptual training remains deferred.",
     "The first guessed concise handoff filename did not exist; the actual wave_04_context.md and approved transition record were located and inspected.",
     "The held-out 4x fixture fit worsened for every trained variant. This failure is retained without adding trials, tuning hyperparameters or promoting an objective.",
     "One external anyio pytest-plugin deprecation warning was observed; no project test was skipped or failed."
   ],
   "failed_approaches": [
+    "Original d124ef FP32 block averaging failed the frozen exact_box_mean_v1 contract despite passing17/98 tests. Its original study is preserved as explicitly nonconforming pre-correction evidence; the new scalar exact-equality regression detects the defect.",
     "The fixed 12-step trained4x variants failed to improve the held-out analytic diagnostic over their own initial bilinear output. No retuning or discarded trial followed.",
     "No learned-provider execution was attempted; no dummy weights or fake learned scores were produced."
   ],
   "limitations": [
+    "Original v1 study at d124ef is historical, nonconforming acquisition evidence and used FP32 diagnostic reduction. Only corrected v2 uses accepted FP64 acquisition/measurement precision; its separate144 additional updates and source hashes must be retained.",
     "FixedRGBPyramidProxy-v1 is an original analytic diagnostic with no human calibration or learned feature semantics. It is not LPIPS, a perceptual quality metric, or evidence of perceptual improvement.",
     "Actual learned perceptual losses and pretrained artifacts remain unavailable under the untouched empty allowlist.",
     "The tiny two-phase train/two-phase held-out family and two seeds are inadequate for representative reconstruction quality or statistical claims. All native4x variants worsened the held-out diagnostic.",
@@ -1082,7 +2260,7 @@
     "Tensors cannot authenticate RGB order or linear color metadata. The config contract must be satisfied by the caller.",
     "Cooperative wall checks happen between bounded operations; the external timeout is the process-level hard backstop. This tiny runner has no resumable checkpoint and raises on failed/over-budget runs without a success receipt.",
     "The shared engine still uses its accepted MSE contract. Deferred S1 and any loss integration or quality promotion remain unexecuted.",
-    "Authored completion awaits independent coordinator review/acceptance; this report does not change canonical campaign state."
+    "Authored correction awaits independent coordinator source review/acceptance; root had requested changes before accepting A045. Same worker and attempt; no new worker count or canonical campaign-state edit."
   ],
   "technical_debt": [
     "Artifact-specific licensed learned losses require separately authorized manifests and independently reviewed adapters; no general provider plugin was added.",
@@ -1090,30 +2268,33 @@
     "Shared engine/checkpoint/tracker integration is intentionally outside this scoped diagnostic implementation."
   ],
   "next_tasks": [
-    "Coordinator independently review the five scoped files, run focused regression checks and compare a separately accounted 144-update reproduction with recorded source/input/state identities if needed.",
+    "Coordinator independently review the precision correction, distinguishing scalar regression, exact accepted-helper agreement, preserved source-bound v1 evidence, corrected v2 receipt and288-update worker accounting. Any additional144-update reproduction must be separately accounted.",
     "Integrate reviewed scoped commit on main and record independent acceptance and public source mapping separately.",
     "Preserve deferred S1/learned-perceptual limitations; do not treat proxy plumbing as a quality gate or authorize weights implicitly."
   ],
   "handoff_instructions": [
     "Use the module/config APIs above without modifying the selected factories or A036 allowlist. All feature coefficients and fixture formulas are in tracked source/config.",
-    "The JSON report embeds the complete actual study receipt including each trial before/after metrics, initial/final weight hashes and input hashes; the scratch output is only an intermediate duplicate.",
-    "For a bounded review rerun use the recorded environment and timeout. Require same initial state/input hashes and exact numerical CPU results in this environment; timing is diagnostic and need not match.",
+    "Current report benchmark_results[0] embeds the corrected v2 receipt. The preserved_pre_correction_v1_evidence object retains original raw results/methodology/source bindings from d124ef verbatim with its explicit precision defect. Neither scratch file is the sole evidence copy.",
+    "Corrected v2 metrics use FP64-before-arithmetic; original v1 used FP32 and cannot be directly treated as an identical acquisition/measurement protocol. For any bounded review rerun require the corrected input/initial-state identities and update counts, with timing allowed to vary.",
     "Keep all five scoped files together. The coordinator owns campaign state, final integration SHA, independent review and publication."
   ],
   "next_acceptance_criteria": [
+    "Root confirms the source correction now follows frozen FP64-from-stored-FP32 acquisition with a distinguishing independent regression and that FP64 reported MSE/PSNR precision matches the declared accepted convention.",
     "Independent review verifies the original source/license/frozen formulas and strict normalization/range/finite-gradient/boundary contracts with no external learned asset activation.",
     "Independent focused tests and source review pass; study receipts bind 12 trials/144 updates, common initial states, original train/held-out fixtures and explicit actual failures.",
     "Accept only diagnostic proxy plumbing and bounded tradeoff evidence. No learned perceptual quality, representative reconstruction, S1 completion or promotion claim is permitted."
   ],
   "commit_references": [
-    "Base commit 8f799d8f4626c7f97a12285fd5dc79a5e8b560b7; scoped detached worker commit supplied to coordinator after report rendering. Integration SHA is recorded separately to avoid self-reference."
+    "Base commit 8f799d8f4626c7f97a12285fd5dc79a5e8b560b7; scoped detached worker commit supplied to coordinator after report rendering. Integration SHA is recorded separately to avoid self-reference.",
+    "Pre-correction scoped source commit d124ef459f82a8a75c3de7e7297ad5235a760ac4; root requested changes before acceptance. New corrective commit SHA supplied after rendering; coordinator records integration SHA separately."
   ],
   "completion_evidence": [
-    "Scoped original loss implementation, complete strict predeclared config, 17 passing focused tests/98 subtests and one real 144-update fixed-budget study with distinct held-out fixtures.",
-    "Report preserves raw numerical results and source/input/initial/final-state identities, including all adverse held-out4x results and unavailable learned metrics.",
-    "No files outside the five assigned paths were changed in the checkout; shared models, engine, allowlist, factories, campaign state and branch policy remain untouched.",
+    "Corrected loss study source/config and19 passing tests/102 subtests include independent exact acquisition and FP64 metric regressions, with zero test optimizer updates.",
+    "One corrected144-update study plus one preserved pre-correction144-update study:288 worker actual updates, two distinct source/config receipts, unchanged model/objectives/seeds/budgets/HR and exact initial-state identities.",
+    "All adverse corrected4x held-out results and all pre-correction evidence remain visible; no learning-quality promotion, external assets, shared-engine edits or new worker/attempt.",
     "Complete schema and all23 array-field validation passed; Markdown rendered using scripts/report_assignment.py and reproduced exactly."
   ],
   "status": "completed",
-  "execution_kind": "independent_agent"
+  "execution_kind": "independent_agent",
+  "review_status": "awaiting_independent_source_correction_review"
 }

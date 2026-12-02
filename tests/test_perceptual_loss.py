@@ -9,6 +9,7 @@ from copy import deepcopy
 from enum import IntEnum
 import importlib.util
 import json
+import math
 from pathlib import Path
 import runpy
 import unittest
@@ -306,10 +307,57 @@ class FixedFeatureProxyTests(unittest.TestCase):
             again = lossmod._fixtures(scale, [0, 1])
             self.assertTrue(torch.equal(lr, again[0]) and torch.equal(hr, again[1]))
             for row, column in ((0, 0), (5, 7)):
-                expected = hr[
-                    :, :, row * scale : (row + 1) * scale, column * scale : (column + 1) * scale
-                ].mean(dim=(-1, -2))
-                torch.testing.assert_close(lr[:, :, row, column], expected)
+                expected = (
+                    hr[:, :, row * scale : (row + 1) * scale, column * scale : (column + 1) * scale]
+                    .mean(dim=(-1, -2), dtype=torch.float64)
+                    .to(torch.float32)
+                )
+                self.assertTrue(torch.equal(lr[:, :, row, column], expected))
+
+    def test_acquisition_exact_scalar_oracle_distinguishes_fp32_from_fp64_accumulation(self):
+        from repixel.data.degradation import make_pair
+
+        for scale in (2, 4):
+            for phases in ([0, 1], [2, 3]):
+                with self.subTest(scale=scale, phases=phases):
+                    lr, hr = lossmod._fixtures(scale, phases)
+                    stored = hr.tolist()
+                    # Independent Python scalar sum of the stored FP32 values,
+                    # followed by one tensor-construction narrowing to FP32.
+                    expected = torch.tensor(
+                        [
+                            [
+                                [
+                                    [
+                                        math.fsum(
+                                            stored[n][c][y * scale + dy][x * scale + dx]
+                                            for dy in range(scale)
+                                            for dx in range(scale)
+                                        )
+                                        / scale**2
+                                        for x in range(8)
+                                    ]
+                                    for y in range(6)
+                                ]
+                                for c in range(3)
+                            ]
+                            for n in range(2)
+                        ],
+                        dtype=torch.float32,
+                    )
+                    self.assertTrue(torch.equal(lr, expected))
+                    fp32_mean = hr.reshape(2, 3, 6, scale, 8, scale).mean(dim=(3, 5))
+                    self.assertGreater(torch.count_nonzero(lr != fp32_mean).item(), 0)
+                    for index in range(2):
+                        accepted_lr, accepted_hr, metadata = make_pair(
+                            hr[index].numpy(),
+                            scale=scale,
+                            source_id="A045-original-regression",
+                            seed=45,
+                        )
+                        self.assertTrue(torch.equal(lr[index], torch.from_numpy(accepted_lr)))
+                        self.assertTrue(torch.equal(hr[index], torch.from_numpy(accepted_hr)))
+                        self.assertEqual(metadata["parameters"]["accumulation_dtype"], "float64")
 
     def test_study_wall_budget_stops_before_first_optimizer_and_restores_rng(self):
         state = torch.get_rng_state().clone()
@@ -327,6 +375,29 @@ class FixedFeatureProxyTests(unittest.TestCase):
         self.assertAlmostEqual(record["psnr_db"], 6.020599913279624)
         self.assertEqual(record["overshoot_values"], 18)
         self.assertEqual(pred.min().item(), 1.5)
+
+    def test_reported_metrics_use_fp64_arithmetic_and_match_accepted_psnr(self):
+        from repixel.evaluation.spatial_metrics import SDR_CONTRACT, measure_psnr
+
+        pred = torch.tensor(
+            [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], dtype=torch.float32
+        ).reshape(1, 3, 1, 3)
+        target = torch.zeros_like(pred)
+        record = lossmod._measure(pred, target)
+        expected_mse = math.fsum(x * x for x in pred.flatten().tolist()) / pred.numel()
+        self.assertNotEqual(expected_mse, pred.square().mean().item())
+        self.assertEqual(record["arithmetic_dtype"], "float64")
+        self.assertAlmostEqual(record["mse"], expected_mse, places=16)
+        expected_proxy = sum(scalar_proxy(channel) for channel in pred[0].tolist()) / 3
+        self.assertAlmostEqual(record["fixed_feature_proxy"], expected_proxy, places=15)
+        accepted = measure_psnr(
+            target[0].numpy(),
+            pred[0].numpy(),
+            reference_contract=SDR_CONTRACT,
+            prediction_contract=SDR_CONTRACT,
+        )["metrics"]["psnr"]
+        self.assertAlmostEqual(record["mse"], accepted["mse"], places=16)
+        self.assertAlmostEqual(record["psnr_db"], accepted["value"], places=14)
 
 
 if __name__ == "__main__":

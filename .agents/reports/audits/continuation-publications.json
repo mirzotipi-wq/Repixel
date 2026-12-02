@@ -581,6 +581,118 @@
           "blob_sha": "660119a5085cee41cffc882266abf139c6a595d7"
         }
       ]
+    },
+    {
+      "assignment": "A041",
+      "local_worker_commit": "f8867cad9daeb101b082d59fc3729f0f0e50eac2",
+      "public_source_checkpoint": "74591aa555833a75a86fa07aeda00160f768f51f",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/models/experimental/residual_dense.py",
+          "blob_sha": "2a64d851f23e9712ec69a9b4571a5df1d1584e79"
+        },
+        {
+          "path": "configs/experiments/residual_dense.json",
+          "blob_sha": "05a6d445cfb3181530a3462f3e694b4cdc7a3aa4"
+        },
+        {
+          "path": "tests/test_residual_dense.py",
+          "blob_sha": "2fba8fd233e42a6dae6bceada72491c8e84d55b3"
+        },
+        {
+          "path": ".agents/reports/agents/041.json",
+          "blob_sha": "8104fac2af4f377ea2923036f364478509fa6dd1"
+        },
+        {
+          "path": ".agents/reports/agents/041.md",
+          "blob_sha": "49948f2ba4084975e6a21015a571c2b335a8f03f"
+        }
+      ]
+    },
+    {
+      "assignment": "A042",
+      "local_worker_commit": "a1c42af27d2e19b05f9afe7b9e51582c3152d826",
+      "public_source_checkpoint": "74591aa555833a75a86fa07aeda00160f768f51f",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/models/experimental/attention.py",
+          "blob_sha": "19086047236e613c0ab6cff260bd162220104096"
+        },
+        {
+          "path": "configs/experiments/attention.json",
+          "blob_sha": "3f92d41016d26c35690a12a836d9deff02d17839"
+        },
+        {
+          "path": "tests/test_attention_model.py",
+          "blob_sha": "ae1534acff9f252a40ed0859270981fb18b8d6e5"
+        },
+        {
+          "path": ".agents/reports/agents/042.json",
+          "blob_sha": "674a7ba59728bf7e8c6e42db834b4a09996f3afb"
+        },
+        {
+          "path": ".agents/reports/agents/042.md",
+          "blob_sha": "071133dfac72f7a7b98d173bf6b9938ac52adddc"
+        }
+      ]
+    },
+    {
+      "assignment": "A043",
+      "local_worker_commit": "444c7d2e78b1b15e166fc012c54ad7334e1e5435",
+      "public_source_checkpoint": "74591aa555833a75a86fa07aeda00160f768f51f",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/models/experimental/window_transformer.py",
+          "blob_sha": "10ba56eaac26f33f2f5431cc11dbc9589a4a9ec2"
+        },
+        {
+          "path": "configs/experiments/window_transformer.json",
+          "blob_sha": "b2c32e82c5e44ff16405dcb81d1667b253cafce6"
+        },
+        {
+          "path": "tests/test_window_transformer.py",
+          "blob_sha": "8e8f201a18afb4920cee8cc503dce78b2eecc971"
+        },
+        {
+          "path": ".agents/reports/agents/043.json",
+          "blob_sha": "9409ac9581144853d5a39406dab575ac16db3acb"
+        },
+        {
+          "path": ".agents/reports/agents/043.md",
+          "blob_sha": "c104a57854b3dfa1856c8a02fec331e6897d99f9"
+        }
+      ]
+    },
+    {
+      "assignment": "A044",
+      "local_worker_commit": "eaef940ee6f1536860bf51b253d13a068f7ce9f3",
+      "public_source_checkpoint": "be12dc351a64b3d74dab4b49ac5a17234c52bdd0",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/models/experimental/multiscale.py",
+          "blob_sha": "e9ac8525842cc30caf4d7200af756126652dff08"
+        },
+        {
+          "path": "configs/experiments/multiscale.json",
+          "blob_sha": "2b0f60d9bc32fea42069d136eca23cf5c3d52842"
+        },
+        {
+          "path": "tests/test_multiscale.py",
+          "blob_sha": "d34d0cfb81f20c5ba996f68f0e2461234b9db288"
+        },
+        {
+          "path": ".agents/reports/agents/044.json",
+          "blob_sha": "fb37c8eeb5ca49660897473f67e0a47b8c0da38f"
+        },
+        {
+          "path": ".agents/reports/agents/044.md",
+          "blob_sha": "76ede50ea78268b4b8847cfb2e3a5454fd19f46e"
+        }
+      ]
     }
   ],
   "supplementary_corrections": [
@@ -606,6 +718,38 @@
       },
       "original_assignment_publication_preserved": "8913a9eb99b71981f4a3dee32cffcfaa61a4e119",
       "new_worker_or_assignment": false
+    },
+    {
+      "assignment": "A045",
+      "kind": "Historical pre-correction source, explicitly not accepted; FP32 acquisition and measurement corrected before acceptance",
+      "local_source_commit": "d124ef459f82a8a75c3de7e7297ad5235a760ac4",
+      "public_source_checkpoint": "be12dc351a64b3d74dab4b49ac5a17234c52bdd0",
+      "files": [
+        {
+          "path": "src/repixel/training/losses/perceptual.py",
+          "blob_sha": "5ff5a55db1f774f3e1e13084e6694ea1268917be"
+        },
+        {
+          "path": "configs/experiments/loss_ablation.json",
+          "blob_sha": "7514a25d6bf68f20e7f80af4e2658521bc0af5d0"
+        },
+        {
+          "path": "tests/test_perceptual_loss.py",
+          "blob_sha": "fa971d430e534a5b74878e570b9f42fcd592b2f1"
+        },
+        {
+          "path": ".agents/reports/agents/045.json",
+          "blob_sha": "abb1e5b98fcf9b6ec877a0ca34fdcaefc48d8f2b"
+        },
+        {
+          "path": ".agents/reports/agents/045.md",
+          "blob_sha": "4dc2fa50e42deccab1cf52ab944d57135ad150a0"
+        }
+      ],
+      "all_historical_file_blobs_verified_equal": true,
+      "original_report_preserved": true,
+      "corrected_source_commit": "26c954bc6d92a73b637eec75e932d14839337c57",
+      "review": ".agents/reports/audits/review-A045-continuation.json"
     }
   ]
 }

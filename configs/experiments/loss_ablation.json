@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "experiment_id": "A045-fixed-proxy-plumbing-v1",
+  "experiment_id": "A045-fixed-proxy-plumbing-v2",
   "status": "diagnostic_only_not_S1_or_quality_promotion",
   "loss_protocol": "FixedRGBPyramidProxy-v1",
   "variants": [
@@ -233,7 +233,14 @@
       2,
       3
     ],
-    "formula": "H=6*s,W=8*s; y=i/(H-1),x=j/(W-1); c=((j+phase)//3+(i+phase)//2)%2; R=.15+.45*x+.15*c; G=.15+.45*y+.15*(1-c); B=.2+.2*x+.2*y+.15*((j+2*phase)>=W//2); LR=nonoverlapping_s_by_s_HR_block_mean",
+    "formula": "H=6*s,W=8*s; y=i/(H-1),x=j/(W-1); c=((j+phase)//3+(i+phase)//2)%2; R=.15+.45*x+.15*c; G=.15+.45*y+.15*(1-c); B=.2+.2*x+.2*y+.15*((j+2*phase)>=W//2); LR=float32(nonoverlapping_s_by_s_stored_FP32_HR_block_mean_in_float64)",
+    "acquisition": {
+      "method": "exact_box_mean_v1",
+      "stored_hr_dtype": "float32",
+      "accumulation_dtype": "float64",
+      "output_dtype": "float32",
+      "narrowings_after_accumulation": 1
+    },
     "reuse": "identical_train_and_heldout_tensors_across_variants_and_seeds_per_scale"
   },
   "optimizer": {
@@ -267,6 +274,8 @@
       "overshoot_values"
     ],
     "aggregation": "mean_over_all_batch_RGB_elements_then_PSNR_peak_1",
+    "arithmetic_dtype": "float64_cast_before_subtraction_filtering_and_reduction",
+    "training_objective_dtype": "float32",
     "prediction_clipping": false,
     "crop_border": 0,
     "identities": "sha256_names_shapes_dtypes_and_contiguous_raw_tensor_bytes",

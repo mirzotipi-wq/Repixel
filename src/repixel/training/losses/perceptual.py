@@ -21,6 +21,9 @@ Targets are detached supervision. Tensor metadata cannot prove color space.
 The optional fixed-budget runner is a tiny original-fixture fitting study,
 separate from the shared training engine and deferred S1. Its held-out analytic
 fixtures do not establish perceptual validity or representative scene quality.
+Acquisition averages stored FP32 HR in FP64, then narrows once to FP32.
+Reported diagnostics cast both images to FP64 before arithmetic; training
+objectives retain the FP32 model output precision.
 """
 
 from __future__ import annotations
@@ -203,7 +206,7 @@ def default_ablation_config() -> dict:
     """Predeclared fixed experiment; budgets cannot be raised by a config edit."""
     return {
         "schema_version": 1,
-        "experiment_id": "A045-fixed-proxy-plumbing-v1",
+        "experiment_id": "A045-fixed-proxy-plumbing-v2",
         "status": "diagnostic_only_not_S1_or_quality_promotion",
         "loss_protocol": PROTOCOL,
         "variants": [
@@ -226,8 +229,15 @@ def default_ablation_config() -> dict:
                 "c=((j+phase)//3+(i+phase)//2)%2; "
                 "R=.15+.45*x+.15*c; G=.15+.45*y+.15*(1-c); "
                 "B=.2+.2*x+.2*y+.15*((j+2*phase)>=W//2); "
-                "LR=nonoverlapping_s_by_s_HR_block_mean"
+                "LR=float32(nonoverlapping_s_by_s_stored_FP32_HR_block_mean_in_float64)"
             ),
+            "acquisition": {
+                "method": "exact_box_mean_v1",
+                "stored_hr_dtype": "float32",
+                "accumulation_dtype": "float64",
+                "output_dtype": "float32",
+                "narrowings_after_accumulation": 1,
+            },
             "reuse": "identical_train_and_heldout_tensors_across_variants_and_seeds_per_scale",
         },
         "optimizer": {
@@ -253,6 +263,8 @@ def default_ablation_config() -> dict:
             "splits": ["train", "heldout_analytic"],
             "metrics": ["mse", "psnr_db", "fixed_feature_proxy", "overshoot_values"],
             "aggregation": "mean_over_all_batch_RGB_elements_then_PSNR_peak_1",
+            "arithmetic_dtype": "float64_cast_before_subtraction_filtering_and_reduction",
+            "training_objective_dtype": "float32",
             "prediction_clipping": False,
             "crop_border": 0,
             "identities": "sha256_names_shapes_dtypes_and_contiguous_raw_tensor_bytes",
@@ -287,12 +299,20 @@ def _fixtures(scale: int, phases: list[int]) -> tuple[Tensor, Tensor]:
         blue = 0.2 + 0.2 * x + 0.2 * y + 0.15 * ((ix + 2 * phase) >= width // 2)
         images.append(torch.stack((red, green, blue)))
     hr = torch.stack(images)
-    lr = hr.reshape(len(phases), 3, 6, scale, 8, scale).mean(dim=(3, 5))
+    # The frozen acquisition contract accumulates stored FP32 HR in FP64,
+    # followed by exactly one narrowing. FP32 reduction differs on these data.
+    lr = hr.reshape(len(phases), 3, 6, scale, 8, scale).mean(dim=(3, 5), dtype=torch.float64)
+    lr = lr.to(torch.float32)
     return lr, hr
 
 
 def _measure(prediction: Tensor, target: Tensor) -> dict:
-    parts = FixedFeatureProxyLoss().components(prediction, target)
+    _validate_pair(prediction, target)
+    # Evaluation follows the accepted cast-before-arithmetic FP64 convention;
+    # it does not change the training loss or the stored/predicted FP32 images.
+    parts = FixedFeatureProxyLoss().components(
+        prediction.detach().to(torch.float64), target.detach().to(torch.float64)
+    )
     mse = float(parts["mse"])
     return {
         "mse": mse,
@@ -300,6 +320,7 @@ def _measure(prediction: Tensor, target: Tensor) -> dict:
         "psnr_exact_match": mse == 0.0,
         "fixed_feature_proxy": float(parts["proxy"]),
         "overshoot_values": int(((prediction < 0.0) | (prediction > 1.0)).sum()),
+        "arithmetic_dtype": "float64",
     }
 
 
@@ -332,6 +353,8 @@ def run_diagnostic_ablation(config: dict) -> dict:
             "interop_threads": torch.get_num_interop_threads(),
         },
         "fixtures": [],
+        "acquisition": deepcopy(config["fixtures"]["acquisition"]),
+        "measurement": deepcopy(config["measurement"]),
         "trials": [],
         "actual_updates": 0,
         "learned_perceptual_measurement": {
