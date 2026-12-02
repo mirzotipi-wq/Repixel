@@ -84,8 +84,10 @@
       "base_commit": "00c8845eaf172e7a0b4afaee63d9edea9f1e0c3c",
       "status": "accepted",
       "evidence": "Actual collaboration.spawn_agent call in owner continuation session",
-      "worker_commit": "b6d447614a7e92e463dcefddf7a440899f1cbcc0",
-      "implementation_commit": "cbd0b6f8c546d23286c13b65807c01c8b2f196c4"
+      "worker_commit": "5f7c6e17c72be092b367acf64d4230cd3fe64f7b",
+      "implementation_commit": "cbd0b6f8c546d23286c13b65807c01c8b2f196c4",
+      "prior_report_commit": "b6d447614a7e92e463dcefddf7a440899f1cbcc0",
+      "report_format_correction": "One-field list wrapping; original accepted snapshot preserved; no additional execution."
     },
     {
       "assignment": "A030",

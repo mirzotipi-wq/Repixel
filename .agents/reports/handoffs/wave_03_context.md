@@ -4,7 +4,7 @@ Status: **ready_for_review**. All ten assignments have report-bound independent 
 
 ## Generated At
 
-2026-12-02T00:22:18.969538+00:00
+2026-12-02T00:47:03.576412+00:00
 
 ## Campaign Id
 
@@ -12,7 +12,7 @@ repixel-campaign-001
 
 ## Source State Revision
 
-69
+71
 
 ## Ready For Completion
 
@@ -368,23 +368,23 @@ True
 ```json
 {
   "path": ".agents/reports/handoffs/wave_03_state.json",
-  "revision": 69,
-  "canonical_sha256": "905f0475c8734ec0398150fbc0cd0b73f8b87ba1b45f97da70d81933959443c4",
-  "file_sha256": "adcebb18d562f9a924a91730be8b8f2438deb90fb17d654d43a4c8be4903a704"
+  "revision": 71,
+  "canonical_sha256": "bc089b54920e1dcd29caca9e1650b249ca1666a3fa8c02011c0a5df4492d521f",
+  "file_sha256": "9d6ada55d6f7edc59d1eb0d5514f5ce34d129baa87f6a43b222b67925bd143fe"
 }
 ```
 
 ## Source Commit
 
-242466370b6ee61aaa4e15f8acb3393d700a0301
+6ca181a2cb97903ee4836f60449a0c497868f115
 
 ## Full Evidence
 
 ```json
 {
   "path": ".agents/reports/handoffs/wave_03.json",
-  "sha256": "15d2448f829fe17924fd06ce28d97bf15b263ec66d46bd1bda63b482e2d71487",
-  "bytes": 171832
+  "sha256": "1d192a5adb24e94d9ecde128b2c5bce426342a28de38e94dece8e80c4b9ef801",
+  "bytes": 171196
 }
 ```
 
@@ -516,7 +516,7 @@ True
     "state_status": "completed",
     "report_status": "completed",
     "report_source": "state.tasks.A029.report",
-    "report_sha256": "5c8bc06a1565e2437f7a7ab93efed112f43d22d06d38085899c23ce3e224f8e7",
+    "report_sha256": "3e3aaa2723c5d4daa95956ac1adfd58fc90ecc9d170b753c96a218e88bd5d296",
     "execution_kind": "independent_agent",
     "summary": "CPU-only global seeding and observed deterministic/thread controls work across fresh repeated runs. Oversized thread counts reject before mutation. Only the CPU preset is enabled; hypothetical GPU memory figures remain disabled and explicitly unmeasured."
   },
@@ -603,12 +603,13 @@ Complete concise handoff and AGENTS.md are included without truncation. Full evi
 
 ```json
 [
-  "Read complete AGENTS.md and this concise handoff; inspect exact assigned registry scope and acceptance criteria plus linked full reports/source as needed.",
-  "Keep optional Torch tests safe in the lightweight profile; genuine CPU-neural CI must execute them. Skips must identify the specific unavailable dependency or capability.",
+  "Read full AGENTS and this complete concise handoff, the assigned registry entry, and linked source/reports as needed.",
+  "Keep optional Torch collection safe; CPU-neural CI must actually run implemented tests. Explain every unavailable dependency/capability skip.",
   "Every assignment needs a genuinely distinct spawned worker and a report-bound independent review. Same-worker follow-ups are not extra agents; registration/dispatch is not acceptance.",
   "Current owner continuation authorizes bounded original-data CPU implementation checks for A021-A100. Historical research proposal-only text is retained; paid API, external datasets/weights, GPU jobs and expensive training remain unapproved.",
   "Do not claim useful image quality from tiny CPU plumbing checks. Keep hardware-unavailable results explicit and separate from measured CPU results. Preserve unknown external/session usage as unknown.",
-  "Use detached worktrees, commit only scoped files, coordinate shared APIs before coding, and let the coordinator integrate/review on main. Run scoped meaningful tests and Ruff check+format before reporting."
+  "Use detached worktrees, commit only scoped files, coordinate shared APIs before coding, and let the coordinator integrate/review on main. Run scoped meaningful tests and Ruff check+format before reporting.",
+  "All 23 schema array fields require lists, including benchmark_methodology/results. Strictly validate current reports; historical snapshots may retain a labeled earlier format defect."
 ]
 ```
 
@@ -629,13 +630,15 @@ Complete concise handoff and AGENTS.md are included without truncation. Full evi
 
 ```json
 {
-  "local_source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
-  "local_cpu": "340 tests and753 subtests passed in30.91s; one narrowly guarded AF_UNIX tensor-FD sharing skip; one inherited anyio pytest deprecation warning.",
-  "governance": "145 tests passed with python3 -S in9.857s; all repository gates and111-file Ruff lint/format checks pass.",
-  "P0": "Root independent reproduction:12 actual updates; exact model/optimizer/RNG/cursor and prediction agreement;4.035200045s supervisor wall;338976768bytes child peakRSS;957014bytes retained before cleanup,0after. Worker first invocation independently passed.",
-  "hosted": "Prior accepted29 source06b18bb passed Ubuntu24.04 run46775810546:339 tests,753subtests,only optionaljsonschema skipped; actual Torch tensor multiprocessing ran. New A030 hostedCI is pending and cannot inherit that result.",
-  "native": "Native buffer-layout source unchanged in this wave; earlier actual CMake/CTest2of2 evidence remains prior-source evidence. No new native/GPU processing or timings claimed.",
-  "evidence": ".agents/reports/audits/continuation-30-checks.json"
+  "local_source": "ead1e4910fdcd109a2d0b39816732f3280c454cd: 340 tests, 753 subtests, one explicit AF_UNIX transport skip; 145 stdlib tests; repository and Ruff gates passed.",
+  "P0": "Worker and root invocations each passed exactly 12 updates and exact state/prediction equality. Root: 4.0352s wall, 338976768 bytes child RSS, 957014 bytes artifacts before cleanup, zero after.",
+  "hosted": "5fef566, Ubuntu 24.04 run46779794269: 340 CPU-neural tests, 753 subtests; only optional jsonschema skipped. P0 and tensor transport ran. 145 governance; 308 reference tests, 721 subtests, 33 optional skips.",
+  "correction": "Reviewed A029 format-only repair: five stdlib regressions and 145 governance passed; corrected state and all 30 current reports pass strict schemas. Original history preserved; runtime source unchanged.",
+  "native": "Buffer-layout source unchanged; prior CTest 2/2 remains historical. No GPU execution.",
+  "evidence": [
+    ".agents/reports/audits/continuation-30-checks.json",
+    ".agents/reports/audits/a029-format-migration-review.json"
+  ]
 }
 ```
 
@@ -649,10 +652,10 @@ Complete concise handoff and AGENTS.md are included without truncation. Full evi
 
 ```json
 [
-  "An initial synthetic sequence draft changed source-manifest identity per frame; corrected before A024 acceptance and tested as one combined manifest.",
-  "Local Torch tensor FD transport was blocked by AF_UNIX permissions; the explicit capability skip remained local, while actual hosted two-worker tensor transport later passed.",
-  "Early continuation CI failed formatting; source was formatted with AST-equality evidence and the unchanged gates subsequently passed.",
-  "A029 initial report used mappings where repository validators require lists; corrected in a report-only commit before acceptance, preserving identical tested implementation hashes."
+  "A024 initial per-frame source identity was corrected to one immutable sequence manifest before acceptance.",
+  "Local AF_UNIX tensor transport was unavailable; explicitly skipped locally and later passed hosted CI.",
+  "Early CI formatting failed, then passed after AST-equivalent formatting.",
+  "A029 report list-type defects were corrected without changing evidence values. The final benchmark_results defect required a reviewed current-projection correction preserving old raw snapshots and the original attempt. All 23 existing array fields are now enforced; historical raw nonconforming evidence remains labeled."
 ]
 ```
 
@@ -735,7 +738,7 @@ Complete concise handoff and AGENTS.md are included without truncation. Full evi
 
 ## Source Publication
 
-Exact reviewed local file trees are published via GitHub Git Data API. Local worker SHA identities map to accessible public commits and verified per-file blobs in continuation-publications.json; no branch other than main is created.
+Reviewed file trees publish through the GitHub Git Data API to main only. continuation-publications.json maps local worker commits to public checkpoints and exact blobs.
 
 ## Planned Initial Dispatch Order
 

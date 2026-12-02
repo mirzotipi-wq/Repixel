@@ -81,56 +81,58 @@
     "Original inline phase formulas use Torch-random initialization, Python-random backgrounds and NumPy-random amplitudes. Compare initial/final/every committed parameter and losses at atol=1e-8, rtol=0.",
     "Each subprocess has a 30-second timeout; outer command has a 90-second timeout. Different-seed control only samples RNGs; no P0 rerun."
   ],
-  "benchmark_results": {
-    "environment": {
-      "python": "3.12.16",
-      "numpy": "2.3.5",
-      "torch": "2.15.0+cpu",
-      "system": "Linux",
-      "kernel": "6.18.64",
-      "distribution": "Debian GNU/Linux 13 (trixie)",
-      "machine": "x86_64",
-      "logical_cpus": 9,
-      "affinity_cpus": 9,
-      "intra_op_threads": 1,
-      "inter_op_threads": 1,
-      "deterministic_algorithms": true,
-      "deterministic_warn_only": false,
-      "seed": 2026,
-      "OMP_NUM_THREADS": "1",
-      "MKL_NUM_THREADS": "1",
-      "OPENBLAS_NUM_THREADS": "1",
-      "PYTHONHASHSEED_environment": "2026",
-      "effective_hash_seed": null,
-      "cuda_build": null,
-      "gpu_runtime_probed": false
-    },
-    "completed_steps_each_run": 4,
-    "initial_parameter_each_run": 0.002519153291359544,
-    "final_parameter_each_run": 0.030195511877536774,
-    "committed_parameters_each_run": [
-      0.011667369864881039,
-      0.021240437403321266,
-      0.025347942486405373,
-      0.030195511877536774
-    ],
-    "losses_each_run": [
-      0.0020922463801172045,
-      0.002291089751654201,
-      0.0004217899663166867,
-      0.0005874729508327113
-    ],
-    "engine_elapsed_seconds": [
-      0.00840145000074699,
-      0.0024703460003365763
-    ],
-    "data_sha256_each_run": "3930dcfeebb82131191d0d78480526c261660b831587d1ffce9fb569d6082ebb",
-    "atol": 1e-08,
-    "rtol": 0,
-    "maximum_absolute_difference": 0,
-    "measured_peak_rss_bytes": null,
-    "measured_peak_vram_bytes": null
-  },
+  "benchmark_results": [
+    {
+      "environment": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "torch": "2.15.0+cpu",
+        "system": "Linux",
+        "kernel": "6.18.64",
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "machine": "x86_64",
+        "logical_cpus": 9,
+        "affinity_cpus": 9,
+        "intra_op_threads": 1,
+        "inter_op_threads": 1,
+        "deterministic_algorithms": true,
+        "deterministic_warn_only": false,
+        "seed": 2026,
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED_environment": "2026",
+        "effective_hash_seed": null,
+        "cuda_build": null,
+        "gpu_runtime_probed": false
+      },
+      "completed_steps_each_run": 4,
+      "initial_parameter_each_run": 0.002519153291359544,
+      "final_parameter_each_run": 0.030195511877536774,
+      "committed_parameters_each_run": [
+        0.011667369864881039,
+        0.021240437403321266,
+        0.025347942486405373,
+        0.030195511877536774
+      ],
+      "losses_each_run": [
+        0.0020922463801172045,
+        0.002291089751654201,
+        0.0004217899663166867,
+        0.0005874729508327113
+      ],
+      "engine_elapsed_seconds": [
+        0.00840145000074699,
+        0.0024703460003365763
+      ],
+      "data_sha256_each_run": "3930dcfeebb82131191d0d78480526c261660b831587d1ffce9fb569d6082ebb",
+      "atol": 1e-08,
+      "rtol": 0,
+      "maximum_absolute_difference": 0,
+      "measured_peak_rss_bytes": null,
+      "measured_peak_vram_bytes": null
+    }
+  ],
   "problems_encountered": [
     "Coordinator requested narrowing the initial broad thread bound to 64; applied and verified.",
     "Inherited anyio plugin emitted one pytest deprecation warning."

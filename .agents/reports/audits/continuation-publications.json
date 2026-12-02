@@ -290,6 +290,30 @@
           "blob_sha": "4327292c9427c44eff06f47670043896c0e646ab"
         }
       ]
+    },
+    {
+      "assignment": "A030",
+      "local_worker_commit": "edccf02dab8af89053aff72900db17f4becde635",
+      "public_source_checkpoint": "5fef5667d6ffacf8a0e99a7b864b13082db90e38",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": ".agents/reports/audits/wave_03_data_training.md",
+          "blob_sha": "7ad1fe5722c6a7684e82fba4d68cd248b9887d36"
+        },
+        {
+          "path": "tests/test_training_integration.py",
+          "blob_sha": "cb9bac086ad8d760477f7908f7dfcc68903898c3"
+        },
+        {
+          "path": ".agents/reports/agents/030.json",
+          "blob_sha": "e6b354ed48bfc74eb072ff3158072c579f92fe5b"
+        },
+        {
+          "path": ".agents/reports/agents/030.md",
+          "blob_sha": "aba4526a1898bca3819b153c690570d1bb337bb8"
+        }
+      ]
     }
   ]
 }

@@ -13,12 +13,24 @@ FIELDS = (
     "failed_approaches limitations technical_debt next_tasks handoff_instructions "
     "next_acceptance_criteria commit_references completion_evidence status execution_kind"
 ).split()
+ARRAY_FIELDS = set(FIELDS) - {
+    "agent_id",
+    "specialization",
+    "objective",
+    "initial_repository_state",
+    "reasoning",
+    "status",
+    "execution_kind",
+}
 
 
 def validate(report):
     missing = [field for field in FIELDS if field not in report]
     if missing:
         raise ValueError(f"Missing report fields: {', '.join(missing)}")
+    for field in sorted(ARRAY_FIELDS):
+        if not isinstance(report[field], list):
+            raise ValueError(f"{field} must be a list")
     if report["status"] not in {"completed", "partial", "blocked"}:
         raise ValueError("Invalid completion status")
     if report["execution_kind"] not in {"independent_agent", "sequential_assignment"}:

@@ -126,6 +126,47 @@
         }
       ],
       "limitation": "CPU verification only; no GPU execution or useful reconstruction-quality claim."
+    },
+    {
+      "head_sha": "5fef5667d6ffacf8a0e99a7b864b13082db90e38",
+      "workflow_run_id": 46779794269,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46779794269",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143114651495,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "340 passed, 1 skipped, 753 subtests passed in 29.44s"
+          ],
+          "torch_install_and_test_steps_executed": true,
+          "skip_reasons": [
+            "SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable"
+          ],
+          "p0_and_tensor_transport_executed": true
+        },
+        {
+          "id": 143114651752,
+          "name": "governance",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "Ran 145 tests in 8.909s"
+          ]
+        },
+        {
+          "id": 143114651925,
+          "name": "reference-and-lint",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "308 passed, 33 skipped, 721 subtests passed in 12.50s",
+            "113 files already formatted"
+          ]
+        }
+      ]
     }
   ]
 }

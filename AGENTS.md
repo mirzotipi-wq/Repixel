@@ -20,7 +20,7 @@ Read PROJECT_STATUS.md, HANDOFF.md, and the latest .agents/reports/handoffs/ doc
 
 Required: agent_id, specialization, objective, initial_repository_state, context_received, problems_investigated, research_conducted, decisions, alternatives_considered, tools_used, files_created, files_modified, implementation_details, reasoning, commands_executed, tests_executed, test_results, benchmark_methodology, benchmark_results, problems_encountered, failed_approaches, limitations, technical_debt, next_tasks, handoff_instructions, next_acceptance_criteria, commit_references, completion_evidence, status, execution_kind.
 
-Use lists for parallel facts and [] for none. status is completed, partial or blocked. execution_kind is independent_agent only for a genuinely spawned worker, otherwise sequential_assignment. Include base commit in commit_references; the coordinator records final integration SHA separately to avoid self-reference. A completed assignment needs supporting evidence and independent acceptance.
+Every field declared as an array in .agents/schemas/report.schema.json must be a list, including benchmark_methodology and benchmark_results; use [] for none. Validate the complete report against that schema before submission. status is completed, partial or blocked. execution_kind is independent_agent only for a genuinely spawned worker, otherwise sequential_assignment. Include base commit in commit_references; the coordinator records final integration SHA separately to avoid self-reference. A completed assignment needs supporting evidence and independent acceptance.
 
 ## Implementation
 

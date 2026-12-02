@@ -28,14 +28,6 @@ def check_reports(root):
             if not re.fullmatch(r"\d{3}", identity) or not 1 <= int(identity) <= 100:
                 raise ValueError("Identity outside campaign range")
             seen.add(identity)
-            for key in (
-                "commands_executed",
-                "tests_executed",
-                "test_results",
-                "completion_evidence",
-            ):
-                if not isinstance(report[key], list):
-                    raise ValueError(f"{key} must be a list")
             if path.with_suffix(".md").read_text().strip() != render(report).strip():
                 raise ValueError("Markdown differs from JSON report")
         except (ValueError, OSError, TypeError, KeyError) as exc:

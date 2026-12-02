@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "wave": 3,
-  "generated_at": "2026-12-02T00:22:18.969538+00:00",
+  "generated_at": "2026-12-02T00:47:03.576412+00:00",
   "campaign_id": "repixel-campaign-001",
-  "source_state_revision": 69,
+  "source_state_revision": 71,
   "status": "ready_for_review",
   "ready_for_completion": true,
   "completion_semantics": "Readiness only; this does not change task or wave state.",
@@ -875,7 +875,7 @@
       "state_status": "completed",
       "report_status": "completed",
       "report_source": "state.tasks.A029.report",
-      "report_sha256": "5c8bc06a1565e2437f7a7ab93efed112f43d22d06d38085899c23ce3e224f8e7",
+      "report_sha256": "3e3aaa2723c5d4daa95956ac1adfd58fc90ecc9d170b753c96a218e88bd5d296",
       "execution_kind": "independent_agent",
       "completion_evidence": [
         {
@@ -890,22 +890,16 @@
       ],
       "review": {
         "evidence": [
-          "Inspected CPU-only global seeding, observed thread/determinism readback, once-only inter-op handling, optional dependency boundaries, presets and training documentation.",
-          "Independent focused rerun: 6 tests and 24 subtests passed in 9.33 seconds. Final commit matches all four reviewed/tested implementation/documentation SHA256 values.",
-          "Two fresh processes each perform four real updates and match every loss/parameter value exactly at declared atol1e-8/rtol0; actual controls and nonzero updates verified.",
-          "Requested practical 64-thread bound is implemented and rejects oversized requests before imports/mutation.",
-          "Ruff lint/format, exact six-file scope and repository report validation passed. Initial report list-type validation failure was corrected in a report-only follow-up without changing tested code."
+          "Exact comparison against public5fef566 proves only benchmark_results changed from mapping to a one-element list; every original evidence value and every other report field is equal.",
+          "Author full JSON Schema validation and repository report/render/scope checks passed. Previously independently verified four implementation/documentation hashes remain unchanged. No training rerun or new execution is attributed to this report correction."
         ],
-        "implementation_commit": "cbd0b6f8c546d23286c13b65807c01c8b2f196c4",
         "limitations": [
-          "Global RNGs and Torch pools only; custom generators, data order and other BLAS pools remain caller responsibilities.",
-          "Same tested environment determinism only; settings are process-global and not transactional.",
-          "GPU presets are disabled estimated proposals; RSS ceilings advisory and actual memory peaks unmeasured."
+          "Original accepted nonconforming report and its review must remain preserved in canonical archival snapshots; only the current projection is corrected through separately reviewed maintenance."
         ],
-        "recorded_at": "2026-12-02T00:03:53.771449+00:00",
-        "report_sha256": "5c8bc06a1565e2437f7a7ab93efed112f43d22d06d38085899c23ce3e224f8e7",
+        "recorded_at": "2026-12-02T00:45:26.572119+00:00",
+        "report_sha256": "3e3aaa2723c5d4daa95956ac1adfd58fc90ecc9d170b753c96a218e88bd5d296",
         "reviewer": "root-coordinator",
-        "source_commit": "b6d447614a7e92e463dcefddf7a440899f1cbcc0",
+        "source_commit": "5f7c6e17c72be092b367acf64d4230cd3fe64f7b",
         "status": "approved",
         "tests_passed": true
       },

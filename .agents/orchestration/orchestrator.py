@@ -41,6 +41,15 @@ REPORT_FIELDS = (
     "failed_approaches limitations technical_debt next_tasks handoff_instructions "
     "next_acceptance_criteria commit_references completion_evidence status execution_kind"
 ).split()
+REPORT_ARRAY_FIELDS = set(REPORT_FIELDS) - {
+    "agent_id",
+    "specialization",
+    "objective",
+    "initial_repository_state",
+    "reasoning",
+    "status",
+    "execution_kind",
+}
 EXECUTION_KINDS = {"independent_agent", "sequential_assignment"}
 RETRYABLE = {"pending", "partial", "failed", "blocked"}
 
@@ -167,7 +176,7 @@ def validate_report(report: dict, task: dict) -> None:
     for field in ("specialization", "objective", "initial_repository_state"):
         if not nonempty(report[field]):
             raise StateError(f"Report requires {field}")
-    for field in ("commands_executed", "tests_executed", "test_results", "completion_evidence"):
+    for field in sorted(REPORT_ARRAY_FIELDS):
         if not isinstance(report[field], list):
             raise StateError(f"Report {field} must be a list")
     if report["status"] == "completed" and not nonempty(report["completion_evidence"]):
