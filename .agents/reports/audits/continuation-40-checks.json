@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "execution_kind": "independent_root_integrated_wave4_source_review",
+  "acceptance_semantics": "These checks validate the recorded source, including the frozen A040 test. They do not independently mark A040 completed or authorize Wave5. Formal report-bound acceptance and transition review remain separate.",
+  "source_commit": "278e4f80fd981b723a2739fa2da565ff194345c4",
+  "source_tree": "2c50bf4bceae25340cc1b80af143092bcf836d03",
+  "source_worktree": "/workspace/scratch/6182f1039fa3/reviews/wave04",
+  "source_bindings": [
+    {
+      "path": "tests/test_spatial_end_to_end.py",
+      "sha256": "69de7b7a81ae9a29420e11e61d2019b43865154f1b1981c4211d6a75b4d14918"
+    },
+    {
+      "path": "benchmarks/spatial.py",
+      "sha256": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459"
+    },
+    {
+      "path": "benchmarks/protocols/spatial.json",
+      "sha256": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58"
+    },
+    {
+      "path": "training/train_spatial.py",
+      "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae"
+    },
+    {
+      "path": "inference/spatial.py",
+      "sha256": "96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41"
+    },
+    {
+      "path": "src/repixel/inference/spatial.py",
+      "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251"
+    },
+    {
+      "path": "src/repixel/models/spatial/cnn.py",
+      "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e"
+    },
+    {
+      "path": "src/repixel/models/spatial/residual.py",
+      "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950"
+    },
+    {
+      "path": "src/repixel/evaluation/spatial_metrics.py",
+      "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d"
+    },
+    {
+      "path": "src/repixel/baselines.py",
+      "sha256": "3bcdb2b24a379fb52f18dca7941b31aee798273f3598155b7c7bcc874ca85a3d"
+    }
+  ],
+  "clean_source_observed_during_A040": true,
+  "git_status_after_checks": "clean",
+  "checks": [
+    {
+      "name": "integrated-pytest",
+      "source_commit": "278e4f80fd981b723a2739fa2da565ff194345c4",
+      "cwd": "/workspace/scratch/6182f1039fa3/reviews/wave04",
+      "argv": [
+        "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "capture_a040_root",
+        "-q",
+        "-ra",
+        "-s"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/reviews/wave04/src:/workspace/scratch/6182f1039fa3/review-wave4",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T02:13:29.430978+00:00",
+      "elapsed_seconds": 76.96360607699899,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "99835ff3288800a29b0a6c3a7e1a4d9a8be2bb2684e3fdee9146d09f35626dc6",
+      "summary_lines": [
+        "SKIPPED [1] tests/test_dataset_loader.py:455: sandbox denies Unix sockets required for Torch tensor FD sharing",
+        "538 passed, 1 skipped, 1 warning, 2081 subtests passed in 75.57s (0:01:15)"
+      ]
+    },
+    {
+      "name": "stdlib-governance",
+      "source_commit": "278e4f80fd981b723a2739fa2da565ff194345c4",
+      "cwd": "/workspace/scratch/6182f1039fa3/reviews/wave04",
+      "argv": [
+        "python3",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".agents/tests",
+        "-v"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/reviews/wave04/src:/workspace/scratch/6182f1039fa3/review-wave4",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T02:13:29.432370+00:00",
+      "elapsed_seconds": 11.258009049997781,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "bc5cd03fdb95d38906591a69ec656f175c1a1551039138607f36b8d246359b8b",
+      "summary_lines": [
+        "Ran 145 tests in 10.959s"
+      ]
+    },
+    {
+      "name": "repository-gates",
+      "source_commit": "278e4f80fd981b723a2739fa2da565ff194345c4",
+      "cwd": "/workspace/scratch/6182f1039fa3/reviews/wave04",
+      "argv": [
+        "python3",
+        "-S",
+        "scripts/validate_repository.py",
+        "all"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/reviews/wave04/src:/workspace/scratch/6182f1039fa3/review-wave4",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T02:13:29.433355+00:00",
+      "elapsed_seconds": 0.07127458800096065,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "76aa3b58148d89cc797ae408eba304f008308b708476e2db124fcf4e5d1c7a2e",
+      "summary_lines": []
+    },
+    {
+      "name": "ruff-check",
+      "source_commit": "278e4f80fd981b723a2739fa2da565ff194345c4",
+      "cwd": "/workspace/scratch/6182f1039fa3/reviews/wave04",
+      "argv": [
+        "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        ".agents",
+        "training",
+        "inference",
+        "benchmarks"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/reviews/wave04/src:/workspace/scratch/6182f1039fa3/review-wave4",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T02:13:29.434380+00:00",
+      "elapsed_seconds": 0.11827235499731614,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "summary_lines": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "source_commit": "278e4f80fd981b723a2739fa2da565ff194345c4",
+      "cwd": "/workspace/scratch/6182f1039fa3/reviews/wave04",
+      "argv": [
+        "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        ".agents",
+        "training",
+        "inference",
+        "benchmarks"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/reviews/wave04/src:/workspace/scratch/6182f1039fa3/review-wave4",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T02:13:29.505214+00:00",
+      "elapsed_seconds": 0.1149947539997811,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "80e3689d562bbda67627034f54468d4cf3dfc637953d57d33acae620be3028c9",
+      "summary_lines": [
+        "145 files already formatted"
+      ]
+    }
+  ],
+  "pytest": {
+    "passed": 538,
+    "subtests_passed": 2081,
+    "skipped": 1,
+    "elapsed_seconds": 75.57,
+    "skip_reason": "sandbox denies Unix sockets required for Torch tensor FD sharing"
+  },
+  "governance": {
+    "tests": 145,
+    "elapsed_seconds": 10.959,
+    "result": "OK"
+  },
+  "format_files": 145,
+  "A040_capture": {
+    "path": ".agents/reports/audits/a040-root-end-to-end.json",
+    "sha256": "01066e361a8371c94ea176d0e430be1f271b46f18a5f1d1dea4f299eea5ae6f2",
+    "selected_tests": 9,
+    "subtests": 258,
+    "actual_optimizer_updates": 8,
+    "training_invocations": 4,
+    "successful_inference_cli_calls": 8,
+    "real_cli_rejections": 2,
+    "independent_metric_rows": 20,
+    "scalar_baseline_probes": 216,
+    "max_independent_ssim_absolute_error": 1.942890293094024e-14,
+    "full_tiled_maximum_absolute_error": 0.0,
+    "capture_script": "import hashlib\nimport json\nfrom pathlib import Path\nimport time\n\nSTART = time.perf_counter()\n\n\ndef pytest_sessionfinish(session, exitstatus):\n    selected = [item for item in session.items if item.module.__name__.endswith('test_spatial_end_to_end')]\n    module = selected[0].module\n    cls = module.SpatialEndToEndTests\n    directory = Path(cls.temporary.name)\n    receipt = {\n        'exitstatus': int(exitstatus),\n        'elapsed_seconds': time.perf_counter() - START,\n        'collected_tests': len(selected),\n        'source_sha256': hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest(),\n        'private_artifacts_cleaned': not directory.exists(),\n        'cli_commands': cls.cli_commands,\n        'benchmark_result': cls.result,\n        'independent_checks': cls.evidence,\n    }\n    Path('/workspace/scratch/6182f1039fa3/review-wave4/a040-receipt.json').write_text(json.dumps(receipt, indent=2, allow_nan=False) + '\\n')\n",
+    "extra_benchmark_invocations_by_capture": 0
+  },
+  "scope_limits": [
+    "The A040 segment is eight actual updates; full-suite other existing training invocations are separate and are not relabeled as eight total.",
+    "CPU original-data numerical and integration evidence only, not useful image quality, S1 execution, GPU/real-time performance or production maturity.",
+    "Tests ran on Debian13; Ubuntu24.04 hosted results are separately source-bound in continuation-hosted-ci.json.",
+    "Existing native buffer foundation was not changed or rerun by this Python wave gate."
+  ]
+}

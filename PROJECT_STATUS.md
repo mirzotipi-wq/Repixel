@@ -2,15 +2,16 @@
 
 ## Active continuation
 
-**39/100 assignments accepted.** Twenty distinct continuation workers have been dispatched; nineteen are independently accepted. A031–A036 provide both selected CPU spatial models, reconstruction layers, interpolation baselines, explicit PSNR/SSIM and a gated optional perceptual adapter. A037 adds genuine bounded spatial training and exact checkpoint resume. A038 adds verified checkpoint-backed CPU inference with learned receptive-field tiling. A039 records fixed original-image measurements and CPU public-API timings; A040 is auditing the complete spatial workflow. A021–A030 provide the accepted original-data/CPU-training/checkpoint/lineage workflow and independently reproduced frozen P0 results. The complete Wave 3 handoff and next-wave contexts have independent transition approval. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion and independent acceptance remain different records.
+**40/100 assignments accepted.** Twenty distinct continuation workers have been dispatched, and all twenty are independently accepted. A021–A030 provide the original-data/CPU-training/checkpoint/lineage workflow and independently reproduced frozen P0 results. All ten Wave 4 assignments, A031–A040, are accepted: both selected spatial models, reconstruction layers, interpolation baselines, metrics, bounded training, verified checkpoint inference and controlled original-image evaluation. A040 independently validated their bounded end-to-end composition. The full Wave 4 handoff is being prepared; **Wave 5 remains pending an independently approved transition**. The future approval must be recorded in `.agents/reports/waves/04_audit.json`. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion, assignment acceptance and transition approval remain distinct.
 
 | Wave | State at this checkpoint | Scope |
 | --- | --- | --- |
 | 1: A001–A010 | Accepted, transition reviewed | Engineering foundation and governance |
 | 2: A011–A020 | Accepted, transition reviewed | Numerical, architecture, temporal and provenance research |
 | 3: A021–A030 | Ten accepted; transition independently approved | Data, CPU training, recovery and evidence |
-| 4: A031–A040 | Nine accepted, one running | Spatial models, interpolation and evaluation |
-| 5–10: A041–A100 | Pending | Advanced/temporal models, runtime, renderer/SDK, robustness and final audits |
+| 4: A031–A040 | Ten accepted; transition review pending | Spatial models, interpolation and evaluation |
+| 5: A041–A050 | Pending Wave 4 transition approval | Advanced spatial candidates, objectives and evidence audit |
+| 6–10: A051–A100 | Pending | Temporal models, runtime, renderer/SDK, robustness and final audits |
 
 ## Current capability
 
@@ -18,11 +19,19 @@ The data toolkit validates full source/license/attribution/content/split records
 
 The training engine performs real CPU FP32 MSE updates with accumulation, cooperative cancellation and accurate actual-step accounting. Atomic pickle-free checkpoints include model/optimizer/scheduler/RNG, a mid-input-batch cursor, and embedded config/manifest/source identities. Deterministic uninterrupted, repeated and resumed scalar runs agree exactly in the tested environment. Immutable run records preserve terminal state, parent checkpoint lineage, prior measurements, UTC/monotonic timing and explicit unknown usage.
 
-The spatial primitives now implement the frozen zero-initialized reconstruction head, exact pixel-shuffle channel phases, three classical interpolation modes and explicit PSNR/SSIM contracts. Independent focused runs passed 20 helper tests / 132 subtests, 18 baseline tests / 199 subtests and 30 metric tests / 94 subtests. Reports and source-bound coordinator reviews preserve each actual command and numerical limitation; these are focused component results, with integrated wave validation still to come.
+The spatial primitives now implement the frozen zero-initialized reconstruction head, exact pixel-shuffle channel phases, three classical interpolation modes and explicit PSNR/SSIM contracts. Independent focused runs passed 20 helper tests / 132 subtests, 18 baseline tests / 199 subtests and 30 metric tests / 94 subtests. Reports and source-bound coordinator reviews preserve each actual command and numerical limitation; these component results remain separate from the integrated Wave 4 validation below.
 
 Checkpoint-backed inference validates the exact body snapshot, full model/run configuration, training manifest and current input identities. Full-frame and receptive-field-tiled predictions agree in nonzero learned-path tests at both native scales. Independent training-to-inference tests also produce verifiable outputs from actual tiny optimizer updates. These are experimental CPU data, training and inference capabilities. The two fixed model architectures are accepted, while a useful-quality trained model, temporal reconstruction backend, Vulkan inference engine, renderer, and game integration remain unestablished. Analytic motion fixtures are not a temporal reconstruction implementation. Existing C/C++ code still validates buffer layouts rather than processing pixels.
 
+A separate [private software Vulkan preparation](.agents/reports/benchmarks/environment-software-vulkan.json) successfully enumerated the Mesa lavapipe CPU device, reported as llvmpipe with LLVM 19.1.7, and a compute-capable queue family. No logical device, shader dispatch, model execution or physical GPU was tested. This is environment readiness for later bounded software-driver checks, with no GPU correctness or performance claim.
+
 ## Verification and evidence
+
+The integrated local source `278e4f80fd981b723a2739fa2da565ff194345c4` passed **538 tests and 2,081 subtests**, with one explicit AF_UNIX tensor-transport skip because the sandbox denies the required Unix sockets. The same source passed **145 standard-library governance tests**, repository gates and Ruff checks, including formatting checks across **145 files**. The [40-assignment checks](.agents/reports/audits/continuation-40-checks.json) bind the exact commands, source and Debian 13 environment.
+
+The [A040 end-to-end receipt](.agents/reports/audits/a040-root-end-to-end.json) preserves its nine tests and 258 subtests within that integrated run: four training invocations with **eight actual optimizer updates**, eight successful full-frame/tiled inference CLI calls, two real CLI rejection cases and 20 independently checked metric rows. Full-frame and tiled outputs agree exactly on the tested fixtures. The eight-update count belongs to this A040 segment; other training invocations in the full suite remain separate.
+
+The earlier [hosted A039 checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/b12f7095064f7dbd2e160a7943e19ea91bb9941e) passed [Ubuntu 24.04 CI run 46793039268](https://github.com/mirzotipi-wq/Repixel/actions/runs/46793039268): **529 CPU-neural tests and 1,823 subtests**, with only optional JSON Schema validation skipped; 145 governance tests and lint/format checks passed. That hosted receipt covers the A039 source. The newer A040 results above are separately recorded local evidence.
 
 The [38-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/90c79f163a0682fa865ab814d9e84f26b18cb760) passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46790389747): **510 CPU-neural tests and 1,779 subtests**, with only optional JSON Schema validation skipped; 145 governance tests and lint/format checks passed. This source includes accepted training, inference and the reviewed CNN scale correction. A039 benchmark results are separately source-bound in its independent review and final-run receipt.
 
@@ -47,7 +56,9 @@ The [36-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/89
 
 ## Current gate and limits
 
-All ten Wave 3 assignments, the full/concise handoff and all ten next-wave contexts have independent approval. Begin bounded spatial implementation in the reviewed dependency order. The [continuation migration](.agents/config/continuation_20261201.json) extends the original campaign to 43,200 total wall seconds and 14,400 owned-local command seconds while preserving history. Context caps and three-worker concurrency remain unchanged; API/GPU allowances remain zero. [Handoff](HANDOFF.md) gives the active clock and continuation procedure.
+All ten Wave 4 assignments are independently accepted. The full Wave 4 archive, source-state snapshot, concise handoff and A041–A050 contexts are being prepared for independent transition review. **Wave 5 is pending** until the future `.agents/reports/waves/04_audit.json` records approval bound to that evidence. Assignment acceptance and the integrated checks do not themselves open the next wave. The previously approved Wave 3 transition remains historical evidence.
+
+The [continuation migration](.agents/config/continuation_20261201.json) preserves the original campaign clock and its 43,200 total wall-second and 14,400 owned-local command-second allowances. Context caps and three-worker concurrency remain unchanged; API/GPU allowances remain zero. [Handoff](HANDOFF.md) gives the active clock and continuation procedure.
 
 External/session token usage, worker compute and billing remain unknown. A zero owned-local ledger charge does not mean zero session resource use. Current acceptance is not a production-readiness claim. The versioned capability matrix is a dated earlier assessment; A097 will reassess all subsystems against the final implementation evidence.
 

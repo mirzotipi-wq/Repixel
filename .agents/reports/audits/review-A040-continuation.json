@@ -1,0 +1,22 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "source_commit": "45046e2c635ae8d26f00df6b6fc16cb0bbee5421",
+  "report_sha256": "928e7ab9b99caa9f3f2122e0abd23a7344ce39e952161ff8571f4b8c3b0d46c1",
+  "evidence": [
+    "Read the complete 593-line end-to-end regression and spatial audit. The tests compose accepted A039 training/benchmark with actual A038 CLI inference for both selected models and native scales, nonconstant held-out edge inputs, distinct test-only input manifests, full frames and 5x7-core tiles.",
+    "Independent complete suite ran once in a separate clean detached checkout at the exact frozen executable commit 278e4f80fd981b723a2739fa2da565ff194345c4. It passed 538 tests and 2081 subtests in 75.57 seconds, with one explicit local AF_UNIX tensor-FD capability skip. All 145 governance tests, repository gates, Ruff lint and 145-file formatting checks passed; the source stayed clean. Preserved command results are in continuation-40-checks.json.",
+    "The root full-suite A040 segment performed four real training invocations and eight returned Adam/MSE updates, eight successful CLI calls and two actual rejected calls. It changed each checkpoint head and every trunk tensor, recorded Adam step2 and committed cursor, and verified full/tiled output agreement with observed maximum difference 0.0. Its read-only receipt hook added no invocation. Other full-suite optimizer work is not mislabeled as eight updates.",
+    "Independent scalar interpolation references cover 216 probes. Independent math.fsum MSE/PSNR and raw-moment Gaussian11 SSIM calculations cover all twenty rows; maximum SSIM discrepancy 1.942890293094024e-14 is within the declared 2e-12 tolerance. Source-invalid checkpoint BODY identity, raw input integrity, encoded color and unavailable CUDA cases refuse explicitly.",
+    "Verified all 57 author source bindings, six frozen root documentation bindings and three separately attributed root-receipt bindings from exact Git bytes. The report-embedded author receipt equals its original SHA256 280b6589e9f37c572daf1fd1291bcd4bbc046f816a5a008832ea74ca2d8d94dc. The independent root receipt SHA256 is 01066e361a8371c94ea176d0e430be1f271b46f18a5f1d1dea4f299eea5ae6f2; all twenty output hashes and full metric records agree.",
+    "The audit preserves original versus corrected A031/A039 source histories, the A029 report correction, and source-specific hosted CI. It accurately distinguishes level4 narrow tested CPU prototype from whole-product level2 experimental implementation. Strict complete report schema, exact Markdown and four-file scope are required again by the acceptance helper."
+  ],
+  "limitations": [
+    "Analytic original fixtures and two updates/model-scale demonstrate bounded CPU plumbing only; they do not establish useful quality, natural-image generalization, S1 completion, LPIPS availability, superiority or promotion.",
+    "Actual local tensor-FD transport was unavailable; previously recorded hosted Ubuntu CI exercises that path. Hosted A039 source excludes the new A040 regression, and no later hosted success is inferred.",
+    "The independent SSIM oracle is appropriate for bounded SDR fixtures and is not an extreme-range numerical certification. Full/tile exact agreement is observed for the selected tested cases, not a universal bit-exact guarantee.",
+    "No physical GPU, native pixel reconstruction, real-time performance or production readiness is demonstrated. Five-sample benchmark timings remain descriptive and cross-family latency remains incomparable.",
+    "Wave5 is still gated on a separately prepared and independently reviewed source-bound full/concise handoff, state snapshot and ten complete next-wave contexts. This acceptance does not approve that transition or count another worker."
+  ]
+}

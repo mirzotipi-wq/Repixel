@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "worker": "A037, same-worker auxiliary dependency preparation; no new assignment, attempt, or worker",
+  "started_at_utc": "2026-12-02T02:09:50+00:00",
+  "completed_at_utc": "2026-12-02T02:18:05.802025+00:00",
+  "elapsed_preparation_seconds": 495.802025,
+  "status": "success_private_cpu_software_vulkan_enumeration",
+  "recommendation": "Use the pinned private lavapipe ICD for later bounded CPU-software Vulkan implementation tests. Basic software driver loading, CPU device identity and a compute-capable queue family are verified. Logical-device creation, shader dispatch, numerical correctness, required feature subsets, and performance remain untested.",
+  "authorization": "Parent authorized reversible private binary preparation, at most 20 minutes and 150 MiB downloads, and minimal enumeration restricted to the software ICD. No source build, physical GPU probing, training, benchmark, repository mutation, or future assignment execution.",
+  "bounds": {
+    "preparation_limit_seconds": 1200,
+    "download_limit_bytes": 157286400,
+    "downloaded_artifact_payload_bytes": 24005476,
+    "downloaded_artifact_payload_mib": 22.89340591430664,
+    "packages_downloaded": 1,
+    "additional_runtime_packages_downloaded": 0,
+    "source_builds": 0,
+    "system_package_installs": 0,
+    "system_or_repository_edits": 0,
+    "enumeration_processes": 1,
+    "enumeration_wall_timeout_seconds": 20,
+    "enumeration_cpu_limit_seconds": 10,
+    "enumeration_address_space_limit_bytes": 2147483648,
+    "logical_devices_created": 0,
+    "shader_or_compute_dispatches": 0,
+    "training_updates": 0,
+    "physical_gpu_icds_loaded": 0
+  },
+  "source_identity": {
+    "repository": "https://deb.debian.org/debian/",
+    "distribution": "trixie",
+    "signed_release_suite": "stable",
+    "signed_release_version": "13.8",
+    "signed_release_date": "2026-11-21T09:15:44Z",
+    "local_os_version": "Debian 13.7",
+    "package": "mesa-vulkan-drivers",
+    "source_package": "mesa",
+    "package_version": "25.0.7-2+deb13u1",
+    "architecture": "amd64",
+    "package_url": "https://deb.debian.org/debian/pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+    "package_bytes": 14185752,
+    "package_sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+    "package_information_url": "https://packages.debian.org/trixie/amd64/mesa-vulkan-drivers",
+    "package_checksum_url": "https://packages.debian.org/trixie/amd64/mesa-vulkan-drivers/download"
+  },
+  "authentication": {
+    "method": "Verify InRelease signatures using existing Debian archive keyring; match package index size/SHA-256 against authenticated release; match .deb size/SHA-256 against that index and the independently consulted official package download page. All completed before extracting/loading the driver.",
+    "existing_keyring_path": "/usr/share/keyrings/debian-archive-keyring.gpg",
+    "existing_keyring_sha256_before_and_after": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+    "valid_signature_fingerprints": [
+      "4CB50190207B4758A3F73A796ED0E7B82643E131",
+      "B8E5F13176D2A7A75220028078DBA3BC47EF2265",
+      "41587F7DB8C774BCCF131416762F67A0B2C39DE4"
+    ],
+    "trust_anchor_note": "Existing platform Debian archive keyring; no key retrieval or ownertrust change. GPG ownertrust is undefined in the new private trust database, while the signatures validate under the recorded archive keys.",
+    "inrelease_url": "https://deb.debian.org/debian/dists/trixie/InRelease",
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "package_index_url": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+    "package_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412"
+  },
+  "license": {
+    "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/share/doc/mesa-vulkan-drivers/copyright",
+    "sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038",
+    "summary": "Debian machine-readable copyright: default Mesa files MIT, with listed path-specific license exceptions. Full notice retained; do not characterize entire package as a single license.",
+    "official_notice_url": "https://metadata.ftp-master.debian.org/changelogs/main/m/mesa/mesa_25.0.7-2+deb13u1_copyright",
+    "package_extraction": "Five regular files only: CPU lavapipe library, original software ICD manifest, copyright, and two changelogs. Hardware ICDs/libraries were not extracted; no maintainer script was executed."
+  },
+  "private_runtime": {
+    "prefix": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private",
+    "library_path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+    "library_sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+    "original_icd": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/share/vulkan/icd.d/lvp_icd.json",
+      "sha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7"
+    },
+    "selected_icd": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/icd/lavapipe-private.json",
+      "sha256": "d5627d9c055f25ffc7351bfaed2fafb690f14524d1d0f19e4113c7ff8d3c976c",
+      "only_change": "ICD.library_path replaced with absolute private lavapipe library path"
+    },
+    "exact_invocation_environment": {
+      "VK_DRIVER_FILES": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/icd/lavapipe-private.json",
+      "VK_ICD_FILENAMES": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/icd/lavapipe-private.json",
+      "VK_LAYER_PATH": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/empty-layers",
+      "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/empty-layers",
+      "VK_LOADER_LAYERS_DISABLE": "*",
+      "VK_LOADER_DEBUG": "error,warn,driver",
+      "LP_NUM_THREADS": "1",
+      "GALLIUM_DRIVER": "llvmpipe",
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "XDG_CACHE_HOME": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/runtime/cache",
+      "XDG_CONFIG_HOME": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/runtime/config",
+      "XDG_RUNTIME_DIR": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/runtime"
+    },
+    "environment_handling": "All inherited VK_* variables, LD_LIBRARY_PATH and LD_PRELOAD removed before setting the recorded values. Single software manifest selected explicitly through both driver environment variables; layer paths are private/empty and layers disabled. LP_NUM_THREADS=1; no system registration."
+  },
+  "dependencies": {
+    "official_package_direct_depends": "libvulkan1, libc6 (>= 2.39), libdrm-amdgpu1 (>= 2.4.121), libdrm2 (>= 2.4.121), libelf1t64 (>= 0.142), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.2), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11), libwayland-client0 (>= 1.23.0), libx11-xcb1, libxcb-dri3-0 (>= 1.17.0), libxcb-present0 (>= 1.17.0), libxcb-randr0 (>= 1.13), libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+    "signed_index_package_closure_records": 36,
+    "signed_index_metadata_unresolved": [],
+    "static_ELF_closure_files": 32,
+    "new_private_driver_files": 1,
+    "pre_existing_runtime_files": 31,
+    "missing_static_dependencies": [],
+    "all_32_static_file_hashes_observed_mapped_unchanged": true,
+    "all_process_mapped_file_identities_recorded": 39,
+    "LLVM_runtime_reported_by_software_device": "19.1.7",
+    "qualification": "The stripped package database prevents attributing pre-existing runtime files to exact installed Debian package versions or source packages. Their complete required ELF closure and observed loaded-file SHA-256 identities are recorded. Official package candidate closure is separate evidence, not an assertion that candidate package versions are installed.",
+    "search_path_check": "LLVM declares $ORIGIN/../lib, resolving to absent /usr/lib/lib; no conflicting dependency file was found. No dependency download was needed."
+  },
+  "enumeration": {
+    "success": true,
+    "observed_at_utc": "2026-12-02T02:15:37.582162+00:00",
+    "device_count": 1,
+    "devices": [
+      {
+        "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "device_type": 4,
+        "device_type_name": "VK_PHYSICAL_DEVICE_TYPE_CPU",
+        "api_version_raw": 4210993,
+        "api_version": {
+          "variant": 0,
+          "major": 1,
+          "minor": 4,
+          "patch": 305
+        },
+        "driver_version_raw": 1,
+        "driver_version_decoded": {
+          "variant": 0,
+          "major": 0,
+          "minor": 0,
+          "patch": 1
+        },
+        "vendor_id": 65541,
+        "device_id": 0,
+        "queue_families": [
+          {
+            "flags": 15,
+            "count": 1,
+            "compute": true,
+            "timestamp_valid_bits": 64
+          }
+        ]
+      }
+    ],
+    "loaded_vulkan_libraries": [
+      "/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309",
+      "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so"
+    ],
+    "process": {
+      "exit_code": 0,
+      "wall_seconds": 1.228888993999135,
+      "stdout_bytes": 6963,
+      "stderr_bytes": 1502
+    },
+    "driver_version_interpretation": "driver_version_raw=1 is implementation-defined. The helper also records a generic bit-field decoding; it is not the Mesa package version. The package version is pinned separately as 25.0.7-2+deb13u1.",
+    "scope": "Software CPU Vulkan device only. Vulkan uses the API term physical device for this object; no physical hardware GPU was enumerated or validated."
+  },
+  "commands_and_results": [
+    {
+      "action": "curl HTTPS InRelease",
+      "result": "HTTP 200; 140420 bytes; no escalation or retries"
+    },
+    {
+      "action": "gpg --no-options --batch --no-auto-key-retrieve with private homedir and existing Debian archive keyring --verify InRelease",
+      "result": "Three valid archive/release signatures; full log retained"
+    },
+    {
+      "action": "curl HTTPS Packages.xz and verify signed SHA-256/size",
+      "result": "9679304 bytes; authenticated index matched"
+    },
+    {
+      "action": "Parse exact package and transitive dependency records from authenticated index",
+      "result": "36 package candidate records; no unresolved metadata dependency"
+    },
+    {
+      "action": "curl official .deb URL and verify signed-index SHA-256/size",
+      "result": "14185752 bytes; expected SHA-256 matched"
+    },
+    {
+      "action": "dpkg-deb --field and --fsys-tarfile; selectively copy five regular files",
+      "result": "Private extraction only; no package installation, scripts, hardware driver extraction, or source build"
+    },
+    {
+      "action": "readelf -d plus ldconfig cache recursively, inspect RPATH and hash every resolved file",
+      "result": "32 files including private driver and 31 existing runtime files; no missing dependency"
+    },
+    {
+      "action": "Write immutable pre-execution provenance and helper invocation records",
+      "result": "Package version, source, license notice, file hashes, dependency closure and restricted environment recorded before driver loading"
+    },
+    {
+      "action": "Run recorded Python ctypes enumeration helper once under subprocess timeout and CPU/address-space limits",
+      "result": "Exit 0; one CPU software device and one compute-capable queue family; no logical device or shader workload"
+    },
+    {
+      "action": "Compare all 32 expected ELF identities with process loaded mappings",
+      "result": "All mapped and byte hashes match; loader log identifies only the explicit private software ICD"
+    }
+  ],
+  "limitations": [
+    "No source build, system installation or repository/canonical assignment change.",
+    "No logical Vulkan device, allocation, command buffer, shader compilation/dispatch, model, training, quality benchmark or latency benchmark was performed.",
+    "Reported Vulkan 1.4.305 is device capability metadata, not a demonstrated implementation of every feature or a conformance result.",
+    "No physical GPU correctness, availability, acceleration or performance claim follows from this CPU-software result.",
+    "Future workers must retain explicit software-ICD selection and separately test their required feature subset and correctness under their own bounded assignments.",
+    "The initial read-only preflight receipt is historical and remains unchanged; this preparation receipt records the subsequent newly authorized provisioning."
+  ],
+  "previous_preflight": {
+    "path": "/workspace/scratch/6182f1039fa3/vulkan_cpu_preflight.json",
+    "sha256": "d9d1f71e5819eb4727fbb82b5def3a35c9073616e435aa9447e6cdfc1bfae0a7"
+  },
+  "artifacts": {
+    "downloads/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/downloads/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+      "bytes": 14185752,
+      "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5"
+    },
+    "downloads/trixie-InRelease": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/downloads/trixie-InRelease",
+      "bytes": 140420,
+      "sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870"
+    },
+    "downloads/trixie-amd64-Packages.xz": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/downloads/trixie-amd64-Packages.xz",
+      "bytes": 9679304,
+      "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412"
+    },
+    "metadata/direct-dependency-candidate-records.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/direct-dependency-candidate-records.json",
+      "bytes": 18725,
+      "sha256": "c2eaace645f05ed4adcf0fcf5e028e3eab8c170eb6ced37839f22ddc8d859fce"
+    },
+    "metadata/enumeration-invocation.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/enumeration-invocation.json",
+      "bytes": 1417,
+      "sha256": "ae963fb31fe1fa5a1d79f26a595ef3e05b29e1721146506c3e0baba74a3bf1ed"
+    },
+    "metadata/extracted-file-identities.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/extracted-file-identities.json",
+      "bytes": 1519,
+      "sha256": "fd758eb2de7d313af937c1d49c0fa5113b0dcfb50ec69cdb8aae725d7a2364dc"
+    },
+    "metadata/lavapipe-elf-dynamic.txt": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/lavapipe-elf-dynamic.txt",
+      "bytes": 2830,
+      "sha256": "3b022937381984de2071708589e6aaf26f8f09e4dac2318cf0eb89b9cfb83be1"
+    },
+    "metadata/mesa-package-control.txt": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/mesa-package-control.txt",
+      "bytes": 882,
+      "sha256": "1c3eb52af9a04454da28bec347029b0d9035dba6026819b3bb44175de35b333f"
+    },
+    "metadata/mesa-package-index-record.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/mesa-package-index-record.json",
+      "bytes": 1170,
+      "sha256": "205c735830b5310f4f170034bbf5102783ef919fe2340a94bc168e270cb106b1"
+    },
+    "metadata/package-archive-members.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/package-archive-members.json",
+      "bytes": 4250,
+      "sha256": "d65566a9b51eb72340ff0cb9d4654eba8a5539db4cb53756bb33afa32c6bdb1e"
+    },
+    "metadata/pre-execution-provenance.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/pre-execution-provenance.json",
+      "bytes": 2801,
+      "sha256": "6de767c465330eb715bb89c9ef124e488ea0007257ac1e918d2aef51a09a5aaa"
+    },
+    "metadata/runtime-closure-observation.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/runtime-closure-observation.json",
+      "bytes": 10014,
+      "sha256": "5f1e1e47fa34aad89e554adc0a113c76304ae5e0417e9903f887b80a59db0beb"
+    },
+    "metadata/signed-package-dependency-closure.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/signed-package-dependency-closure.json",
+      "bytes": 32802,
+      "sha256": "624898a5cc8e298e1e0b063a1cca83c4f781a011a14b3facd6b9a665eada3883"
+    },
+    "metadata/static-runtime-dependency-closure.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/metadata/static-runtime-dependency-closure.json",
+      "bytes": 18747,
+      "sha256": "0eccb1a5b456ef252c558ca824e3a02dbcce24a4cc6f91dc8edbf2e7b641f967"
+    },
+    "logs/enumeration-process.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/logs/enumeration-process.json",
+      "bytes": 106,
+      "sha256": "724fa33ad3c5be8db3740a708088e0f6c476e200728989a894f10df32c17c47d"
+    },
+    "logs/enumeration-stderr.txt": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/logs/enumeration-stderr.txt",
+      "bytes": 1502,
+      "sha256": "0251f09c7c6a65fc8b54bac573a8a5dee47b20cc0f402aba46b3a791192c5a54"
+    },
+    "logs/enumeration-stdout.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/logs/enumeration-stdout.json",
+      "bytes": 6963,
+      "sha256": "a9eaf71f4ffd94ef56772eb82cecf54732e610a72a453933cc02bef2dbf591ec"
+    },
+    "logs/inrelease-signature.txt": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/logs/inrelease-signature.txt",
+      "bytes": 2915,
+      "sha256": "3dfbd3f31e74ff8752eb8bc7c69a002af37b432735cb6e3bdf9c58cdd3c83749"
+    },
+    "logs/mesa-package-download.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/logs/mesa-package-download.json",
+      "bytes": 9142,
+      "sha256": "cbad40bf90b0d44f83b22fc6de1633e5f7ac84c64b360aa6b177bf8c04a001f8"
+    },
+    "logs/packages-download.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/logs/packages-download.json",
+      "bytes": 8967,
+      "sha256": "f37ef77e31f084fee942421ac7c26132e461b72442e92a14c2ed016f32cc81a5"
+    },
+    "icd/lavapipe-private.json": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/icd/lavapipe-private.json",
+      "bytes": 213,
+      "sha256": "d5627d9c055f25ffc7351bfaed2fafb690f14524d1d0f19e4113c7ff8d3c976c"
+    },
+    "enumerate_cpu.py": {
+      "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/enumerate_cpu.py",
+      "bytes": 6132,
+      "sha256": "b2298a61765da5cba80dc59a44b87ab0265b0fe1a4ab091278e3928f18e15994"
+    }
+  }
+}

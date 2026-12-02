@@ -205,8 +205,9 @@
       "worker_task": "/root/a040",
       "worktree": "worktrees/a040",
       "base_commit": "c8aea5e23d993926c78765d27b4cd7e8955196d9",
-      "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call after A031\u2013A039 independently accepted; scoped end-to-end audit precedes separate same-worker transition review"
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call after A031\u2013A039 independently accepted; scoped end-to-end audit precedes separate same-worker transition review",
+      "worker_commit": "45046e2c635ae8d26f00df6b6fc16cb0bbee5421"
     }
   ],
   "counts_are_not_acceptance": true

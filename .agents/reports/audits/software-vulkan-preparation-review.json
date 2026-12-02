@@ -1,0 +1,1038 @@
+{
+  "schema_version": 1,
+  "reviewer": "root-coordinator",
+  "review_kind": "auxiliary_environment_preparation_evidence_review",
+  "status": "approved_with_limited_scope",
+  "source_receipt": ".agents/reports/benchmarks/environment-software-vulkan.json",
+  "source_sha256": "ed1e6b46dc6879ee6824b034dc1208225b6aaae7483b9e1ce1e877613a589288",
+  "artifact_hashes_and_sizes_verified": 22,
+  "additional_training_inference_or_Vulkan_executions_by_review": 0,
+  "assignment_accounting": "Same existing A037 worker prepared an authorized dependency. No new worker, assignment acceptance, attempt or budget reset.",
+  "findings": [
+    "All22 listed artifact sizes/hashes plus extracted software library and copyright match; selected manifest names only the private software driver.",
+    "Stored signed-release/index/package identities, license notice and full runtime-closure observation are preserved; candidate package versions are not relabeled as installed versions.",
+    "One stored enumeration observed one CPU software Vulkan device and a compute-capable queue. No logical device or shader workload was executed, and no physical GPU claim is supported."
+  ],
+  "durable_supporting_evidence": {
+    "metadata/pre-execution-provenance.json": {
+      "recorded_before_driver_execution_at_utc": "2026-12-02T02:14:30.835823+00:00",
+      "package": {
+        "Package": "mesa-vulkan-drivers",
+        "Source": "mesa",
+        "Version": "25.0.7-2+deb13u1",
+        "Installed-Size": "81104",
+        "Maintainer": "Debian X Strike Force <debian-x@lists.debian.org>",
+        "Architecture": "amd64",
+        "Provides": "vulkan-icd",
+        "Depends": "libvulkan1, libc6 (>= 2.39), libdrm-amdgpu1 (>= 2.4.121), libdrm2 (>= 2.4.121), libelf1t64 (>= 0.142), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.2), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11), libwayland-client0 (>= 1.23.0), libx11-xcb1, libxcb-dri3-0 (>= 1.17.0), libxcb-present0 (>= 1.17.0), libxcb-randr0 (>= 1.13), libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+        "Description": "Mesa Vulkan graphics drivers",
+        "Multi-Arch": "same",
+        "Homepage": "https://mesa3d.org/",
+        "Description-md5": "de68f7559174261711b175701783338c",
+        "Tag": "role::shared-lib",
+        "Section": "libs",
+        "Priority": "optional",
+        "Filename": "pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+        "Size": "14185752",
+        "MD5sum": "2b531811308b7d12b83beb1095c14575",
+        "SHA256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5"
+      },
+      "package_download_verified": true,
+      "signed_release_verified_against_existing_debian_archive_keyring": true,
+      "license_notice": {
+        "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/share/doc/mesa-vulkan-drivers/copyright",
+        "sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038",
+        "summary": "Debian machine-readable copyright: default Mesa files MIT, with listed path-specific license exceptions. Full notice retained; do not characterize entire package as a single license."
+      },
+      "driver_sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+      "original_icd": {
+        "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/share/vulkan/icd.d/lvp_icd.json",
+        "sha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7"
+      },
+      "private_icd": {
+        "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/icd/lavapipe-private.json",
+        "sha256": "d5627d9c055f25ffc7351bfaed2fafb690f14524d1d0f19e4113c7ff8d3c976c",
+        "only_change": "ICD.library_path replaced with absolute private lavapipe library path"
+      },
+      "static_runtime_dependency_closure_sha256": "0eccb1a5b456ef252c558ca824e3a02dbcce24a4cc6f91dc8edbf2e7b641f967",
+      "approved_next_action": "One bounded CPU-software-only instance/device identity and queue-family enumeration, with both VK_DRIVER_FILES and VK_ICD_FILENAMES restricted to this single private ICD, no workloads or GPU ICDs."
+    },
+    "metadata/runtime-closure-observation.json": {
+      "checked_at_utc": "2026-12-02T02:18:05.713358+00:00",
+      "static_files": 32,
+      "private_driver_files": 1,
+      "pre_existing_runtime_files": 31,
+      "all_mapped_files": 39,
+      "missing_or_mismatched": [],
+      "checks": [
+        {
+          "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+          "expected_before_execution_sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+          "observed_mapped_sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309",
+          "expected_before_execution_sha256": "bbd6827e9fe418e9b9740aea57ce6d21fcea03e9876b4b17835c5a9c58f849fc",
+          "observed_mapped_sha256": "bbd6827e9fe418e9b9740aea57ce6d21fcea03e9876b4b17835c5a9c58f849fc",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+          "expected_before_execution_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+          "observed_mapped_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "expected_before_execution_sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+          "observed_mapped_sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "expected_before_execution_sha256": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd",
+          "observed_mapped_sha256": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdrm.so.2.124.0",
+          "expected_before_execution_sha256": "eb7a0ac1a08aa514ed9615c137d72b4b5b84dc252aa2da30b6ae712ec6378e00",
+          "observed_mapped_sha256": "eb7a0ac1a08aa514ed9615c137d72b4b5b84dc252aa2da30b6ae712ec6378e00",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0",
+          "expected_before_execution_sha256": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c",
+          "observed_mapped_sha256": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "expected_before_execution_sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533",
+          "observed_mapped_sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0",
+          "expected_before_execution_sha256": "aa6d39eabd9e5505bfa49e74124878cdc4d3354c816a86277c93952ffc9a1bf7",
+          "observed_mapped_sha256": "aa6d39eabd9e5505bfa49e74124878cdc4d3354c816a86277c93952ffc9a1bf7",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0",
+          "expected_before_execution_sha256": "c73c2e98ad556a412dd6eef44b857dbd3cc02f191db8af30968084565f60f311",
+          "observed_mapped_sha256": "c73c2e98ad556a412dd6eef44b857dbd3cc02f191db8af30968084565f60f311",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0",
+          "expected_before_execution_sha256": "ff8c8ca1388a0f73121c9d182b0241c687725df0f8ad8385d1c408f79b0a8810",
+          "observed_mapped_sha256": "ff8c8ca1388a0f73121c9d182b0241c687725df0f8ad8385d1c408f79b0a8810",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0",
+          "expected_before_execution_sha256": "953d04c2349c117dfffaf305906aa7f7c7fad967d1d671850db453a10e9f3154",
+          "observed_mapped_sha256": "953d04c2349c117dfffaf305906aa7f7c7fad967d1d671850db453a10e9f3154",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0",
+          "expected_before_execution_sha256": "6858d9cad712d1bb676e44cd9763d355ab18c0234ee8ecb6d9e2cf3cfda5069f",
+          "observed_mapped_sha256": "6858d9cad712d1bb676e44cd9763d355ab18c0234ee8ecb6d9e2cf3cfda5069f",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0",
+          "expected_before_execution_sha256": "fbb0fe758e9b21d509ebe4270a6c7cba47ce41f069a1d5e3d6744e4d6db3bd9f",
+          "observed_mapped_sha256": "fbb0fe758e9b21d509ebe4270a6c7cba47ce41f069a1d5e3d6744e4d6db3bd9f",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "expected_before_execution_sha256": "4a57cf736337398b8dda5fd842da9d8d040ff484ee7b418836f499f875623e9c",
+          "observed_mapped_sha256": "4a57cf736337398b8dda5fd842da9d8d040ff484ee7b418836f499f875623e9c",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0",
+          "expected_before_execution_sha256": "c97efbccf3efdc35e030a5751ea16153abfc108d23afc6e4dae35dc77ca70b15",
+          "observed_mapped_sha256": "c97efbccf3efdc35e030a5751ea16153abfc108d23afc6e4dae35dc77ca70b15",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.23.1",
+          "expected_before_execution_sha256": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10",
+          "observed_mapped_sha256": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "expected_before_execution_sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+          "observed_mapped_sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "expected_before_execution_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+          "observed_mapped_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "expected_before_execution_sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+          "observed_mapped_sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "expected_before_execution_sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+          "observed_mapped_sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+          "expected_before_execution_sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2",
+          "observed_mapped_sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.75",
+          "expected_before_execution_sha256": "4cde661dc336a1a835e605532086c629f6279a312374c91795215b8489ad4bcf",
+          "observed_mapped_sha256": "4cde661dc336a1a835e605532086c629f6279a312374c91795215b8489ad4bcf",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libz3.so.4",
+          "expected_before_execution_sha256": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0",
+          "observed_mapped_sha256": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14",
+          "expected_before_execution_sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963",
+          "observed_mapped_sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "expected_before_execution_sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+          "observed_mapped_sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "expected_before_execution_sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb",
+          "observed_mapped_sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "expected_before_execution_sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040",
+          "observed_mapped_sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.5",
+          "expected_before_execution_sha256": "4013e7651ac68f547d8333517def25b2366c97eec7de7f06e105dbf3444ffebf",
+          "observed_mapped_sha256": "4013e7651ac68f547d8333517def25b2366c97eec7de7f06e105dbf3444ffebf",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.2",
+          "expected_before_execution_sha256": "167e3fa2b6320ce61534a48002e6d0921f61d61eae88a669c117e23ed3de9f37",
+          "observed_mapped_sha256": "167e3fa2b6320ce61534a48002e6d0921f61d61eae88a669c117e23ed3de9f37",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+          "expected_before_execution_sha256": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c",
+          "observed_mapped_sha256": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c",
+          "match": true
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+          "expected_before_execution_sha256": "1c8c51474c0eb67dabd9f1605097eb58195cdabef64427ae17cfcd2053c37479",
+          "observed_mapped_sha256": "1c8c51474c0eb67dabd9f1605097eb58195cdabef64427ae17cfcd2053c37479",
+          "match": true
+        }
+      ]
+    },
+    "metadata/static-runtime-dependency-closure.json": {
+      "roots": [
+        "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+        "/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309"
+      ],
+      "resolution_method": "readelf DT_NEEDED recursively resolved through observed x86-64 ldconfig cache; before any Vulkan initialization; declared LLVM $ORIGIN search path inspected with no conflicting dependency files",
+      "nodes": {
+        "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so": {
+          "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+          "bytes": 10883720,
+          "sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+          "needed": [
+            "libLLVM.so.19.1",
+            "libz.so.1",
+            "libzstd.so.1",
+            "libdrm.so.2",
+            "libexpat.so.1",
+            "libxcb.so.1",
+            "libxcb-randr.so.0",
+            "libX11-xcb.so.1",
+            "libxcb-dri3.so.0",
+            "libxcb-present.so.0",
+            "libxcb-xfixes.so.0",
+            "libxcb-sync.so.1",
+            "libxcb-shm.so.0",
+            "libxshmfence.so.1",
+            "libwayland-client.so.0",
+            "libstdc++.so.6",
+            "libm.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libLLVM.so.19.1": "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+            "libz.so.1": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+            "libzstd.so.1": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+            "libdrm.so.2": "/usr/lib/x86_64-linux-gnu/libdrm.so.2.124.0",
+            "libexpat.so.1": "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0",
+            "libxcb.so.1": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+            "libxcb-randr.so.0": "/usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0",
+            "libX11-xcb.so.1": "/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0",
+            "libxcb-dri3.so.0": "/usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0",
+            "libxcb-present.so.0": "/usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0",
+            "libxcb-xfixes.so.0": "/usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0",
+            "libxcb-sync.so.1": "/usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0",
+            "libxcb-shm.so.0": "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+            "libxshmfence.so.1": "/usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0",
+            "libwayland-client.so.0": "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.23.1",
+            "libstdc++.so.6": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+            "libm.so.6": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+            "libgcc_s.so.1": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309": {
+          "path": "/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309",
+          "bytes": 535024,
+          "sha256": "bbd6827e9fe418e9b9740aea57ce6d21fcea03e9876b4b17835c5a9c58f849fc",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1": {
+          "path": "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+          "bytes": 129673080,
+          "sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+          "needed": [
+            "libffi.so.8",
+            "libedit.so.2",
+            "libm.so.6",
+            "libz3.so.4",
+            "libz.so.1",
+            "libzstd.so.1",
+            "libxml2.so.2",
+            "libstdc++.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath_or_runpath": [
+            "$ORIGIN/../lib"
+          ],
+          "resolved_needed": {
+            "libffi.so.8": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+            "libedit.so.2": "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.75",
+            "libm.so.6": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+            "libz3.so.4": "/usr/lib/x86_64-linux-gnu/libz3.so.4",
+            "libz.so.1": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+            "libzstd.so.1": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+            "libxml2.so.2": "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14",
+            "libstdc++.so.6": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+            "libgcc_s.so.1": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "ld-linux-x86-64.so.2": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": {
+          "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "bytes": 125376,
+          "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7": {
+          "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "bytes": 825336,
+          "sha256": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libdrm.so.2.124.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libdrm.so.2.124.0",
+          "bytes": 92880,
+          "sha256": "eb7a0ac1a08aa514ed9615c137d72b4b5b84dc252aa2da30b6ae712ec6378e00",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0",
+          "bytes": 186528,
+          "sha256": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "bytes": 170936,
+          "sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533",
+          "needed": [
+            "libXau.so.6",
+            "libXdmcp.so.6",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libXau.so.6": "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+            "libXdmcp.so.6": "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0",
+          "bytes": 71960,
+          "sha256": "aa6d39eabd9e5505bfa49e74124878cdc4d3354c816a86277c93952ffc9a1bf7",
+          "needed": [
+            "libxcb.so.1",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libxcb.so.1": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0",
+          "bytes": 13944,
+          "sha256": "c73c2e98ad556a412dd6eef44b857dbd3cc02f191db8af30968084565f60f311",
+          "needed": [],
+          "rpath_or_runpath": [],
+          "resolved_needed": {}
+        },
+        "/usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0",
+          "bytes": 22600,
+          "sha256": "ff8c8ca1388a0f73121c9d182b0241c687725df0f8ad8385d1c408f79b0a8810",
+          "needed": [
+            "libxcb.so.1",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libxcb.so.1": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0",
+          "bytes": 14376,
+          "sha256": "953d04c2349c117dfffaf305906aa7f7c7fad967d1d671850db453a10e9f3154",
+          "needed": [
+            "libxcb.so.1",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libxcb.so.1": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0",
+          "bytes": 34856,
+          "sha256": "6858d9cad712d1bb676e44cd9763d355ab18c0234ee8ecb6d9e2cf3cfda5069f",
+          "needed": [
+            "libxcb.so.1",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libxcb.so.1": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0",
+          "bytes": 34936,
+          "sha256": "fbb0fe758e9b21d509ebe4270a6c7cba47ce41f069a1d5e3d6744e4d6db3bd9f",
+          "needed": [
+            "libxcb.so.1",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libxcb.so.1": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "bytes": 14392,
+          "sha256": "4a57cf736337398b8dda5fd842da9d8d040ff484ee7b418836f499f875623e9c",
+          "needed": [
+            "libxcb.so.1",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libxcb.so.1": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0",
+          "bytes": 14352,
+          "sha256": "c97efbccf3efdc35e030a5751ea16153abfc108d23afc6e4dae35dc77ca70b15",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.23.1": {
+          "path": "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.23.1",
+          "bytes": 77192,
+          "sha256": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10",
+          "needed": [
+            "libffi.so.8",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libffi.so.8": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "bytes": 2497768,
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+          "needed": [
+            "libm.so.6",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2",
+            "libgcc_s.so.1"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libm.so.6": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "ld-linux-x86-64.so.2": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "libgcc_s.so.1": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "bytes": 977112,
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+          "needed": [
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "ld-linux-x86-64.so.2": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "bytes": 182856,
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+          "needed": [
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "ld-linux-x86-64.so.2": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "bytes": 1995216,
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+          "needed": [
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "ld-linux-x86-64.so.2": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4": {
+          "path": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+          "bytes": 47576,
+          "sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.75": {
+          "path": "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.75",
+          "bytes": 220752,
+          "sha256": "4cde661dc336a1a835e605532086c629f6279a312374c91795215b8489ad4bcf",
+          "needed": [
+            "libtinfo.so.6",
+            "libbsd.so.0",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libtinfo.so.6": "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.5",
+            "libbsd.so.0": "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.2",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libz3.so.4": {
+          "path": "/usr/lib/x86_64-linux-gnu/libz3.so.4",
+          "bytes": 27751664,
+          "sha256": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0",
+          "needed": [
+            "libstdc++.so.6",
+            "libm.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libstdc++.so.6": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+            "libm.so.6": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+            "libgcc_s.so.1": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "ld-linux-x86-64.so.2": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14": {
+          "path": "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14",
+          "bytes": 1799256,
+          "sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963",
+          "needed": [
+            "libz.so.1",
+            "liblzma.so.5",
+            "libm.so.6",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libz.so.1": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+            "liblzma.so.5": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+            "libm.so.6": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "bytes": 225672,
+          "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+          "needed": [],
+          "rpath_or_runpath": [],
+          "resolved_needed": {}
+        },
+        "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "bytes": 14472,
+          "sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "bytes": 26728,
+          "sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.5": {
+          "path": "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.5",
+          "bytes": 220464,
+          "sha256": "4013e7651ac68f547d8333517def25b2366c97eec7de7f06e105dbf3444ffebf",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.2": {
+          "path": "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.2",
+          "bytes": 84904,
+          "sha256": "167e3fa2b6320ce61534a48002e6d0921f61d61eae88a669c117e23ed3de9f37",
+          "needed": [
+            "libmd.so.0",
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libmd.so.0": "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1": {
+          "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+          "bytes": 198832,
+          "sha256": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        },
+        "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0": {
+          "path": "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+          "bytes": 59472,
+          "sha256": "1c8c51474c0eb67dabd9f1605097eb58195cdabef64427ae17cfcd2053c37479",
+          "needed": [
+            "libc.so.6"
+          ],
+          "rpath_or_runpath": [],
+          "resolved_needed": {
+            "libc.so.6": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+          }
+        }
+      },
+      "missing": [],
+      "limits": "Pre-existing system files have exact observed hashes, but their Debian package versions/provenance cannot be reconstructed from the stripped package database. Official candidate records are recorded separately and are not claims about these installed bytes.",
+      "rpath_checks": [
+        {
+          "requester": "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+          "declared_path": "$ORIGIN/../lib",
+          "expanded_path": "/usr/lib/lib",
+          "exists": false,
+          "conflicting_libraries": []
+        }
+      ]
+    },
+    "metadata/enumeration-invocation.json": {
+      "recorded_before_invocation_at_utc": "2026-12-02T02:15:36.361892+00:00",
+      "command": [
+        "/usr/bin/python3",
+        "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/enumerate_cpu.py"
+      ],
+      "script_sha256": "b2298a61765da5cba80dc59a44b87ab0265b0fe1a4ab091278e3928f18e15994",
+      "explicit_environment": {
+        "VK_DRIVER_FILES": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/icd/lavapipe-private.json",
+        "VK_ICD_FILENAMES": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/icd/lavapipe-private.json",
+        "VK_LAYER_PATH": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/empty-layers",
+        "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/empty-layers",
+        "VK_LOADER_LAYERS_DISABLE": "*",
+        "VK_LOADER_DEBUG": "error,warn,driver",
+        "LP_NUM_THREADS": "1",
+        "GALLIUM_DRIVER": "llvmpipe",
+        "MESA_SHADER_CACHE_DISABLE": "true",
+        "XDG_CACHE_HOME": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/runtime/cache",
+        "XDG_CONFIG_HOME": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/runtime/config",
+        "XDG_RUNTIME_DIR": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/runtime"
+      },
+      "all_inherited_VK_variables_cleared": true,
+      "LD_LIBRARY_PATH_and_LD_PRELOAD_cleared": true,
+      "wall_timeout_seconds": 20,
+      "CPU_limit_seconds": 10,
+      "address_space_limit_bytes": 2147483648
+    },
+    "logs/enumeration-stdout.json": {
+      "observed_at_utc": "2026-12-02T02:15:37.582162+00:00",
+      "success": true,
+      "device_count": 1,
+      "devices": [
+        {
+          "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": 4,
+          "device_type_name": "VK_PHYSICAL_DEVICE_TYPE_CPU",
+          "api_version_raw": 4210993,
+          "api_version": {
+            "variant": 0,
+            "major": 1,
+            "minor": 4,
+            "patch": 305
+          },
+          "driver_version_raw": 1,
+          "driver_version_decoded": {
+            "variant": 0,
+            "major": 0,
+            "minor": 0,
+            "patch": 1
+          },
+          "vendor_id": 65541,
+          "device_id": 0,
+          "queue_families": [
+            {
+              "flags": 15,
+              "count": 1,
+              "compute": true,
+              "timestamp_valid_bits": 64
+            }
+          ]
+        }
+      ],
+      "loaded_vulkan_libraries": [
+        "/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309",
+        "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so"
+      ],
+      "all_mapped_file_identities": [
+        {
+          "path": "/usr/bin/python3.13",
+          "bytes": 6832784,
+          "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+        },
+        {
+          "path": "/usr/lib/locale/C.utf8/LC_CTYPE",
+          "bytes": 367708,
+          "sha256": "1257597210f43630e7c8a745ae95127e96b93a43515ac5163cab459ddc1664b3"
+        },
+        {
+          "path": "/usr/lib/python3.13/lib-dynload/_ctypes.cpython-313-x86_64-linux-gnu.so",
+          "bytes": 150448,
+          "sha256": "3e676dae0a658c6c94d82f4e49d2f4ed8a15687bb8806fcc6adfe70b2cd883e9"
+        },
+        {
+          "path": "/usr/lib/python3.13/lib-dynload/_hashlib.cpython-313-x86_64-linux-gnu.so",
+          "bytes": 68272,
+          "sha256": "fe5ccb577d81444ca5f592e7484cd43088dcc7c555736a26c9aa9f95f8e052ed"
+        },
+        {
+          "path": "/usr/lib/python3.13/lib-dynload/resource.cpython-313-x86_64-linux-gnu.so",
+          "bytes": 19304,
+          "sha256": "b66dd7ff3800a4b9cd8af06bacde81201e33ce4e074082bd02b3d483fbf7ead3"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+          "bytes": 27028,
+          "sha256": "52c227df9d53248238602c1ddaccd2c8ddc4cc6a61aa45d7c425af590b8806a5"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "bytes": 225672,
+          "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+          "bytes": 129673080,
+          "sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0",
+          "bytes": 13944,
+          "sha256": "c73c2e98ad556a412dd6eef44b857dbd3cc02f191db8af30968084565f60f311"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0",
+          "bytes": 14472,
+          "sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0",
+          "bytes": 26728,
+          "sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.2",
+          "bytes": 84904,
+          "sha256": "167e3fa2b6320ce61534a48002e6d0921f61d61eae88a669c117e23ed3de9f37"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "bytes": 1995216,
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "bytes": 6525504,
+          "sha256": "a4e00ad0bb09d820ba5c41672567e965d4ca03153f7842751ef243355a569805"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libdrm.so.2.124.0",
+          "bytes": 92880,
+          "sha256": "eb7a0ac1a08aa514ed9615c137d72b4b5b84dc252aa2da30b6ae712ec6378e00"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.75",
+          "bytes": 220752,
+          "sha256": "4cde661dc336a1a835e605532086c629f6279a312374c91795215b8489ad4bcf"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0",
+          "bytes": 186528,
+          "sha256": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+          "bytes": 47576,
+          "sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "bytes": 182856,
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1",
+          "bytes": 198832,
+          "sha256": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "bytes": 977112,
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0",
+          "bytes": 59472,
+          "sha256": "1c8c51474c0eb67dabd9f1605097eb58195cdabef64427ae17cfcd2053c37479"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "bytes": 2497768,
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.5",
+          "bytes": 220464,
+          "sha256": "4013e7651ac68f547d8333517def25b2366c97eec7de7f06e105dbf3444ffebf"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309",
+          "bytes": 535024,
+          "sha256": "bbd6827e9fe418e9b9740aea57ce6d21fcea03e9876b4b17835c5a9c58f849fc"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.23.1",
+          "bytes": 77192,
+          "sha256": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0",
+          "bytes": 22600,
+          "sha256": "ff8c8ca1388a0f73121c9d182b0241c687725df0f8ad8385d1c408f79b0a8810"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0",
+          "bytes": 14376,
+          "sha256": "953d04c2349c117dfffaf305906aa7f7c7fad967d1d671850db453a10e9f3154"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0",
+          "bytes": 71960,
+          "sha256": "aa6d39eabd9e5505bfa49e74124878cdc4d3354c816a86277c93952ffc9a1bf7"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0",
+          "bytes": 14392,
+          "sha256": "4a57cf736337398b8dda5fd842da9d8d040ff484ee7b418836f499f875623e9c"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0",
+          "bytes": 34936,
+          "sha256": "fbb0fe758e9b21d509ebe4270a6c7cba47ce41f069a1d5e3d6744e4d6db3bd9f"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0",
+          "bytes": 34856,
+          "sha256": "6858d9cad712d1bb676e44cd9763d355ab18c0234ee8ecb6d9e2cf3cfda5069f"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0",
+          "bytes": 170936,
+          "sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14",
+          "bytes": 1799256,
+          "sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0",
+          "bytes": 14352,
+          "sha256": "c97efbccf3efdc35e030a5751ea16153abfc108d23afc6e4dae35dc77ca70b15"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+          "bytes": 125376,
+          "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libz3.so.4",
+          "bytes": 27751664,
+          "sha256": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+          "bytes": 825336,
+          "sha256": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd"
+        },
+        {
+          "path": "/workspace/scratch/6182f1039fa3/toolchain/lavapipe-private/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+          "bytes": 10883720,
+          "sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
+        }
+      ],
+      "logical_device_created": false,
+      "shader_or_compute_dispatches": 0,
+      "physical_gpu_icds_loaded": 0,
+      "scope": "CPU software prerequisite identity only"
+    }
+  },
+  "limits": [
+    "Private paths refer to this execution host; restore from pinned official source and reverify identities if the workspace changes.",
+    "No owned RePixel Vulkan backend is accepted by this environment record. Future scoped workers must implement and test actual features/dispatch/parity.",
+    "Review verifies recorded artifact integrity and scope, not a new independent Vulkan enumeration or full upstream conformance."
+  ]
+}
