@@ -1,8 +1,8 @@
 # Active continuation handoff
 
-**48/100 assignments accepted.** A001–A048 have independent report-bound acceptance. Wave5 now includes four experimental model families, corrected fixed-feature loss diagnostics, signed edge objectives, reference-aware artifact screens and bounded architecture search. A049 is implementing the matched comparison; A050 awaits that dependency. The [Wave 4 transition](.agents/reports/waves/04_audit.json) remains approved. Canonical state distinguishes dispatch, authored completion and acceptance.
+**49/100 assignments accepted.** A001–A049 have independent report-bound acceptance. The matched architecture comparison is now accepted after a separate reviewer reproduced all 28 trial rows and closed five receipt-validation gaps. A050 is auditing the complete Wave 5 evidence before the temporal wave can begin.
 
-The renewed eighty-agent request starts from forty accepted assignments: sixty new assignment workers and twenty independent review/support workers are planned. Nine assignment workers and seven review/support workers have actually been spawned at this checkpoint. Eight new assignments are accepted; A049 is active. The [session dispatch record](.agents/reports/dispatch/session_20261202_80.json) records actual execution separately from planned totals.
+This renewed request starts from 48 accepted assignments and plans **80 actual workers**: 52 assignment or continuation contributors and 28 review/support workers. Ten workers have actually been spawned so far. Dispatch, authored completion, independent acceptance and model promotion remain separate. The [current dispatch ledger](.agents/reports/dispatch/session_d483_80.json) records this session; earlier dispatch files retain their historical checkpoints.
 
 ## Start here
 

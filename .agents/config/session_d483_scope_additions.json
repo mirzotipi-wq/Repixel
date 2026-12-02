@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "proposed",
+  "author": "root-d483",
+  "purpose": "Permit reusable native integration headers and Vulkan dispatch instead of test-only implementations; original acceptance criteria and dependencies are unchanged.",
+  "baseline_registry_sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+  "review_basis": ".agents/reports/audits/session_d483_interface_plan.json",
+  "additions": {
+    "A065": [
+      "runtime/include/repixel/compute.hpp",
+      "runtime/src/compute.cpp"
+    ],
+    "A074": [
+      "renderer/include/repixel/render_targets.hpp"
+    ],
+    "A076": [
+      "renderer/include/repixel/hdr.hpp"
+    ],
+    "A077": [
+      "renderer/include/repixel/frame_scheduler.hpp",
+      "renderer/include/repixel/dynamic_resolution.hpp"
+    ],
+    "A078": [
+      "renderer/include/repixel/debug_views.hpp",
+      "renderer/include/repixel/quality_modes.hpp"
+    ]
+  },
+  "activation_constraints": [
+    "Every affected task must remain pending with no attempt or report.",
+    "Only append exact reviewed paths to both registry task scope and agent permitted_scope and canonical task scopes.",
+    "Preserve all criteria, dependencies, accepted evidence, clock, accounting and initial registry hash; append a scope coordination event and new current registry hash.",
+    "Root owns root CMake/CI integration; individual original CMake scopes remain unchanged."
+  ]
+}

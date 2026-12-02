@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "migration_id": "owner-renewal-d483-80",
+  "proposal_type": "renewed-owner-continuation-v2",
+  "renewed_owner_request_id": "repixel-d483-80-agent-continuation",
+  "proposal_status": "draft",
+  "campaign_id": "repixel-campaign-001",
+  "expected_revision": null,
+  "author": "coordinator-d483",
+  "owner_authorization": "Latest user request for mirzotipi-wq/Repixel: \"spawn 80 agents to work on those ones that arent acccepted yet to get them accepted\". This explicitly renews work on the unfinished original campaign. The coordinator interprets it as authorization for necessary bounded CPU continuation, not paid APIs, GPU work, external assets or long training.",
+  "previous_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+  "policy": {
+    "agent_timeout_seconds": 1800,
+    "max_attempts_per_task": 2,
+    "max_campaign_api_cost_usd": 0,
+    "max_campaign_compute_seconds": 28800,
+    "max_campaign_gpu_cost_usd": 0,
+    "max_campaign_gpu_seconds": 0,
+    "max_campaign_tasks": 100,
+    "max_campaign_tokens": 200000,
+    "max_campaign_wall_seconds": 86400,
+    "max_command_output_bytes": 65536,
+    "max_concurrent_agents": 3,
+    "schema_version": 1
+  },
+  "scope": "Complete remaining original assignments with independent review and actual worker evidence. Total wall allowance is measured from the unchanged original clock; owned-local command allowance is cumulative. Preserve tasks, attempts, original clock, usage, reservations, breaches and prior migrations. External/session usage remains unknown.",
+  "activation_gate": "DRAFT ONLY. After active assignments and reservations finish, the coordinator must pause, pin the exact current revision, change proposal_status to proposed, commit the final proposal and this implementation, obtain a distinct passing review bound to their exact SHA256 values, commit that review, and invoke the explicit maintenance command. This template is not an approval or an active policy.",
+  "rollback": "Pause and preserve all evidence. A lower allowance needs a separately reviewed inverse migration respecting current usage; do not restore an older campaign snapshot."
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "observer": "root-d483",
+  "source_commit": "09a96a3dabd19c10f57255dd704c02253e0dd884",
+  "run_id": 46806825920,
+  "run_url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46806825920",
+  "observed_at": "2026-12-02T04:06:05.748Z",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 143206829321,
+      "name": "reference-and-lint",
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000001650",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install lightweight development profile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Unit, integration and packaging tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Static analysis and formatting",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 143206829535,
+      "name": "governance",
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000001651",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Standard-library orchestration and evidence gates",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 143206829601,
+      "name": "optional-neural-cpu",
+      "status": "completed",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000001652",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Detect implemented PyTorch code",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned CPU-only PyTorch profile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Model, CPU inference, deterministic training and regression tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "These hosted job/step outcomes are source-bound to the stated public commit; no per-test count is inferred from step summaries.",
+    "Subsequent implementation and policy commits require their own validation."
+  ]
+}

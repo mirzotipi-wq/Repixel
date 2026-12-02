@@ -1,0 +1,127 @@
+{
+  "agent_id": "049",
+  "specialization": "Controlled experiment analyst",
+  "objective": "Compare six accepted architecture implementations and bilinear using matched original data, seeds and finite optimizer budgets; retain reproducible evidence and refuse unsupported promotion.",
+  "initial_repository_state": {
+    "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+    "accepted_assignments": 48,
+    "task": "A049 already running as attempt 1; prior worker status unknown",
+    "contributor": "/root/a049_continue, actual supplemental worker 4 in the renewed session; original start event is not attributed to this contributor"
+  },
+  "context_received": [
+    "AGENTS.md; PROJECT_STATUS.md and HANDOFF.md; complete A049 context and registry criteria; Wave4 concise handoff and approved transition.",
+    "Accepted A039 source/fixture protocol, six model builders and A048 supervision/measurement contracts.",
+    "Parent-authorized continuation support for the existing A049 attempt without start/claim/import/state mutation; exact five-file scope."
+  ],
+  "problems_investigated": [
+    "A048 excludes the selected CNN/residual and common bilinear adapter.",
+    "Equal training updates need not mean equal parameters, compute or timing cost.",
+    "Data, source, preprocessing, seed, budget or partial-trial mismatch can invalidate comparisons.",
+    "Claims need durable source-bound evidence while tiny original studies cannot justify useful-quality promotion."
+  ],
+  "research_conducted": [
+    "Inspected accepted local A039/A048 implementations and complete model default_config/build_model/to_config contracts; no external sources or assets acquired."
+  ],
+  "decisions": [
+    "Freeze 2x/4x, seeds49/97, two SGD/MSE updates per neural trial, shared A039 source-disjoint fixtures, one warmup/five synchronous forward samples.",
+    "Use a fresh supervised CPU process, monotonic60s wall/55s CPU limits, exact actual-update progress and retained uncertain reservations on timeout.",
+    "Persist raw inputs/outputs and safe NumPy state arrays; validate caller-trusted source/result hashes and reconstruct metrics.",
+    "Promotion is a read-only blocked disposition; no selected configuration, model factory, policy or weight activation."
+  ],
+  "alternatives_considered": [
+    "Deferred representative S1/A1/O1 studies and learned perceptual metrics because their data, budgets and promotion prerequisites are not established.",
+    "Rejected mixing A039 public inference timings with A048 model-forward timings; all A049 rows use one explicitly declared forward boundary.",
+    "Stored complete receipt once in scoped promotion documentation instead of duplicating it inside canonical-state reports."
+  ],
+  "files_created": [
+    "benchmarks/architecture_comparison.py",
+    "evaluation/architecture_promotion.md",
+    "tests/test_architecture_comparison.py",
+    ".agents/reports/agents/049.json",
+    ".agents/reports/agents/049.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "Public default_plan/validate_plan/run_comparison APIs enforce the frozen28-trial protocol and create immutable new output directories.",
+    "compare_rows rejects source/data/seed/scale/environment/training/evaluation/timing mismatch and incomplete budgets. validate_receipt validates complete grid, actual counts, state/config hashes and raw metric/timing summaries.",
+    "verify_artifacts validates20actual input arrays,56raw predictions and24safe model states; recomputes PSNR/SSIM and rejects same-shape byte corruption, path escapes, symlinks and compressed/oversized state archives.",
+    "Reproduction tests compare all model configs, losses, final states, output hashes and metric records exactly across two fresh CPU runs.",
+    "Receipt validation binds selected snapshots to source hashes, exact typed CPU environment, complete strict-builder configs and positive finite timings/nonnegative training duration. No model allocation or optimizer work occurs in validation."
+  ],
+  "reasoning": "One frozen original-data study makes implementation comparison reviewable without confusing diagnostic execution with model promotion. Actual work and retained numeric identities remain distinct from uncertain quality, timing and cross-environment claims.",
+  "commands_executed": [
+    "python -m ruff format benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+    "python -m ruff check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+    "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= python -m pytest -q -ra tests/test_architecture_comparison.py",
+    "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= python benchmarks/architecture_comparison.py --output .a049-final-02",
+    "Inline verify_artifacts against caller-trusted final receipt/source identities:20 inputs/56 outputs/24 states; zero optimizer updates."
+  ],
+  "test_results": [
+    "Corrected focused suite:13 tests and246subtests passed in12.09 seconds; no skips. Two fresh comparisons perform96actual optimizer updates and reproduce every checked numeric field.",
+    "One earlier focused invocation performed96updates but failed one artifact-verifier test because the accepted content_digest requires tuple shape, not JSON list; fixed and rerun in full.",
+    "Ruff formatting and lint passed; standard-library --plan subprocess, immediate actual timeout, duplicate-output refusal and consistently rehashed malformed receipt cases execute.",
+    "Independent-review receipt consistency findings were fixed; eleven rehashed regressions cover selected source snapshots, device/dtype/threads/determinism, full scale/family/config identity, zero timing and invalid training duration."
+  ],
+  "benchmark_methodology": [
+    "Final source bf633354653cb59a79017236d3fc0475d90b0008; complete plan, exact transitive sources, dataset manifests, full configs, environment and selected files bound before work.",
+    "Each scale reuses original2train/1 unused-validation/2 test images.24 neural trials use2SGD/MSE updates each; four bilinear controls use0updates. Same data and seeds, unequal parameter/compute costs.",
+    "Per-image unclipped linear-SDR FP32 predictions measured with accepted FP64 pooled-MSE/PSNR and Gaussian11 SSIM; five raw CPU forward timings per trial with one warmup."
+  ],
+  "benchmark_results": [
+    "Final study:28 completed trials;48 actual updates; supervisor wall4.478369527s; no physical GPU. Canonical receipt SHA256 4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0.",
+    "All trained2x candidates worsen held-out pooled PSNR versus bilinear.4x changes are below0.001dB. No quality or latency ranking/promotion is supported.",
+    "Contributor development accounting:48 preliminary +96 initial-failing-tests +96 first-passing-tests +48 initial-measured-study +96 corrected-tests +48 final-measured-study =432 actual updates. Only48belong to final retained study; reviewer work is separate.",
+    "Complete540532-byte final receipt is archived zlib/base64 in evaluation/architecture_promotion.md, exact file SHA256 b64ef9a3b2281bd1d201428c3e4c943020a2952303586759994b2e5716e0dd35; raw artifacts remain in task-owned .a049-final-02."
+  ],
+  "problems_encountered": [
+    "Artifact verifier initially passed list shape to tuple-only content_digest; corrected before final source and verified with real byte-corruption tests.",
+    "Independent reviewer reproduced five validation gaps under deliberately rehashed metadata. All were fixed with eleven concrete regression cases and a fresh final study on corrected executable bytes."
+  ],
+  "failed_approaches": [
+    "Initial focused suite:1failed,11passed,235 subtests; the failure was verifier shape adaptation, not failed model training. No preliminary result is relabeled as final-source evidence."
+  ],
+  "limitations": [
+    "Two held-out families, two seeds and two optimizer updates prove diagnostic plumbing only, not S1, useful quality, representative performance or statistical superiority.",
+    "Fixed family timing order and five samples provide descriptive synchronous CPU-forward costs only. Peak memory, physical-GPU measurements, learned perceptual scores and confidence intervals are unmeasured.",
+    "Raw arrays/state files are private task artifacts; the durable receipt and frozen executable regenerate them. Cross-version/platform numerical reproduction is not guaranteed.",
+    "Safe diagnostic NumPy state files do not extend accepted A027/A038 checkpoint or inference factories. Hashes verify byte identity, not authenticated execution.",
+    "The earlier A049 external worker remains unconfirmed; this supplemental contribution does not reset or relabel its attempt history."
+  ],
+  "technical_debt": [
+    "Representative original or approved external held-out corpus and larger separately authorized preregistered study are required before model promotion.",
+    "Evaluate deployment boundaries, variance and real device measurements separately from this CPU diagnostic."
+  ],
+  "next_tasks": [
+    "A050 independently audits architecture claims and the retained source-bound comparison.",
+    "Coordinator reconciles any concurrent A049 publication, independently reviews this contribution, and records acceptance only after all original criteria pass."
+  ],
+  "handoff_instructions": [
+    "Use source commit and runtime SHA in evaluation/architecture_promotion.md; decode retained receipt, run the frozen CLI into a new directory, verify artifacts and compare deterministic fields.",
+    "Preserve selected configs and explicit promotion block; do not combine older A039/A048 datasets or timing protocols with A049.",
+    "Do not reallocate/restart/import A049; submit truthful supplemental completed report through the existing attempt after independent review."
+  ],
+  "next_acceptance_criteria": [
+    "Independent reviewer verifies original-data fairness, budget/data mismatch refusal, full raw-artifact hashes/metrics, unchanged selected configs and source-bound reproduction.",
+    "A050 then requires separate report-bound acceptance before any Wave6 transition."
+  ],
+  "commit_references": [
+    "Base a543125a58e2df88fd221fe88091fc9febc1ac22",
+    "Initial executable bc723a83fad654883a151fdb769f1d006e673623; corrected executable bf633354653cb59a79017236d3fc0475d90b0008. Coordinator records final report/integration SHA separately."
+  ],
+  "completion_evidence": [
+    "13 focused tests/246 subtests passed with real CPU work, deterministic repeated states/outputs and all independent-review consistency regressions.",
+    "Final source-bound28-trial/48-update study and20input/56 output/24 state verification completed; full receipt and exact reproduction instructions retained.",
+    "All five changes stay within original A049 scope; this authored completion still requires independent acceptance."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent",
+  "tools_used": [
+    "exec_command/apply_patch",
+    "Python3.12 CPU PyTorch/NumPy/pytest/Ruff/jsonschema",
+    "Git scoped detached commits",
+    "Collaboration messages to coordinator and independent reviewer"
+  ],
+  "tests_executed": [
+    "13 focused tests with246subtests: frozen plans/resource rejection; stdlib plan CLI; actual timeout; full candidate-grid training; deterministic reproduction; byte/state corruption; budget/data/source mismatches; eleven independent-review metadata regressions; blocked read-only promotion."
+  ]
+}

@@ -3,8 +3,8 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 44,
-  "source_state_sha256": "83f96c5ee7187644263c0ca0168aa2d97f8e8476eb2582216b55e3f3c4ad5ccc",
+  "source_state_revision": 119,
+  "source_state_sha256": "74bacbaaa8612e3db68c66d553370a908fa2561d87ef059c7d71463c7e2d35f2",
   "view_kind": "wave_status",
   "waves": [
     {
@@ -66,8 +66,19 @@
       "wave": 2
     },
     {
-      "accepted_task_ids": [],
-      "status": "pending",
+      "accepted_task_ids": [
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A026",
+        "A027",
+        "A028",
+        "A029",
+        "A030"
+      ],
+      "status": "accepted",
       "task_ids": [
         "A021",
         "A022",
@@ -80,23 +91,23 @@
         "A029",
         "A030"
       ],
-      "unaccepted_task_ids": [
-        "A021",
-        "A022",
-        "A023",
-        "A024",
-        "A025",
-        "A026",
-        "A027",
-        "A028",
-        "A029",
-        "A030"
-      ],
+      "unaccepted_task_ids": [],
       "wave": 3
     },
     {
-      "accepted_task_ids": [],
-      "status": "pending",
+      "accepted_task_ids": [
+        "A031",
+        "A032",
+        "A033",
+        "A034",
+        "A035",
+        "A036",
+        "A037",
+        "A038",
+        "A039",
+        "A040"
+      ],
+      "status": "accepted",
       "task_ids": [
         "A031",
         "A032",
@@ -109,23 +120,22 @@
         "A039",
         "A040"
       ],
-      "unaccepted_task_ids": [
-        "A031",
-        "A032",
-        "A033",
-        "A034",
-        "A035",
-        "A036",
-        "A037",
-        "A038",
-        "A039",
-        "A040"
-      ],
+      "unaccepted_task_ids": [],
       "wave": 4
     },
     {
-      "accepted_task_ids": [],
-      "status": "pending",
+      "accepted_task_ids": [
+        "A041",
+        "A042",
+        "A043",
+        "A044",
+        "A045",
+        "A046",
+        "A047",
+        "A048",
+        "A049"
+      ],
+      "status": "in_progress",
       "task_ids": [
         "A041",
         "A042",
@@ -139,15 +149,6 @@
         "A050"
       ],
       "unaccepted_task_ids": [
-        "A041",
-        "A042",
-        "A043",
-        "A044",
-        "A045",
-        "A046",
-        "A047",
-        "A048",
-        "A049",
         "A050"
       ],
       "wave": 5

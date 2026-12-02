@@ -301,438 +301,438 @@
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "021",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A021"
       ],
       "task_statuses": {
-        "A021": "pending"
+        "A021": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "022",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A022"
       ],
       "task_statuses": {
-        "A022": "pending"
+        "A022": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "023",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A023"
       ],
       "task_statuses": {
-        "A023": "pending"
+        "A023": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "024",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A024"
       ],
       "task_statuses": {
-        "A024": "pending"
+        "A024": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "025",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A025"
       ],
       "task_statuses": {
-        "A025": "pending"
+        "A025": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "026",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A026"
       ],
       "task_statuses": {
-        "A026": "pending"
+        "A026": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "027",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A027"
       ],
       "task_statuses": {
-        "A027": "pending"
+        "A027": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "028",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A028"
       ],
       "task_statuses": {
-        "A028": "pending"
+        "A028": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "029",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A029"
       ],
       "task_statuses": {
-        "A029": "pending"
+        "A029": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "030",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A030"
       ],
       "task_statuses": {
-        "A030": "pending"
+        "A030": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "031",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A031"
       ],
       "task_statuses": {
-        "A031": "pending"
+        "A031": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "032",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A032"
       ],
       "task_statuses": {
-        "A032": "pending"
+        "A032": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "033",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A033"
       ],
       "task_statuses": {
-        "A033": "pending"
+        "A033": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "034",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A034"
       ],
       "task_statuses": {
-        "A034": "pending"
+        "A034": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "035",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A035"
       ],
       "task_statuses": {
-        "A035": "pending"
+        "A035": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "036",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A036"
       ],
       "task_statuses": {
-        "A036": "pending"
+        "A036": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "037",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A037"
       ],
       "task_statuses": {
-        "A037": "pending"
+        "A037": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "038",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A038"
       ],
       "task_statuses": {
-        "A038": "pending"
+        "A038": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "039",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A039"
       ],
       "task_statuses": {
-        "A039": "pending"
+        "A039": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "040",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A040"
       ],
       "task_statuses": {
-        "A040": "pending"
+        "A040": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "041",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A041"
       ],
       "task_statuses": {
-        "A041": "pending"
+        "A041": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "042",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A042"
       ],
       "task_statuses": {
-        "A042": "pending"
+        "A042": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "043",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A043"
       ],
       "task_statuses": {
-        "A043": "pending"
+        "A043": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "044",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A044"
       ],
       "task_statuses": {
-        "A044": "pending"
+        "A044": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "045",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A045"
       ],
       "task_statuses": {
-        "A045": "pending"
+        "A045": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "046",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A046"
       ],
       "task_statuses": {
-        "A046": "pending"
+        "A046": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "047",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A047"
       ],
       "task_statuses": {
-        "A047": "pending"
+        "A047": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "048",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A048"
       ],
       "task_statuses": {
-        "A048": "pending"
+        "A048": "completed"
       }
     },
     {
-      "accepted_assignments": 0,
+      "accepted_assignments": 1,
       "agent_id": "049",
-      "attempts_allocated": 0,
-      "execution_reports_submitted": 0,
+      "attempts_allocated": 1,
+      "execution_reports_submitted": 1,
       "identity_basis": "registry identity and human attestations; not authenticated",
-      "independent_execution_reports": 0,
+      "independent_execution_reports": 1,
       "observed_local_commands": 0,
       "task_ids": [
         "A049"
       ],
       "task_statuses": {
-        "A049": "pending"
+        "A049": "completed"
       }
     },
     {
@@ -1505,7 +1505,7 @@
   "campaign_id": "repixel-campaign-001",
   "schema_version": 1,
   "source_hash_encoding": "sorted compact UTF-8 JSON, ensure_ascii=false",
-  "source_state_revision": 44,
-  "source_state_sha256": "83f96c5ee7187644263c0ca0168aa2d97f8e8476eb2582216b55e3f3c4ad5ccc",
+  "source_state_revision": 119,
+  "source_state_sha256": "74bacbaaa8612e3db68c66d553370a908fa2561d87ef059c7d71463c7e2d35f2",
   "view_kind": "agent_status"
 }

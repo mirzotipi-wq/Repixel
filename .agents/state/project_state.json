@@ -1652,6 +1652,38 @@
       "sequence": 198,
       "task_id": "A049",
       "timestamp": "2026-12-02T03:38:39.702219+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 199,
+      "sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+      "task_id": "A049",
+      "timestamp": "2026-12-02T04:13:49.113760+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "review06-comparison-d483",
+      "sequence": 200,
+      "task_id": "A049",
+      "timestamp": "2026-12-02T04:13:49.134769+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 201,
+      "task_id": "A050",
+      "timestamp": "2026-12-02T04:13:51.158765+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 202,
+      "task_id": "A050",
+      "timestamp": "2026-12-02T04:14:14.087950+00:00"
     }
   ],
   "local_execution_budget": {
@@ -1759,7 +1791,7 @@
     "schema_version": 1
   },
   "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
-  "revision": 118,
+  "revision": 121,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -103785,14 +103817,383 @@
       "attempts": [
         {
           "allocated_at": "2026-12-02T03:38:02.005764+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-02T04:13:49.113642+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81"
+          ],
+          "reviews": [
+            {
+              "adversarial_results": {
+                "CPU_plan_CUDA_receipt": {
+                  "error": "environment device violates the frozen CPU contract",
+                  "rejected": true
+                },
+                "all_zero_latency": {
+                  "error": "invalid timing samples",
+                  "rejected": true
+                },
+                "changed_dataset_identity": {
+                  "error": "row dataset differs",
+                  "rejected": true
+                },
+                "empty_selection_snapshots": {
+                  "error": "selected configuration snapshots differ from bound sources",
+                  "rejected": true
+                },
+                "float_step_counter": {
+                  "error": "work and parameter counters must be integers",
+                  "rejected": true
+                },
+                "negative_training_seconds": {
+                  "error": "training duration must be finite and nonnegative",
+                  "rejected": true
+                },
+                "row_scale2_config_scale4": {
+                  "error": "model configuration differs from the scale/family strict builder",
+                  "rejected": true
+                },
+                "same_shape_input": {
+                  "error": "actual dataset content differs, even if geometry matches",
+                  "rejected": true
+                },
+                "same_shape_output": {
+                  "error": "prediction bytes differ",
+                  "rejected": true
+                },
+                "unequal_neural_updates": {
+                  "error": "incomplete or unequal optimizer budget",
+                  "rejected": true
+                }
+              },
+              "canonical_detached_state_sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+              "command_working_directory": "/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison",
+              "commands_executed": [
+                {
+                  "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python -m pytest -q -ra tests/test_architecture_comparison.py > /workspace/scratch/d483d52bcaa5/review06/focused-v2.log 2>&1",
+                  "exit_code": 0,
+                  "result": "13passed,246subtests,12.50s;96updates",
+                  "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008"
+                },
+                {
+                  "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python benchmarks/architecture_comparison.py --output /workspace/scratch/d483d52bcaa5/review06/reproduction-v2 > /workspace/scratch/d483d52bcaa5/review06/reproduction-v2.log 2>&1",
+                  "exit_code": 0,
+                  "result": "28trials,48updates,4.535190261s supervisor wall",
+                  "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008"
+                },
+                {
+                  "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py && /workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff format --check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+                  "exit_code": 0,
+                  "result": "all checks passed;2files already formatted"
+                },
+                {
+                  "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python scripts/validate_scope.py A049 a543125a58e2df88fd221fe88091fc9febc1ac22 6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+                  "exit_code": 0,
+                  "result": "exact5files;no violations"
+                },
+                {
+                  "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python /workspace/scratch/d483d52bcaa5/review06/independent_check.py /workspace/scratch/d483d52bcaa5/worktrees/review06_comparison /workspace/scratch/d483d52bcaa5/review06/reproduction-v2 /workspace/scratch/d483d52bcaa5/review06/expected-fixtures.json /workspace/scratch/d483d52bcaa5/review06/independent-v2.json --compare /workspace/scratch/d483d52bcaa5/worktrees/a049/.a049-final-02",
+                  "exit_code": 0,
+                  "result": "20input hashes,24strict models/504tensors,48exact learned output replays,8scalar bilinear checks,56independent metrics,28author numeric rows"
+                },
+                {
+                  "command": "Inline independent JSON Schema/renderer/base64-zlib receipt/source-hash verifier",
+                  "exit_code": 0,
+                  "result": "report schema/rendering passes;540532receipt bytes and17runtime hashes verified"
+                },
+                {
+                  "command": "Inline10case independent receipt/raw-byte mutation verifier with actual owned artifact restoration",
+                  "exit_code": 0,
+                  "result": "10rejects;20inputs56outputs24states reverified after restore"
+                }
+              ],
+              "decision": "Approve A049 under its original acceptance criteria: matched bounded CPU comparison, reproducible source-bound diagnostic evidence, rejection of inconsistent data/budgets, explicit uncertainty, unchanged selected configurations and blocked promotion. This independent review does not mutate canonical state or approve a Wave6 transition.",
+              "environment": {
+                "cpu": {
+                  "architecture": "x86_64",
+                  "maximum_read_bytes": 131072,
+                  "model_names": [
+                    "INTEL(R) XEON(R) PLATINUM 8573C"
+                  ],
+                  "reason": null,
+                  "scope": "reported_CPU_model_not_unique_machine_or_clock_identity",
+                  "source": "/proc/cpuinfo",
+                  "status": "observed",
+                  "vendor_ids": [
+                    "GenuineIntel"
+                  ]
+                },
+                "cuda_available": false,
+                "numpy": "2.3.5",
+                "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+                "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+                "threads": 1,
+                "torch": "2.15.0+cpu",
+                "torch_cuda_build": null
+              },
+              "evidence": [
+                "Reviewed all executable comparison code and tests; exact original five-file scope passes. Full report schema and generated Markdown match. The complete540532-byte archived receipt decodes byte-for-byte to the final author result, and all17 runtime source hashes match the reviewed checkout.",
+                "Corrected focused suite passed13tests and246subtests in12.50s, no skips. Two real runs within that suite perform96optimizer updates. Ruff lint and formatting pass for both code/test files.",
+                "Independent final-source invocation completed28trials with48actual updates in4.535190261s. All28 rows reproduce the author dataset/config/loss/initial-state/final-state/output/quality evidence exactly; timing values are separately observed.",
+                "Independent artifact replay loaded24models and504saved state tensors, verified24initial-state identities, and reproduced48learned outputs bit-for-bit. Eight bilinear outputs match independent scalar half-pixel interpolation within5.960464477539063e-08.56scalar FP64 error/PSNR reconstructions agree, with maximum SSE accumulation difference5.684341886080802e-14.",
+                "Independent original fixture preflight verified10records,20content hashes,5760scalar FP64 box means and32cross-split identity comparisons. Final fixture manifests exactly match those independently generated identities.",
+                "Five initially demonstrated receipt-consistency gaps were corrected and independently retested. Ten final probes reject empty selection snapshots, false CUDA metadata, scale/config disagreement, zero timings, negative training duration, unequal updates, noninteger work counters, changed dataset identity and actual same-shape input/output corruption. Artifacts were restored and reverified afterward.",
+                "Selected model/training bytes remain identical to trusted source hashes. The valid final evidence yields a read-only blocked promotion disposition. No claim of useful quality, production readiness or physical GPU performance is approved."
+              ],
+              "execution_accounting": {
+                "artifact_replay_and_metadata_probes_optimizer_updates": 0,
+                "author_reported_final_study_optimizer_updates": 48,
+                "author_reported_total_optimizer_updates": 432,
+                "corrected_source_focused_tests": {
+                  "actual_optimizer_updates": 96,
+                  "reported_seconds": 12.5,
+                  "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+                  "subtests": 246,
+                  "tests": 13
+                },
+                "corrected_source_independent_study": {
+                  "actual_optimizer_updates": 48,
+                  "receipt_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+                  "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008"
+                },
+                "counter_scope": "Reviewer count covers its two focused suites and two explicitly invoked studies; author counts remain separately attributed to author report. This is not total campaign/session resource accounting.",
+                "initial_source_focused_tests": {
+                  "actual_optimizer_updates": 96,
+                  "reported_seconds": 10.77,
+                  "source_commit": "bc723a83fad654883a151fdb769f1d006e673623",
+                  "subtests": 235,
+                  "tests": 12
+                },
+                "initial_source_independent_study": {
+                  "actual_optimizer_updates": 48,
+                  "matched_author_receipt_sha256": "070206f54dd64a39d5cd281d50fa0a2f55964e6244ac02fbbd744b76515d60ee",
+                  "receipt_sha256": "ddbc8fbce879407e64af82fa5bda68196e79174c62fffb11c93b9bafeeebd46e",
+                  "source_commit": "bc723a83fad654883a151fdb769f1d006e673623"
+                },
+                "reviewer_total_actual_optimizer_updates": 288
+              },
+              "execution_kind": "independent_agent",
+              "final_independent_reproduction": {
+                "accepted_artifact_verifier": {
+                  "optimizer_updates_performed": 0,
+                  "verified_inputs": 20,
+                  "verified_model_states": 24,
+                  "verified_outputs": 56
+                },
+                "author_receipt_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+                "counts": {
+                  "exact_saved_state_output_replays": 48,
+                  "independent_bilinear_outputs": 8,
+                  "independent_metric_images": 56,
+                  "initial_state_identities": 24,
+                  "loaded_models": 24,
+                  "loaded_state_tensors": 504,
+                  "numerically_equal_author_rows": 28,
+                  "raw_input_hashes": 20
+                },
+                "maximum_bilinear_error": 5.960464477539063e-08,
+                "maximum_independent_sse_rounding_delta": 5.684341886080802e-14,
+                "optimizer_updates_performed_by_this_verifier": 0,
+                "promotion": {
+                  "activated": false,
+                  "evidence_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+                  "preserved_selected_configs": {
+                    "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+                    "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+                    "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+                  },
+                  "reasons": [
+                    "Frozen protocol measures original-fixture plumbing only, not representative quality.",
+                    "Two seeds and two held-out images per scale do not establish statistical superiority.",
+                    "Five forward timings exclude deployment costs and do not prove real-time performance.",
+                    "A separately preregistered representative study and independent review are required."
+                  ],
+                  "status": "blocked"
+                },
+                "receipt_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+                "source_bindings": {
+                  "benchmarks/architecture_comparison.py": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+                  "benchmarks/protocols/spatial.json": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+                  "benchmarks/spatial.py": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+                  "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+                  "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+                  "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c",
+                  "src/repixel/data/degradation.py": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+                  "src/repixel/data/manifests.py": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+                  "src/repixel/data/synthetic.py": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+                  "src/repixel/evaluation/spatial_metrics.py": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+                  "src/repixel/models/experimental/attention.py": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+                  "src/repixel/models/experimental/multiscale.py": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+                  "src/repixel/models/experimental/residual_dense.py": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+                  "src/repixel/models/experimental/window_transformer.py": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+                  "src/repixel/models/spatial/cnn.py": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+                  "src/repixel/models/spatial/residual.py": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+                  "src/repixel/models/spatial/upsampling.py": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+                }
+              },
+              "final_supervisor_summary": {
+                "accounting_complete": true,
+                "completed_updates_lower_bound": 48,
+                "elapsed_wall_seconds": 4.535190261001844,
+                "physical_gpu_used": false,
+                "progress": {
+                  "accounting_complete": true,
+                  "attempted_updates": 48,
+                  "completed_trials": 28,
+                  "completed_updates": 48,
+                  "phase": "completed"
+                },
+                "promotion": {
+                  "activated": false,
+                  "evidence_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+                  "preserved_selected_configs": {
+                    "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+                    "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+                    "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+                  },
+                  "reasons": [
+                    "Frozen protocol measures original-fixture plumbing only, not representative quality.",
+                    "Two seeds and two held-out images per scale do not establish statistical superiority.",
+                    "Five forward timings exclude deployment costs and do not prove real-time performance.",
+                    "A separately preregistered representative study and independent review are required."
+                  ],
+                  "status": "blocked"
+                },
+                "request_sha256": "9dee8fb86488970753654a36cbd453c34dbe34116c30907706fdde21d3d2bb51",
+                "reserved_update_budget_retained": 0,
+                "result_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+                "returncode": 0,
+                "status": "completed"
+              },
+              "findings": [],
+              "findings_resolved": [
+                {
+                  "finding": "Equal empty selected configuration snapshots were accepted",
+                  "id": "A049-REVIEW-01",
+                  "resolution": "Both snapshots must equal the SELECTED entries in trusted runtime source bindings"
+                },
+                {
+                  "finding": "CPU-plan receipt could declare CUDA after consistent environment rehash",
+                  "id": "A049-REVIEW-02",
+                  "resolution": "Require exact typed CPU/FP32/one-thread/inter-op/deterministic fields"
+                },
+                {
+                  "finding": "Scale2 row could retain a scale4 model config after config rehash",
+                  "id": "A049-REVIEW-03",
+                  "resolution": "Validate complete scale/family configuration against accepted strict default builder"
+                },
+                {
+                  "finding": "Zero raw forward times and zero summaries were accepted",
+                  "id": "A049-REVIEW-04",
+                  "resolution": "Require strictly positive finite timing samples"
+                },
+                {
+                  "finding": "Negative training duration was accepted",
+                  "id": "A049-REVIEW-05",
+                  "resolution": "Require finite nonnegative duration"
+                }
+              ],
+              "fixture_manifest_identities": {
+                "2": {
+                  "manifest_sha256": "c47ee494f5175bac75628c3e6f872e284f42e8e8ff479d41cad7342402655f29",
+                  "splits": {
+                    "test": [
+                      "a039-s2-3",
+                      "a039-s2-4"
+                    ],
+                    "train": [
+                      "a039-s2-0",
+                      "a039-s2-1"
+                    ],
+                    "validation": [
+                      "a039-s2-2"
+                    ]
+                  }
+                },
+                "4": {
+                  "manifest_sha256": "53b18ad7ef8b217f30a248f3a5754d54d86609e1d33b580df9580bb0f3cdce54",
+                  "splits": {
+                    "test": [
+                      "a039-s4-3",
+                      "a039-s4-4"
+                    ],
+                    "train": [
+                      "a039-s4-0",
+                      "a039-s4-1"
+                    ],
+                    "validation": [
+                      "a039-s4-2"
+                    ]
+                  }
+                }
+              },
+              "fixture_preflight": {
+                "independent_box_means": 5760,
+                "raw_content_hashes": 20,
+                "records": 10,
+                "source_identity_crosschecks": 32
+              },
+              "independent_verifier_sha256": "bc6260844cdceeaa933cca83f4a3bd3da5ed4bce891bd29c73bc3fd6e5008e56",
+              "independent_verifier_source": "\"\"\"Reviewer-owned artifact replay; no optimizer or model selection is performed.\"\"\"\nimport argparse\nimport hashlib\nimport importlib\nimport importlib.util\nimport json\nimport math\nfrom pathlib import Path\nimport statistics\nimport sys\n\nimport numpy as np\nimport torch\n\n\ndef canonical(value):\n    return hashlib.sha256(\n        json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False,\n                   allow_nan=False).encode()\n    ).hexdigest()\n\n\ndef array_identity(array):\n    meta = {\"dtype\": array.dtype.str, \"shape\": list(array.shape)}\n    body = json.dumps(meta, sort_keys=True, separators=(\",\", \":\")).encode() + b\"\\n\"\n    return {**meta, \"sha256\": hashlib.sha256(body + array.tobytes(order=\"C\")).hexdigest()}\n\n\ndef direct_bilinear(array, scale):\n    channels, height, width = array.shape\n    out = np.empty((channels, height * scale, width * scale), dtype=np.float32)\n    for y in range(height * scale):\n        p = (y + 0.5) / scale - 0.5\n        y0 = math.floor(p)\n        ay = p - y0\n        for x in range(width * scale):\n            q = (x + 0.5) / scale - 0.5\n            x0 = math.floor(q)\n            ax = q - x0\n            for c in range(channels):\n                out[c, y, x] = math.fsum(\n                    float(array[c, max(0, min(height - 1, y0 + dy)),\n                                max(0, min(width - 1, x0 + dx))])\n                    * ((1 - ay) if dy == 0 else ay)\n                    * ((1 - ax) if dx == 0 else ax)\n                    for dy in (0, 1) for dx in (0, 1)\n                )\n    return out\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"source\", type=Path)\n    parser.add_argument(\"result\", type=Path)\n    parser.add_argument(\"expected_fixtures\", type=Path)\n    parser.add_argument(\"output\", type=Path)\n    parser.add_argument(\"--compare\", type=Path)\n    args = parser.parse_args()\n    source = args.source.resolve()\n    sys.path.insert(0, str(source / \"src\"))\n    spec = importlib.util.spec_from_file_location(\n        \"reviewed_comparison\", source / \"benchmarks/architecture_comparison.py\"\n    )\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    receipt = json.loads((args.result / \"result.json\").read_text())\n    expected = json.loads(args.expected_fixtures.read_text())\n    sources = module.source_bindings()\n    digest = canonical(receipt)\n    assert receipt[\"sources\"] == sources\n    assert module.validate_receipt(receipt, expected_receipt_hash=digest,\n                                   expected_source_bindings=sources)\n    checked = module.verify_artifacts(args.result, expected_receipt_hash=digest,\n                                      expected_source_bindings=sources)\n    torch.set_num_threads(1)\n    torch.set_num_interop_threads(1)\n    torch.use_deterministic_algorithms(True)\n    counts = {\"raw_input_hashes\": 0, \"loaded_models\": 0, \"loaded_state_tensors\": 0,\n              \"initial_state_identities\": 0, \"exact_saved_state_output_replays\": 0,\n              \"independent_bilinear_outputs\": 0, \"independent_metric_images\": 0,\n              \"numerically_equal_author_rows\": 0}\n    max_sse_delta = 0.0\n    max_bilinear_error = 0.0\n    arrays = {}\n    for scale, dataset in receipt[\"datasets\"].items():\n        assert canonical(dataset[\"manifest\"]) == expected[scale][\"manifest_sha256\"]\n        assert dataset[\"manifest\"][\"records\"] == expected[scale][\"records\"]\n        for record in dataset[\"manifest\"][\"records\"]:\n            for key in (\"lr\", \"hr\"):\n                desc = record[key]\n                raw = (args.result / dataset[\"directory\"] / desc[\"path\"]).read_bytes()\n                array = np.frombuffer(raw, dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n                assert array_identity(array)[\"sha256\"] == desc[\"sha256\"]\n                arrays[(int(scale), record[\"sample_id\"], key)] = array\n                counts[\"raw_input_hashes\"] += 1\n    selected = {path: hashlib.sha256((source / path).read_bytes()).hexdigest()\n                for path in module.SELECTED}\n    assert receipt[\"selected_before\"] == receipt[\"selected_after\"] == selected\n    assert sum(row[\"completed_updates\"] for row in receipt[\"rows\"]) == 48\n    for row in receipt[\"rows\"]:\n        scale = row[\"scale\"]\n        model = None\n        if row[\"family\"] != \"bilinear\":\n            torch.manual_seed(row[\"seed\"])\n            factory = importlib.import_module(module.FAMILIES[row[\"family\"]])\n            assert row[\"config\"] == factory.default_config(scale)\n            model = factory.build_model(row[\"config\"])\n            initial = {name: array_identity(t.detach().numpy())\n                       for name, t in sorted(model.state_dict().items())}\n            assert canonical(initial) == row[\"initial_state_sha256\"]\n            counts[\"initial_state_identities\"] += 1\n            assert sum(p.numel() for p in model.parameters()) == row[\"parameters\"]\n            with np.load(args.result / row[\"state_file\"], allow_pickle=False) as archive:\n                weights = {name: torch.from_numpy(archive[name].copy())\n                           for name in archive.files}\n                counts[\"loaded_state_tensors\"] += len(weights)\n            model.load_state_dict(weights, strict=True)\n            model.eval()\n            counts[\"loaded_models\"] += 1\n        independent_sse = []\n        independent_count = []\n        for index, sample_id in enumerate(row[\"heldout_ids\"]):\n            lr = arrays[(scale, sample_id, \"lr\")]\n            hr = arrays[(scale, sample_id, \"hr\")]\n            desc = row[\"predictions\"][index]\n            prediction = np.fromfile(args.result / desc[\"path\"], dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n            if model is None:\n                direct = direct_bilinear(lr, scale)\n                error = float(np.max(np.abs(direct - prediction)))\n                max_bilinear_error = max(max_bilinear_error, error)\n                assert error <= 2e-7, error\n                counts[\"independent_bilinear_outputs\"] += 1\n            else:\n                with torch.inference_mode():\n                    replay = model(torch.from_numpy(lr.copy()).unsqueeze(0)).numpy()[0]\n                assert np.array_equal(prediction, replay)\n                counts[\"exact_saved_state_output_replays\"] += 1\n            sse = math.fsum((float(p) - float(t)) ** 2\n                            for p, t in zip(prediction.flat, hr.flat, strict=True))\n            count = prediction.size\n            metric = row[\"quality\"][\"per_image\"][index][\"metrics\"][\"psnr\"]\n            max_sse_delta = max(max_sse_delta, abs(metric[\"squared_error_sum\"] - sse))\n            assert math.isclose(metric[\"squared_error_sum\"], sse, rel_tol=1e-14, abs_tol=1e-14)\n            assert metric[\"element_count\"] == count\n            expected_psnr = -10 * math.log10(sse / count) if sse else \"infinity\"\n            assert expected_psnr == metric[\"value\"] or math.isclose(expected_psnr, metric[\"value\"], abs_tol=1e-12)\n            independent_sse.append(sse)\n            independent_count.append(count)\n            counts[\"independent_metric_images\"] += 1\n        mse = math.fsum(independent_sse) / sum(independent_count)\n        assert math.isclose(mse, row[\"quality\"][\"pooled_mse\"], rel_tol=1e-14)\n        samples = row[\"latency\"][\"samples_seconds\"]\n        assert len(samples) == 5 and all(math.isfinite(t) and t > 0 for t in samples)\n        assert statistics.median(samples) == row[\"latency\"][\"median_seconds\"]\n        assert max(samples) == row[\"latency\"][\"p95_seconds\"]\n    compare_hash = None\n    if args.compare:\n        other = json.loads((args.compare / \"result.json\").read_text())\n        compare_hash = canonical(other)\n        assert receipt[\"datasets\"] == other[\"datasets\"]\n        assert receipt[\"sources\"] == other[\"sources\"]\n        for left, right in zip(receipt[\"rows\"], other[\"rows\"], strict=True):\n            for key in (\"family\", \"scale\", \"seed\", \"config\", \"parameters\", \"completed_updates\",\n                        \"initial_state_sha256\", \"final_state\", \"final_state_sha256\", \"losses\",\n                        \"predictions\", \"quality\", \"heldout_ids\"):\n                assert left[key] == right[key], (left[\"family\"], left[\"scale\"], key)\n            counts[\"numerically_equal_author_rows\"] += 1\n    result = {\"receipt_sha256\": digest, \"source_bindings\": sources,\n              \"author_receipt_sha256\": compare_hash, \"counts\": counts,\n              \"accepted_artifact_verifier\": checked,\n              \"maximum_independent_sse_rounding_delta\": max_sse_delta,\n              \"maximum_bilinear_error\": max_bilinear_error,\n              \"optimizer_updates_performed_by_this_verifier\": 0,\n              \"promotion\": module.promotion_decision(receipt, expected_receipt_hash=digest,\n                                                      expected_source_bindings=sources)}\n    args.output.write_text(json.dumps(result, indent=2) + \"\\n\")\n    print(json.dumps({key: value for key, value in result.items() if key != \"source_bindings\"}, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+              "limitations": [
+                "This tests original fixtures with two training images and two held-out families per scale, two seeds and two updates. It does not establish useful image quality, representative generalization, S1 promotion or production maturity.",
+                "Timing is descriptive on a shared CPU host with fixed family order/five samples. No unique host/clock identity, peak-memory measurement, reliable confidence intervals, deployment latency or physical GPU measurement is established.",
+                "The actual final run has worse2x distortion than bilinear and sub0.001dB4x changes; no candidate is promoted.",
+                "Raw reviewer and author arrays/state files are task-local. The author durable receipt/source recipe permits regeneration; cross-platform or dependency-version equality is not guaranteed.",
+                "Safe diagnostic NumPy state replay does not widen accepted A027/A038 checkpoint/inference APIs. Trusted hashes establish integrity, not cryptographically authenticated execution.",
+                "Initial review checks refer to bc723a83; final acceptance refers to bf633354 executable and6dfc9c9 report. Historical timing/receipts were not relabeled as final-source execution.",
+                "No canonical state, accepted prior report, source implementation, selected configuration or policy was authored/modified by this reviewer. Only this new review receipt is committed by the reviewer."
+              ],
+              "recorded_at": "2026-12-02T04:13:49.134636+00:00",
+              "report_integrity": {
+                "files": {
+                  ".agents/reports/agents/049.json": {
+                    "bytes": 11551,
+                    "sha256": "66d4342c82729aa376a8cd2c0876b77258f19344f5af5943cbc6320ca91bd030"
+                  },
+                  ".agents/reports/agents/049.md": {
+                    "bytes": 11118,
+                    "sha256": "fc60b07a0fc792b6b2103cd4dec4b421c77b55473b26f5a1270358f749c0c76b"
+                  },
+                  "benchmarks/architecture_comparison.py": {
+                    "bytes": 38380,
+                    "sha256": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a"
+                  },
+                  "evaluation/architecture_promotion.md": {
+                    "bytes": 87105,
+                    "sha256": "5288fcc771e4e5b670afef60a7f77c1eccf190f1f96dbf22ead893f23077a1fd"
+                  },
+                  "tests/test_architecture_comparison.py": {
+                    "bytes": 14751,
+                    "sha256": "5d74d558e75240008e3d650cca86d52a3b2f4a6827eaa5ed500c8ed57ba5f509"
+                  }
+                },
+                "report_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+                "retained_receipt_bytes": 540532,
+                "retained_receipt_file_sha256": "b64ef9a3b2281bd1d201428c3e4c943020a2952303586759994b2e5716e0dd35",
+                "retained_receipt_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+                "runtime_source_count": 17,
+                "scope": "{\n  \"assignment\": \"A049\",\n  \"base\": \"a543125a58e2df88fd221fe88091fc9febc1ac22\",\n  \"head\": \"6dfc9c9e50434ee953e0cb16db24cf87f351e70e\",\n  \"changed_files\": [\n    \".agents/reports/agents/049.json\",\n    \".agents/reports/agents/049.md\",\n    \"benchmarks/architecture_comparison.py\",\n    \"evaluation/architecture_promotion.md\",\n    \"tests/test_architecture_comparison.py\"\n  ],\n  \"scope_violations\": [],\n  \"passed\": true\n}\n"
+              },
+              "report_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+              "review_checkout_commit": "d3ad88d6b972f73be9d356e2ad042d7b72e00049",
+              "reviewed_at": "2026-12-02T04:12:41.945214+00:00",
+              "reviewer": "review06-comparison-d483",
+              "reviewer_execution_identity": "/root/review06_comparison",
+              "role": "Independent support reviewer for A049; sixth actual worker in this renewed session, not another original assignment attempt",
+              "runtime_source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+              "schema_version": 1,
+              "source_commit": "6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+              "status": "approved",
+              "tests_passed": true,
+              "verifier_fixture_preparation": "Use the matching accepted benchmarks/spatial.py make_fixture for scales2and4 in separate new task-owned directories; record each canonical manifest digest and records into expected-fixtures.json. The exact expected digests and split IDs are retained above. The earlier independent scalar mean and raw-content checks are separately counted."
+            }
+          ],
           "started_at": "2026-12-02T03:38:39.702191+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -103817,9 +104218,632 @@
       ],
       "id": "A049",
       "objective": "Compare candidates with consistent splits, seeds, budgets and hardware accounting.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "049",
+        "alternatives_considered": [
+          "Deferred representative S1/A1/O1 studies and learned perceptual metrics because their data, budgets and promotion prerequisites are not established.",
+          "Rejected mixing A039 public inference timings with A048 model-forward timings; all A049 rows use one explicitly declared forward boundary.",
+          "Stored complete receipt once in scoped promotion documentation instead of duplicating it inside canonical-state reports."
+        ],
+        "benchmark_methodology": [
+          "Final source bf633354653cb59a79017236d3fc0475d90b0008; complete plan, exact transitive sources, dataset manifests, full configs, environment and selected files bound before work.",
+          "Each scale reuses original2train/1 unused-validation/2 test images.24 neural trials use2SGD/MSE updates each; four bilinear controls use0updates. Same data and seeds, unequal parameter/compute costs.",
+          "Per-image unclipped linear-SDR FP32 predictions measured with accepted FP64 pooled-MSE/PSNR and Gaussian11 SSIM; five raw CPU forward timings per trial with one warmup."
+        ],
+        "benchmark_results": [
+          "Final study:28 completed trials;48 actual updates; supervisor wall4.478369527s; no physical GPU. Canonical receipt SHA256 4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0.",
+          "All trained2x candidates worsen held-out pooled PSNR versus bilinear.4x changes are below0.001dB. No quality or latency ranking/promotion is supported.",
+          "Contributor development accounting:48 preliminary +96 initial-failing-tests +96 first-passing-tests +48 initial-measured-study +96 corrected-tests +48 final-measured-study =432 actual updates. Only48belong to final retained study; reviewer work is separate.",
+          "Complete540532-byte final receipt is archived zlib/base64 in evaluation/architecture_promotion.md, exact file SHA256 b64ef9a3b2281bd1d201428c3e4c943020a2952303586759994b2e5716e0dd35; raw artifacts remain in task-owned .a049-final-02."
+        ],
+        "commands_executed": [
+          "python -m ruff format benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+          "python -m ruff check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+          "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= python -m pytest -q -ra tests/test_architecture_comparison.py",
+          "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= python benchmarks/architecture_comparison.py --output .a049-final-02",
+          "Inline verify_artifacts against caller-trusted final receipt/source identities:20 inputs/56 outputs/24 states; zero optimizer updates."
+        ],
+        "commit_references": [
+          "Base a543125a58e2df88fd221fe88091fc9febc1ac22",
+          "Initial executable bc723a83fad654883a151fdb769f1d006e673623; corrected executable bf633354653cb59a79017236d3fc0475d90b0008. Coordinator records final report/integration SHA separately."
+        ],
+        "completion_evidence": [
+          "13 focused tests/246 subtests passed with real CPU work, deterministic repeated states/outputs and all independent-review consistency regressions.",
+          "Final source-bound28-trial/48-update study and20input/56 output/24 state verification completed; full receipt and exact reproduction instructions retained.",
+          "All five changes stay within original A049 scope; this authored completion still requires independent acceptance."
+        ],
+        "context_received": [
+          "AGENTS.md; PROJECT_STATUS.md and HANDOFF.md; complete A049 context and registry criteria; Wave4 concise handoff and approved transition.",
+          "Accepted A039 source/fixture protocol, six model builders and A048 supervision/measurement contracts.",
+          "Parent-authorized continuation support for the existing A049 attempt without start/claim/import/state mutation; exact five-file scope."
+        ],
+        "decisions": [
+          "Freeze 2x/4x, seeds49/97, two SGD/MSE updates per neural trial, shared A039 source-disjoint fixtures, one warmup/five synchronous forward samples.",
+          "Use a fresh supervised CPU process, monotonic60s wall/55s CPU limits, exact actual-update progress and retained uncertain reservations on timeout.",
+          "Persist raw inputs/outputs and safe NumPy state arrays; validate caller-trusted source/result hashes and reconstruct metrics.",
+          "Promotion is a read-only blocked disposition; no selected configuration, model factory, policy or weight activation."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial focused suite:1failed,11passed,235 subtests; the failure was verifier shape adaptation, not failed model training. No preliminary result is relabeled as final-source evidence."
+        ],
+        "files_created": [
+          "benchmarks/architecture_comparison.py",
+          "evaluation/architecture_promotion.md",
+          "tests/test_architecture_comparison.py",
+          ".agents/reports/agents/049.json",
+          ".agents/reports/agents/049.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Use source commit and runtime SHA in evaluation/architecture_promotion.md; decode retained receipt, run the frozen CLI into a new directory, verify artifacts and compare deterministic fields.",
+          "Preserve selected configs and explicit promotion block; do not combine older A039/A048 datasets or timing protocols with A049.",
+          "Do not reallocate/restart/import A049; submit truthful supplemental completed report through the existing attempt after independent review."
+        ],
+        "implementation_details": [
+          "Public default_plan/validate_plan/run_comparison APIs enforce the frozen28-trial protocol and create immutable new output directories.",
+          "compare_rows rejects source/data/seed/scale/environment/training/evaluation/timing mismatch and incomplete budgets. validate_receipt validates complete grid, actual counts, state/config hashes and raw metric/timing summaries.",
+          "verify_artifacts validates20actual input arrays,56raw predictions and24safe model states; recomputes PSNR/SSIM and rejects same-shape byte corruption, path escapes, symlinks and compressed/oversized state archives.",
+          "Reproduction tests compare all model configs, losses, final states, output hashes and metric records exactly across two fresh CPU runs.",
+          "Receipt validation binds selected snapshots to source hashes, exact typed CPU environment, complete strict-builder configs and positive finite timings/nonnegative training duration. No model allocation or optimizer work occurs in validation."
+        ],
+        "initial_repository_state": {
+          "accepted_assignments": 48,
+          "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+          "contributor": "/root/a049_continue, actual supplemental worker 4 in the renewed session; original start event is not attributed to this contributor",
+          "task": "A049 already running as attempt 1; prior worker status unknown"
+        },
+        "limitations": [
+          "Two held-out families, two seeds and two optimizer updates prove diagnostic plumbing only, not S1, useful quality, representative performance or statistical superiority.",
+          "Fixed family timing order and five samples provide descriptive synchronous CPU-forward costs only. Peak memory, physical-GPU measurements, learned perceptual scores and confidence intervals are unmeasured.",
+          "Raw arrays/state files are private task artifacts; the durable receipt and frozen executable regenerate them. Cross-version/platform numerical reproduction is not guaranteed.",
+          "Safe diagnostic NumPy state files do not extend accepted A027/A038 checkpoint or inference factories. Hashes verify byte identity, not authenticated execution.",
+          "The earlier A049 external worker remains unconfirmed; this supplemental contribution does not reset or relabel its attempt history."
+        ],
+        "next_acceptance_criteria": [
+          "Independent reviewer verifies original-data fairness, budget/data mismatch refusal, full raw-artifact hashes/metrics, unchanged selected configs and source-bound reproduction.",
+          "A050 then requires separate report-bound acceptance before any Wave6 transition."
+        ],
+        "next_tasks": [
+          "A050 independently audits architecture claims and the retained source-bound comparison.",
+          "Coordinator reconciles any concurrent A049 publication, independently reviews this contribution, and records acceptance only after all original criteria pass."
+        ],
+        "objective": "Compare six accepted architecture implementations and bilinear using matched original data, seeds and finite optimizer budgets; retain reproducible evidence and refuse unsupported promotion.",
+        "problems_encountered": [
+          "Artifact verifier initially passed list shape to tuple-only content_digest; corrected before final source and verified with real byte-corruption tests.",
+          "Independent reviewer reproduced five validation gaps under deliberately rehashed metadata. All were fixed with eleven concrete regression cases and a fresh final study on corrected executable bytes."
+        ],
+        "problems_investigated": [
+          "A048 excludes the selected CNN/residual and common bilinear adapter.",
+          "Equal training updates need not mean equal parameters, compute or timing cost.",
+          "Data, source, preprocessing, seed, budget or partial-trial mismatch can invalidate comparisons.",
+          "Claims need durable source-bound evidence while tiny original studies cannot justify useful-quality promotion."
+        ],
+        "reasoning": "One frozen original-data study makes implementation comparison reviewable without confusing diagnostic execution with model promotion. Actual work and retained numeric identities remain distinct from uncertain quality, timing and cross-environment claims.",
+        "research_conducted": [
+          "Inspected accepted local A039/A048 implementations and complete model default_config/build_model/to_config contracts; no external sources or assets acquired."
+        ],
+        "specialization": "Controlled experiment analyst",
+        "status": "completed",
+        "technical_debt": [
+          "Representative original or approved external held-out corpus and larger separately authorized preregistered study are required before model promotion.",
+          "Evaluate deployment boundaries, variance and real device measurements separately from this CPU diagnostic."
+        ],
+        "test_results": [
+          "Corrected focused suite:13 tests and246subtests passed in12.09 seconds; no skips. Two fresh comparisons perform96actual optimizer updates and reproduce every checked numeric field.",
+          "One earlier focused invocation performed96updates but failed one artifact-verifier test because the accepted content_digest requires tuple shape, not JSON list; fixed and rerun in full.",
+          "Ruff formatting and lint passed; standard-library --plan subprocess, immediate actual timeout, duplicate-output refusal and consistently rehashed malformed receipt cases execute.",
+          "Independent-review receipt consistency findings were fixed; eleven rehashed regressions cover selected source snapshots, device/dtype/threads/determinism, full scale/family/config identity, zero timing and invalid training duration."
+        ],
+        "tests_executed": [
+          "13 focused tests with246subtests: frozen plans/resource rejection; stdlib plan CLI; actual timeout; full candidate-grid training; deterministic reproduction; byte/state corruption; budget/data/source mismatches; eleven independent-review metadata regressions; blocked read-only promotion."
+        ],
+        "tools_used": [
+          "exec_command/apply_patch",
+          "Python3.12 CPU PyTorch/NumPy/pytest/Ruff/jsonschema",
+          "Git scoped detached commits",
+          "Collaboration messages to coordinator and independent reviewer"
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-02T04:13:49.113642+00:00",
+          "report": {
+            "agent_id": "049",
+            "alternatives_considered": [
+              "Deferred representative S1/A1/O1 studies and learned perceptual metrics because their data, budgets and promotion prerequisites are not established.",
+              "Rejected mixing A039 public inference timings with A048 model-forward timings; all A049 rows use one explicitly declared forward boundary.",
+              "Stored complete receipt once in scoped promotion documentation instead of duplicating it inside canonical-state reports."
+            ],
+            "benchmark_methodology": [
+              "Final source bf633354653cb59a79017236d3fc0475d90b0008; complete plan, exact transitive sources, dataset manifests, full configs, environment and selected files bound before work.",
+              "Each scale reuses original2train/1 unused-validation/2 test images.24 neural trials use2SGD/MSE updates each; four bilinear controls use0updates. Same data and seeds, unequal parameter/compute costs.",
+              "Per-image unclipped linear-SDR FP32 predictions measured with accepted FP64 pooled-MSE/PSNR and Gaussian11 SSIM; five raw CPU forward timings per trial with one warmup."
+            ],
+            "benchmark_results": [
+              "Final study:28 completed trials;48 actual updates; supervisor wall4.478369527s; no physical GPU. Canonical receipt SHA256 4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0.",
+              "All trained2x candidates worsen held-out pooled PSNR versus bilinear.4x changes are below0.001dB. No quality or latency ranking/promotion is supported.",
+              "Contributor development accounting:48 preliminary +96 initial-failing-tests +96 first-passing-tests +48 initial-measured-study +96 corrected-tests +48 final-measured-study =432 actual updates. Only48belong to final retained study; reviewer work is separate.",
+              "Complete540532-byte final receipt is archived zlib/base64 in evaluation/architecture_promotion.md, exact file SHA256 b64ef9a3b2281bd1d201428c3e4c943020a2952303586759994b2e5716e0dd35; raw artifacts remain in task-owned .a049-final-02."
+            ],
+            "commands_executed": [
+              "python -m ruff format benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+              "python -m ruff check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+              "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= python -m pytest -q -ra tests/test_architecture_comparison.py",
+              "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= python benchmarks/architecture_comparison.py --output .a049-final-02",
+              "Inline verify_artifacts against caller-trusted final receipt/source identities:20 inputs/56 outputs/24 states; zero optimizer updates."
+            ],
+            "commit_references": [
+              "Base a543125a58e2df88fd221fe88091fc9febc1ac22",
+              "Initial executable bc723a83fad654883a151fdb769f1d006e673623; corrected executable bf633354653cb59a79017236d3fc0475d90b0008. Coordinator records final report/integration SHA separately."
+            ],
+            "completion_evidence": [
+              "13 focused tests/246 subtests passed with real CPU work, deterministic repeated states/outputs and all independent-review consistency regressions.",
+              "Final source-bound28-trial/48-update study and20input/56 output/24 state verification completed; full receipt and exact reproduction instructions retained.",
+              "All five changes stay within original A049 scope; this authored completion still requires independent acceptance."
+            ],
+            "context_received": [
+              "AGENTS.md; PROJECT_STATUS.md and HANDOFF.md; complete A049 context and registry criteria; Wave4 concise handoff and approved transition.",
+              "Accepted A039 source/fixture protocol, six model builders and A048 supervision/measurement contracts.",
+              "Parent-authorized continuation support for the existing A049 attempt without start/claim/import/state mutation; exact five-file scope."
+            ],
+            "decisions": [
+              "Freeze 2x/4x, seeds49/97, two SGD/MSE updates per neural trial, shared A039 source-disjoint fixtures, one warmup/five synchronous forward samples.",
+              "Use a fresh supervised CPU process, monotonic60s wall/55s CPU limits, exact actual-update progress and retained uncertain reservations on timeout.",
+              "Persist raw inputs/outputs and safe NumPy state arrays; validate caller-trusted source/result hashes and reconstruct metrics.",
+              "Promotion is a read-only blocked disposition; no selected configuration, model factory, policy or weight activation."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial focused suite:1failed,11passed,235 subtests; the failure was verifier shape adaptation, not failed model training. No preliminary result is relabeled as final-source evidence."
+            ],
+            "files_created": [
+              "benchmarks/architecture_comparison.py",
+              "evaluation/architecture_promotion.md",
+              "tests/test_architecture_comparison.py",
+              ".agents/reports/agents/049.json",
+              ".agents/reports/agents/049.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Use source commit and runtime SHA in evaluation/architecture_promotion.md; decode retained receipt, run the frozen CLI into a new directory, verify artifacts and compare deterministic fields.",
+              "Preserve selected configs and explicit promotion block; do not combine older A039/A048 datasets or timing protocols with A049.",
+              "Do not reallocate/restart/import A049; submit truthful supplemental completed report through the existing attempt after independent review."
+            ],
+            "implementation_details": [
+              "Public default_plan/validate_plan/run_comparison APIs enforce the frozen28-trial protocol and create immutable new output directories.",
+              "compare_rows rejects source/data/seed/scale/environment/training/evaluation/timing mismatch and incomplete budgets. validate_receipt validates complete grid, actual counts, state/config hashes and raw metric/timing summaries.",
+              "verify_artifacts validates20actual input arrays,56raw predictions and24safe model states; recomputes PSNR/SSIM and rejects same-shape byte corruption, path escapes, symlinks and compressed/oversized state archives.",
+              "Reproduction tests compare all model configs, losses, final states, output hashes and metric records exactly across two fresh CPU runs.",
+              "Receipt validation binds selected snapshots to source hashes, exact typed CPU environment, complete strict-builder configs and positive finite timings/nonnegative training duration. No model allocation or optimizer work occurs in validation."
+            ],
+            "initial_repository_state": {
+              "accepted_assignments": 48,
+              "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+              "contributor": "/root/a049_continue, actual supplemental worker 4 in the renewed session; original start event is not attributed to this contributor",
+              "task": "A049 already running as attempt 1; prior worker status unknown"
+            },
+            "limitations": [
+              "Two held-out families, two seeds and two optimizer updates prove diagnostic plumbing only, not S1, useful quality, representative performance or statistical superiority.",
+              "Fixed family timing order and five samples provide descriptive synchronous CPU-forward costs only. Peak memory, physical-GPU measurements, learned perceptual scores and confidence intervals are unmeasured.",
+              "Raw arrays/state files are private task artifacts; the durable receipt and frozen executable regenerate them. Cross-version/platform numerical reproduction is not guaranteed.",
+              "Safe diagnostic NumPy state files do not extend accepted A027/A038 checkpoint or inference factories. Hashes verify byte identity, not authenticated execution.",
+              "The earlier A049 external worker remains unconfirmed; this supplemental contribution does not reset or relabel its attempt history."
+            ],
+            "next_acceptance_criteria": [
+              "Independent reviewer verifies original-data fairness, budget/data mismatch refusal, full raw-artifact hashes/metrics, unchanged selected configs and source-bound reproduction.",
+              "A050 then requires separate report-bound acceptance before any Wave6 transition."
+            ],
+            "next_tasks": [
+              "A050 independently audits architecture claims and the retained source-bound comparison.",
+              "Coordinator reconciles any concurrent A049 publication, independently reviews this contribution, and records acceptance only after all original criteria pass."
+            ],
+            "objective": "Compare six accepted architecture implementations and bilinear using matched original data, seeds and finite optimizer budgets; retain reproducible evidence and refuse unsupported promotion.",
+            "problems_encountered": [
+              "Artifact verifier initially passed list shape to tuple-only content_digest; corrected before final source and verified with real byte-corruption tests.",
+              "Independent reviewer reproduced five validation gaps under deliberately rehashed metadata. All were fixed with eleven concrete regression cases and a fresh final study on corrected executable bytes."
+            ],
+            "problems_investigated": [
+              "A048 excludes the selected CNN/residual and common bilinear adapter.",
+              "Equal training updates need not mean equal parameters, compute or timing cost.",
+              "Data, source, preprocessing, seed, budget or partial-trial mismatch can invalidate comparisons.",
+              "Claims need durable source-bound evidence while tiny original studies cannot justify useful-quality promotion."
+            ],
+            "reasoning": "One frozen original-data study makes implementation comparison reviewable without confusing diagnostic execution with model promotion. Actual work and retained numeric identities remain distinct from uncertain quality, timing and cross-environment claims.",
+            "research_conducted": [
+              "Inspected accepted local A039/A048 implementations and complete model default_config/build_model/to_config contracts; no external sources or assets acquired."
+            ],
+            "specialization": "Controlled experiment analyst",
+            "status": "completed",
+            "technical_debt": [
+              "Representative original or approved external held-out corpus and larger separately authorized preregistered study are required before model promotion.",
+              "Evaluate deployment boundaries, variance and real device measurements separately from this CPU diagnostic."
+            ],
+            "test_results": [
+              "Corrected focused suite:13 tests and246subtests passed in12.09 seconds; no skips. Two fresh comparisons perform96actual optimizer updates and reproduce every checked numeric field.",
+              "One earlier focused invocation performed96updates but failed one artifact-verifier test because the accepted content_digest requires tuple shape, not JSON list; fixed and rerun in full.",
+              "Ruff formatting and lint passed; standard-library --plan subprocess, immediate actual timeout, duplicate-output refusal and consistently rehashed malformed receipt cases execute.",
+              "Independent-review receipt consistency findings were fixed; eleven rehashed regressions cover selected source snapshots, device/dtype/threads/determinism, full scale/family/config identity, zero timing and invalid training duration."
+            ],
+            "tests_executed": [
+              "13 focused tests with246subtests: frozen plans/resource rejection; stdlib plan CLI; actual timeout; full candidate-grid training; deterministic reproduction; byte/state corruption; budget/data/source mismatches; eleven independent-review metadata regressions; blocked read-only promotion."
+            ],
+            "tools_used": [
+              "exec_command/apply_patch",
+              "Python3.12 CPU PyTorch/NumPy/pytest/Ruff/jsonschema",
+              "Git scoped detached commits",
+              "Collaboration messages to coordinator and independent reviewer"
+            ]
+          },
+          "sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81"
+        }
+      ],
+      "review": {
+        "adversarial_results": {
+          "CPU_plan_CUDA_receipt": {
+            "error": "environment device violates the frozen CPU contract",
+            "rejected": true
+          },
+          "all_zero_latency": {
+            "error": "invalid timing samples",
+            "rejected": true
+          },
+          "changed_dataset_identity": {
+            "error": "row dataset differs",
+            "rejected": true
+          },
+          "empty_selection_snapshots": {
+            "error": "selected configuration snapshots differ from bound sources",
+            "rejected": true
+          },
+          "float_step_counter": {
+            "error": "work and parameter counters must be integers",
+            "rejected": true
+          },
+          "negative_training_seconds": {
+            "error": "training duration must be finite and nonnegative",
+            "rejected": true
+          },
+          "row_scale2_config_scale4": {
+            "error": "model configuration differs from the scale/family strict builder",
+            "rejected": true
+          },
+          "same_shape_input": {
+            "error": "actual dataset content differs, even if geometry matches",
+            "rejected": true
+          },
+          "same_shape_output": {
+            "error": "prediction bytes differ",
+            "rejected": true
+          },
+          "unequal_neural_updates": {
+            "error": "incomplete or unequal optimizer budget",
+            "rejected": true
+          }
+        },
+        "canonical_detached_state_sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+        "command_working_directory": "/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison",
+        "commands_executed": [
+          {
+            "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python -m pytest -q -ra tests/test_architecture_comparison.py > /workspace/scratch/d483d52bcaa5/review06/focused-v2.log 2>&1",
+            "exit_code": 0,
+            "result": "13passed,246subtests,12.50s;96updates",
+            "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008"
+          },
+          {
+            "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python benchmarks/architecture_comparison.py --output /workspace/scratch/d483d52bcaa5/review06/reproduction-v2 > /workspace/scratch/d483d52bcaa5/review06/reproduction-v2.log 2>&1",
+            "exit_code": 0,
+            "result": "28trials,48updates,4.535190261s supervisor wall",
+            "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008"
+          },
+          {
+            "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py && /workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff format --check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+            "exit_code": 0,
+            "result": "all checks passed;2files already formatted"
+          },
+          {
+            "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python scripts/validate_scope.py A049 a543125a58e2df88fd221fe88091fc9febc1ac22 6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+            "exit_code": 0,
+            "result": "exact5files;no violations"
+          },
+          {
+            "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python /workspace/scratch/d483d52bcaa5/review06/independent_check.py /workspace/scratch/d483d52bcaa5/worktrees/review06_comparison /workspace/scratch/d483d52bcaa5/review06/reproduction-v2 /workspace/scratch/d483d52bcaa5/review06/expected-fixtures.json /workspace/scratch/d483d52bcaa5/review06/independent-v2.json --compare /workspace/scratch/d483d52bcaa5/worktrees/a049/.a049-final-02",
+            "exit_code": 0,
+            "result": "20input hashes,24strict models/504tensors,48exact learned output replays,8scalar bilinear checks,56independent metrics,28author numeric rows"
+          },
+          {
+            "command": "Inline independent JSON Schema/renderer/base64-zlib receipt/source-hash verifier",
+            "exit_code": 0,
+            "result": "report schema/rendering passes;540532receipt bytes and17runtime hashes verified"
+          },
+          {
+            "command": "Inline10case independent receipt/raw-byte mutation verifier with actual owned artifact restoration",
+            "exit_code": 0,
+            "result": "10rejects;20inputs56outputs24states reverified after restore"
+          }
+        ],
+        "decision": "Approve A049 under its original acceptance criteria: matched bounded CPU comparison, reproducible source-bound diagnostic evidence, rejection of inconsistent data/budgets, explicit uncertainty, unchanged selected configurations and blocked promotion. This independent review does not mutate canonical state or approve a Wave6 transition.",
+        "environment": {
+          "cpu": {
+            "architecture": "x86_64",
+            "maximum_read_bytes": 131072,
+            "model_names": [
+              "INTEL(R) XEON(R) PLATINUM 8573C"
+            ],
+            "reason": null,
+            "scope": "reported_CPU_model_not_unique_machine_or_clock_identity",
+            "source": "/proc/cpuinfo",
+            "status": "observed",
+            "vendor_ids": [
+              "GenuineIntel"
+            ]
+          },
+          "cuda_available": false,
+          "numpy": "2.3.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "threads": 1,
+          "torch": "2.15.0+cpu",
+          "torch_cuda_build": null
+        },
+        "evidence": [
+          "Reviewed all executable comparison code and tests; exact original five-file scope passes. Full report schema and generated Markdown match. The complete540532-byte archived receipt decodes byte-for-byte to the final author result, and all17 runtime source hashes match the reviewed checkout.",
+          "Corrected focused suite passed13tests and246subtests in12.50s, no skips. Two real runs within that suite perform96optimizer updates. Ruff lint and formatting pass for both code/test files.",
+          "Independent final-source invocation completed28trials with48actual updates in4.535190261s. All28 rows reproduce the author dataset/config/loss/initial-state/final-state/output/quality evidence exactly; timing values are separately observed.",
+          "Independent artifact replay loaded24models and504saved state tensors, verified24initial-state identities, and reproduced48learned outputs bit-for-bit. Eight bilinear outputs match independent scalar half-pixel interpolation within5.960464477539063e-08.56scalar FP64 error/PSNR reconstructions agree, with maximum SSE accumulation difference5.684341886080802e-14.",
+          "Independent original fixture preflight verified10records,20content hashes,5760scalar FP64 box means and32cross-split identity comparisons. Final fixture manifests exactly match those independently generated identities.",
+          "Five initially demonstrated receipt-consistency gaps were corrected and independently retested. Ten final probes reject empty selection snapshots, false CUDA metadata, scale/config disagreement, zero timings, negative training duration, unequal updates, noninteger work counters, changed dataset identity and actual same-shape input/output corruption. Artifacts were restored and reverified afterward.",
+          "Selected model/training bytes remain identical to trusted source hashes. The valid final evidence yields a read-only blocked promotion disposition. No claim of useful quality, production readiness or physical GPU performance is approved."
+        ],
+        "execution_accounting": {
+          "artifact_replay_and_metadata_probes_optimizer_updates": 0,
+          "author_reported_final_study_optimizer_updates": 48,
+          "author_reported_total_optimizer_updates": 432,
+          "corrected_source_focused_tests": {
+            "actual_optimizer_updates": 96,
+            "reported_seconds": 12.5,
+            "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+            "subtests": 246,
+            "tests": 13
+          },
+          "corrected_source_independent_study": {
+            "actual_optimizer_updates": 48,
+            "receipt_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+            "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008"
+          },
+          "counter_scope": "Reviewer count covers its two focused suites and two explicitly invoked studies; author counts remain separately attributed to author report. This is not total campaign/session resource accounting.",
+          "initial_source_focused_tests": {
+            "actual_optimizer_updates": 96,
+            "reported_seconds": 10.77,
+            "source_commit": "bc723a83fad654883a151fdb769f1d006e673623",
+            "subtests": 235,
+            "tests": 12
+          },
+          "initial_source_independent_study": {
+            "actual_optimizer_updates": 48,
+            "matched_author_receipt_sha256": "070206f54dd64a39d5cd281d50fa0a2f55964e6244ac02fbbd744b76515d60ee",
+            "receipt_sha256": "ddbc8fbce879407e64af82fa5bda68196e79174c62fffb11c93b9bafeeebd46e",
+            "source_commit": "bc723a83fad654883a151fdb769f1d006e673623"
+          },
+          "reviewer_total_actual_optimizer_updates": 288
+        },
+        "execution_kind": "independent_agent",
+        "final_independent_reproduction": {
+          "accepted_artifact_verifier": {
+            "optimizer_updates_performed": 0,
+            "verified_inputs": 20,
+            "verified_model_states": 24,
+            "verified_outputs": 56
+          },
+          "author_receipt_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+          "counts": {
+            "exact_saved_state_output_replays": 48,
+            "independent_bilinear_outputs": 8,
+            "independent_metric_images": 56,
+            "initial_state_identities": 24,
+            "loaded_models": 24,
+            "loaded_state_tensors": 504,
+            "numerically_equal_author_rows": 28,
+            "raw_input_hashes": 20
+          },
+          "maximum_bilinear_error": 5.960464477539063e-08,
+          "maximum_independent_sse_rounding_delta": 5.684341886080802e-14,
+          "optimizer_updates_performed_by_this_verifier": 0,
+          "promotion": {
+            "activated": false,
+            "evidence_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+            "preserved_selected_configs": {
+              "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+              "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+              "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+            },
+            "reasons": [
+              "Frozen protocol measures original-fixture plumbing only, not representative quality.",
+              "Two seeds and two held-out images per scale do not establish statistical superiority.",
+              "Five forward timings exclude deployment costs and do not prove real-time performance.",
+              "A separately preregistered representative study and independent review are required."
+            ],
+            "status": "blocked"
+          },
+          "receipt_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+          "source_bindings": {
+            "benchmarks/architecture_comparison.py": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+            "benchmarks/protocols/spatial.json": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+            "benchmarks/spatial.py": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+            "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+            "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+            "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c",
+            "src/repixel/data/degradation.py": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+            "src/repixel/data/manifests.py": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+            "src/repixel/data/synthetic.py": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+            "src/repixel/evaluation/spatial_metrics.py": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+            "src/repixel/models/experimental/attention.py": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+            "src/repixel/models/experimental/multiscale.py": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+            "src/repixel/models/experimental/residual_dense.py": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+            "src/repixel/models/experimental/window_transformer.py": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+            "src/repixel/models/spatial/cnn.py": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+            "src/repixel/models/spatial/residual.py": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+            "src/repixel/models/spatial/upsampling.py": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+          }
+        },
+        "final_supervisor_summary": {
+          "accounting_complete": true,
+          "completed_updates_lower_bound": 48,
+          "elapsed_wall_seconds": 4.535190261001844,
+          "physical_gpu_used": false,
+          "progress": {
+            "accounting_complete": true,
+            "attempted_updates": 48,
+            "completed_trials": 28,
+            "completed_updates": 48,
+            "phase": "completed"
+          },
+          "promotion": {
+            "activated": false,
+            "evidence_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+            "preserved_selected_configs": {
+              "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+              "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+              "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+            },
+            "reasons": [
+              "Frozen protocol measures original-fixture plumbing only, not representative quality.",
+              "Two seeds and two held-out images per scale do not establish statistical superiority.",
+              "Five forward timings exclude deployment costs and do not prove real-time performance.",
+              "A separately preregistered representative study and independent review are required."
+            ],
+            "status": "blocked"
+          },
+          "request_sha256": "9dee8fb86488970753654a36cbd453c34dbe34116c30907706fdde21d3d2bb51",
+          "reserved_update_budget_retained": 0,
+          "result_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+          "returncode": 0,
+          "status": "completed"
+        },
+        "findings": [],
+        "findings_resolved": [
+          {
+            "finding": "Equal empty selected configuration snapshots were accepted",
+            "id": "A049-REVIEW-01",
+            "resolution": "Both snapshots must equal the SELECTED entries in trusted runtime source bindings"
+          },
+          {
+            "finding": "CPU-plan receipt could declare CUDA after consistent environment rehash",
+            "id": "A049-REVIEW-02",
+            "resolution": "Require exact typed CPU/FP32/one-thread/inter-op/deterministic fields"
+          },
+          {
+            "finding": "Scale2 row could retain a scale4 model config after config rehash",
+            "id": "A049-REVIEW-03",
+            "resolution": "Validate complete scale/family configuration against accepted strict default builder"
+          },
+          {
+            "finding": "Zero raw forward times and zero summaries were accepted",
+            "id": "A049-REVIEW-04",
+            "resolution": "Require strictly positive finite timing samples"
+          },
+          {
+            "finding": "Negative training duration was accepted",
+            "id": "A049-REVIEW-05",
+            "resolution": "Require finite nonnegative duration"
+          }
+        ],
+        "fixture_manifest_identities": {
+          "2": {
+            "manifest_sha256": "c47ee494f5175bac75628c3e6f872e284f42e8e8ff479d41cad7342402655f29",
+            "splits": {
+              "test": [
+                "a039-s2-3",
+                "a039-s2-4"
+              ],
+              "train": [
+                "a039-s2-0",
+                "a039-s2-1"
+              ],
+              "validation": [
+                "a039-s2-2"
+              ]
+            }
+          },
+          "4": {
+            "manifest_sha256": "53b18ad7ef8b217f30a248f3a5754d54d86609e1d33b580df9580bb0f3cdce54",
+            "splits": {
+              "test": [
+                "a039-s4-3",
+                "a039-s4-4"
+              ],
+              "train": [
+                "a039-s4-0",
+                "a039-s4-1"
+              ],
+              "validation": [
+                "a039-s4-2"
+              ]
+            }
+          }
+        },
+        "fixture_preflight": {
+          "independent_box_means": 5760,
+          "raw_content_hashes": 20,
+          "records": 10,
+          "source_identity_crosschecks": 32
+        },
+        "independent_verifier_sha256": "bc6260844cdceeaa933cca83f4a3bd3da5ed4bce891bd29c73bc3fd6e5008e56",
+        "independent_verifier_source": "\"\"\"Reviewer-owned artifact replay; no optimizer or model selection is performed.\"\"\"\nimport argparse\nimport hashlib\nimport importlib\nimport importlib.util\nimport json\nimport math\nfrom pathlib import Path\nimport statistics\nimport sys\n\nimport numpy as np\nimport torch\n\n\ndef canonical(value):\n    return hashlib.sha256(\n        json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False,\n                   allow_nan=False).encode()\n    ).hexdigest()\n\n\ndef array_identity(array):\n    meta = {\"dtype\": array.dtype.str, \"shape\": list(array.shape)}\n    body = json.dumps(meta, sort_keys=True, separators=(\",\", \":\")).encode() + b\"\\n\"\n    return {**meta, \"sha256\": hashlib.sha256(body + array.tobytes(order=\"C\")).hexdigest()}\n\n\ndef direct_bilinear(array, scale):\n    channels, height, width = array.shape\n    out = np.empty((channels, height * scale, width * scale), dtype=np.float32)\n    for y in range(height * scale):\n        p = (y + 0.5) / scale - 0.5\n        y0 = math.floor(p)\n        ay = p - y0\n        for x in range(width * scale):\n            q = (x + 0.5) / scale - 0.5\n            x0 = math.floor(q)\n            ax = q - x0\n            for c in range(channels):\n                out[c, y, x] = math.fsum(\n                    float(array[c, max(0, min(height - 1, y0 + dy)),\n                                max(0, min(width - 1, x0 + dx))])\n                    * ((1 - ay) if dy == 0 else ay)\n                    * ((1 - ax) if dx == 0 else ax)\n                    for dy in (0, 1) for dx in (0, 1)\n                )\n    return out\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"source\", type=Path)\n    parser.add_argument(\"result\", type=Path)\n    parser.add_argument(\"expected_fixtures\", type=Path)\n    parser.add_argument(\"output\", type=Path)\n    parser.add_argument(\"--compare\", type=Path)\n    args = parser.parse_args()\n    source = args.source.resolve()\n    sys.path.insert(0, str(source / \"src\"))\n    spec = importlib.util.spec_from_file_location(\n        \"reviewed_comparison\", source / \"benchmarks/architecture_comparison.py\"\n    )\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    receipt = json.loads((args.result / \"result.json\").read_text())\n    expected = json.loads(args.expected_fixtures.read_text())\n    sources = module.source_bindings()\n    digest = canonical(receipt)\n    assert receipt[\"sources\"] == sources\n    assert module.validate_receipt(receipt, expected_receipt_hash=digest,\n                                   expected_source_bindings=sources)\n    checked = module.verify_artifacts(args.result, expected_receipt_hash=digest,\n                                      expected_source_bindings=sources)\n    torch.set_num_threads(1)\n    torch.set_num_interop_threads(1)\n    torch.use_deterministic_algorithms(True)\n    counts = {\"raw_input_hashes\": 0, \"loaded_models\": 0, \"loaded_state_tensors\": 0,\n              \"initial_state_identities\": 0, \"exact_saved_state_output_replays\": 0,\n              \"independent_bilinear_outputs\": 0, \"independent_metric_images\": 0,\n              \"numerically_equal_author_rows\": 0}\n    max_sse_delta = 0.0\n    max_bilinear_error = 0.0\n    arrays = {}\n    for scale, dataset in receipt[\"datasets\"].items():\n        assert canonical(dataset[\"manifest\"]) == expected[scale][\"manifest_sha256\"]\n        assert dataset[\"manifest\"][\"records\"] == expected[scale][\"records\"]\n        for record in dataset[\"manifest\"][\"records\"]:\n            for key in (\"lr\", \"hr\"):\n                desc = record[key]\n                raw = (args.result / dataset[\"directory\"] / desc[\"path\"]).read_bytes()\n                array = np.frombuffer(raw, dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n                assert array_identity(array)[\"sha256\"] == desc[\"sha256\"]\n                arrays[(int(scale), record[\"sample_id\"], key)] = array\n                counts[\"raw_input_hashes\"] += 1\n    selected = {path: hashlib.sha256((source / path).read_bytes()).hexdigest()\n                for path in module.SELECTED}\n    assert receipt[\"selected_before\"] == receipt[\"selected_after\"] == selected\n    assert sum(row[\"completed_updates\"] for row in receipt[\"rows\"]) == 48\n    for row in receipt[\"rows\"]:\n        scale = row[\"scale\"]\n        model = None\n        if row[\"family\"] != \"bilinear\":\n            torch.manual_seed(row[\"seed\"])\n            factory = importlib.import_module(module.FAMILIES[row[\"family\"]])\n            assert row[\"config\"] == factory.default_config(scale)\n            model = factory.build_model(row[\"config\"])\n            initial = {name: array_identity(t.detach().numpy())\n                       for name, t in sorted(model.state_dict().items())}\n            assert canonical(initial) == row[\"initial_state_sha256\"]\n            counts[\"initial_state_identities\"] += 1\n            assert sum(p.numel() for p in model.parameters()) == row[\"parameters\"]\n            with np.load(args.result / row[\"state_file\"], allow_pickle=False) as archive:\n                weights = {name: torch.from_numpy(archive[name].copy())\n                           for name in archive.files}\n                counts[\"loaded_state_tensors\"] += len(weights)\n            model.load_state_dict(weights, strict=True)\n            model.eval()\n            counts[\"loaded_models\"] += 1\n        independent_sse = []\n        independent_count = []\n        for index, sample_id in enumerate(row[\"heldout_ids\"]):\n            lr = arrays[(scale, sample_id, \"lr\")]\n            hr = arrays[(scale, sample_id, \"hr\")]\n            desc = row[\"predictions\"][index]\n            prediction = np.fromfile(args.result / desc[\"path\"], dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n            if model is None:\n                direct = direct_bilinear(lr, scale)\n                error = float(np.max(np.abs(direct - prediction)))\n                max_bilinear_error = max(max_bilinear_error, error)\n                assert error <= 2e-7, error\n                counts[\"independent_bilinear_outputs\"] += 1\n            else:\n                with torch.inference_mode():\n                    replay = model(torch.from_numpy(lr.copy()).unsqueeze(0)).numpy()[0]\n                assert np.array_equal(prediction, replay)\n                counts[\"exact_saved_state_output_replays\"] += 1\n            sse = math.fsum((float(p) - float(t)) ** 2\n                            for p, t in zip(prediction.flat, hr.flat, strict=True))\n            count = prediction.size\n            metric = row[\"quality\"][\"per_image\"][index][\"metrics\"][\"psnr\"]\n            max_sse_delta = max(max_sse_delta, abs(metric[\"squared_error_sum\"] - sse))\n            assert math.isclose(metric[\"squared_error_sum\"], sse, rel_tol=1e-14, abs_tol=1e-14)\n            assert metric[\"element_count\"] == count\n            expected_psnr = -10 * math.log10(sse / count) if sse else \"infinity\"\n            assert expected_psnr == metric[\"value\"] or math.isclose(expected_psnr, metric[\"value\"], abs_tol=1e-12)\n            independent_sse.append(sse)\n            independent_count.append(count)\n            counts[\"independent_metric_images\"] += 1\n        mse = math.fsum(independent_sse) / sum(independent_count)\n        assert math.isclose(mse, row[\"quality\"][\"pooled_mse\"], rel_tol=1e-14)\n        samples = row[\"latency\"][\"samples_seconds\"]\n        assert len(samples) == 5 and all(math.isfinite(t) and t > 0 for t in samples)\n        assert statistics.median(samples) == row[\"latency\"][\"median_seconds\"]\n        assert max(samples) == row[\"latency\"][\"p95_seconds\"]\n    compare_hash = None\n    if args.compare:\n        other = json.loads((args.compare / \"result.json\").read_text())\n        compare_hash = canonical(other)\n        assert receipt[\"datasets\"] == other[\"datasets\"]\n        assert receipt[\"sources\"] == other[\"sources\"]\n        for left, right in zip(receipt[\"rows\"], other[\"rows\"], strict=True):\n            for key in (\"family\", \"scale\", \"seed\", \"config\", \"parameters\", \"completed_updates\",\n                        \"initial_state_sha256\", \"final_state\", \"final_state_sha256\", \"losses\",\n                        \"predictions\", \"quality\", \"heldout_ids\"):\n                assert left[key] == right[key], (left[\"family\"], left[\"scale\"], key)\n            counts[\"numerically_equal_author_rows\"] += 1\n    result = {\"receipt_sha256\": digest, \"source_bindings\": sources,\n              \"author_receipt_sha256\": compare_hash, \"counts\": counts,\n              \"accepted_artifact_verifier\": checked,\n              \"maximum_independent_sse_rounding_delta\": max_sse_delta,\n              \"maximum_bilinear_error\": max_bilinear_error,\n              \"optimizer_updates_performed_by_this_verifier\": 0,\n              \"promotion\": module.promotion_decision(receipt, expected_receipt_hash=digest,\n                                                      expected_source_bindings=sources)}\n    args.output.write_text(json.dumps(result, indent=2) + \"\\n\")\n    print(json.dumps({key: value for key, value in result.items() if key != \"source_bindings\"}, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "limitations": [
+          "This tests original fixtures with two training images and two held-out families per scale, two seeds and two updates. It does not establish useful image quality, representative generalization, S1 promotion or production maturity.",
+          "Timing is descriptive on a shared CPU host with fixed family order/five samples. No unique host/clock identity, peak-memory measurement, reliable confidence intervals, deployment latency or physical GPU measurement is established.",
+          "The actual final run has worse2x distortion than bilinear and sub0.001dB4x changes; no candidate is promoted.",
+          "Raw reviewer and author arrays/state files are task-local. The author durable receipt/source recipe permits regeneration; cross-platform or dependency-version equality is not guaranteed.",
+          "Safe diagnostic NumPy state replay does not widen accepted A027/A038 checkpoint/inference APIs. Trusted hashes establish integrity, not cryptographically authenticated execution.",
+          "Initial review checks refer to bc723a83; final acceptance refers to bf633354 executable and6dfc9c9 report. Historical timing/receipts were not relabeled as final-source execution.",
+          "No canonical state, accepted prior report, source implementation, selected configuration or policy was authored/modified by this reviewer. Only this new review receipt is committed by the reviewer."
+        ],
+        "recorded_at": "2026-12-02T04:13:49.134636+00:00",
+        "report_integrity": {
+          "files": {
+            ".agents/reports/agents/049.json": {
+              "bytes": 11551,
+              "sha256": "66d4342c82729aa376a8cd2c0876b77258f19344f5af5943cbc6320ca91bd030"
+            },
+            ".agents/reports/agents/049.md": {
+              "bytes": 11118,
+              "sha256": "fc60b07a0fc792b6b2103cd4dec4b421c77b55473b26f5a1270358f749c0c76b"
+            },
+            "benchmarks/architecture_comparison.py": {
+              "bytes": 38380,
+              "sha256": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a"
+            },
+            "evaluation/architecture_promotion.md": {
+              "bytes": 87105,
+              "sha256": "5288fcc771e4e5b670afef60a7f77c1eccf190f1f96dbf22ead893f23077a1fd"
+            },
+            "tests/test_architecture_comparison.py": {
+              "bytes": 14751,
+              "sha256": "5d74d558e75240008e3d650cca86d52a3b2f4a6827eaa5ed500c8ed57ba5f509"
+            }
+          },
+          "report_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+          "retained_receipt_bytes": 540532,
+          "retained_receipt_file_sha256": "b64ef9a3b2281bd1d201428c3e4c943020a2952303586759994b2e5716e0dd35",
+          "retained_receipt_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+          "runtime_source_count": 17,
+          "scope": "{\n  \"assignment\": \"A049\",\n  \"base\": \"a543125a58e2df88fd221fe88091fc9febc1ac22\",\n  \"head\": \"6dfc9c9e50434ee953e0cb16db24cf87f351e70e\",\n  \"changed_files\": [\n    \".agents/reports/agents/049.json\",\n    \".agents/reports/agents/049.md\",\n    \"benchmarks/architecture_comparison.py\",\n    \"evaluation/architecture_promotion.md\",\n    \"tests/test_architecture_comparison.py\"\n  ],\n  \"scope_violations\": [],\n  \"passed\": true\n}\n"
+        },
+        "report_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+        "review_checkout_commit": "d3ad88d6b972f73be9d356e2ad042d7b72e00049",
+        "reviewed_at": "2026-12-02T04:12:41.945214+00:00",
+        "reviewer": "review06-comparison-d483",
+        "reviewer_execution_identity": "/root/review06_comparison",
+        "role": "Independent support reviewer for A049; sixth actual worker in this renewed session, not another original assignment attempt",
+        "runtime_source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+        "schema_version": 1,
+        "source_commit": "6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+        "status": "approved",
+        "tests_passed": true,
+        "verifier_fixture_preparation": "Use the matching accepted benchmarks/spatial.py make_fixture for scales2and4 in separate new task-owned directories; record each canonical manifest digest and records into expected-fixtures.json. The exact expected digests and split IDs are retained above. The earlier independent scalar mean and raw-content checks are separately counted."
+      },
       "scope": [
         "benchmarks/architecture_comparison.py",
         "evaluation/architecture_promotion.md",
@@ -103827,7 +104851,7 @@
         ".agents/reports/agents/049.json",
         ".agents/reports/agents/049.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Architecture comparison and promotion",
       "wave": 5
     },
@@ -103837,7 +104861,19 @@
         "Unsupported gains remain blocked and missing hardware/data prerequisites are explicit."
       ],
       "agent_id": "050",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-02T04:13:51.158735+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-02T04:14:14.087921+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A031",
         "A032",
@@ -103870,7 +104906,7 @@
         ".agents/reports/agents/050.json",
         ".agents/reports/agents/050.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Advanced architecture evidence audit",
       "wave": 5
     },
@@ -105754,5 +106790,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-02T03:38:39.702219+00:00"
+  "updated_at": "2026-12-02T04:14:14.087950+00:00"
 }

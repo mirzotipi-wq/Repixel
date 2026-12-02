@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "reviewer": "review05_baseline",
+  "reviewer_execution_identity": "/root/review05_baseline",
+  "execution_kind": "independent_agent",
+  "review_kind": "fresh accepted-source CPU baseline reproduction and setup-failure diagnosis",
+  "status": "passed",
+  "recorded_at": "2026-12-02T04:04:33.419612+00:00",
+  "source_commit": "8ab28747dad2ebd63979dbec50a29360c95866a2",
+  "source_tree": "f05782b7b1626d2d109cbdc2c7707e3e0f458bdc",
+  "public_accepted_baseline_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+  "changes_from_public_baseline": [
+    ".agents/reports/audits/session_d483_governance.json",
+    ".agents/reports/benchmarks/session_d483_environment.json"
+  ],
+  "executable_source_bindings": [
+    {
+      "path": "src",
+      "git_object_sha": "ba9486d69aaa4f23d013c42f933e3ce5b5e47332",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "tests",
+      "git_object_sha": "46e650869791606350e89d3e8cc70c9bb4f84b00",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "training",
+      "git_object_sha": "c75f3758342e4b2fff4d14c6449b1203742c2bf1",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "inference",
+      "git_object_sha": "5b3bcf5c1bf7950d561e823ac1ccc2e7921228da",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "benchmarks",
+      "git_object_sha": "9e924df8558b718f38bac9bd7c82692a1dbce5ff",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "evaluation/edge_preservation.py",
+      "git_object_sha": "de2d90c3885f5a130b6137de506e6308a2993af0",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "research/architecture_search.py",
+      "git_object_sha": "c3c0b8876d91c82f95c98153fdb58b8b46f42a49",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": ".agents/tests",
+      "git_object_sha": "2f91357950caa458b9461e5886b1f31dd435b908",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": ".agents/orchestration",
+      "git_object_sha": "c9f65dbe96e8e2758aa42d91292474c2dd4d4a1e",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "pyproject.toml",
+      "git_object_sha": "3bd2722a688840bb37a3721dd3384c874f651516",
+      "same_as_public_baseline": true
+    },
+    {
+      "path": "requirements",
+      "git_object_sha": "b7bc85ad7b25826997a4ba2511058b64323bd561",
+      "same_as_public_baseline": true
+    }
+  ],
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.3.5",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0",
+      "ruff": "0.17.6",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "clean_integrated_run": {
+    "argv": [
+      "/workspace/scratch/d483d52bcaa5/tools/python/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-ra"
+    ],
+    "started_at": "2026-12-02T04:02:06.714492+00:00",
+    "finished_at": "2026-12-02T04:03:51.699390+00:00",
+    "elapsed_seconds": 104.984993656999,
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONHASHSEED": "0",
+      "PYTHONPATH": "/workspace/scratch/d483d52bcaa5/worktrees/review05_baseline/src",
+      "TMPDIR": "/workspace/scratch/d483d52bcaa5/review05_evidence/tmp",
+      "XDG_CACHE_HOME": "/workspace/scratch/d483d52bcaa5/review05_evidence/cache"
+    },
+    "cwd": "/workspace/scratch/d483d52bcaa5/worktrees/review05_baseline",
+    "git_status_after": "",
+    "tests_passed": 680,
+    "subtests_passed": 3110,
+    "tests_skipped": 1,
+    "warnings": 2,
+    "pytest_elapsed_seconds": 103.23,
+    "captured_output": {
+      "sha256": "783e438713eaac4519674ecac05afd11ce267ca7b3ce7c4bec689a510f83f512",
+      "bytes": 1659,
+      "text": "......................................................................... [ 10%]\n.............................. [ 15%]\n...................... [ 18%]\n...............................s................................................................................................................ [ 39%]\n................................ [ 44%]\n.......................................................................................................................... [ 62%]\n................................................................................... [ 74%]\n................................................................ [ 83%]\n...............................................................................................................                          [100%]\n=============================== warnings summary ===============================\ntests/test_dataset_loader.py::DatasetTests::test_actual_two_workers_repeat_seeds_with_numpy_ipc_payloads\ntests/test_dataset_loader.py::DatasetTests::test_actual_two_workers_repeat_seeds_with_numpy_ipc_payloads\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=8) is multi-threaded, use of fork() may lead to deadlocks in the child.\n    self.pid = os.fork()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_dataset_loader.py:455: sandbox denies Unix sockets required for Torch tensor FD sharing\n680 passed, 1 skipped, 2 warnings, 3110 subtests passed in 103.23s (0:01:43)\n"
+    }
+  },
+  "capability_skip": {
+    "test": "tests/test_dataset_loader.py:455",
+    "reason": "sandbox denies Unix sockets required for Torch tensor FD sharing",
+    "scope": "One actual tensor file-descriptor sharing path; the distinct two-worker NumPy IPC test ran."
+  },
+  "warnings_observed": [
+    "Two captured DeprecationWarning entries from Python multiprocessing fork in the two-worker NumPy IPC test: process is multi-threaded and fork may deadlock. The actual test passed; this review does not dismiss the warning or infer a reproduced deadlock."
+  ],
+  "static_checks": [
+    {
+      "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff check src tests scripts .agents",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff format --check src tests scripts .agents",
+      "exit_code": 0,
+      "output": "169 files already formatted"
+    }
+  ],
+  "report_integrity": {
+    "verified_at": "2026-12-02T04:01:12.155021+00:00",
+    "source_commit": "8ab28747dad2ebd63979dbec50a29360c95866a2",
+    "source_tree": "f05782b7b1626d2d109cbdc2c7707e3e0f458bdc",
+    "state_revision": 118,
+    "state_sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+    "accepted_reports_verified": 48,
+    "accepted_assignments": [
+      "A001",
+      "A002",
+      "A003",
+      "A004",
+      "A005",
+      "A006",
+      "A007",
+      "A008",
+      "A009",
+      "A010",
+      "A011",
+      "A012",
+      "A013",
+      "A014",
+      "A015",
+      "A016",
+      "A017",
+      "A018",
+      "A019",
+      "A020",
+      "A021",
+      "A022",
+      "A023",
+      "A024",
+      "A025",
+      "A026",
+      "A027",
+      "A028",
+      "A029",
+      "A030",
+      "A031",
+      "A032",
+      "A033",
+      "A034",
+      "A035",
+      "A036",
+      "A037",
+      "A038",
+      "A039",
+      "A040",
+      "A041",
+      "A042",
+      "A043",
+      "A044",
+      "A045",
+      "A046",
+      "A047",
+      "A048"
+    ],
+    "report_schema_valid": true,
+    "report_files_equal_state_snapshots": true,
+    "markdown_renderings_match": true,
+    "reviews_are_valid_and_digest_bound": true,
+    "state_unchanged": true
+  },
+  "preliminary_runs_preserved": [
+    {
+      "owner": "root coordinator",
+      "scope": "Diagnosis of provided log; this reviewer did not launch or alter that process",
+      "log": {
+        "sha256": "70813e78fe4801e10ad5bbd8b9c6c550f09c434c3ccc9bad1bf34a7fb8c5c6c6",
+        "bytes": 16164,
+        "text": "......................................................................... [ 10%]\n.............................. [ 15%]\n...................... [ 18%]\n...............................s..................................F............................................................................. [ 39%]\n................................ [ 44%]\n...............................................F.....F......................................F............................. [ 62%]\n...........................................................................F....... [ 74%]\n................................................................ [ 83%]\n...............................................................................................................                          [100%]\n=================================== FAILURES ===================================\n________ EvaluatorTests.test_cli_refuses_to_overwrite_an_existing_trial ________\n\nself = <test_edge_loss.EvaluatorTests testMethod=test_cli_refuses_to_overwrite_an_existing_trial>\n\n    def test_cli_refuses_to_overwrite_an_existing_trial(self):\n        with tempfile.TemporaryDirectory(prefix=\"a046-existing-\") as directory:\n            path = Path(directory) / \"receipt.json\"\n            path.write_text(\"original evidence\")\n            process = subprocess.run(\n                [\n                    sys.executable,\n                    str(ROOT / \"evaluation/edge_preservation.py\"),\n                    \"--experiment\",\n                    str(path),\n                ],\n                capture_output=True,\n                text=True,\n                timeout=20,\n            )\n            self.assertNotEqual(process.returncode, 0)\n>           self.assertIn(\"FileExistsError\", process.stderr)\nE           AssertionError: 'FileExistsError' not found in 'Traceback (most recent call last):\\n  File \"/workspace/scratch/d483d52bcaa5/Repixel/evaluation/edge_preservation.py\", line 27, in <module>\\n    from repixel.evaluation.spatial_metrics import SDR_CONTRACT, evaluate_spatial\\nModuleNotFoundError: No module named \\'repixel\\'\\n'\n\ntests/test_edge_loss.py:243: AssertionError\n___ LocalIOTests.test_help_does_not_import_optional_torch_or_training_script ___\n\nself = <test_spatial_inference.LocalIOTests testMethod=test_help_does_not_import_optional_torch_or_training_script>\n\n        def test_help_does_not_import_optional_torch_or_training_script(self):\n            code = \"\"\"import importlib.util,sys\n    spec=importlib.util.spec_from_file_location('inference_cli',sys.argv[1])\n    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\n    assert 'torch' not in sys.modules\n    assert 'training.train_spatial' not in sys.modules\n    module.main(['--help'])\n    \"\"\"\n            result = subprocess.run(\n                [sys.executable, \"-c\", code, str(ROOT / \"inference/spatial.py\")],\n                capture_output=True,\n                text=True,\n                timeout=10,\n            )\n>           self.assertEqual(result.returncode, 0, result.stderr)\nE           AssertionError: 1 != 0 : Traceback (most recent call last):\nE             File \"<string>\", line 3, in <module>\nE             File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\nE             File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\nE             File \"/workspace/scratch/d483d52bcaa5/Repixel/inference/spatial.py\", line 25, in <module>\nE               from repixel.inference.spatial import (\nE           ModuleNotFoundError: No module named 'repixel'\n\ntests/test_spatial_inference.py:290: AssertionError\n_ SpatialInferenceTests.test_accepted_training_checkpoints_compose_with_unseen_input_inference (architecture='Plain24-R', scale=2) _\n\nself = <test_spatial_inference.SpatialInferenceTests testMethod=test_accepted_training_checkpoints_compose_with_unseen_input_inference>\n\n        @unittest.skipUnless(\n            (ROOT / \"training/train_spatial.py\").is_file(),\n            \"accepted A037 training recipe is not present in this checkout\",\n        )\n        def test_accepted_training_checkpoints_compose_with_unseen_input_inference(self):\n            code = \"\"\"import importlib.util,json,sys\n    spec=importlib.util.spec_from_file_location('a038_composition_tests',sys.argv[1])\n    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\n    receipt=module.training_composition(sys.argv[2],sys.argv[3],int(sys.argv[4]))\n    print('A038_COMPOSITION='+json.dumps(receipt,sort_keys=True))\n    \"\"\"\n            for architecture, scale in ((\"Plain24-R\", 2), (\"Res16x3-R\", 4)):\n                with self.subTest(architecture=architecture, scale=scale):\n                    root = self.root / f\"composition-{architecture}-{scale}\"\n                    root.mkdir()\n                    result = subprocess.run(\n                        [\n                            sys.executable,\n                            \"-c\",\n                            code,\n                            str(Path(__file__).resolve()),\n                            str(root),\n                            architecture,\n                            str(scale),\n                        ],\n                        capture_output=True,\n                        text=True,\n                        timeout=25,\n                        env=os.environ\n                        | {\"OMP_NUM_THREADS\": \"1\", \"MKL_NUM_THREADS\": \"1\", \"OPENBLAS_NUM_THREADS\": \"1\"},\n                    )\n>                   self.assertEqual(result.returncode, 0, result.stderr)\nE                   AssertionError: 1 != 0 : Traceback (most recent call last):\nE                     File \"<string>\", line 3, in <module>\nE                     File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\nE                     File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\nE                     File \"/workspace/scratch/d483d52bcaa5/Repixel/tests/test_spatial_inference.py\", line 19, in <module>\nE                       from repixel.data.degradation import make_pair\nE                   ModuleNotFoundError: No module named 'repixel'\n\ntests/test_spatial_inference.py:976: AssertionError\n_ SpatialInferenceTests.test_accepted_training_checkpoints_compose_with_unseen_input_inference (architecture='Res16x3-R', scale=4) _\n\nself = <test_spatial_inference.SpatialInferenceTests testMethod=test_accepted_training_checkpoints_compose_with_unseen_input_inference>\n\n        @unittest.skipUnless(\n            (ROOT / \"training/train_spatial.py\").is_file(),\n            \"accepted A037 training recipe is not present in this checkout\",\n        )\n        def test_accepted_training_checkpoints_compose_with_unseen_input_inference(self):\n            code = \"\"\"import importlib.util,json,sys\n    spec=importlib.util.spec_from_file_location('a038_composition_tests',sys.argv[1])\n    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\n    receipt=module.training_composition(sys.argv[2],sys.argv[3],int(sys.argv[4]))\n    print('A038_COMPOSITION='+json.dumps(receipt,sort_keys=True))\n    \"\"\"\n            for architecture, scale in ((\"Plain24-R\", 2), (\"Res16x3-R\", 4)):\n                with self.subTest(architecture=architecture, scale=scale):\n                    root = self.root / f\"composition-{architecture}-{scale}\"\n                    root.mkdir()\n                    result = subprocess.run(\n                        [\n                            sys.executable,\n                            \"-c\",\n                            code,\n                            str(Path(__file__).resolve()),\n                            str(root),\n                            architecture,\n                            str(scale),\n                        ],\n                        capture_output=True,\n                        text=True,\n                        timeout=25,\n                        env=os.environ\n                        | {\"OMP_NUM_THREADS\": \"1\", \"MKL_NUM_THREADS\": \"1\", \"OPENBLAS_NUM_THREADS\": \"1\"},\n                    )\n>                   self.assertEqual(result.returncode, 0, result.stderr)\nE                   AssertionError: 1 != 0 : Traceback (most recent call last):\nE                     File \"<string>\", line 3, in <module>\nE                     File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\nE                     File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\nE                     File \"/workspace/scratch/d483d52bcaa5/Repixel/tests/test_spatial_inference.py\", line 19, in <module>\nE                       from repixel.data.degradation import make_pair\nE                   ModuleNotFoundError: No module named 'repixel'\n\ntests/test_spatial_inference.py:976: AssertionError\n_ SpatialInferenceTests.test_cli_actual_checkpoint_to_raw_result_and_explicit_failure _\n\nself = <test_spatial_inference.SpatialInferenceTests testMethod=test_cli_actual_checkpoint_to_raw_result_and_explicit_failure>\n\n    def test_cli_actual_checkpoint_to_raw_result_and_explicit_failure(self):\n        path, digest, payload, _ = original_checkpoint(self.root, architecture=\"Res16x3-R\", scale=4)\n        _, manifest = original_input(self.root, scale=4, split=\"test\")\n        for name, document in (\n            (\"config\", payload[\"config\"]),\n            (\"train\", payload[\"manifest\"]),\n            (\"input\", manifest),\n        ):\n            (self.root / f\"{name}.json\").write_text(json.dumps(document))\n        command = [\n            sys.executable,\n            str(ROOT / \"inference/spatial.py\"),\n            \"--checkpoint\",\n            str(path),\n            \"--checkpoint-hash\",\n            digest,\n            \"--config\",\n            str(self.root / \"config.json\"),\n            \"--config-hash\",\n            payload[\"config_hash\"],\n            \"--training-manifest\",\n            str(self.root / \"train.json\"),\n            \"--training-manifest-hash\",\n            payload[\"manifest_hash\"],\n            \"--protocol-hash\",\n            PROTOCOL_HASH,\n            \"--input-manifest\",\n            str(self.root / \"input.json\"),\n            \"--input-manifest-hash\",\n            inference.canonical_json_hash(manifest),\n            \"--input-root\",\n            str(self.root),\n            \"--sample-id\",\n            manifest[\"records\"][0][\"sample_id\"],\n            \"--scale\",\n            \"4\",\n            \"--layout\",\n            \"CHW\",\n            \"--color-profile\",\n            inference.COLOR_PROFILE,\n            \"--exposure\",\n            \"1\",\n            \"--tile-size\",\n            \"3\",\n            \"5\",\n            \"--output-dir\",\n            str(self.root / \"cli-output\"),\n        ]\n        result = subprocess.run(\n            command,\n            capture_output=True,\n            text=True,\n            timeout=20,\n            env=os.environ\n            | {\"OMP_NUM_THREADS\": \"1\", \"MKL_NUM_THREADS\": \"1\", \"OPENBLAS_NUM_THREADS\": \"1\"},\n        )\n>       self.assertEqual(result.returncode, 0, result.stderr)\nE       AssertionError: 1 != 0 : Traceback (most recent call last):\nE         File \"/workspace/scratch/d483d52bcaa5/Repixel/inference/spatial.py\", line 25, in <module>\nE           from repixel.inference.spatial import (\nE       ModuleNotFoundError: No module named 'repixel'\n\ntests/test_spatial_inference.py:929: AssertionError\n_________ SpatialContractTests.test_numpy_metrics_do_not_import_torch __________\n\nself = <test_spatial_metrics.SpatialContractTests testMethod=test_numpy_metrics_do_not_import_torch>\n\n    def test_numpy_metrics_do_not_import_torch(self):\n        command = [\n            sys.executable,\n            \"-c\",\n            (\n                \"import sys; import numpy as np; \"\n                \"from repixel.evaluation.spatial_metrics import evaluate_spatial, SDR_CONTRACT; \"\n                \"x=np.zeros((3,11,11), dtype=np.float32); \"\n                \"evaluate_spatial(x,x,reference_contract=SDR_CONTRACT,prediction_contract=SDR_CONTRACT); \"\n                \"assert 'torch' not in sys.modules\"\n            ),\n        ]\n        result = subprocess.run(command, capture_output=True, text=True, timeout=10, check=False)\n>       self.assertEqual(result.returncode, 0, result.stderr)\nE       AssertionError: 1 != 0 : Traceback (most recent call last):\nE         File \"<string>\", line 1, in <module>\nE       ModuleNotFoundError: No module named 'repixel'\n\ntests/test_spatial_metrics.py:468: AssertionError\n______ TrainingIntegrationTests.test_frozen_p0_public_module_composition _______\n\nself = <test_training_integration.TrainingIntegrationTests testMethod=test_frozen_p0_public_module_composition>\n\n    @unittest.skipUnless(HAS_CPU_TRAINING, \"P0 requires Linux and optional NumPy/CPU PyTorch\")\n    def test_frozen_p0_public_module_composition(self):\n        started = time.monotonic()\n        with tempfile.TemporaryDirectory(prefix=\"repixel-p0-\") as temporary:\n            completed = subprocess.run(\n                [sys.executable, str(Path(__file__).resolve()), \"--p0-child\", temporary],\n                cwd=ROOT,\n                env={\n                    **os.environ,\n                    \"PYTHONPATH\": str(ROOT / \"src\"),\n                    \"PYTHONDONTWRITEBYTECODE\": \"1\",\n                    \"OMP_NUM_THREADS\": \"1\",\n                    \"MKL_NUM_THREADS\": \"1\",\n                    \"OPENBLAS_NUM_THREADS\": \"1\",\n                },\n                capture_output=True,\n                text=True,\n                timeout=85,  # Reserve five of the ninety seconds for cleanup.\n            )\n>           self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)\nE           AssertionError: 1 != 0 : P0_PARTIAL_EVIDENCE={\"actual_optimizer_updates\":[]}\nE           Traceback (most recent call last):\nE             File \"/workspace/scratch/d483d52bcaa5/Repixel/tests/test_training_integration.py\", line 776, in <module>\nE               _child_main(Path(sys.argv[2]))\nE             File \"/workspace/scratch/d483d52bcaa5/Repixel/tests/test_training_integration.py\", line 725, in _child_main\nE               evidence = _execute_p0(directory)\nE                          ^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/workspace/scratch/d483d52bcaa5/Repixel/tests/test_training_integration.py\", line 363, in _execute_p0\nE               assert not _git(\"status\", \"--porcelain\"), \"P0 acceptance requires a clean source checkout\"\nE                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: P0 acceptance requires a clean source checkout\n\ntests/test_training_integration.py:761: AssertionError\n=============================== warnings summary ===============================\ntests/test_dataset_loader.py::DatasetTests::test_actual_two_workers_repeat_seeds_with_numpy_ipc_payloads\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=6) is multi-threaded, use of fork() may lead to deadlocks in the child.\n    self.pid = os.fork()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_dataset_loader.py:455: sandbox denies Unix sockets required for Torch tensor FD sharing\nFAILED tests/test_edge_loss.py::EvaluatorTests::test_cli_refuses_to_overwrite_an_existing_trial\nFAILED tests/test_spatial_inference.py::LocalIOTests::test_help_does_not_import_optional_torch_or_training_script\nSUBFAILED(architecture='Plain24-R', scale=2) tests/test_spatial_inference.py::SpatialInferenceTests::test_accepted_training_checkpoints_compose_with_unseen_input_inference\nSUBFAILED(architecture='Res16x3-R', scale=4) tests/test_spatial_inference.py::SpatialInferenceTests::test_accepted_training_checkpoints_compose_with_unseen_input_inference\nFAILED tests/test_spatial_inference.py::SpatialInferenceTests::test_cli_actual_checkpoint_to_raw_result_and_explicit_failure\nFAILED tests/test_spatial_metrics.py::SpatialContractTests::test_numpy_metrics_do_not_import_torch\nFAILED tests/test_training_integration.py::TrainingIntegrationTests::test_frozen_p0_public_module_composition\n7 failed, 675 passed, 1 skipped, 1 warning, 3108 subtests passed in 74.94s (0:01:14)\n"
+      },
+      "diagnosis": [
+        "Six reported failures/subfailures terminate with ModuleNotFoundError for repixel in child processes because the package was neither installed for those subprocesses nor exported through PYTHONPATH. Pytest parent pythonpath configuration alone does not provide that child environment.",
+        "Frozen P0 test rejects the unclean root checkout; the parent had an untracked dispatch record.",
+        "No timing, oversubscription, model arithmetic or quality regression was demonstrated by these seven failure outcomes."
+      ]
+    },
+    {
+      "owner": "review05_baseline",
+      "scope": "First controlled import/thread invocation still had reviewer-generated .tmp output under the checkout",
+      "log": {
+        "sha256": "2458a55e692521ec9aaecf90b255372e01efb23eb10ca9130d20d87feca64012",
+        "bytes": 3415,
+        "text": "......................................................................... [ 10%]\n.............................. [ 15%]\n...................... [ 18%]\n...............................s................................................................................................................ [ 39%]\n................................ [ 44%]\n.......................................................................................................................... [ 62%]\n...........................................................................F....... [ 74%]\n................................................................ [ 83%]\n...............................................................................................................                          [100%]\n=================================== FAILURES ===================================\n______ TrainingIntegrationTests.test_frozen_p0_public_module_composition _______\n\nself = <test_training_integration.TrainingIntegrationTests testMethod=test_frozen_p0_public_module_composition>\n\n    @unittest.skipUnless(HAS_CPU_TRAINING, \"P0 requires Linux and optional NumPy/CPU PyTorch\")\n    def test_frozen_p0_public_module_composition(self):\n        started = time.monotonic()\n        with tempfile.TemporaryDirectory(prefix=\"repixel-p0-\") as temporary:\n            completed = subprocess.run(\n                [sys.executable, str(Path(__file__).resolve()), \"--p0-child\", temporary],\n                cwd=ROOT,\n                env={\n                    **os.environ,\n                    \"PYTHONPATH\": str(ROOT / \"src\"),\n                    \"PYTHONDONTWRITEBYTECODE\": \"1\",\n                    \"OMP_NUM_THREADS\": \"1\",\n                    \"MKL_NUM_THREADS\": \"1\",\n                    \"OPENBLAS_NUM_THREADS\": \"1\",\n                },\n                capture_output=True,\n                text=True,\n                timeout=85,  # Reserve five of the ninety seconds for cleanup.\n            )\n>           self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)\nE           AssertionError: 1 != 0 : P0_PARTIAL_EVIDENCE={\"actual_optimizer_updates\":[]}\nE           Traceback (most recent call last):\nE             File \"/workspace/scratch/d483d52bcaa5/worktrees/review05_baseline/tests/test_training_integration.py\", line 776, in <module>\nE               _child_main(Path(sys.argv[2]))\nE             File \"/workspace/scratch/d483d52bcaa5/worktrees/review05_baseline/tests/test_training_integration.py\", line 725, in _child_main\nE               evidence = _execute_p0(directory)\nE                          ^^^^^^^^^^^^^^^^^^^^^^\nE             File \"/workspace/scratch/d483d52bcaa5/worktrees/review05_baseline/tests/test_training_integration.py\", line 363, in _execute_p0\nE               assert not _git(\"status\", \"--porcelain\"), \"P0 acceptance requires a clean source checkout\"\nE                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: P0 acceptance requires a clean source checkout\n\ntests/test_training_integration.py:761: AssertionError\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_dataset_loader.py:455: sandbox denies Unix sockets required for Torch tensor FD sharing\nFAILED tests/test_training_integration.py::TrainingIntegrationTests::test_frozen_p0_public_module_composition\n1 failed, 679 passed, 1 skipped, 3110 subtests passed in 91.61s (0:01:31)\n"
+      },
+      "diagnosis": [
+        "Absolute PYTHONPATH resolved all child import failures. The only remaining failure was the expected clean-source refusal because this reviewer had created unignored .tmp/ logs.",
+        "Moved only this reviewer-generated directory to task-owned scratch outside the checkout. Confirmed empty git status before the final full rerun. No source/gate/policy change or skipped test was used to achieve success."
+      ]
+    }
+  ],
+  "decision": "The accepted 48-assignment executable baseline reproduces in this fresh CPU environment when invoked from a clean detached checkout with an absolute import path. No source correction was needed. This baseline receipt does not accept or dispatch any pending assignment.",
+  "changes_made": [
+    "Only this new review receipt; no executable source, tests, accepted reports, campaign state or resource policy was modified."
+  ],
+  "limitations": [
+    "Local execution uses Debian 13/glibc 2.41, not Ubuntu CI; no new hosted CI result is claimed.",
+    "CPU tests and small original-data experiments establish the tested behavior only, not useful trained quality, real-time speed, physical GPU support or production readiness.",
+    "One AF_UNIX-dependent Torch tensor-sharing path remains unavailable in this sandbox.",
+    "This review validates all 48 report schemas/snapshots/renderings/review digests; it does not independently reconstruct every historical retained benchmark receipt.",
+    "External session tokens, billing, and other-worker resource consumption were not measured."
+  ],
+  "recommended_invocation": {
+    "environment": [
+      "OMP_NUM_THREADS=1",
+      "MKL_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "CUDA_VISIBLE_DEVICES=",
+      "PYTHONHASHSEED=0",
+      "PYTHONPATH=<absolute path to the selected detached checkout>/src",
+      "TMPDIR=<task-owned directory outside the checkout>"
+    ],
+    "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -m pytest -q -ra",
+    "precondition": "Commit intended source/metadata or use a clean detached worktree; keep review logs and untracked artifacts outside it."
+  }
+}

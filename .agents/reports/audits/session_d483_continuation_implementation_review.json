@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review08_continuation",
+  "reviewer_execution_identity": "/root/review08_continuation",
+  "execution_kind": "independent_agent",
+  "session_worker_number": 8,
+  "reviewed_at_utc": "2026-12-02T04:14:54.626610+00:00",
+  "base_commit": "9e7be23e382353f2e3ad1e55a7a85cef0488c1ea",
+  "status": "approved",
+  "tests_passed": true,
+  "environment": {
+    "os": "Debian GNU/Linux 13.7",
+    "python": "3.12.16",
+    "new_dependencies": false
+  },
+  "kind": "independent_continuation_implementation_review",
+  "decision": "Approve the exact bounded renewal implementation and its inactive draft template as preparation. No final revision-pinned proposal existed at the reviewed source, and none is approved or activated by this record.",
+  "implementation_sha256": "95a48d3a768d82ef1396f8361fa1853637e9f6a5d53e1c2c41b05f9f7bd6a4d6",
+  "draft_template_sha256": "264c30a0b34463fa3c47aa11e50990f6d06942db747a93f3ec40eb1ecf70359c",
+  "activation_authorized": false,
+  "final_proposal_reviewed": false,
+  "activation_review_gate": "This record deliberately has no proposal_sha256 field and cannot satisfy the migration command for any proposal. After A050 acceptance and a paused, inactive campaign, create and commit the exact final revision-pinned proposed document, then return it to this independent worker for a separate review bound to its bytes and current state.",
+  "source_bindings": [
+    {
+      "path": "scripts/migrate_continuation_policy.py",
+      "sha256": "95a48d3a768d82ef1396f8361fa1853637e9f6a5d53e1c2c41b05f9f7bd6a4d6",
+      "bytes": 7291
+    },
+    {
+      "path": "tests/test_continuation_policy.py",
+      "sha256": "078686d54ecd97831f1b833a5b09799aff720401d668744bf8bf724c9d8a381e",
+      "bytes": 11609
+    },
+    {
+      "path": ".agents/config/session_d483_continuation_template.json",
+      "sha256": "264c30a0b34463fa3c47aa11e50990f6d06942db747a93f3ec40eb1ecf70359c",
+      "bytes": 2185
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_continuation_proposal.md",
+      "sha256": "9877252e15da81cc638fe82314ad437e0b959f188525722d056ddd440ad6be44",
+      "bytes": 6864
+    },
+    {
+      "path": ".agents/orchestration/budget_manager.py",
+      "sha256": "6a530da38bc82e085ecc4f8dbaef409351ad8badf32a2a2c78c7c9caabb3a8a8",
+      "bytes": 23937
+    },
+    {
+      "path": ".agents/orchestration/state_store.py",
+      "sha256": "b11e85e43cafc6f6f70a0aa506d6ee897b7ab105110682a01b3fa4c56c2cfbca",
+      "bytes": 9247
+    },
+    {
+      "path": ".agents/orchestration/orchestrator.py",
+      "sha256": "f87ea72b2d210149f0037018fb0312019e1dd37dc8deb03874fb8c2a0961f12a",
+      "bytes": 36513
+    },
+    {
+      "path": ".agents/config/resource_limits.yaml",
+      "sha256": "e6bd49512fd2538af0e1808d33eddd085097bca0514b991a4a3e11b25beaa4de",
+      "bytes": 834
+    },
+    {
+      "path": ".agents/config/system.yaml",
+      "sha256": "69984935884b08d33b7cf12fe19891b46e0c291ab44f5fdba735a7584d4a0d99",
+      "bytes": 3871
+    },
+    {
+      "path": ".agents/state/project_state.json",
+      "sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+      "bytes": 6065348
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_governance.json",
+      "sha256": "0b20ca16039753b0c71bf320e6f5065d59d4b7b32f30e8161bc05bef3578170e",
+      "bytes": 13170
+    },
+    {
+      "path": ".agents/reports/handoffs/wave_02_state.json",
+      "sha256": "08adab6b204ed61f8b3737d1c2de43973d8e6c6ced7b74676f89e8978eca8d1d",
+      "bytes": 878071
+    }
+  ],
+  "observed_canonical_state": {
+    "revision": 118,
+    "status": "running",
+    "campaign_id": "repixel-campaign-001",
+    "accepted_assignments": 48,
+    "running_assignment": "A049",
+    "next_gated_assignment": "A050",
+    "original_clock": {
+      "boot_id": "ed8d93f0-b0b7-4b1d-9455-c2a1b6567e02",
+      "monotonic_seconds": 4291.572965538,
+      "wall_seconds": 1796158816.5614464
+    },
+    "state_sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+    "state_unchanged_by_review": true,
+    "active_policy_unchanged": true
+  },
+  "reviewed_limits": {
+    "currently_active_total_wall_seconds": 43200,
+    "currently_active_owned_local_command_seconds": 14400,
+    "renewal_maximum_total_wall_seconds": 86400,
+    "renewal_maximum_cumulative_owned_local_command_seconds": 28800,
+    "original_clock_utc": "2026-12-01T21:00:16.561446+00:00",
+    "renewal_latest_deadline_utc": "2026-12-02T21:00:16.561446+00:00",
+    "measurement": "The compute field is summed elapsed seconds of owned local commands including cleanup; it is not measured CPU core-seconds or total session compute.",
+    "all_other_policy_fields_unchanged": {
+      "agent_timeout_seconds": 1800,
+      "max_attempts_per_task": 2,
+      "max_campaign_api_cost_usd": 0,
+      "max_campaign_gpu_cost_usd": 0,
+      "max_campaign_gpu_seconds": 0,
+      "max_campaign_tasks": 100,
+      "max_campaign_tokens": 200000,
+      "max_command_output_bytes": 65536,
+      "max_concurrent_agents": 3,
+      "schema_version": 1
+    },
+    "unchanged_context_caps": {
+      "max_context_bytes": 32768,
+      "max_context_estimated_tokens": 8000,
+      "max_file_snippet_bytes": 8192,
+      "max_handoff_source_bytes": 1048576
+    }
+  },
+  "evidence": [
+    "Read the complete migration implementation, focused tests, inactive template, preparation explanation, policy normalization/accounting, state transaction and identity/event dependencies against source 9e7be23e382353f2e3ad1e55a7a85cef0488c1ea.",
+    "Independently reran all 14 submitted continuation tests, all 145 orchestration tests and repository validation; every command passed without installing dependencies.",
+    "An additional independent suite passed 14 migration tests/64 subtests and 5 scope tests/134 subtests. Its complete replayable source is embedded below; successful activations used synthetic disposable state only.",
+    "Identity aliases A00049/49, whitespace/case aliases, invalid identity/authorization types, wrong source hashes, stale or wrong leases and non-boolean passing flags all rejected without changing the candidate state.",
+    "Running and awaiting-review work, local reservations, non-paused campaigns, draft/unknown renewal markers, missing migration identity and replay all rejected. Filling only the actual draft template revision still rejected after satisfying its prior-policy hash.",
+    "Both exact ceilings succeed in a synthetic fixture; the immediately representable floating-point value above each ceiling rejects. Legacy proposals and a renewal marker without its version cannot acquire the larger caps. Reductions and every other normalized policy-field change reject.",
+    "A valid temporary transaction increments revision exactly once and preserves original clock, tasks, attempts, accepted evidence, previous events/migrations and accounting. Failed and stale transactions leave the stored state bytes unchanged. Synthetic prior charges and unresolved breaches survive; the breach still prevents budget allocation.",
+    "A real CLI run in a disposable Git repository rejected dirty proposal/review/implementation and an untracked proposal before any state mutation. A clean committed synthetic proposal/review succeeded only in that disposable state directory.",
+    "Mocking elapsed time at the unchanged original clock verifies zero remaining wall allowance at 86400 seconds. The migration never renews from activation time.",
+    "The actual checkout canonical state and registry bytes remained unchanged, and no assignment acceptance, policy activation or publication was performed."
+  ],
+  "verification": [
+    {
+      "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S -m unittest discover -s tests -p test_continuation_policy.py -v",
+      "outcome": "passed",
+      "tests": 14,
+      "runner_seconds": 0.469
+    },
+    {
+      "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S -m unittest discover -s .agents/tests -q",
+      "outcome": "passed",
+      "tests": 145,
+      "runner_seconds": 9.588
+    },
+    {
+      "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S scripts/validate_repository.py all",
+      "outcome": "passed",
+      "errors": []
+    },
+    {
+      "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S /workspace/scratch/d483d52bcaa5/review08_checks.py",
+      "outcome": "passed",
+      "tests": 19,
+      "subtests": 198,
+      "runner_seconds": 1.503,
+      "migration_tests": 14,
+      "migration_subtests": 64,
+      "scope_tests": 5,
+      "scope_subtests": 134
+    }
+  ],
+  "independent_probe": {
+    "source_sha256": "2bcc610578ee32d1169e5e900ef365141123341c34afab33f0ba9052f6c62664",
+    "replay": "Write source_code to a temporary Python file, replace its ROOT/PYTHON constants with the reviewed checkout/interpreter paths if necessary, and run with the absolute checkout src PYTHONPATH using -B -S. It creates and deletes only temporary state and Git fixtures, then asserts canonical state/registry byte preservation.",
+    "source_code": "\"\"\"Independent worker8 probes. Canonical repository files are read only.\"\"\"\nimport copy\nimport hashlib\nimport importlib.util\nimport json\nimport math\nimport os\nfrom pathlib import Path\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\nfrom unittest.mock import patch\n\nROOT = Path('/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation')\nPYTHON = '/workspace/scratch/d483d52bcaa5/tools/python/bin/python'\nSPEC = importlib.util.spec_from_file_location('migration_under_review', ROOT / 'scripts/migrate_continuation_policy.py')\nM = importlib.util.module_from_spec(SPEC)\nSPEC.loader.exec_module(M)\nfrom budget_manager import PersistentBudget, BudgetExceeded\nfrom conflict_resolver import scopes_conflict\nfrom orchestrator import accepted\n\ndef payload(value):\n    return (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\\n').encode()\n\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\n\nIMPL_HASH = sha((ROOT / 'scripts/migrate_continuation_policy.py').read_bytes())\nCANONICAL_BEFORE = (ROOT / '.agents/state/project_state.json').read_bytes()\nREGISTRY_BEFORE = (ROOT / '.agents/config/agent_registry.yaml').read_bytes()\n\ndef review_for(proposal):\n    return {'reviewer': '/root/review08_continuation', 'status': 'approved', 'tests_passed': True,\n            'evidence': ['Synthetic temporary-fixture approval for a test only'],\n            'proposal_sha256': sha(payload(proposal)), 'implementation_sha256': IMPL_HASH}\n\ndef invoke(state, proposal, review):\n    return M.migrate(state, proposal, review, proposal_sha256=sha(payload(proposal)),\n                     implementation_sha256=IMPL_HASH)\n\ndef fixture():\n    state = json.loads((ROOT / '.agents/reports/handoffs/wave_02_state.json').read_bytes())\n    state['status'] = 'paused'\n    old = M.campaign_policy(state)\n    legacy = {'migration_id': 'worker8-synthetic-legacy', 'campaign_id': state['campaign_id'],\n              'expected_revision': state['revision'], 'author': 'synthetic-author',\n              'owner_authorization': 'Synthetic authorization for temporary review tests only',\n              'previous_policy_sha256': M.policy_digest(old),\n              'policy': {**old, 'max_campaign_wall_seconds': 43200, 'max_campaign_compute_seconds': 14400}}\n    invoke(state, legacy, review_for(legacy))\n    proposal = {**legacy, 'migration_id': 'worker8-synthetic-renewal',\n                'proposal_type': M.RENEWED_PROPOSAL_TYPE,\n                'renewed_owner_request_id': M.RENEWED_REQUEST_ID, 'proposal_status': 'proposed',\n                'previous_policy_sha256': state['resource_policy_sha256'],\n                'policy': {**state['resource_policy'], 'max_campaign_wall_seconds': 86400,\n                           'max_campaign_compute_seconds': 28800}}\n    return state, proposal\n\nclass MigrationProbes(unittest.TestCase):\n    def setUp(self):\n        self.state, self.proposal = fixture()\n\n    def reject(self, state, proposal, review=None):\n        before = copy.deepcopy(state)\n        with self.assertRaises(M.StateError):\n            invoke(state, proposal, review if review is not None else review_for(proposal))\n        self.assertEqual(state, before)\n\n    def test_author_reviewer_aliases_and_invalid_identity_types(self):\n        for author, reviewer in [('A00049', '49'), (' a049 ', '00049'), (' Coordinator ', 'coordinator'),\n                                 ('', 'valid'), ('valid', ''), (False, 'valid'), ('valid', []),\n                                 ({'id': 'author'}, 'valid'), ('valid', 8)]:\n            with self.subTest(author=author, reviewer=reviewer):\n                proposal = copy.deepcopy(self.proposal)\n                proposal['author'] = author\n                review = review_for(proposal)\n                review['reviewer'] = reviewer\n                self.reject(self.state, proposal, review)\n\n    def test_review_requires_exact_hashes_status_and_boolean_test_result(self):\n        for key, value in [('proposal_sha256', '0' * 64), ('implementation_sha256', 'f' * 64),\n                           ('status', 'completed'), ('status', 'rejected'), ('tests_passed', 1),\n                           ('tests_passed', 'true'), ('tests_passed', False), ('evidence', [])]:\n            with self.subTest(key=key, value=value):\n                review = review_for(self.proposal)\n                review[key] = value\n                self.reject(self.state, self.proposal, review)\n\n    def test_campaign_revision_prior_policy_and_authorization(self):\n        for key, value in [('campaign_id', 'other'), ('expected_revision', None),\n                           ('expected_revision', self.state['revision'] + 1),\n                           ('expected_revision', str(self.state['revision'])),\n                           ('previous_policy_sha256', '0' * 64), ('owner_authorization', ''),\n                           ('owner_authorization', ' \\t\\n'), ('owner_authorization', ['owner'])]:\n            with self.subTest(key=key, value=value):\n                proposal = copy.deepcopy(self.proposal)\n                proposal[key] = value\n                self.reject(self.state, proposal)\n\n    def test_pause_active_tasks_and_reservations(self):\n        for status in ['initialized', 'running', 'terminated', 'completed']:\n            with self.subTest(campaign_status=status):\n                state = copy.deepcopy(self.state)\n                state['status'] = status\n                self.reject(state, self.proposal)\n        for status in ['running', 'awaiting_review']:\n            with self.subTest(task_status=status):\n                state = copy.deepcopy(self.state)\n                state['tasks']['A049']['status'] = status\n                self.reject(state, self.proposal)\n        state = copy.deepcopy(self.state)\n        state['local_execution_budget']['reservations'] = {'owned-work': {'task_id': 'A049'}}\n        self.reject(state, self.proposal)\n\n    def test_renewal_version_request_draft_and_missing_migration_identity(self):\n        for key, value in [('proposal_type', None), ('proposal_type', 'unknown'),\n                           ('renewed_owner_request_id', None), ('renewed_owner_request_id', 'other'),\n                           ('proposal_status', 'draft'), ('proposal_status', None),\n                           ('migration_id', ''), ('migration_id', None)]:\n            with self.subTest(key=key, value=value):\n                proposal = copy.deepcopy(self.proposal)\n                proposal[key] = value\n                self.reject(self.state, proposal)\n\n    def test_actual_template_remains_inactive_with_other_leases_satisfied(self):\n        draft = json.loads((ROOT / '.agents/config/session_d483_continuation_template.json').read_bytes())\n        self.assertEqual(draft['proposal_status'], 'draft')\n        self.assertIsNone(draft['expected_revision'])\n        self.reject(self.state, draft)\n        draft['expected_revision'] = self.state['revision']\n        self.assertEqual(draft['previous_policy_sha256'], self.state['resource_policy_sha256'])\n        self.reject(self.state, draft)\n\n    def test_exact_ceiling_succeeds_but_overshoot_and_reduction_reject(self):\n        for key, value in [('max_campaign_wall_seconds', math.nextafter(86400, math.inf)),\n                           ('max_campaign_compute_seconds', math.nextafter(28800, math.inf)),\n                           ('max_campaign_wall_seconds', 43199), ('max_campaign_compute_seconds', 14399),\n                           ('max_campaign_wall_seconds', True), ('max_campaign_compute_seconds', '28800')]:\n            with self.subTest(key=key, value=value):\n                proposal = copy.deepcopy(self.proposal)\n                proposal['policy'][key] = value\n                self.reject(self.state, proposal)\n        record = invoke(self.state, self.proposal, review_for(self.proposal))\n        self.assertEqual(record['allowance_ceiling'], {'total_wall_seconds': 86400, 'owned_local_command_seconds': 28800})\n\n    def test_all_unchanged_policy_fields_remain_immutable(self):\n        for key in set(self.proposal['policy']) - {'max_campaign_wall_seconds', 'max_campaign_compute_seconds'}:\n            with self.subTest(key=key):\n                proposal = copy.deepcopy(self.proposal)\n                proposal['policy'][key] += 1\n                self.reject(self.state, proposal)\n\n    def test_legacy_proposals_and_marker_without_type_cannot_gain_new_caps(self):\n        for keep_marker in [False, True]:\n            with self.subTest(keep_marker=keep_marker):\n                proposal = copy.deepcopy(self.proposal)\n                del proposal['proposal_type']\n                if not keep_marker:\n                    del proposal['renewed_owner_request_id']\n                self.reject(self.state, proposal)\n\n    def test_replay_rejected_after_partial_valid_renewal(self):\n        proposal = copy.deepcopy(self.proposal)\n        proposal['policy']['max_campaign_wall_seconds'] = 64800\n        invoke(self.state, proposal, review_for(proposal))\n        proposal['previous_policy_sha256'] = self.state['resource_policy_sha256']\n        proposal['policy']['max_campaign_wall_seconds'] = 86400\n        self.reject(self.state, proposal)\n\n    def test_prior_clock_tasks_history_settlements_and_breaches_preserved(self):\n        charged = {'tokens': 13, 'api_cost_usd': 0, 'compute_seconds': 27.5, 'gpu_seconds': 0, 'gpu_cost_usd': 0}\n        ledger = self.state['local_execution_budget']\n        ledger['spent'] = copy.deepcopy(charged)\n        ledger['settlements']['review-synthetic-charge'] = {'charged': charged}\n        ledger['breaches'].append('synthetic unresolved breach')\n        before = copy.deepcopy(self.state)\n        invoke(self.state, self.proposal, review_for(self.proposal))\n        changed = {key for key in self.state if self.state[key] != before[key]}\n        self.assertEqual(changed, {'resource_policy', 'resource_policy_sha256', 'policy_migrations', 'events', 'updated_at'})\n        self.assertEqual(self.state['events'][:-1], before['events'])\n        self.assertEqual(self.state['policy_migrations'][:-1], before['policy_migrations'])\n        self.assertEqual(self.state['local_execution_budget'], before['local_execution_budget'])\n        with self.assertRaises(BudgetExceeded):\n            PersistentBudget(self.state, M.campaign_policy(self.state)).check()\n\n    def test_original_clock_sets_deadline_and_existing_compute_remains_charged(self):\n        invoke(self.state, self.proposal, review_for(self.proposal))\n        budget = PersistentBudget(self.state, M.campaign_policy(self.state))\n        for elapsed, remaining in [(43200, 43200), (86399.75, .25), (86400, 0), (86401, 0)]:\n            with self.subTest(elapsed=elapsed), patch('budget_manager.elapsed_since', return_value=elapsed):\n                self.assertEqual(budget.remaining_wall_seconds(), remaining)\n                if remaining == 0:\n                    with self.assertRaises(BudgetExceeded):\n                        budget.check()\n\n    def test_transaction_revision_increment_stale_lease_and_failure_are_atomic(self):\n        with tempfile.TemporaryDirectory(prefix='review08-state-') as name:\n            path = Path(name) / 'project_state.json'\n            path.write_bytes(payload(self.state))\n            store = M.StateStore(name)\n            before = path.read_bytes()\n            bad = copy.deepcopy(self.proposal)\n            bad['policy']['max_campaign_compute_seconds'] = 28801\n            with self.assertRaises(M.StateError):\n                store.transaction(lambda state: invoke(state, bad, review_for(bad)))\n            self.assertEqual(path.read_bytes(), before)\n            result, _ = store.transaction(lambda state: invoke(state, self.proposal, review_for(self.proposal)))\n            self.assertEqual(result['revision'], self.state['revision'] + 1)\n            self.assertEqual(result['tasks'], self.state['tasks'])\n            self.assertEqual(result['local_execution_budget'], self.state['local_execution_budget'])\n            committed = path.read_bytes()\n            stale = copy.deepcopy(self.proposal)\n            stale['migration_id'] += '-another'\n            stale['previous_policy_sha256'] = result['resource_policy_sha256']\n            with self.assertRaises(M.StateError):\n                store.transaction(lambda state: invoke(state, stale, review_for(stale)))\n            self.assertEqual(path.read_bytes(), committed)\n\n    def test_real_cli_committed_gate_dirty_files_and_success_in_disposable_repo(self):\n        with tempfile.TemporaryDirectory(prefix='review08-cli-') as name:\n            root = Path(name)\n            for relative in ['scripts/migrate_continuation_policy.py', '.agents/orchestration/budget_manager.py',\n                             '.agents/orchestration/orchestrator.py', '.agents/orchestration/state_store.py']:\n                dest = root / relative\n                dest.parent.mkdir(parents=True, exist_ok=True)\n                shutil.copy2(ROOT / relative, dest)\n            proposal_path, review_path = root / 'proposal.json', root / 'review.json'\n            proposal_path.write_bytes(payload(self.proposal))\n            review_path.write_bytes(payload(review_for(self.proposal)))\n            def git(*args):\n                return subprocess.run(['git', *args], cwd=root, capture_output=True, text=True, check=True, timeout=10)\n            git('init', '--initial-branch=main')\n            git('config', 'user.name', 'Independent review test fixture')\n            git('config', 'user.email', 'review08-fixture@example.invalid')\n            git('add', 'scripts', '.agents', 'proposal.json', 'review.json')\n            git('commit', '-m', 'Temporary synthetic migration fixture')\n            state_dir = root / 'temp-state'\n            state_dir.mkdir()\n            state_path = state_dir / 'project_state.json'\n            state_path.write_bytes(payload(self.state))\n            command = [PYTHON, '-B', '-S', str(root / 'scripts/migrate_continuation_policy.py'),\n                       '--state-dir', str(state_dir), '--proposal', str(proposal_path), '--review', str(review_path)]\n            for path in [proposal_path, review_path, root / 'scripts/migrate_continuation_policy.py']:\n                with self.subTest(dirty_file=path.name):\n                    original = path.read_bytes()\n                    before = state_path.read_bytes()\n                    path.write_bytes(original + b'\\n')\n                    result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=10)\n                    self.assertNotEqual(result.returncode, 0)\n                    self.assertIn('Commit the exact reviewed migration files first', result.stderr)\n                    self.assertEqual(state_path.read_bytes(), before)\n                    path.write_bytes(original)\n            untracked = root / 'untracked.json'\n            untracked.write_bytes(proposal_path.read_bytes())\n            untracked_command = command.copy()\n            untracked_command[untracked_command.index('--proposal') + 1] = str(untracked)\n            before = state_path.read_bytes()\n            result = subprocess.run(untracked_command, cwd=root, capture_output=True, text=True, timeout=10)\n            self.assertNotEqual(result.returncode, 0)\n            self.assertEqual(state_path.read_bytes(), before)\n            result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=10)\n            self.assertEqual(result.returncode, 0, result.stderr)\n            after = json.loads(state_path.read_bytes())\n            self.assertEqual(after['revision'], self.state['revision'] + 1)\n            self.assertEqual(after['tasks'], self.state['tasks'])\n            self.assertEqual(after['local_execution_budget'], self.state['local_execution_budget'])\n            self.assertEqual(after['resource_policy'], self.proposal['policy'])\n            self.assertEqual(json.loads(result.stdout)['migration']['implementation_sha256'], IMPL_HASH)\n\nclass ScopeProbes(unittest.TestCase):\n    def setUp(self):\n        self.registry = json.loads(REGISTRY_BEFORE)\n        self.state = json.loads(CANONICAL_BEFORE)\n        self.proposal = json.loads((ROOT / '.agents/config/session_d483_scope_additions.json').read_bytes())\n        self.plan = json.loads((ROOT / self.proposal['review_basis']).read_bytes())\n        self.tasks = {task['id']: task for task in self.registry['tasks']}\n        self.agents = {agent['task_id']: agent for agent in self.registry['agents']}\n\n    def test_all_interface_plan_source_bindings_and_registry_hash_match(self):\n        self.assertEqual(self.proposal['baseline_registry_sha256'], sha(REGISTRY_BEFORE))\n        for binding in self.plan['source_bindings']:\n            with self.subTest(path=binding['path']):\n                data = (ROOT / binding['path']).read_bytes()\n                self.assertEqual(sha(data), binding['sha256'])\n                self.assertEqual(len(data), binding['bytes'])\n\n    def test_exact_requested_owner_paths_match_independent_plan(self):\n        expected = {item['owner']: item['paths'] for item in self.plan['recommended_scope_additions']\n                    if item['owner'].startswith('A')}\n        self.assertEqual(self.proposal['additions'], expected)\n        self.assertEqual(sum(map(len, expected.values())), 8)\n\n    def test_five_owners_are_pending_unattempted_and_unreported(self):\n        for task_id in self.proposal['additions']:\n            with self.subTest(task=task_id):\n                self.assertEqual(self.tasks[task_id]['status'], 'pending')\n                self.assertEqual(self.tasks[task_id]['attempts'], 0)\n                task = self.state['tasks'][task_id]\n                self.assertEqual(task['status'], 'pending')\n                self.assertEqual(task['attempts'], [])\n                self.assertEqual(task['reports'], [])\n                self.assertIsNone(task['report'])\n                self.assertIsNone(task['review'])\n                self.assertEqual(task['scope'], self.tasks[task_id]['scope'])\n                self.assertEqual(task['scope'], self.agents[task_id]['permitted_scope'])\n\n    def test_paths_are_exact_new_and_disjoint_from_unaccepted_scopes(self):\n        added = []\n        for task_id, paths in self.proposal['additions'].items():\n            for path in paths:\n                with self.subTest(task=task_id, path=path):\n                    self.assertFalse(any(c in path for c in '*?['))\n                    self.assertFalse(Path(path).is_absolute())\n                    self.assertNotIn('..', Path(path).parts)\n                    self.assertNotIn(path, added)\n                    self.assertFalse((ROOT / path).exists())\n                    overlaps = [task['id'] for task in self.registry['tasks']\n                                if scopes_conflict([path], task['scope'])]\n                    self.assertEqual(overlaps, ['A006'] if task_id == 'A065' else [])\n                    for overlapping in overlaps:\n                        self.assertTrue(accepted(self.state['tasks'][overlapping]))\n                    for earlier in added:\n                        self.assertFalse(scopes_conflict([path], [earlier]))\n                    added.append(path)\n\n    def test_simulated_append_preserves_every_other_registry_agent_and_state_field(self):\n        registry, state = copy.deepcopy(self.registry), copy.deepcopy(self.state)\n        tasks = {task['id']: task for task in registry['tasks']}\n        agents = {agent['task_id']: agent for agent in registry['agents']}\n        for task_id, paths in self.proposal['additions'].items():\n            tasks[task_id]['scope'] += paths\n            agents[task_id]['permitted_scope'] += paths\n            state['tasks'][task_id]['scope'] += paths\n        for task_id, original in self.tasks.items():\n            with self.subTest(task=task_id):\n                additions = self.proposal['additions'].get(task_id, [])\n                self.assertEqual(tasks[task_id], {**original, 'scope': original['scope'] + additions})\n                agent = self.agents[task_id]\n                self.assertEqual(agents[task_id], {**agent, 'permitted_scope': agent['permitted_scope'] + additions})\n                old_state_task = self.state['tasks'][task_id]\n                self.assertEqual(state['tasks'][task_id], {**old_state_task, 'scope': old_state_task['scope'] + additions})\n        for task_id, paths in self.proposal['additions'].items():\n            del tasks[task_id]['scope'][-len(paths):]\n            del agents[task_id]['permitted_scope'][-len(paths):]\n            del state['tasks'][task_id]['scope'][-len(paths):]\n        self.assertEqual(registry, self.registry)\n        self.assertEqual(state, self.state)\n\nclass CountingResult(unittest.TextTestResult):\n    subtests = 0\n    def addSubTest(self, test, subtest, err):\n        self.subtests += 1\n        super().addSubTest(test, subtest, err)\n\nif __name__ == '__main__':\n    suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])\n    result = unittest.TextTestRunner(verbosity=2, resultclass=CountingResult).run(suite)\n    assert (ROOT / '.agents/state/project_state.json').read_bytes() == CANONICAL_BEFORE\n    assert (ROOT / '.agents/config/agent_registry.yaml').read_bytes() == REGISTRY_BEFORE\n    print(json.dumps({'tests': result.testsRun, 'subtests': result.subtests, 'passed': result.wasSuccessful(),\n                      'failures': len(result.failures), 'errors': len(result.errors),\n                      'canonical_state_unchanged': True, 'registry_unchanged': True}, sort_keys=True))\n    raise SystemExit(not result.wasSuccessful())\n",
+    "initial_run": "19 tests/198 subtests ran with two scope-only failures: a deliberately global disjointness assertion exposed accepted A006 historical runtime-directory ownership. No migration test failed. The final probe asserts that exact historical overlap is accepted and that all unaccepted assignments are disjoint; the separate scope review records the finding. No implementation was changed."
+  },
+  "findings": [],
+  "limitations": [
+    "Implementation preparation approval only. The final proposal, its revision lease, live inactive state and exact final bytes need a later independent review after A050 acceptance; no future proposal is preapproved.",
+    "Author, reviewer and owner-request identities remain recorded attestations, not cryptographic authentication. The mechanism requires trusted committed source and explicit coordinator review.",
+    "External/session worker usage, tokens and billing remain unknown and outside owned-local accounting. Zero API/GPU caps and unchanged accounting do not provide provider-level isolation.",
+    "Successful synthetic CLI tests are not canonical activation, task execution, neural quality evidence, physical GPU execution or an Ubuntu-hosted test claim.",
+    "The original clock and finite ceiling still govern later allocations; preserved breaches remain blocking and no pause, worker or migration clears them."
+  ]
+}

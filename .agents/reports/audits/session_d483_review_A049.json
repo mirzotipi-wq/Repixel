@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "reviewer": "review06-comparison-d483",
+  "reviewer_execution_identity": "/root/review06_comparison",
+  "execution_kind": "independent_agent",
+  "role": "Independent support reviewer for A049; sixth actual worker in this renewed session, not another original assignment attempt",
+  "status": "approved",
+  "tests_passed": true,
+  "reviewed_at": "2026-12-02T04:12:41.945214+00:00",
+  "source_commit": "6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+  "runtime_source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+  "review_checkout_commit": "d3ad88d6b972f73be9d356e2ad042d7b72e00049",
+  "report_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+  "decision": "Approve A049 under its original acceptance criteria: matched bounded CPU comparison, reproducible source-bound diagnostic evidence, rejection of inconsistent data/budgets, explicit uncertainty, unchanged selected configurations and blocked promotion. This independent review does not mutate canonical state or approve a Wave6 transition.",
+  "evidence": [
+    "Reviewed all executable comparison code and tests; exact original five-file scope passes. Full report schema and generated Markdown match. The complete540532-byte archived receipt decodes byte-for-byte to the final author result, and all17 runtime source hashes match the reviewed checkout.",
+    "Corrected focused suite passed13tests and246subtests in12.50s, no skips. Two real runs within that suite perform96optimizer updates. Ruff lint and formatting pass for both code/test files.",
+    "Independent final-source invocation completed28trials with48actual updates in4.535190261s. All28 rows reproduce the author dataset/config/loss/initial-state/final-state/output/quality evidence exactly; timing values are separately observed.",
+    "Independent artifact replay loaded24models and504saved state tensors, verified24initial-state identities, and reproduced48learned outputs bit-for-bit. Eight bilinear outputs match independent scalar half-pixel interpolation within5.960464477539063e-08.56scalar FP64 error/PSNR reconstructions agree, with maximum SSE accumulation difference5.684341886080802e-14.",
+    "Independent original fixture preflight verified10records,20content hashes,5760scalar FP64 box means and32cross-split identity comparisons. Final fixture manifests exactly match those independently generated identities.",
+    "Five initially demonstrated receipt-consistency gaps were corrected and independently retested. Ten final probes reject empty selection snapshots, false CUDA metadata, scale/config disagreement, zero timings, negative training duration, unequal updates, noninteger work counters, changed dataset identity and actual same-shape input/output corruption. Artifacts were restored and reverified afterward.",
+    "Selected model/training bytes remain identical to trusted source hashes. The valid final evidence yields a read-only blocked promotion disposition. No claim of useful quality, production readiness or physical GPU performance is approved."
+  ],
+  "findings_resolved": [
+    {
+      "id": "A049-REVIEW-01",
+      "finding": "Equal empty selected configuration snapshots were accepted",
+      "resolution": "Both snapshots must equal the SELECTED entries in trusted runtime source bindings"
+    },
+    {
+      "id": "A049-REVIEW-02",
+      "finding": "CPU-plan receipt could declare CUDA after consistent environment rehash",
+      "resolution": "Require exact typed CPU/FP32/one-thread/inter-op/deterministic fields"
+    },
+    {
+      "id": "A049-REVIEW-03",
+      "finding": "Scale2 row could retain a scale4 model config after config rehash",
+      "resolution": "Validate complete scale/family configuration against accepted strict default builder"
+    },
+    {
+      "id": "A049-REVIEW-04",
+      "finding": "Zero raw forward times and zero summaries were accepted",
+      "resolution": "Require strictly positive finite timing samples"
+    },
+    {
+      "id": "A049-REVIEW-05",
+      "finding": "Negative training duration was accepted",
+      "resolution": "Require finite nonnegative duration"
+    }
+  ],
+  "findings": [],
+  "adversarial_results": {
+    "empty_selection_snapshots": {
+      "rejected": true,
+      "error": "selected configuration snapshots differ from bound sources"
+    },
+    "CPU_plan_CUDA_receipt": {
+      "rejected": true,
+      "error": "environment device violates the frozen CPU contract"
+    },
+    "row_scale2_config_scale4": {
+      "rejected": true,
+      "error": "model configuration differs from the scale/family strict builder"
+    },
+    "all_zero_latency": {
+      "rejected": true,
+      "error": "invalid timing samples"
+    },
+    "negative_training_seconds": {
+      "rejected": true,
+      "error": "training duration must be finite and nonnegative"
+    },
+    "unequal_neural_updates": {
+      "rejected": true,
+      "error": "incomplete or unequal optimizer budget"
+    },
+    "float_step_counter": {
+      "rejected": true,
+      "error": "work and parameter counters must be integers"
+    },
+    "changed_dataset_identity": {
+      "rejected": true,
+      "error": "row dataset differs"
+    },
+    "same_shape_input": {
+      "rejected": true,
+      "error": "actual dataset content differs, even if geometry matches"
+    },
+    "same_shape_output": {
+      "rejected": true,
+      "error": "prediction bytes differ"
+    }
+  },
+  "report_integrity": {
+    "report_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+    "retained_receipt_bytes": 540532,
+    "retained_receipt_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+    "retained_receipt_file_sha256": "b64ef9a3b2281bd1d201428c3e4c943020a2952303586759994b2e5716e0dd35",
+    "runtime_source_count": 17,
+    "files": {
+      "benchmarks/architecture_comparison.py": {
+        "sha256": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+        "bytes": 38380
+      },
+      "tests/test_architecture_comparison.py": {
+        "sha256": "5d74d558e75240008e3d650cca86d52a3b2f4a6827eaa5ed500c8ed57ba5f509",
+        "bytes": 14751
+      },
+      "evaluation/architecture_promotion.md": {
+        "sha256": "5288fcc771e4e5b670afef60a7f77c1eccf190f1f96dbf22ead893f23077a1fd",
+        "bytes": 87105
+      },
+      ".agents/reports/agents/049.json": {
+        "sha256": "66d4342c82729aa376a8cd2c0876b77258f19344f5af5943cbc6320ca91bd030",
+        "bytes": 11551
+      },
+      ".agents/reports/agents/049.md": {
+        "sha256": "fc60b07a0fc792b6b2103cd4dec4b421c77b55473b26f5a1270358f749c0c76b",
+        "bytes": 11118
+      }
+    },
+    "scope": "{\n  \"assignment\": \"A049\",\n  \"base\": \"a543125a58e2df88fd221fe88091fc9febc1ac22\",\n  \"head\": \"6dfc9c9e50434ee953e0cb16db24cf87f351e70e\",\n  \"changed_files\": [\n    \".agents/reports/agents/049.json\",\n    \".agents/reports/agents/049.md\",\n    \"benchmarks/architecture_comparison.py\",\n    \"evaluation/architecture_promotion.md\",\n    \"tests/test_architecture_comparison.py\"\n  ],\n  \"scope_violations\": [],\n  \"passed\": true\n}\n"
+  },
+  "final_independent_reproduction": {
+    "receipt_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+    "source_bindings": {
+      "benchmarks/architecture_comparison.py": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+      "benchmarks/protocols/spatial.json": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+      "benchmarks/spatial.py": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+      "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+      "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+      "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c",
+      "src/repixel/data/degradation.py": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+      "src/repixel/data/manifests.py": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+      "src/repixel/data/synthetic.py": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "src/repixel/evaluation/spatial_metrics.py": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+      "src/repixel/models/experimental/attention.py": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+      "src/repixel/models/experimental/multiscale.py": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+      "src/repixel/models/experimental/residual_dense.py": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+      "src/repixel/models/experimental/window_transformer.py": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+      "src/repixel/models/spatial/cnn.py": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+      "src/repixel/models/spatial/residual.py": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+      "src/repixel/models/spatial/upsampling.py": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+    },
+    "author_receipt_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+    "counts": {
+      "raw_input_hashes": 20,
+      "loaded_models": 24,
+      "loaded_state_tensors": 504,
+      "initial_state_identities": 24,
+      "exact_saved_state_output_replays": 48,
+      "independent_bilinear_outputs": 8,
+      "independent_metric_images": 56,
+      "numerically_equal_author_rows": 28
+    },
+    "accepted_artifact_verifier": {
+      "verified_inputs": 20,
+      "verified_outputs": 56,
+      "verified_model_states": 24,
+      "optimizer_updates_performed": 0
+    },
+    "maximum_independent_sse_rounding_delta": 5.684341886080802e-14,
+    "maximum_bilinear_error": 5.960464477539063e-08,
+    "optimizer_updates_performed_by_this_verifier": 0,
+    "promotion": {
+      "status": "blocked",
+      "activated": false,
+      "evidence_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+      "preserved_selected_configs": {
+        "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+        "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+        "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+      },
+      "reasons": [
+        "Frozen protocol measures original-fixture plumbing only, not representative quality.",
+        "Two seeds and two held-out images per scale do not establish statistical superiority.",
+        "Five forward timings exclude deployment costs and do not prove real-time performance.",
+        "A separately preregistered representative study and independent review are required."
+      ]
+    }
+  },
+  "final_supervisor_summary": {
+    "accounting_complete": true,
+    "completed_updates_lower_bound": 48,
+    "elapsed_wall_seconds": 4.535190261001844,
+    "physical_gpu_used": false,
+    "progress": {
+      "accounting_complete": true,
+      "attempted_updates": 48,
+      "completed_trials": 28,
+      "completed_updates": 48,
+      "phase": "completed"
+    },
+    "promotion": {
+      "activated": false,
+      "evidence_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+      "preserved_selected_configs": {
+        "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+        "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+        "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+      },
+      "reasons": [
+        "Frozen protocol measures original-fixture plumbing only, not representative quality.",
+        "Two seeds and two held-out images per scale do not establish statistical superiority.",
+        "Five forward timings exclude deployment costs and do not prove real-time performance.",
+        "A separately preregistered representative study and independent review are required."
+      ],
+      "status": "blocked"
+    },
+    "request_sha256": "9dee8fb86488970753654a36cbd453c34dbe34116c30907706fdde21d3d2bb51",
+    "reserved_update_budget_retained": 0,
+    "result_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6",
+    "returncode": 0,
+    "status": "completed"
+  },
+  "fixture_preflight": {
+    "records": 10,
+    "raw_content_hashes": 20,
+    "independent_box_means": 5760,
+    "source_identity_crosschecks": 32
+  },
+  "fixture_manifest_identities": {
+    "2": {
+      "manifest_sha256": "c47ee494f5175bac75628c3e6f872e284f42e8e8ff479d41cad7342402655f29",
+      "splits": {
+        "train": [
+          "a039-s2-0",
+          "a039-s2-1"
+        ],
+        "validation": [
+          "a039-s2-2"
+        ],
+        "test": [
+          "a039-s2-3",
+          "a039-s2-4"
+        ]
+      }
+    },
+    "4": {
+      "manifest_sha256": "53b18ad7ef8b217f30a248f3a5754d54d86609e1d33b580df9580bb0f3cdce54",
+      "splits": {
+        "train": [
+          "a039-s4-0",
+          "a039-s4-1"
+        ],
+        "validation": [
+          "a039-s4-2"
+        ],
+        "test": [
+          "a039-s4-3",
+          "a039-s4-4"
+        ]
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "torch": "2.15.0+cpu",
+    "torch_cuda_build": null,
+    "cuda_available": false,
+    "threads": 1,
+    "cpu": {
+      "status": "observed",
+      "model_names": [
+        "INTEL(R) XEON(R) PLATINUM 8573C"
+      ],
+      "vendor_ids": [
+        "GenuineIntel"
+      ],
+      "architecture": "x86_64",
+      "source": "/proc/cpuinfo",
+      "maximum_read_bytes": 131072,
+      "reason": null,
+      "scope": "reported_CPU_model_not_unique_machine_or_clock_identity"
+    }
+  },
+  "execution_accounting": {
+    "initial_source_focused_tests": {
+      "source_commit": "bc723a83fad654883a151fdb769f1d006e673623",
+      "tests": 12,
+      "subtests": 235,
+      "reported_seconds": 10.77,
+      "actual_optimizer_updates": 96
+    },
+    "initial_source_independent_study": {
+      "source_commit": "bc723a83fad654883a151fdb769f1d006e673623",
+      "actual_optimizer_updates": 48,
+      "receipt_sha256": "ddbc8fbce879407e64af82fa5bda68196e79174c62fffb11c93b9bafeeebd46e",
+      "matched_author_receipt_sha256": "070206f54dd64a39d5cd281d50fa0a2f55964e6244ac02fbbd744b76515d60ee"
+    },
+    "corrected_source_focused_tests": {
+      "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+      "tests": 13,
+      "subtests": 246,
+      "reported_seconds": 12.5,
+      "actual_optimizer_updates": 96
+    },
+    "corrected_source_independent_study": {
+      "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+      "actual_optimizer_updates": 48,
+      "receipt_sha256": "0ac4a413b3d3f463520c2c3b24bc9be52e9cd874d19aa644d6518345e689e1b6"
+    },
+    "reviewer_total_actual_optimizer_updates": 288,
+    "artifact_replay_and_metadata_probes_optimizer_updates": 0,
+    "author_reported_total_optimizer_updates": 432,
+    "author_reported_final_study_optimizer_updates": 48,
+    "counter_scope": "Reviewer count covers its two focused suites and two explicitly invoked studies; author counts remain separately attributed to author report. This is not total campaign/session resource accounting."
+  },
+  "commands_executed": [
+    {
+      "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python -m pytest -q -ra tests/test_architecture_comparison.py > /workspace/scratch/d483d52bcaa5/review06/focused-v2.log 2>&1",
+      "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+      "exit_code": 0,
+      "result": "13passed,246subtests,12.50s;96updates"
+    },
+    {
+      "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python benchmarks/architecture_comparison.py --output /workspace/scratch/d483d52bcaa5/review06/reproduction-v2 > /workspace/scratch/d483d52bcaa5/review06/reproduction-v2.log 2>&1",
+      "source_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+      "exit_code": 0,
+      "result": "28trials,48updates,4.535190261s supervisor wall"
+    },
+    {
+      "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py && /workspace/scratch/d483d52bcaa5/tools/python/bin/python -m ruff format --check benchmarks/architecture_comparison.py tests/test_architecture_comparison.py",
+      "exit_code": 0,
+      "result": "all checks passed;2files already formatted"
+    },
+    {
+      "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python scripts/validate_scope.py A049 a543125a58e2df88fd221fe88091fc9febc1ac22 6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+      "exit_code": 0,
+      "result": "exact5files;no violations"
+    },
+    {
+      "command": "timeout 90s env PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python /workspace/scratch/d483d52bcaa5/review06/independent_check.py /workspace/scratch/d483d52bcaa5/worktrees/review06_comparison /workspace/scratch/d483d52bcaa5/review06/reproduction-v2 /workspace/scratch/d483d52bcaa5/review06/expected-fixtures.json /workspace/scratch/d483d52bcaa5/review06/independent-v2.json --compare /workspace/scratch/d483d52bcaa5/worktrees/a049/.a049-final-02",
+      "exit_code": 0,
+      "result": "20input hashes,24strict models/504tensors,48exact learned output replays,8scalar bilinear checks,56independent metrics,28author numeric rows"
+    },
+    {
+      "command": "Inline independent JSON Schema/renderer/base64-zlib receipt/source-hash verifier",
+      "exit_code": 0,
+      "result": "report schema/rendering passes;540532receipt bytes and17runtime hashes verified"
+    },
+    {
+      "command": "Inline10case independent receipt/raw-byte mutation verifier with actual owned artifact restoration",
+      "exit_code": 0,
+      "result": "10rejects;20inputs56outputs24states reverified after restore"
+    }
+  ],
+  "independent_verifier_source": "\"\"\"Reviewer-owned artifact replay; no optimizer or model selection is performed.\"\"\"\nimport argparse\nimport hashlib\nimport importlib\nimport importlib.util\nimport json\nimport math\nfrom pathlib import Path\nimport statistics\nimport sys\n\nimport numpy as np\nimport torch\n\n\ndef canonical(value):\n    return hashlib.sha256(\n        json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False,\n                   allow_nan=False).encode()\n    ).hexdigest()\n\n\ndef array_identity(array):\n    meta = {\"dtype\": array.dtype.str, \"shape\": list(array.shape)}\n    body = json.dumps(meta, sort_keys=True, separators=(\",\", \":\")).encode() + b\"\\n\"\n    return {**meta, \"sha256\": hashlib.sha256(body + array.tobytes(order=\"C\")).hexdigest()}\n\n\ndef direct_bilinear(array, scale):\n    channels, height, width = array.shape\n    out = np.empty((channels, height * scale, width * scale), dtype=np.float32)\n    for y in range(height * scale):\n        p = (y + 0.5) / scale - 0.5\n        y0 = math.floor(p)\n        ay = p - y0\n        for x in range(width * scale):\n            q = (x + 0.5) / scale - 0.5\n            x0 = math.floor(q)\n            ax = q - x0\n            for c in range(channels):\n                out[c, y, x] = math.fsum(\n                    float(array[c, max(0, min(height - 1, y0 + dy)),\n                                max(0, min(width - 1, x0 + dx))])\n                    * ((1 - ay) if dy == 0 else ay)\n                    * ((1 - ax) if dx == 0 else ax)\n                    for dy in (0, 1) for dx in (0, 1)\n                )\n    return out\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"source\", type=Path)\n    parser.add_argument(\"result\", type=Path)\n    parser.add_argument(\"expected_fixtures\", type=Path)\n    parser.add_argument(\"output\", type=Path)\n    parser.add_argument(\"--compare\", type=Path)\n    args = parser.parse_args()\n    source = args.source.resolve()\n    sys.path.insert(0, str(source / \"src\"))\n    spec = importlib.util.spec_from_file_location(\n        \"reviewed_comparison\", source / \"benchmarks/architecture_comparison.py\"\n    )\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    receipt = json.loads((args.result / \"result.json\").read_text())\n    expected = json.loads(args.expected_fixtures.read_text())\n    sources = module.source_bindings()\n    digest = canonical(receipt)\n    assert receipt[\"sources\"] == sources\n    assert module.validate_receipt(receipt, expected_receipt_hash=digest,\n                                   expected_source_bindings=sources)\n    checked = module.verify_artifacts(args.result, expected_receipt_hash=digest,\n                                      expected_source_bindings=sources)\n    torch.set_num_threads(1)\n    torch.set_num_interop_threads(1)\n    torch.use_deterministic_algorithms(True)\n    counts = {\"raw_input_hashes\": 0, \"loaded_models\": 0, \"loaded_state_tensors\": 0,\n              \"initial_state_identities\": 0, \"exact_saved_state_output_replays\": 0,\n              \"independent_bilinear_outputs\": 0, \"independent_metric_images\": 0,\n              \"numerically_equal_author_rows\": 0}\n    max_sse_delta = 0.0\n    max_bilinear_error = 0.0\n    arrays = {}\n    for scale, dataset in receipt[\"datasets\"].items():\n        assert canonical(dataset[\"manifest\"]) == expected[scale][\"manifest_sha256\"]\n        assert dataset[\"manifest\"][\"records\"] == expected[scale][\"records\"]\n        for record in dataset[\"manifest\"][\"records\"]:\n            for key in (\"lr\", \"hr\"):\n                desc = record[key]\n                raw = (args.result / dataset[\"directory\"] / desc[\"path\"]).read_bytes()\n                array = np.frombuffer(raw, dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n                assert array_identity(array)[\"sha256\"] == desc[\"sha256\"]\n                arrays[(int(scale), record[\"sample_id\"], key)] = array\n                counts[\"raw_input_hashes\"] += 1\n    selected = {path: hashlib.sha256((source / path).read_bytes()).hexdigest()\n                for path in module.SELECTED}\n    assert receipt[\"selected_before\"] == receipt[\"selected_after\"] == selected\n    assert sum(row[\"completed_updates\"] for row in receipt[\"rows\"]) == 48\n    for row in receipt[\"rows\"]:\n        scale = row[\"scale\"]\n        model = None\n        if row[\"family\"] != \"bilinear\":\n            torch.manual_seed(row[\"seed\"])\n            factory = importlib.import_module(module.FAMILIES[row[\"family\"]])\n            assert row[\"config\"] == factory.default_config(scale)\n            model = factory.build_model(row[\"config\"])\n            initial = {name: array_identity(t.detach().numpy())\n                       for name, t in sorted(model.state_dict().items())}\n            assert canonical(initial) == row[\"initial_state_sha256\"]\n            counts[\"initial_state_identities\"] += 1\n            assert sum(p.numel() for p in model.parameters()) == row[\"parameters\"]\n            with np.load(args.result / row[\"state_file\"], allow_pickle=False) as archive:\n                weights = {name: torch.from_numpy(archive[name].copy())\n                           for name in archive.files}\n                counts[\"loaded_state_tensors\"] += len(weights)\n            model.load_state_dict(weights, strict=True)\n            model.eval()\n            counts[\"loaded_models\"] += 1\n        independent_sse = []\n        independent_count = []\n        for index, sample_id in enumerate(row[\"heldout_ids\"]):\n            lr = arrays[(scale, sample_id, \"lr\")]\n            hr = arrays[(scale, sample_id, \"hr\")]\n            desc = row[\"predictions\"][index]\n            prediction = np.fromfile(args.result / desc[\"path\"], dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n            if model is None:\n                direct = direct_bilinear(lr, scale)\n                error = float(np.max(np.abs(direct - prediction)))\n                max_bilinear_error = max(max_bilinear_error, error)\n                assert error <= 2e-7, error\n                counts[\"independent_bilinear_outputs\"] += 1\n            else:\n                with torch.inference_mode():\n                    replay = model(torch.from_numpy(lr.copy()).unsqueeze(0)).numpy()[0]\n                assert np.array_equal(prediction, replay)\n                counts[\"exact_saved_state_output_replays\"] += 1\n            sse = math.fsum((float(p) - float(t)) ** 2\n                            for p, t in zip(prediction.flat, hr.flat, strict=True))\n            count = prediction.size\n            metric = row[\"quality\"][\"per_image\"][index][\"metrics\"][\"psnr\"]\n            max_sse_delta = max(max_sse_delta, abs(metric[\"squared_error_sum\"] - sse))\n            assert math.isclose(metric[\"squared_error_sum\"], sse, rel_tol=1e-14, abs_tol=1e-14)\n            assert metric[\"element_count\"] == count\n            expected_psnr = -10 * math.log10(sse / count) if sse else \"infinity\"\n            assert expected_psnr == metric[\"value\"] or math.isclose(expected_psnr, metric[\"value\"], abs_tol=1e-12)\n            independent_sse.append(sse)\n            independent_count.append(count)\n            counts[\"independent_metric_images\"] += 1\n        mse = math.fsum(independent_sse) / sum(independent_count)\n        assert math.isclose(mse, row[\"quality\"][\"pooled_mse\"], rel_tol=1e-14)\n        samples = row[\"latency\"][\"samples_seconds\"]\n        assert len(samples) == 5 and all(math.isfinite(t) and t > 0 for t in samples)\n        assert statistics.median(samples) == row[\"latency\"][\"median_seconds\"]\n        assert max(samples) == row[\"latency\"][\"p95_seconds\"]\n    compare_hash = None\n    if args.compare:\n        other = json.loads((args.compare / \"result.json\").read_text())\n        compare_hash = canonical(other)\n        assert receipt[\"datasets\"] == other[\"datasets\"]\n        assert receipt[\"sources\"] == other[\"sources\"]\n        for left, right in zip(receipt[\"rows\"], other[\"rows\"], strict=True):\n            for key in (\"family\", \"scale\", \"seed\", \"config\", \"parameters\", \"completed_updates\",\n                        \"initial_state_sha256\", \"final_state\", \"final_state_sha256\", \"losses\",\n                        \"predictions\", \"quality\", \"heldout_ids\"):\n                assert left[key] == right[key], (left[\"family\"], left[\"scale\"], key)\n            counts[\"numerically_equal_author_rows\"] += 1\n    result = {\"receipt_sha256\": digest, \"source_bindings\": sources,\n              \"author_receipt_sha256\": compare_hash, \"counts\": counts,\n              \"accepted_artifact_verifier\": checked,\n              \"maximum_independent_sse_rounding_delta\": max_sse_delta,\n              \"maximum_bilinear_error\": max_bilinear_error,\n              \"optimizer_updates_performed_by_this_verifier\": 0,\n              \"promotion\": module.promotion_decision(receipt, expected_receipt_hash=digest,\n                                                      expected_source_bindings=sources)}\n    args.output.write_text(json.dumps(result, indent=2) + \"\\n\")\n    print(json.dumps({key: value for key, value in result.items() if key != \"source_bindings\"}, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "independent_verifier_sha256": "bc6260844cdceeaa933cca83f4a3bd3da5ed4bce891bd29c73bc3fd6e5008e56",
+  "verifier_fixture_preparation": "Use the matching accepted benchmarks/spatial.py make_fixture for scales2and4 in separate new task-owned directories; record each canonical manifest digest and records into expected-fixtures.json. The exact expected digests and split IDs are retained above. The earlier independent scalar mean and raw-content checks are separately counted.",
+  "canonical_detached_state_sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+  "limitations": [
+    "This tests original fixtures with two training images and two held-out families per scale, two seeds and two updates. It does not establish useful image quality, representative generalization, S1 promotion or production maturity.",
+    "Timing is descriptive on a shared CPU host with fixed family order/five samples. No unique host/clock identity, peak-memory measurement, reliable confidence intervals, deployment latency or physical GPU measurement is established.",
+    "The actual final run has worse2x distortion than bilinear and sub0.001dB4x changes; no candidate is promoted.",
+    "Raw reviewer and author arrays/state files are task-local. The author durable receipt/source recipe permits regeneration; cross-platform or dependency-version equality is not guaranteed.",
+    "Safe diagnostic NumPy state replay does not widen accepted A027/A038 checkpoint/inference APIs. Trusted hashes establish integrity, not cryptographically authenticated execution.",
+    "Initial review checks refer to bc723a83; final acceptance refers to bf633354 executable and6dfc9c9 report. Historical timing/receipts were not relabeled as final-source execution.",
+    "No canonical state, accepted prior report, source implementation, selected configuration or policy was authored/modified by this reviewer. Only this new review receipt is committed by the reviewer."
+  ],
+  "command_working_directory": "/workspace/scratch/d483d52bcaa5/worktrees/review06_comparison"
+}

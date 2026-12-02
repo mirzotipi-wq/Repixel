@@ -17,8 +17,29 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".agents/orchestration"))
 from budget_manager import campaign_policy, normalize_policy, policy_digest  # noqa: E402
-from orchestrator import event  # noqa: E402
+from orchestrator import event, identity  # noqa: E402
 from state_store import StateError, StateStore, load_json  # noqa: E402
+
+
+RENEWED_PROPOSAL_TYPE = "renewed-owner-continuation-v2"
+RENEWED_REQUEST_ID = "repixel-d483-80-agent-continuation"
+
+
+def allowance_ceiling(proposal):
+    """Select an explicit reviewed renewal; old proposals retain their old cap."""
+    proposal_type = proposal.get("proposal_type")
+    if proposal_type is None:
+        if "renewed_owner_request_id" in proposal:
+            raise StateError("Renewed request marker requires the versioned proposal type")
+        return 43200, 14400
+    if (
+        proposal_type != RENEWED_PROPOSAL_TYPE
+        or proposal.get("renewed_owner_request_id") != RENEWED_REQUEST_ID
+        or proposal.get("proposal_status") != "proposed"
+    ):
+        raise StateError("Unknown, unpinned or draft renewed continuation proposal")
+    # Total allowances on the original clock, never time added to activation.
+    return 86400, 28800
 
 
 def file_digest(path):
@@ -33,7 +54,17 @@ def migrate(state, proposal, review, *, proposal_sha256, implementation_sha256):
         raise StateError("Campaign identity mismatch")
     if state["revision"] != proposal.get("expected_revision"):
         raise StateError("Campaign revision changed; independently review a new proposal")
-    if not proposal.get("owner_authorization") or proposal.get("author") == review.get("reviewer"):
+    author, reviewer = proposal.get("author"), review.get("reviewer")
+    authorization = proposal.get("owner_authorization")
+    if (
+        not isinstance(authorization, str)
+        or not authorization.strip()
+        or not isinstance(author, str)
+        or not author.strip()
+        or not isinstance(reviewer, str)
+        or not reviewer.strip()
+        or identity(author) == identity(reviewer)
+    ):
         raise StateError("Owner authorization and an independent reviewer are required")
     if (
         review.get("status") != "approved"
@@ -53,8 +84,12 @@ def migrate(state, proposal, review, *, proposal_sha256, implementation_sha256):
         raise StateError("This migration only extends wall and owned CPU command allowances")
     if any(new[key] < old[key] for key in changed):
         raise StateError("Continuation allowances must preserve previous allowance")
-    if new["max_campaign_wall_seconds"] > 43200 or new["max_campaign_compute_seconds"] > 14400:
-        raise StateError("Continuation exceeds the reviewed twelve-hour/four-hour bounds")
+    wall_ceiling, compute_ceiling = allowance_ceiling(proposal)
+    if (
+        new["max_campaign_wall_seconds"] > wall_ceiling
+        or new["max_campaign_compute_seconds"] > compute_ceiling
+    ):
+        raise StateError("Continuation exceeds the selected reviewed allowance bounds")
     ledger = state.get("local_execution_budget", {})
     if ledger.get("reservations") or any(
         task["status"] in {"running", "awaiting_review"} for task in state["tasks"].values()
@@ -78,6 +113,15 @@ def migrate(state, proposal, review, *, proposal_sha256, implementation_sha256):
         "source_revision": state["revision"],
         "clock_and_accounting_preserved": True,
     }
+    if proposal.get("proposal_type") == RENEWED_PROPOSAL_TYPE:
+        record.update(
+            proposal_type=RENEWED_PROPOSAL_TYPE,
+            renewed_owner_request_id=RENEWED_REQUEST_ID,
+            allowance_ceiling={
+                "total_wall_seconds": wall_ceiling,
+                "owned_local_command_seconds": compute_ceiling,
+            },
+        )
     state.setdefault("policy_migrations", []).append(record)
     state["resource_policy"] = new
     state["resource_policy_sha256"] = policy_digest(new)
