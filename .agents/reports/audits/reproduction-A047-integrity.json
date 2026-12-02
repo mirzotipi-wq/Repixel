@@ -1,0 +1,76 @@
+{
+  "source_commit": "dd2aacee752a2e32e3c55a0111ede3779309a3d2",
+  "full_schema_markdown_source_and_scope": true,
+  "verified_images": 30,
+  "independent_rational_mse_observations": 20,
+  "rational_pixel_transforms_exact": 10,
+  "complete_metric_records_recomputed": 20,
+  "additional_optimizer_updates": 0,
+  "lower_mse": 4,
+  "unchanged_mse": 2,
+  "higher_mse": 4,
+  "rows": [
+    {
+      "case": "ringing_step",
+      "mse_before": 0.001953125,
+      "mse_after": 0.0,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "clean_step_median",
+      "mse_before": 0.0,
+      "mse_after": 0.0,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "clean_thin_line",
+      "mse_before": 0.0,
+      "mse_after": 0.015625,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "checkerboard2_error",
+      "mse_before": 0.015625,
+      "mse_after": 0.0,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "checkerboard4_error",
+      "mse_before": 0.015625,
+      "mse_after": 0.0,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "genuine_checkerboard2",
+      "mse_before": 0.0,
+      "mse_after": 0.015625,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "genuine_checkerboard4",
+      "mse_before": 0.0,
+      "mse_after": 0.015625,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "axis_stripe_error",
+      "mse_before": 0.015625,
+      "mse_after": 0.015625,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "blurred_step",
+      "mse_before": 0.0078125,
+      "mse_after": 0.006103515625,
+      "scalar_transform_exact": true
+    },
+    {
+      "case": "clean_step_unsharp",
+      "mse_before": 0.0,
+      "mse_after": 0.001953125,
+      "scalar_transform_exact": true
+    }
+  ],
+  "verifier_python": "from pathlib import Path\nfrom fractions import Fraction\nimport json,hashlib,base64,runpy,subprocess\nimport numpy as np,jsonschema\nfrom repixel.data.manifests import content_digest\nfrom repixel.evaluation.artifacts import evaluate_artifacts\nfrom repixel.evaluation.spatial_metrics import SDR_CONTRACT\nr=json.loads(Path('.agents/reports/agents/047.json').read_text())\njsonschema.Draft202012Validator(json.loads(Path('.agents/schemas/report.schema.json').read_text())).validate(r)\nassert runpy.run_path('scripts/report_assignment.py')['render'](r)==Path('.agents/reports/agents/047.md').read_text()\nfor b in r['completion_evidence'][0]['source_bindings']:\n    assert hashlib.sha256(Path(b['path']).read_bytes()).hexdigest()==b['sha256'],b['path']\nscope=set(subprocess.check_output(['git','diff','--name-only','c524d49815a168528247d9a70ffd3b5f9b228a11','dd2aacee752a2e32e3c55a0111ede3779309a3d2'],text=True).splitlines())\nassert scope==set(r['files_created']) and len(scope)==5\ns=r['benchmark_results'][-1]['retained_complete_study']\nassert s['completed_cases']==10 and s['actual_metric_evaluations']==20 and s['actual_optimizer_updates']==0\nsummary=[]\nfor row in s['rows']:\n    arrays={}\n    for name,record in row['images'].items():\n        raw=base64.b64decode(record['data_base64'],validate=True)\n        assert len(raw)==record['byte_count']\n        assert content_digest(raw,dtype=record['dtype'],shape=tuple(record['shape']))==record['content_sha256']\n        arrays[name]=np.frombuffer(raw,dtype=record['dtype']).reshape(record['shape'])\n    ref,original,modified=[arrays[k] for k in ('reference','original_prediction','modified_prediction')]\n    case=row['case'];out=np.empty_like(original);c,h,w=original.shape\n    def f(ch,y,x):return Fraction(float(original[ch,min(max(y,0),h-1),min(max(x,0),w-1)]))\n    for ch in range(c):\n        period=case['phase_period']\n        means=[[sum((f(ch,y,x) for y in range(a,h,period) for x in range(b,w,period)),Fraction(0))/((h//period)*(w//period)) for b in range(period)] for a in range(period)]\n        grand=sum((v for vals in means for v in vals),Fraction(0))/(period*period)\n        for y in range(h):\n            for x in range(w):\n                if case['method']=='median3':\n                    v=sorted(f(ch,y+dy,x+dx) for dy in (-1,0,1) for dx in (-1,0,1))[4]\n                elif case['method']=='unsharp3':\n                    blur=sum((f(ch,y+dy,x+dx)*(2 if dy==0 else 1)*(2 if dx==0 else 1) for dy in (-1,0,1) for dx in (-1,0,1)),Fraction(0))/16\n                    v=f(ch,y,x)+(f(ch,y,x)-blur)/2\n                else:\n                    a,b=y%period,x%period\n                    interaction=means[a][b]-sum(means[a],Fraction(0))/period-sum((means[k][b] for k in range(period)),Fraction(0))/period+grand\n                    v=f(ch,y,x)-interaction\n                out[ch,y,x]=float(v)\n    assert np.array_equal(out,modified),case\n    errors=[]\n    for key,image in [('before',original),('after',modified)]:\n        exact=sum(((Fraction(float(a))-Fraction(float(b)))**2 for a,b in zip(image.flat,ref.flat)),Fraction(0))/ref.size\n        assert float(exact)==row[key]['metrics']['psnr']['mse'];errors.append(float(exact))\n        assert evaluate_artifacts(ref,image,reference_contract=SDR_CONTRACT,prediction_contract=SDR_CONTRACT,phase_period=period)==row[key]\n    assert errors[1]-errors[0]==row['distortion_change']['mse_after_minus_before']\n    summary.append({'case':case['id'],'mse_before':errors[0],'mse_after':errors[1],'scalar_transform_exact':True})\nresult={'source_commit':'dd2aacee752a2e32e3c55a0111ede3779309a3d2','full_schema_markdown_source_and_scope':True,'verified_images':30,'independent_rational_mse_observations':20,'rational_pixel_transforms_exact':10,'complete_metric_records_recomputed':20,'additional_optimizer_updates':0,'lower_mse':sum(x['mse_after']<x['mse_before'] for x in summary),'unchanged_mse':sum(x['mse_after']==x['mse_before'] for x in summary),'higher_mse':sum(x['mse_after']>x['mse_before'] for x in summary),'rows':summary}\nPath('/workspace/scratch/20cc09e585fc/root_a047_integrity.json').write_text(json.dumps(result,indent=2)+'\\n')\nprint(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))\n",
+  "reviewer_script_correction": "First root verifier passed a list to the accepted content_digest tuple-only shape API and stopped before image verification. Corrected only the reviewer script to tuple(shape); no repository source or observation changed."
+}

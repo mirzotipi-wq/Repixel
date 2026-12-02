@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "purpose": "cpu_plumbing_only",
+  "candidates": [
+    {
+      "family": "residual_dense",
+      "config": {
+        "schema_version": 1,
+        "architecture": "RD16-G8-L3-B2-R",
+        "variant": "dense",
+        "protocol": "ReplicateResidual-SDR-v1",
+        "scale": 2,
+        "parameter_count": 16764,
+        "settings": {
+          "input_channels": 3,
+          "output_channels": 3,
+          "feature_channels": 16,
+          "stem_activation": null,
+          "block_count": 2,
+          "growth_channels": 8,
+          "growth_layers": 3,
+          "growth_input_channels": [
+            16,
+            24,
+            32
+          ],
+          "local_fusion_input_channels": 40,
+          "local_fusion": "input_and_all_growth",
+          "local_residual_scaling": 0.1,
+          "global_fusion_input_channels": 32,
+          "global_fusion": "concatenate_all_block_outputs",
+          "global_refinement_kernel": 3,
+          "global_residual_scaling": 0.1,
+          "activation": "relu_after_each_growth_convolution_only",
+          "post_add_activation": null,
+          "shared_weights": false,
+          "convolution": {
+            "kernel_size": 3,
+            "padding": 1,
+            "padding_mode": "replicate",
+            "stride": 1,
+            "dilation": 1,
+            "groups": 1,
+            "bias": true
+          },
+          "fusion_convolution": {
+            "kernel_size": 1,
+            "padding": 0,
+            "stride": 1,
+            "dilation": 1,
+            "groups": 1,
+            "bias": true
+          },
+          "initialization": {
+            "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+            "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+            "non_head_bias": 0.0,
+            "head_weights": 0.0,
+            "head_bias": 0.0
+          },
+          "reconstruction": {
+            "head_channels": 12,
+            "pixel_shuffle_scale": 2,
+            "pixel_shuffle_stages": 1,
+            "baseline": "bilinear_half_pixel_edge_clamp",
+            "align_corners": false,
+            "antialias": false,
+            "baseline_additions": 1
+          },
+          "input": {
+            "layout": "NCHW",
+            "dtype": "float32",
+            "color_profile": "linear_srgb_d65_sdr_v1",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "exposure": 1.0
+          },
+          "output_clamp": false,
+          "normalization": null,
+          "dropout": false
+        },
+        "budgets": {
+          "max_parameters": 24000,
+          "max_batch_size": 4,
+          "max_input_side": 64,
+          "max_input_pixels_including_batch": 4096,
+          "max_output_pixels_including_batch": 65536,
+          "max_optimizer_updates": 32,
+          "max_training_wall_seconds": 60,
+          "training_budget_enforcement": "caller"
+        },
+        "evidence_status": "experimental_unpromoted"
+      },
+      "config_sha256": "96926d821791e093a42abf1167783c1dfa71d3efa1e964a0ea060ee3d3613ea5"
+    },
+    {
+      "family": "attention",
+      "config": {
+        "schema_version": 1,
+        "architecture": "Attn16x3-SE-R",
+        "protocol": "ReplicateResidual-SDR-v1",
+        "scale": 2,
+        "attention": true,
+        "parameter_count": 16552,
+        "settings": {
+          "input_channels": 3,
+          "output_channels": 3,
+          "feature_channels": 16,
+          "stem_activation": null,
+          "block_count": 3,
+          "residual_scaling": 0.1,
+          "block": {
+            "convolutions": 2,
+            "activation": "relu",
+            "activation_after_convolution": 1,
+            "post_add_activation": null,
+            "shared_weights": false
+          },
+          "convolution": {
+            "kernel_size": 3,
+            "stride": 1,
+            "padding": 1,
+            "padding_mode": "replicate",
+            "dilation": 1,
+            "groups": 1,
+            "bias": true
+          },
+          "gate": {
+            "kind": "channel_mean_mlp",
+            "position": "after_each_residual_block",
+            "pool": "mean_unpadded_height_width",
+            "hidden_channels": 4,
+            "activation": "relu",
+            "output": "2*sigmoid",
+            "bias": true,
+            "shared_weights": false
+          },
+          "initialization": {
+            "trunk_weights": "normal(0,sqrt(2/(9*Cin)))",
+            "gate_reduce_weights": "normal(0,sqrt(2/Cin))",
+            "gate_expand_weights": 0.0,
+            "biases": 0.0,
+            "head_weights": 0.0
+          },
+          "reconstruction": {
+            "head_channels": 12,
+            "pixel_shuffle_scale": 2,
+            "pixel_shuffle_stages": 1,
+            "baseline": "bilinear_half_pixel_edge_clamp",
+            "align_corners": false,
+            "antialias": false,
+            "baseline_additions": 1
+          },
+          "input": {
+            "layout": "NCHW",
+            "dtype": "float32",
+            "color_profile": "linear_srgb_d65_sdr_v1",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "exposure": 1.0
+          },
+          "limits": {
+            "max_batch_lr_pixels": 262144,
+            "max_batch_output_pixels": 1048576
+          },
+          "output_clamp": false,
+          "normalization": null,
+          "dropout": false
+        }
+      },
+      "config_sha256": "ff98caa4f1348a39b54fb8eb902fe631c69c2ead4f6563b2e2ff5983b4a43ac0"
+    },
+    {
+      "family": "window_transformer",
+      "config": {
+        "schema_version": 1,
+        "architecture": "Window16x2-W4-R",
+        "protocol": "ReplicateResidual-SDR-v1",
+        "scale": 2,
+        "parameter_count": 9152,
+        "settings": {
+          "feature_channels": 16,
+          "block_count": 2,
+          "window_size": 4,
+          "attention_heads": 2,
+          "head_channels": 8,
+          "qkv_bias": true,
+          "attention_scale": "1/sqrt(8)",
+          "relative_position_bias": {
+            "entries_per_head": 49,
+            "initial_value": 0.0
+          },
+          "window_shift": 0,
+          "window_anchor": "full_image_top_left",
+          "window_padding": "replicate_bottom_right_to_multiple_of_4",
+          "mask": {
+            "true_means": "original_unpadded_token",
+            "invalid_key_logits": "negative_infinity",
+            "invalid_query_output": 0.0,
+            "all_invalid_window": "reject"
+          },
+          "normalization": "pre_layer_norm_per_token",
+          "layer_norm_eps": 1e-05,
+          "mlp_expansion": 2,
+          "activation": "gelu_exact",
+          "residual_scaling": 0.1,
+          "dropout": false,
+          "convolution": {
+            "stem": [
+              3,
+              16
+            ],
+            "fusion": [
+              16,
+              16
+            ],
+            "kernel_size": 3,
+            "stride": 1,
+            "padding": 1,
+            "padding_mode": "replicate",
+            "dilation": 1,
+            "groups": 1,
+            "bias": true
+          },
+          "initialization": {
+            "non_head_convolutions": "normal(0,sqrt(2/(9*Cin)))",
+            "linear_weights": "normal(0,1/sqrt(Cin))",
+            "bias": 0.0,
+            "layer_norm_weight": 1.0,
+            "head_weights": 0.0,
+            "head_bias": 0.0
+          },
+          "reconstruction": {
+            "head_channels": 12,
+            "pixel_shuffle_scale": 2,
+            "pixel_shuffle_stages": 1,
+            "baseline": "bilinear_half_pixel_edge_clamp",
+            "align_corners": false,
+            "antialias": false,
+            "baseline_additions": 1
+          },
+          "input": {
+            "layout": "NCHW",
+            "dtype": "float32",
+            "color_profile": "linear_srgb_d65_sdr_v1",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "exposure": 1.0
+          },
+          "output_clamp": false,
+          "limits": {
+            "max_batch": 4,
+            "max_input_side": 256,
+            "max_input_pixels": 16384,
+            "max_padded_pixels": 16384,
+            "max_score_elements_per_block": 524288,
+            "max_score_bytes_per_tensor": 2097152,
+            "max_output_elements": 786432
+          },
+          "memory_accounting": "named_tensor_bounds_exclude_autograd_workspace_and_process_rss"
+        }
+      },
+      "config_sha256": "2eb482756f49cb791759d436b88b7b3dd3fa7cdba9001b924a66841cc8997501"
+    },
+    {
+      "family": "multiscale",
+      "config": {
+        "schema_version": 1,
+        "architecture": "MS16-B3-F124-R",
+        "variant": "full",
+        "protocol": "ReplicateResidual-SDR-v1",
+        "scale": 2,
+        "parameter_count": 16892,
+        "settings": {
+          "input_channels": 3,
+          "output_channels": 3,
+          "feature_channels": 16,
+          "stem_activation": null,
+          "branch_order": [
+            "fine",
+            "half",
+            "quarter"
+          ],
+          "branch_factors": [
+            1,
+            2,
+            4
+          ],
+          "enabled_branches": [
+            "fine",
+            "half",
+            "quarter"
+          ],
+          "branch_convolutions": 2,
+          "branch_residual_scaling": 0.1,
+          "activation": "relu_between_branch_convolutions_only",
+          "post_add_activation": null,
+          "shared_weights": false,
+          "downsampling": {
+            "method": "box_mean",
+            "kernel_equals_stride": true,
+            "padding": "replicate_bottom_right_to_factor_multiple",
+            "coarse_center_lr": "factor*k+(factor-1)/2"
+          },
+          "branch_expansion": {
+            "method": "bilinear",
+            "size": "factor*coarse_size_then_crop_bottom_right",
+            "coarse_coordinate": "(j+0.5)/factor-0.5",
+            "align_corners": false,
+            "antialias": false,
+            "border": "edge_clamp"
+          },
+          "fusion": {
+            "input_channels": 48,
+            "kernel_size": 1,
+            "padding": 0,
+            "stride": 1,
+            "dilation": 1,
+            "groups": 1,
+            "bias": true,
+            "fusion_scaling": 0.1,
+            "formula": "stem+0.1*fusion(concat(fine,half,quarter))",
+            "disabled_branch": "zero_slot_skip_compute_keep_allocated_parameters"
+          },
+          "convolution": {
+            "kernel_size": 3,
+            "padding": 1,
+            "padding_mode": "replicate",
+            "stride": 1,
+            "dilation": 1,
+            "groups": 1,
+            "bias": true
+          },
+          "initialization": {
+            "non_head_3x3_weights": "normal(0,sqrt(2/(9*Cin)))",
+            "fusion_1x1_weights": "normal(0,sqrt(2/Cin))",
+            "non_head_bias": 0.0,
+            "head_weights": 0.0,
+            "head_bias": 0.0,
+            "allocation_order_independent_of_variant": true
+          },
+          "reconstruction": {
+            "head_channels": 12,
+            "pixel_shuffle_scale": 2,
+            "pixel_shuffle_stages": 1,
+            "baseline": "bilinear_half_pixel_edge_clamp",
+            "align_corners": false,
+            "antialias": false,
+            "baseline_additions": 1
+          },
+          "input": {
+            "layout": "NCHW",
+            "dtype": "float32",
+            "color_profile": "linear_srgb_d65_sdr_v1",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "exposure": 1.0
+          },
+          "output_clamp": false,
+          "normalization": null,
+          "dropout": false
+        },
+        "budgets": {
+          "max_parameters": 24000,
+          "max_batch_size": 4,
+          "max_input_side": 64,
+          "max_input_pixels_including_batch": 4096,
+          "max_output_pixels_including_batch": 65536,
+          "max_optimizer_updates": 32,
+          "max_training_wall_seconds": 60,
+          "training_budget_enforcement": "caller"
+        },
+        "evidence_status": "experimental_unpromoted"
+      },
+      "config_sha256": "0686c22d1bf8fae78d268213c2a6ef60645b7286b5a3245a989de3dcb9907f47"
+    }
+  ],
+  "protocol": {
+    "fixture_generator": "repixel-original-search-fixtures-v1",
+    "train_ids": [
+      101,
+      102
+    ],
+    "heldout_ids": [
+      201,
+      202
+    ],
+    "scale": 2,
+    "batch": 1,
+    "lr_height": 8,
+    "lr_width": 8,
+    "seeds": [
+      1729
+    ],
+    "repetitions": 2,
+    "updates": 2,
+    "optimizer": {
+      "name": "SGD",
+      "learning_rate": 0.001
+    },
+    "latency_warmups": 1,
+    "latency_samples": 5,
+    "metric_contract": "PSNR-PooledRGB-LinearSDR-v1+SSIM-Gaussian11-LinearSDR-RGB-v1"
+  },
+  "limits": {
+    "max_candidates": 4,
+    "max_trials": 8,
+    "max_total_updates": 16,
+    "max_total_cpu_seconds": 96,
+    "max_total_wall_seconds": 120,
+    "trial_wall_seconds": 15,
+    "trial_cpu_seconds": 10,
+    "max_parameters": 24000
+  }
+}

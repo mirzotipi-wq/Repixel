@@ -1,0 +1,26 @@
+{
+  "reviewer": "root-coordinator-20261202",
+  "status": "approved",
+  "tests_passed": true,
+  "source_commit": "dd2aacee752a2e32e3c55a0111ede3779309a3d2",
+  "report_sha256": "b91e829eb7daf88043ec462d7b1822adaa7398a27e838e41c9baf76486791c59",
+  "evidence": [
+    "Root inspected bounded reference-aware ringing envelopes, residual phase double-centering and gradient-deficit definitions, denominator/unavailable policies and prediction-only mitigations. FP64 arithmetic, no clipping and explicit detection limitations are preserved.",
+    "Root focused pytest -q tests/test_artifacts.py passed28tests/126subtests in0.44s with no skips and one external anyio warning. Ruff check and format passed. The suite includes one additional10-case/20-evaluation study, with zero optimizer updates.",
+    "Root independently verified30retained image hashes,20MSE observations with exact rational arithmetic,10complete mitigation outputs pixel-for-pixel with rational scalar filters/phase means, and all20complete metric records. Four distortion improvements,two unchanged and four harms are confirmed. Executable verifier and results are retained at .agents/reports/audits/reproduction-A047-integrity.json.",
+    "Root checked all11source bindings, full JSON Schema, exact Markdown and exact five-file scope. Original/modified images, formulas and provenance are retained; source images are never overwritten."
+  ],
+  "execution_accounting": {
+    "worker_study_invocations": 2,
+    "worker_metric_evaluations_in_studies": 40,
+    "root_focused_suite_study_invocations": 1,
+    "root_focused_suite_study_metric_evaluations": 20,
+    "root_retained_metric_recomputations": 20,
+    "optimizer_updates_all": 0
+  },
+  "limitations": [
+    "Narrow numerical screens are not perceptual or universal artifact classifiers. Envelope-contained ringing and different-phase/local patterns can be missed; smoothing is direction-blind.",
+    "Blind phase correction can destroy genuine texture; median erases thin lines; unsharp can create halos and excursions. No quality promotion, native SR execution or representative performance claim.",
+    "Fixed study deadline is cooperative between small bounded operations, with external command timeout; interruption produces no completed CLI receipt."
+  ]
+}

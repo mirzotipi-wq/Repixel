@@ -1,0 +1,3906 @@
+{
+  "agent_id": "046",
+  "specialization": "Edge-aware objectives and evaluation",
+  "objective": "Implement a differentiable normalized original edge objective and reproducible edge-preservation evaluation, with analytic verification and measured distortion/artifact tradeoffs on identical original data.",
+  "initial_repository_state": {
+    "commit": "b6539ca8d688e0ded6f394e99147c72bb3a60ceb",
+    "worktree": "/workspace/scratch/20cc09e585fc/worktrees/a046",
+    "mode": "detached HEAD; clean on entry; no branch or shared-state edits",
+    "assigned_scope": [
+      "src/repixel/training/losses/edge.py",
+      "evaluation/edge_preservation.py",
+      "tests/test_edge_loss.py",
+      ".agents/reports/agents/046.json",
+      ".agents/reports/agents/046.md"
+    ],
+    "worker_execution_identity": "/root/a046"
+  },
+  "context_received": [
+    {
+      "summary": "Read complete AGENTS contract, HANDOFF, PROJECT_STATUS, A046 context and its complete embedded concise handoff, exact registry assignment, report schema and approved Wave 4 audit. The approved audit authorizes bounded original-data CPU work and explicitly excludes external assets, paid APIs, GPU work and promotion claims. Parent required 180-second commands, 1800-second worker limit, no additional agents, scoped detached commit and full retained experiment evidence.",
+      "source_bindings": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+          "bytes": 3932
+        },
+        {
+          "path": "HANDOFF.md",
+          "sha256": "d7337c07b7431926b172ed50fa48ff6ab1681cb9cc41f45e96450b232e3be6ee",
+          "bytes": 7754
+        },
+        {
+          "path": "PROJECT_STATUS.md",
+          "sha256": "6eb1b3390bf0b71c1d097e70247cf5bd750b636f9f28ed143ef4b726332be94c",
+          "bytes": 13275
+        },
+        {
+          "path": ".agents/reports/contexts/A046.json",
+          "sha256": "a03bd2be34c39293d5d46f5657017e33a986c8b8048a80c532bc3c0d1ceae939",
+          "bytes": 29697
+        },
+        {
+          "path": ".agents/config/agent_registry.yaml",
+          "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+          "bytes": 165544
+        },
+        {
+          "path": ".agents/reports/waves/04_audit.json",
+          "sha256": "71396d2aa366cb80917dadc86d84d210b9d34d1d6715c6739ae4c2362d282b7d",
+          "bytes": 17585
+        },
+        {
+          "path": ".agents/reports/handoffs/wave_04_context.json",
+          "sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+          "bytes": 23232
+        },
+        {
+          "path": ".agents/schemas/report.schema.json",
+          "sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027",
+          "bytes": 8949
+        },
+        {
+          "path": "src/repixel/evaluation/spatial_metrics.py",
+          "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+          "bytes": 13067
+        },
+        {
+          "path": "scripts/report_assignment.py",
+          "sha256": "c41a9719b841acd8d414780b4ea76d03ea0fcf01e0fcfdfec5f9593ade05b9ac",
+          "bytes": 2536
+        }
+      ]
+    }
+  ],
+  "problems_investigated": [
+    "Differentiable signed edge mismatch with stable zero-edge behavior and explicit border/normalization semantics.",
+    "Independent magnitude, signed direction and border oracles for ramps, steps, impulses, rotations and singleton axes.",
+    "Range validation must permit finite unclipped predictions while requiring reference SDR [0,1].",
+    "Whether a fixed-budget edge-weighted sharpening objective improves edge diagnostics at a cost in pixel distortion, false edges and overshoot on matched original held-out inputs."
+  ],
+  "research_conducted": [
+    "Repository-local primary implementation inspection of accepted spatial metric validation, FP64 pooled MSE/PSNR, original data constraints, handoff numerical contracts and optional PyTorch import conventions. No external literature, data, weights, network acquisition or paid APIs were needed.",
+    "Derived the normalized signed 3x3 derivative, unit-slope and half-border ramp responses, unit-step half-height responses, impulse/corner stencil responses and 90-degree vector transformation analytically. These are original implementation/fixture derivations; no novel mathematical-method claim is made."
+  ],
+  "decisions": [
+    "Use per-channel signed Sobel components normalized by 8, with replication padding and complete-image evaluation including borders. Unit interior ramp response is 1; the boundary normal derivative is halved.",
+    "The scalar objective is sum of squared dx and dy residuals divided by 2*N*3*H*W. No imagewise edge-energy divisor or gradient magnitude square root is used in the training loss; the objective stays smooth at zero.",
+    "Promote tensor inputs before arithmetic to FP64. Accept finite dense CPU FP32/FP64 NCHW RGB inputs with exact matching shapes/dtypes; require reference [0,1], permit unclipped predictions. FP64 overflow fails explicitly.",
+    "NumPy evaluation independently uses separable derivative/smoothing passes and delegates accepted image contracts and pixel MSE/PSNR to spatial_metrics. No torch import is needed for evaluation.",
+    "Direction is signed 1-cosine on reference edges, with missing predicted edges assigned cost 1; opposite edges cost 2. Flat references return null direction/strength/missing-edge fraction.",
+    "Use a direct image-space one-parameter sharpening diagnostic with exact explicitly declared blur, not a manufactured LR/HR or accepted training-engine run. Freeze data, budget, seed, initialization, objectives, optimizer and final-update evaluation before execution.",
+    "Report all final outputs, train and held-out per-image measurements, both complete 48-step histories, all source arrays and all adverse artifact changes. No retraining, best-checkpoint selection, sample deletion or promotion."
+  ],
+  "alternatives_considered": [
+    "Magnitude-only losses discard edge polarity; rejected in favor of signed-component MSE with magnitude and direction separately reported at evaluation.",
+    "Per-image edge-energy normalization would be singular on flat inputs and change equal-pixel weighting; not used.",
+    "A learned/perceptual objective, external pretrained weights and natural datasets were outside this task authorization.",
+    "A large accepted-model training ablation would add expense and confound loss behavior; a frozen original one-scalar image-space diagnostic is sufficient for this narrow numerical assignment and does not integrate into the MSE-only training engine."
+  ],
+  "tools_used": [
+    "functions.exec with bounded local shell/Python commands; apply_patch for scoped source changes.",
+    "Python 3.12.16, CPU PyTorch 2.15.0+cpu, NumPy 2.3.5, pytest, Ruff and jsonschema.",
+    "Existing scripts/report_assignment.py renderer; git detached-HEAD scope inspection and commit."
+  ],
+  "files_created": [
+    "src/repixel/training/losses/edge.py",
+    "evaluation/edge_preservation.py",
+    "tests/test_edge_loss.py",
+    ".agents/reports/agents/046.json",
+    ".agents/reports/agents/046.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    {
+      "loss_api": {
+        "path": "src/repixel/training/losses/edge.py",
+        "symbols": [
+          "PROTOCOL",
+          "sobel_gradients(image)",
+          "edge_loss(prediction, reference)",
+          "EdgeLoss.forward(prediction, reference)"
+        ],
+        "gradient_outputs": "tuple dx,dy, each NCHW float64 and differentiable",
+        "loss_output": "finite scalar float64; backpropagates to input dtype; no detached feature path",
+        "supported": "dense CPU float32/float64 RGB; singleton dimensions and noncontiguous tensors; finite unclipped predictions; strict reference range",
+        "optional_dependency": "missing torch raises actionable repixel[train] ImportError; broken Torch internal dependencies propagate"
+      }
+    },
+    {
+      "evaluation_api": {
+        "path": "evaluation/edge_preservation.py",
+        "symbols": [
+          "evaluate_edges(reference, prediction, *, reference_contract, prediction_contract)",
+          "default_protocol()",
+          "make_fixtures()",
+          "run_experiment()"
+        ],
+        "input_contract": "accepted CHW little-endian float32 linear SDR ImageContract; no crop, clipping, resampling or color conversion",
+        "metrics": [
+          "signed component MSE",
+          "magnitude MAE",
+          "reference/matched edge-site counts",
+          "signed direction error and missing-edge fraction",
+          "reference-site strength ratio",
+          "accepted FP64 pixel MSE/PSNR"
+        ],
+        "artifact_costs": [
+          "mean predicted magnitude at reference-flat sites",
+          "mean absolute neighbor difference in prediction-minus-reference residual",
+          "out-of-range fraction",
+          "mean and maximum nominal-range excursion"
+        ],
+        "identities": "SHA256 over canonical shape/dtype header + LF + exact C-order stored bytes",
+        "retention": "base64-zlib little-endian float32 C-order arrays with identities; reversible without pickle",
+        "aggregation": "equal-image means of defined values with availability counts; all 4 images retained; false-edge magnitude has 3/4 availability per split because the ramp has no flat sites"
+      }
+    },
+    {
+      "source_bindings": [
+        {
+          "path": "src/repixel/training/losses/edge.py",
+          "sha256": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87",
+          "bytes": 4530
+        },
+        {
+          "path": "evaluation/edge_preservation.py",
+          "sha256": "996b729232edf3b7d25a4145d736cfe9ec02ed31ba2cbffc26f11fcf62d1846e",
+          "bytes": 18329
+        },
+        {
+          "path": "tests/test_edge_loss.py",
+          "sha256": "15e3aeea62671691b909a11ddcb54aba5d2b6c1f2767637b0fab6ea2b87d6d8b",
+          "bytes": 18371
+        }
+      ]
+    }
+  ],
+  "reasoning": "The analytic fixtures establish absolute derivative scale, sign, rotation convention and global border behavior without using the training implementation as their only oracle. Signed component MSE supplies finite gradients even for flat targets; absolute intensity remains the responsibility of the paired pixel objective. The controlled tiny diagnostic shows that improving one edge objective can simultaneously increase false edges and range excursions. Therefore its numerical improvements are retained together with the costs and cannot justify a quality or architecture promotion.",
+  "commands_executed": [
+    {
+      "command": "git status --short && git rev-parse HEAD",
+      "outcome": "clean detached worktree at b6539ca8d688e0ded6f394e99147c72bb3a60ceb"
+    },
+    {
+      "command": "cat AGENTS.md HANDOFF.md .agents/reports/contexts/A046.json .agents/state/task_registry.json .agents/config/agent_registry.yaml pyproject.toml",
+      "outcome": "read; oversized combined output was truncated, so subsequent targeted Python reads extracted the A046 registry entry, complete handoff context and schema instead of relying on truncated content"
+    },
+    {
+      "command": "sed -n '1,100p' src/repixel/models/cnn.py && sed -n '1,110p' tests/test_spatial_cnn.py && sed -n '1,90p' benchmarks/spatial.py",
+      "exit_code": 2,
+      "outcome": "initial lookup used an absent historical path; corrected discovery with rg --files src/repixel/models and read tests/test_spatial_cnn.py plus benchmarks/spatial.py; no files changed"
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format src/repixel/training/losses/edge.py evaluation/edge_preservation.py tests/test_edge_loss.py",
+      "exit_code": 0,
+      "outcome": "initial formatting: 2 reformatted, 1 unchanged; after pooled reduction/aggregation correction: 1 reformatted, 2 unchanged"
+    },
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_edge_loss.py",
+      "attempt": 1,
+      "exit_code": 1,
+      "outcome": "19 passed, 1 failed, 32 subtests passed, 2 warnings in 2.72 seconds. Ramp oracle exposed a one-ULP difference between two separately reduced component means and the declared pooled arithmetic denominator. The gradient formulas were exact; reduction was aligned to the single pooled definition, with no tolerance widening. Removed requires-grad scalar warning in tests by detaching for inspection."
+    },
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_edge_loss.py",
+      "attempt": 2,
+      "exit_code": 0,
+      "outcome": "20 passed, 32 subtests passed, 1 unrelated installed-anyio pytest deprecation warning in 2.54 seconds. No optimizer updates execute in this test suite."
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff check src/repixel/training/losses/edge.py evaluation/edge_preservation.py tests/test_edge_loss.py && /workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format --check src/repixel/training/losses/edge.py evaluation/edge_preservation.py tests/test_edge_loss.py && git diff --check",
+      "exit_code": 0,
+      "outcome": "All checks passed; 3 files already formatted; no whitespace errors."
+    },
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python evaluation/edge_preservation.py --experiment /tmp/repixel-a046-lhxucf7h/experiment.json",
+      "exit_code": 0,
+      "outcome": "Exactly one experimental invocation, 96/96 real optimizer updates, 16 final per-image measurements, 1.5099725479994959 internal seconds, 3.757642452 tool wall seconds; complete retained result embedded below."
+    },
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python - <<'PY' [inline retained-evidence verifier]",
+      "exit_code": 0,
+      "outcome": "Decoded all 32 retained FP32 arrays, verified SHA256 identities and all source bindings, checked 96 contiguous retained update records and matched initial gains, reconstructed all 16 final outputs bit-exactly from stored inputs/final gains, and recomputed all 16 complete metric records exactly. This verification performs no training."
+    },
+    {
+      "command": "/workspace/scratch/20cc09e585fc/.venv/bin/python /tmp/repixel-a046-lhxucf7h/write_report.py",
+      "exit_code": 0,
+      "outcome": "Full Draft202012 report schema and all 23 array fields validated before writing; scripts/report_assignment.py rendered the exact JSON into Markdown and the renderer output was checked for byte-equivalence."
+    },
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python /tmp/repixel-a046-lhxucf7h/verify_retained.py",
+      "exit_code": 0,
+      "outcome": "Reverified retained evidence directly from the complete report: 32 arrays, 16 exact metric records, 16 exact output reconstructions, 96 retained updates, 3 source bindings and original receipt SHA256. Performs no training."
+    }
+  ],
+  "tests_executed": [
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_edge_loss.py",
+      "coverage": [
+        "independent hand-computed ramp slopes and border half-responses",
+        "impulse and corner-impulse dx/dy/magnitude",
+        "step polarity and missing direction",
+        "90-degree rotation including nonsquare borders",
+        "constant and singleton axes",
+        "mean normalization and batch invariance",
+        "FP64 finite-difference gradcheck, identity and zero-edge gradients",
+        "finite FP32 extremes and explicit FP64 overflow rejection",
+        "unclipped overshoot and residual variation",
+        "strict dtype/shape/layout/device/reference range and complete-image finiteness",
+        "source-disjoint fixture identities and reversible output encoding",
+        "optional Torch absence/internal failure distinction",
+        "CLI existing-output preservation"
+      ],
+      "result": "20 passed, 32 subtests passed"
+    }
+  ],
+  "test_results": [
+    "The complete focused suite passed after the pooled reduction correction. All analytic gradient tensors use exact equality; no tolerance was loosened. Gradcheck uses eps=1e-6, atol=1e-7 and rtol=1e-5 for finite-difference numerical approximation.",
+    "Ruff lint/format and git whitespace checks passed.",
+    "The separately retained experiment was verified without retraining: 32 decoded arrays, 16 exact metric recomputations, 16 bit-exact final-output reconstructions, 96 stored updates and 3 current source bindings.",
+    "No external datasets/weights, GPU execution, network acquisition or paid API use occurred."
+  ],
+  "benchmark_methodology": [
+    {
+      "predeclared_protocol": {
+        "id": "A046-original-sharpening-diagnostic-v1",
+        "purpose": "fixed-feature edge-restoration proxy; not native SR, S1 or promotion evidence",
+        "data": "eight original 12x12 RGB analytic images; exact formulas in make_fixtures",
+        "train_ids": [
+          "train_vertical_step",
+          "train_horizontal_step",
+          "train_ramp",
+          "train_impulse"
+        ],
+        "heldout_ids": [
+          "heldout_diagonal_step",
+          "heldout_stripe",
+          "heldout_ramp",
+          "heldout_impulse"
+        ],
+        "degradation": "3x3 arithmetic box blur, replicated borders, float64 then one float32 cast",
+        "model": "x + gain * (x - box3(x)); one shared float32 scalar; unclipped",
+        "initialization": "CPU generator seed 46; gain=(rand(1)-0.5)/10; identical clone per objective",
+        "seed": 46,
+        "parameter_count": 1,
+        "objectives": [
+          {
+            "id": "mse",
+            "edge_weight": 0.0
+          },
+          {
+            "id": "mse_plus_edge",
+            "edge_weight": 4.0
+          }
+        ],
+        "optimizer": "full-batch SGD without momentum or weight decay",
+        "learning_rate": 4.0,
+        "updates_per_objective": 48,
+        "total_updates": 96,
+        "max_wall_seconds": 30.0,
+        "cpu_threads": 1,
+        "max_samples": 8,
+        "shape_chw": [
+          3,
+          12,
+          12
+        ],
+        "evaluation": "all four held-out images and all four train images, final update only",
+        "aggregation": "equal-image means of defined values, with available counts; reference determines availability",
+        "selection": "none; no retries, tuning, discarded samples, checkpoint selection or promotion",
+        "artifacts": "false-edge magnitude, residual neighbor variation and unclipped range excursions",
+        "external_assets": "none; original analytic data and fixed formulas; Apache-2.0 project source",
+        "gpu_seconds": 0,
+        "paid_api_cost_usd": 0
+      },
+      "protocol_sha256": "d617f76692ad0faab11370415f427fe54b81259d772ff2a4aabce25d9ee80d50",
+      "declaration_timing": "Printed and sent to coordinator before the only training invocation; CLI writes declaration with exclusive create before run_experiment. All subsequent numerical measurements retained, with no discarded experimental attempt.",
+      "measurement_boundary": "Direct image-space fixed-feature sharpening, 1 trainable FP32 scalar; 4 original training arrays and 4 distinct held-out arrays; all 12x12 RGB. This is not native 2x/4x upscaling or an accepted engine/model training run.",
+      "fairness": "Both objectives clone the identical seeded scalar; same 4 full-batch train images, same 48 updates, optimizer, step size, model, initial data and final checkpoint rule. Held-out targets never enter the optimizer.",
+      "reduction_precision": "Gradient loss and image measurements accumulate in FP64; predictions and stored source arrays remain FP32; no output clipping. The declared degradation box blur accumulates FP64 then narrows once.",
+      "retained_payload": "The complete original receipt is embedded in benchmark_results; no dependence on temporary files for durable evidence."
+    }
+  ],
+  "benchmark_results": [
+    {
+      "summary": "Within this fixed tiny diagnostic, held-out mean signed edge MSE improved 7.802859365781279% and pixel MSE improved 2.6047213378707523%, while false-edge magnitude increased 6.012741822064638% and residual-neighbor variation increased 4.7426766542186805%. Mean excursion increased from 0.000014088271528736288 to 0.0020402278503213354. Training pixel MSE worsened 1.1809852724911307%, and training magnitude MAE worsened 0.04900752949839049%. All these costs, every image and both splits are retained; no inferential or natural-image quality claim follows.",
+      "final_gains": {
+        "mse": 0.002056760247796774,
+        "mse_plus_edge": 0.2978530526161194
+      },
+      "train_and_heldout_means": {
+        "mse": {
+          "train": {
+            "image_count": 4,
+            "available_counts": {
+              "metrics": {
+                "mse": 4,
+                "component_mse": 4,
+                "magnitude_mae": 4,
+                "direction_error": 4,
+                "missing_edge_fraction": 4,
+                "strength_ratio": 4
+              },
+              "artifact_costs": {
+                "false_edge_magnitude": 3,
+                "residual_neighbor_variation": 4,
+                "out_of_range_fraction": 4,
+                "excursion_mean": 4,
+                "excursion_max": 4
+              }
+            },
+            "metrics": {
+              "mse": 0.006549736720648098,
+              "component_mse": 0.0015271304228270117,
+              "magnitude_mae": 0.02425608217502811,
+              "direction_error": 1.850371707708594e-17,
+              "missing_edge_fraction": 0.0,
+              "strength_ratio": 0.6354370296646036
+            },
+            "artifact_costs": {
+              "false_edge_magnitude": 0.017878673659689454,
+              "residual_neighbor_variation": 0.027050147295195726,
+              "out_of_range_fraction": 0.08333333333333333,
+              "excursion_mean": 1.1373480447218753e-05,
+              "excursion_max": 0.0001333085383521393
+            }
+          },
+          "heldout": {
+            "image_count": 4,
+            "available_counts": {
+              "metrics": {
+                "mse": 4,
+                "component_mse": 4,
+                "magnitude_mae": 4,
+                "direction_error": 4,
+                "missing_edge_fraction": 4,
+                "strength_ratio": 4
+              },
+              "artifact_costs": {
+                "false_edge_magnitude": 3,
+                "residual_neighbor_variation": 4,
+                "out_of_range_fraction": 4,
+                "excursion_mean": 4,
+                "excursion_max": 4
+              }
+            },
+            "metrics": {
+              "mse": 0.00954127634596923,
+              "component_mse": 0.002104569678393361,
+              "magnitude_mae": 0.033898942356414004,
+              "direction_error": 0.0020851621225033896,
+              "missing_edge_fraction": 0.0,
+              "strength_ratio": 0.6709166853952747
+            },
+            "artifact_costs": {
+              "false_edge_magnitude": 0.027562747554199702,
+              "residual_neighbor_variation": 0.04724928226053203,
+              "out_of_range_fraction": 0.12384259259259259,
+              "excursion_mean": 1.4088271528736288e-05,
+              "excursion_max": 0.00011426446144469082
+            }
+          }
+        },
+        "mse_plus_edge": {
+          "train": {
+            "image_count": 4,
+            "available_counts": {
+              "metrics": {
+                "mse": 4,
+                "component_mse": 4,
+                "magnitude_mae": 4,
+                "direction_error": 4,
+                "missing_edge_fraction": 4,
+                "strength_ratio": 4
+              },
+              "artifact_costs": {
+                "false_edge_magnitude": 3,
+                "residual_neighbor_variation": 4,
+                "out_of_range_fraction": 4,
+                "excursion_mean": 4,
+                "excursion_max": 4
+              }
+            },
+            "metrics": {
+              "mse": 0.006627088146705896,
+              "component_mse": 0.0013961446597583378,
+              "magnitude_mae": 0.02426796948165519,
+              "direction_error": 1.850371707708594e-17,
+              "missing_edge_fraction": 0.0,
+              "strength_ratio": 0.6632960826647305
+            },
+            "artifact_costs": {
+              "false_edge_magnitude": 0.01977650226868344,
+              "residual_neighbor_variation": 0.02970600543976432,
+              "out_of_range_fraction": 0.08333333333333333,
+              "excursion_mean": 0.001647078052715019,
+              "excursion_max": 0.019305289955809712
+            }
+          },
+          "heldout": {
+            "image_count": 4,
+            "available_counts": {
+              "metrics": {
+                "mse": 4,
+                "component_mse": 4,
+                "magnitude_mae": 4,
+                "direction_error": 4,
+                "missing_edge_fraction": 4,
+                "strength_ratio": 4
+              },
+              "artifact_costs": {
+                "false_edge_magnitude": 3,
+                "residual_neighbor_variation": 4,
+                "out_of_range_fraction": 4,
+                "excursion_mean": 4,
+                "excursion_max": 4
+              }
+            },
+            "metrics": {
+              "mse": 0.009292752685080554,
+              "component_mse": 0.001940353066133452,
+              "magnitude_mae": 0.03310460415063642,
+              "direction_error": 0.0017611559048523835,
+              "missing_edge_fraction": 0.0,
+              "strength_ratio": 0.6999411494900366
+            },
+            "artifact_costs": {
+              "false_edge_magnitude": 0.029220024403701167,
+              "residual_neighbor_variation": 0.049490162939588175,
+              "out_of_range_fraction": 0.12384259259259259,
+              "excursion_mean": 0.0020402278503213354,
+              "excursion_max": 0.016547391889616847
+            }
+          }
+        }
+      }
+    },
+    {
+      "original_receipt_json_sha256": "6eae8133ce0e3246e60f9ba5b01423bc1bf911f50965455a4971a9bac9fde93b",
+      "original_receipt_bytes": 126443,
+      "serialization": "json.dumps(experiment, indent=2, allow_nan=False) + newline",
+      "experiment": {
+        "schema_version": 1,
+        "status": "completed",
+        "protocol": {
+          "id": "A046-original-sharpening-diagnostic-v1",
+          "purpose": "fixed-feature edge-restoration proxy; not native SR, S1 or promotion evidence",
+          "data": "eight original 12x12 RGB analytic images; exact formulas in make_fixtures",
+          "train_ids": [
+            "train_vertical_step",
+            "train_horizontal_step",
+            "train_ramp",
+            "train_impulse"
+          ],
+          "heldout_ids": [
+            "heldout_diagonal_step",
+            "heldout_stripe",
+            "heldout_ramp",
+            "heldout_impulse"
+          ],
+          "degradation": "3x3 arithmetic box blur, replicated borders, float64 then one float32 cast",
+          "model": "x + gain * (x - box3(x)); one shared float32 scalar; unclipped",
+          "initialization": "CPU generator seed 46; gain=(rand(1)-0.5)/10; identical clone per objective",
+          "seed": 46,
+          "parameter_count": 1,
+          "objectives": [
+            {
+              "id": "mse",
+              "edge_weight": 0.0
+            },
+            {
+              "id": "mse_plus_edge",
+              "edge_weight": 4.0
+            }
+          ],
+          "optimizer": "full-batch SGD without momentum or weight decay",
+          "learning_rate": 4.0,
+          "updates_per_objective": 48,
+          "total_updates": 96,
+          "max_wall_seconds": 30.0,
+          "cpu_threads": 1,
+          "max_samples": 8,
+          "shape_chw": [
+            3,
+            12,
+            12
+          ],
+          "evaluation": "all four held-out images and all four train images, final update only",
+          "aggregation": "equal-image means of defined values, with available counts; reference determines availability",
+          "selection": "none; no retries, tuning, discarded samples, checkpoint selection or promotion",
+          "artifacts": "false-edge magnitude, residual neighbor variation and unclipped range excursions",
+          "external_assets": "none; original analytic data and fixed formulas; Apache-2.0 project source",
+          "gpu_seconds": 0,
+          "paid_api_cost_usd": 0
+        },
+        "protocol_sha256": "d617f76692ad0faab11370415f427fe54b81259d772ff2a4aabce25d9ee80d50",
+        "environment": {
+          "python": "3.12.16",
+          "torch": "2.15.0+cpu",
+          "numpy": "2.3.5",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "device": "cpu",
+          "cpu_threads": 1
+        },
+        "started_at": "2026-12-02T03:16:50.175520+00:00",
+        "initial_gain": 0.016108304262161255,
+        "source_bindings": [
+          {
+            "path": "evaluation/edge_preservation.py",
+            "sha256": "996b729232edf3b7d25a4145d736cfe9ec02ed31ba2cbffc26f11fcf62d1846e",
+            "bytes": 18329
+          },
+          {
+            "path": "src/repixel/training/losses/edge.py",
+            "sha256": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87",
+            "bytes": 4530
+          },
+          {
+            "path": "src/repixel/evaluation/spatial_metrics.py",
+            "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+            "bytes": 13067
+          }
+        ],
+        "samples": [
+          {
+            "id": "train_vertical_step",
+            "split": "train",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "7411fc2586565125fc92c2b45e1ef2ea30294ac5988cd3270929ba5f18ecfbe7",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYMAFGuyx41H1o+qJUe9gjx2Pqh9VT4x6BnsceFT9qHo4BgCMU2sp"
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "829904026efb2378bb8ebed1493b35654643923f4a9a30063b983263236e6d00",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYMAEq1etslu9SsuegaEBCx5VP6oev3qguB2QAMo5YMGj6kfV41cPTGt2oDQH0YOBR9WPqodjAMGexKU="
+            }
+          },
+          {
+            "id": "train_horizontal_step",
+            "split": "train",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "fff654d858248e65755207409c028883d971791db21a040a202a820b26b0121f",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYBhpoMF+FFMTjzTgYD+KqYlHHLAfxdTDALcjfQU="
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "fbb7c9456881217c829399f165b6d59df311befa95df2840b5f20f9587af63bc",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYBjaYPWqVXakYS17UjADQ8MoxouHOmiwIw0z2JOGHUYxXjy0AbCMsCMNk1ZeMZCc3kYWBgC/o9aB"
+            }
+          },
+          {
+            "id": "train_ramp",
+            "split": "train",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "da473bdbe34b12b7425961d0cdd29aed17c24c726c736cdfde9424b45011be2e",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYGBg6NHbZdujZ2X3clG3HZBtp7/rBZDNbb/rhZI9UNw+tiTQXn9Xhj0DQwMQj6ofVY+qHqjOFihvBxQH61ncvQ7IvmgnHvsFrM9NXNZ+cbceUK3DqPpR9RjqgWnKFpTmQHpA6Q6YtsD6dr1YBE5/IL2gNAhUOqp+VD2KegAKTIhD"
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "6579564298c93d35629b1dad71e02aec27ea0a2644d9091b3288c4ab827ec675",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJwTsPth06O3y7ZHz8ru5aJuOyDbTn/XCyCb237XCyV7oLh9bEmgvf6uDHsBuwogHlU/qh6hHihvA1RnC5S3A4qD9SzuXgdkX7QTj/0C1ucmLmu/uFsPrHdU/ah6ZPXANARMb1a2oDQH0gNKd8C0Bda368UicPoD6QWlQWDatBtVP6oeWT0AEebVpw=="
+            }
+          },
+          {
+            "id": "train_impulse",
+            "split": "train",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "13141ec36c6b91f0b1929e4ddfc1256e0eaab1a248b8e88ba6c43d52835b3c5b",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYBgFENBgP9AuGAVDGTiMpp9RQAkYTT9kAABM+wF+"
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "32a09c9482429e3a48d162519b20129ac10bd2e06f2caff94b6a151b308f90f7",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYBh+wLLvsS0MDwb1o2BogdWrVtnC8GBQPwqGFrDsS7aF4cGgfjgDANd3Mds="
+            }
+          },
+          {
+            "id": "heldout_diagonal_step",
+            "split": "heldout",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "510383b6796d3a8c02c02ebee124a1c8422f5676a51dfc865ee2562801b0bb5f",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJydyssJADEMA1F35pS2pS85GIzwR8rA3J6Z0ueaZX1Yxme7ebSTr2znO1v5yaLfbPaMDc/al5WO4K9lfVjGZ7t5tJOvbOc7W/nJot9s9owNz9qXpRTvgnfjvRvv0U6+sp3vbOUni36zLloXrfwPNhp0Fw=="
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "0b946ef2f1dafda13599d67dbc0def17a5431630d60df4c30568a6cf442d8bac",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJyV1MENgzAMBVCW6K0TdAMOjbkxAROwQSdgAgYJg3SQLlIbIgGK7XxbspTDU2LpR+66dvXr782dPs+RELvlnLb8on6dXV/bxfS61b1ta+/bu2/b02P28LhdKGKLh620ZIxaL69r8bz7zNP0aHqxfG/iI8ncMTuYXre6t23tfXv3bXt6zB4etwNFbPGwlZaMUevldS3+j7x/Zt4/34RYfj/J3PL3g9bZP6o19o9plf3jWgpaCloKWorY4mErLRmjVvoPAtIoFA=="
+            }
+          },
+          {
+            "id": "heldout_stripe",
+            "split": "heldout",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "1d22c0157a20e0d3ff0f2c7fe8d94a0b7973a9f33ab3757ec096218a0bea34b2",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYEAHDfaomBAYVT+qHhk42KPiUfWj6klRz2CPhkfVj6rHqR4ADplHcQ=="
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "4d22f78a6b9d831fa9076570c508e444c610733f9db6044361057fd00cb1cac2",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYECA1atW2a1epWXPwNAAxiA2SIwBBxhVP6oeFTSA5IBqHaAYxG4YVT+qnij1wPRlB01fYLXQ9DeqflQ9TvUAGh/6aQ=="
+            }
+          },
+          {
+            "id": "heldout_ramp",
+            "split": "heldout",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "6024c10a16bb0e48626d6156c7b4bc0638c2c80166f382604bbc36c20b133e5b",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJyV1KFPw1AQBvCXEBRmBFFByBLEQhBbQgiC7N2B2JIZkklEE8QEYksQFYiKJcjNIRBzm9sSxGQdAsFc5cSSyeIqEJV89/6DTzTp9Zpf++7dPeecq8mrr0nlp81bwb1sGjOZNjN5uNkiruR3fqSbxqmulpeKuI2cR4z8I3ITWS2XMlr/SCsrpNof6HZwollxrrPhlTI23lHGTst7ZezRuqeMHSd9ZWy4ythSPSljt7JnZex6+qKMjX9RxnZujMs5ON72DbZYvWCFGmTFPHw7TvLg4VXb3zZyHrGHi1wfz8eSdz5kMfmUJP+WbrSTKP7D/aEytq2NsePkWBk770TK2N3oTBnb6szYrexCGXsxaSpjR/G1Mrb1E2M7dxf6x84UOydsL2yebUZtXTZLNh/2fetj603EbesJxB49HfYOvYye7YU6VPs32Q7ew//OhmthbFsfY6fllzC2zRVjW60Z22acsZEQxrZ9Z+x6Wgpj2/nE2NaD//Iz0GQ="
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "d0ab9ade77b2048c158b45c5a2df18cb67e304ffb7d246c3ae21373a5f3b4735",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJyNlV9Ik2EUxqdhhlEuM0aKTEJNhFwEjYp9zzH8g0qKSYIZk9gMpBwEDetiScvQC8MEyS5GYEoSk0oG3nxIZuiFIoOFCSP6TIphlDCwiyEpnfPB7t/L8e383nOe87zPa0XKtREd0XZ6D+L+QA32G4P42DqOxx3zqPEYyLq9h58XjtLSXBHN5JeT12jWnlbq2kpZIZqd1/FrYgjT4TB8kWU49C2kvh+geNdx0rdO0VTVGZrte61ZkeKaS7DiAVbKQuB6ro3z7xTXHyZm0XS4gsYyz9PF4R9K7FDPORpcdNFG1AoVNv+HeD56te5QYgeSl6m7/orMq8T2RRqoPecalSZ8Smy3/yo1rN6gnd4BJTb3zNp4aW33uRIbqZtU0XJH9FdiO/RuKsi7x/q8Zx8sgveAvcYMMqJWmm8tpvF1BwU7iDxGM1V7Oqkk4SPWhRm6i+s17kfjPsDnwx64i83+Z4gsT+FJ7ge0tX3B6dAfHLL/41kLNdZH49417hncKyyWR/hc+wKTQ+/gjy2hzvYNNvdfZmXIGabfuG9zz9ynqa++NWHO5fbHUMk6WCwWSi5k81xhJbY/lkW3Ro/w7HEltugmOrPeUGG7/ceoyXlStFZix2pt9CnbLjtUYtfZisgZL5H9KbHFH7Jz9oUS26GXkz1wVvRXYk8OVdJok5P16Ue8a9T0aCC5YPrOHkiaPt3szzW9F1kuM70q/mM+54+V82dAY99p+40ZnD/FnD/E+dPJ+fOQ82cYS3MvMZP/Bl4j6uI6zoiQlt4dz4W0Dunzpd+pqreY7SvV0h6SHErvQzIgPZvcP+l3LHOWfe9VYod6IhhcnINkpwpbtJN7xfdLiS3addevyrxKbMmD9pw1lCa2ldiyx4bVr5DcV2HLHiUT1nZPKLH5Aypafov+SmzJsoK8HUg+yzvEe+D8CcKIjmCe36NxzqUgv0keI4pqfpdKEttmnv0H0bToEA=="
+            }
+          },
+          {
+            "id": "heldout_impulse",
+            "split": "heldout",
+            "reference": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "2e1860c2ebf886b5e9c0da69ba0b9dd96eb08dbed5675ba2c89b7757e443a3e7",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYBgFgwc02A+0C0bBUAYOo+lnFFAChlz6AQCIeAF+"
+            },
+            "input": {
+              "shape": [
+                3,
+                12,
+                12
+              ],
+              "dtype": "<f4",
+              "sha256": "0530795b05c44d2311c46cd79ee61112e1acb091acdb22f5935914892a25c077",
+              "encoding": "base64-zlib-little-endian-float32-C",
+              "payload": "eJxjYBgFtACWfY9tYXgwqB8FQwusXrXKFoYHg/pRMLSAZV+yLQwPBvW0AgAhmDHb"
+            }
+          }
+        ],
+        "trials": [
+          {
+            "id": "mse",
+            "edge_weight": 0.0,
+            "initial_gain": 0.016108304262161255,
+            "history": [
+              {
+                "step": 1,
+                "gain_before": 0.016108304262161255,
+                "mse": 0.00655076796711143,
+                "edge_loss": 0.0015202599808061576,
+                "objective": 0.00655076796711143
+              },
+              {
+                "step": 2,
+                "gain_before": 0.015777213498950005,
+                "mse": 0.00655074065259996,
+                "edge_loss": 0.0015204212022446207,
+                "objective": 0.00655074065259996
+              },
+              {
+                "step": 3,
+                "gain_before": 0.015447891317307949,
+                "mse": 0.006550713596778144,
+                "edge_loss": 0.0015205815008476602,
+                "objective": 0.006550713596778144
+              },
+              {
+                "step": 4,
+                "gain_before": 0.015120328404009342,
+                "mse": 0.006550686845203241,
+                "edge_loss": 0.0015207409433466716,
+                "objective": 0.006550686845203241
+              },
+              {
+                "step": 5,
+                "gain_before": 0.014794514514505863,
+                "mse": 0.006550660390357933,
+                "edge_loss": 0.00152089970644765,
+                "objective": 0.006550660390357933
+              },
+              {
+                "step": 6,
+                "gain_before": 0.014470442198216915,
+                "mse": 0.00655063419093485,
+                "edge_loss": 0.0015210575543125008,
+                "objective": 0.00655063419093485
+              },
+              {
+                "step": 7,
+                "gain_before": 0.014148100279271603,
+                "mse": 0.006550608314804595,
+                "edge_loss": 0.0015212145605010107,
+                "objective": 0.006550608314804595
+              },
+              {
+                "step": 8,
+                "gain_before": 0.01382747944444418,
+                "mse": 0.006550582651587768,
+                "edge_loss": 0.001521370814794663,
+                "objective": 0.006550582651587768
+              },
+              {
+                "step": 9,
+                "gain_before": 0.013508571311831474,
+                "mse": 0.006550557287590002,
+                "edge_loss": 0.0015215262320813683,
+                "objective": 0.006550557287590002
+              },
+              {
+                "step": 10,
+                "gain_before": 0.01319136656820774,
+                "mse": 0.0065505322237705,
+                "edge_loss": 0.001521680927352868,
+                "objective": 0.0065505322237705
+              },
+              {
+                "step": 11,
+                "gain_before": 0.012875855900347233,
+                "mse": 0.006550507402222007,
+                "edge_loss": 0.0015218347664109266,
+                "objective": 0.006550507402222007
+              },
+              {
+                "step": 12,
+                "gain_before": 0.012562030926346779,
+                "mse": 0.006550482842202614,
+                "edge_loss": 0.0015219877613930238,
+                "objective": 0.006550482842202614
+              },
+              {
+                "step": 13,
+                "gain_before": 0.012249880470335484,
+                "mse": 0.006550458545105659,
+                "edge_loss": 0.00152214003402639,
+                "objective": 0.006550458545105659
+              },
+              {
+                "step": 14,
+                "gain_before": 0.011939398013055325,
+                "mse": 0.006550434498024973,
+                "edge_loss": 0.0015222916837028492,
+                "objective": 0.006550434498024973
+              },
+              {
+                "step": 15,
+                "gain_before": 0.01163057517260313,
+                "mse": 0.0065504107430122095,
+                "edge_loss": 0.0015224424023894398,
+                "objective": 0.0065504107430122095
+              },
+              {
+                "step": 16,
+                "gain_before": 0.01132340170443058,
+                "mse": 0.006550387212883904,
+                "edge_loss": 0.0015225923274580088,
+                "objective": 0.006550387212883904
+              },
+              {
+                "step": 17,
+                "gain_before": 0.011017868295311928,
+                "mse": 0.00655036394071039,
+                "edge_loss": 0.00152274153714762,
+                "objective": 0.00655036394071039
+              },
+              {
+                "step": 18,
+                "gain_before": 0.010713967494666576,
+                "mse": 0.006550340924459679,
+                "edge_loss": 0.0015228899199846032,
+                "objective": 0.006550340924459679
+              },
+              {
+                "step": 19,
+                "gain_before": 0.01041168998926878,
+                "mse": 0.006550318112731265,
+                "edge_loss": 0.0015230375705287515,
+                "objective": 0.006550318112731265
+              },
+              {
+                "step": 20,
+                "gain_before": 0.010111026465892792,
+                "mse": 0.006550295586318969,
+                "edge_loss": 0.0015231844597056634,
+                "objective": 0.006550295586318969
+              },
+              {
+                "step": 21,
+                "gain_before": 0.009811969473958015,
+                "mse": 0.0065502732789083735,
+                "edge_loss": 0.0015233306342040615,
+                "objective": 0.0065502732789083735
+              },
+              {
+                "step": 22,
+                "gain_before": 0.009514509700238705,
+                "mse": 0.006550251209379445,
+                "edge_loss": 0.0015234759786200795,
+                "objective": 0.006550251209379445
+              },
+              {
+                "step": 23,
+                "gain_before": 0.009218638762831688,
+                "mse": 0.006550229391076038,
+                "edge_loss": 0.0015236206261214722,
+                "objective": 0.006550229391076038
+              },
+              {
+                "step": 24,
+                "gain_before": 0.008924348279833794,
+                "mse": 0.006550207788047182,
+                "edge_loss": 0.0015237644937707475,
+                "objective": 0.006550207788047182
+              },
+              {
+                "step": 25,
+                "gain_before": 0.008631628938019276,
+                "mse": 0.006550186424757752,
+                "edge_loss": 0.0015239076654665368,
+                "objective": 0.006550186424757752
+              },
+              {
+                "step": 26,
+                "gain_before": 0.008340473286807537,
+                "mse": 0.006550165304312427,
+                "edge_loss": 0.001524050013151133,
+                "objective": 0.006550165304312427
+              },
+              {
+                "step": 27,
+                "gain_before": 0.008050872012972832,
+                "mse": 0.006550144374166496,
+                "edge_loss": 0.0015241917116116136,
+                "objective": 0.006550144374166496
+              },
+              {
+                "step": 28,
+                "gain_before": 0.00776281813159585,
+                "mse": 0.006550123706505867,
+                "edge_loss": 0.0015243327782670413,
+                "objective": 0.006550123706505867
+              },
+              {
+                "step": 29,
+                "gain_before": 0.007476303726434708,
+                "mse": 0.006550103246490269,
+                "edge_loss": 0.0015244729650959164,
+                "objective": 0.006550103246490269
+              },
+              {
+                "step": 30,
+                "gain_before": 0.0071913194842636585,
+                "mse": 0.006550082994871914,
+                "edge_loss": 0.0015246123953088092,
+                "objective": 0.006550082994871914
+              },
+              {
+                "step": 31,
+                "gain_before": 0.006907856557518244,
+                "mse": 0.0065500629614825764,
+                "edge_loss": 0.0015247511304888382,
+                "objective": 0.0065500629614825764
+              },
+              {
+                "step": 32,
+                "gain_before": 0.006625907029956579,
+                "mse": 0.006550043131600446,
+                "edge_loss": 0.0015248892225374776,
+                "objective": 0.006550043131600446
+              },
+              {
+                "step": 33,
+                "gain_before": 0.006345463916659355,
+                "mse": 0.006550023507169739,
+                "edge_loss": 0.0015250266809543637,
+                "objective": 0.006550023507169739
+              },
+              {
+                "step": 34,
+                "gain_before": 0.006066519767045975,
+                "mse": 0.0065500041263886815,
+                "edge_loss": 0.001525163336858622,
+                "objective": 0.0065500041263886815
+              },
+              {
+                "step": 35,
+                "gain_before": 0.005789065733551979,
+                "mse": 0.006549984925858566,
+                "edge_loss": 0.0015252991826249678,
+                "objective": 0.006549984925858566
+              },
+              {
+                "step": 36,
+                "gain_before": 0.005513092502951622,
+                "mse": 0.006549965932832008,
+                "edge_loss": 0.0015254343977010756,
+                "objective": 0.006549965932832008
+              },
+              {
+                "step": 37,
+                "gain_before": 0.005238593090325594,
+                "mse": 0.0065499471285129125,
+                "edge_loss": 0.0015255689816262323,
+                "objective": 0.0065499471285129125
+              },
+              {
+                "step": 38,
+                "gain_before": 0.004965560045093298,
+                "mse": 0.006549928568518386,
+                "edge_loss": 0.0015257029414393792,
+                "objective": 0.006549928568518386
+              },
+              {
+                "step": 39,
+                "gain_before": 0.004693986382335424,
+                "mse": 0.006549910175980128,
+                "edge_loss": 0.0015258360489548428,
+                "objective": 0.006549910175980128
+              },
+              {
+                "step": 40,
+                "gain_before": 0.004423862788826227,
+                "mse": 0.006549891983552191,
+                "edge_loss": 0.001525968583699972,
+                "objective": 0.006549891983552191
+              },
+              {
+                "step": 41,
+                "gain_before": 0.004155182745307684,
+                "mse": 0.006549874000170659,
+                "edge_loss": 0.0015261003199095386,
+                "objective": 0.006549874000170659
+              },
+              {
+                "step": 42,
+                "gain_before": 0.003887937171384692,
+                "mse": 0.006549856175136006,
+                "edge_loss": 0.0015262313818639826,
+                "objective": 0.006549856175136006
+              },
+              {
+                "step": 43,
+                "gain_before": 0.0036221183836460114,
+                "mse": 0.006549838540943155,
+                "edge_loss": 0.0015263618716279488,
+                "objective": 0.006549838540943155
+              },
+              {
+                "step": 44,
+                "gain_before": 0.0033577200956642628,
+                "mse": 0.006549821118661226,
+                "edge_loss": 0.001526491579113201,
+                "objective": 0.006549821118661226
+              },
+              {
+                "step": 45,
+                "gain_before": 0.0030947334598749876,
+                "mse": 0.006549803875518968,
+                "edge_loss": 0.0015266206098047427,
+                "objective": 0.006549803875518968
+              },
+              {
+                "step": 46,
+                "gain_before": 0.002833151025697589,
+                "mse": 0.006549786839282231,
+                "edge_loss": 0.0015267490870295149,
+                "objective": 0.006549786839282231
+              },
+              {
+                "step": 47,
+                "gain_before": 0.0025729662738740444,
+                "mse": 0.006549769945856658,
+                "edge_loss": 0.001526876942060609,
+                "objective": 0.006549769945856658
+              },
+              {
+                "step": 48,
+                "gain_before": 0.0023141722194850445,
+                "mse": 0.006549753263467922,
+                "edge_loss": 0.0015270040158904374,
+                "objective": 0.006549753263467922
+              }
+            ],
+            "outputs": [
+              {
+                "id": "train_vertical_step",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "1e655e7b7755e94580d5193284bb193326fabfe7ed8b5713c5f1a8d7992de1ac",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYEAFLgvzd65etcpu9Sot+1r2BnsGBnQ8qn5UPW71n3cY7wSK2wGZ9jbcDkB5dDyqflQ9bvUuC9/vAKY1O1Caq2VnAMmj41H1o+rhGABubSqo"
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "7411fc2586565125fc92c2b45e1ef2ea30294ac5988cd3270929ba5f18ecfbe7"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "1e655e7b7755e94580d5193284bb193326fabfe7ed8b5713c5f1a8d7992de1ac"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.002795151493809908,
+                    "magnitude_mae": 0.041666666252745524,
+                    "reference_edge_sites": 72,
+                    "matched_edge_sites": 72,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.6668952031662533,
+                    "mse": 0.011188276633971947,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 19.512368040879387,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.011188276633971947,
+                      "squared_error_sum": 4.833335505875881,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.02501713974076362,
+                    "reference_flat_sites": 360,
+                    "residual_neighbor_variation": 0.04548570861957022,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 2.0630952349165455e-05,
+                    "excursion_max": 0.00022852892288938165,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "train_horizontal_step",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "077273e4e3e2d38d4a1fbc6a28c04f167924317483eb10b0ccd494dae6ef941a",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYBhcwGVh/k5S8OpVq+xIw1r2pOBa9gaSMAPDSMODC3zeYbyTFAz0gx1pmMGeFGzD7UASZmAYaXhwAZeF73eQgoFlhB1pmLTyqpadwZ4UzEBi+hzqGAC8dTyE"
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "fff654d858248e65755207409c028883d971791db21a040a202a820b26b0121f"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "077273e4e3e2d38d4a1fbc6a28c04f167924317483eb10b0ccd494dae6ef941a"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.002795151493809908,
+                    "magnitude_mae": 0.041666666252745524,
+                    "reference_edge_sites": 72,
+                    "matched_edge_sites": 72,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.6668952031662533,
+                    "mse": 0.011188276633971948,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 19.512368040879387,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.011188276633971948,
+                      "squared_error_sum": 4.833335505875882,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.02501713974076362,
+                    "reference_flat_sites": 360,
+                    "residual_neighbor_variation": 0.04548570861957022,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 2.0630952349165455e-05,
+                    "excursion_max": 0.00022852892288938165,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "train_ramp",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "e93c5e775bc2f66b7f19c458bb269119bcde8e395bcfa1ead8b08208603de3a6",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJx7++y7zQrlXbY9elZ2Lxd12/Xo7bLT3/UCyOa23/VCyR4obh9bEmjfszvD/qRDhf3bUfWj6pHUG77dabNvVrctUN4OKA7Ws7h7HZB90U489gtYn5u4rP2KHj376QZWo+pH1aOof/usHJjerIDpbRdYDyjd6e/KAOvb9WIROP2B9PbsfmF30uGH3aj6UfXI6gF7gRkq"
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "da473bdbe34b12b7425961d0cdd29aed17c24c726c736cdfde9424b45011be2e"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "e93c5e775bc2f66b7f19c458bb269119bcde8e395bcfa1ead8b08208603de3a6"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 2.3068732379923333e-05,
+                    "magnitude_mae": 0.003785280329692695,
+                    "reference_edge_sites": 432,
+                    "matched_edge_sites": 432,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.9394770690964328,
+                    "mse": 9.221161599200572e-05,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 40.352143669781526,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 9.221161599200572e-05,
+                      "squared_error_sum": 0.039835418108546475,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": null,
+                    "reference_flat_sites": 0,
+                    "residual_neighbor_variation": 0.0020661149879522395,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.0,
+                    "excursion_mean": 0.0,
+                    "excursion_max": 0.0,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "train_impulse",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "5b6e758731519d424e19267eaa5e2e30fa5b61c4ccbe1617f23fd247bc823adb",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYBjcQIHx6nYFxtAdNw7M3wGiQXz86kN3nLzw2FZz22NbEA3i41MPMhek1rIPogfEp6b5pLp/FFAXAMN9+40D8jtcFubvANEgPn718jum31llO//EKlsQDeLjUw8yF6R29SqIHhCfmuaT6v5RQF0AzLPbQXkWFPbQvEyg/Lm6/eSFZGD5kGwLognld5C5ILWWfRA9hNIDqeaT6v6hBgAngZkD"
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "13141ec36c6b91f0b1929e4ddfc1256e0eaab1a248b8e88ba6c43d52835b3c5b"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "5b6e758731519d424e19267eaa5e2e30fa5b61c4ccbe1617f23fd247bc823adb"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.0004951499713083073,
+                    "magnitude_mae": 0.009905715864928688,
+                    "reference_edge_sites": 24,
+                    "matched_edge_sites": 24,
+                    "direction_error": 7.401486830834377e-17,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.2684806432294747,
+                    "mse": 0.003730181998656489,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 24.282699780883746,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.003730181998656489,
+                      "squared_error_sum": 1.6114386234196032,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.0036017414975411176,
+                    "reference_flat_sites": 408,
+                    "residual_neighbor_variation": 0.015163056953690213,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 4.2320170905441046e-06,
+                    "excursion_max": 7.617630762979388e-05,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_diagonal_step",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "82da37b45c0da184c93084ffaeab0c82fd061ad178f948e315b3c69ff8b7ad04",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJyV1LFKw0AcBvBEqhUHN2czONhMLt3M/zIIPoA4lGxm9w1KuvgEIhShFtcDh0qh6VZQaF8g0tkOXQQfoFC9j3A0oUnvn4Nv+03fd3eWVX4cOxnNJ6fj2erbe2ov6PPsWuyyQ2d/3KKFV3+W9PfmimY3LPRZG/Qk3QxSu651tnyZbSibWHlvthvPs6nn246oYhH0y7UItkC/HItgN72FySLYWG9hstk+i8580h9dvf7GX5fSu3iR9BiclHrY48E0/riX3tEyomjPEufvbqHP2sOfiNa11Lbr/pYvs3TgC9/Oe7PdeJ5NPd/6oopF0C/XItgC/XIsgt30FiaLYGO9hclm+yw6jn2r/p9+PFvdqf8nVP/PlHbZofMQtyhU78NVd15Ss7so9Fkb9Fz1llKLTri2oWxi5T3DiopWVLSiikXQL9ci2AL9ciyC3fQWJotgY72FySL/s+qtIA=="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "510383b6796d3a8c02c02ebee124a1c8422f5676a51dfc865ee2562801b0bb5f"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "82da37b45c0da184c93084ffaeab0c82fd061ad178f948e315b3c69ff8b7ad04"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.0023180920984849952,
+                    "magnitude_mae": 0.03990519322364136,
+                    "reference_edge_sites": 132,
+                    "matched_edge_sites": 132,
+                    "direction_error": 0.005042499820801679,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.800458261494774,
+                    "mse": 0.012007141424496734,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 19.20560374057118,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.012007141424496734,
+                      "squared_error_sum": 5.187085095382589,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.016543651813148947,
+                    "reference_flat_sites": 300,
+                    "residual_neighbor_variation": 0.08081212101266526,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.16203703703703703,
+                    "excursion_mean": 1.0859164326070135e-05,
+                    "excursion_max": 0.00015235261525958776,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_stripe",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "f10e6332b04dc3d6bbec0f0a27a512b2817302c5d15ef64e7962c93ce0dc16f2",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYIAAl4X5O1evWmW3epWWfS17AxiD2CAxkBwDGhhVP6oeGXzeYQwUa7ADMu1tuB3AGMQGiUHkRtWPqset3mXh+x3A9GUHSl+17Az2IAxNf3YguVH1o+qxqQcAJPHGYA=="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "1d22c0157a20e0d3ff0f2c7fe8d94a0b7973a9f33ab3757ec096218a0bea34b2"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "f10e6332b04dc3d6bbec0f0a27a512b2817302c5d15ef64e7962c93ce0dc16f2"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.005592220684202409,
+                    "magnitude_mae": 0.08333333250549105,
+                    "reference_edge_sites": 144,
+                    "matched_edge_sites": 144,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.6668952031662533,
+                    "mse": 0.022376553267943897,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 16.502068084239575,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.022376553267943897,
+                      "squared_error_sum": 9.666671011751763,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.06254284935190906,
+                    "reference_flat_sites": 288,
+                    "residual_neighbor_variation": 0.09095583514003507,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.2222222222222222,
+                    "excursion_mean": 4.126190469833091e-05,
+                    "excursion_max": 0.00022852892288938165,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_ramp",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "b9354fc605ce995f1aac3caa823738b34fd501f7a0ec1589da74409f86361859",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJx9lH9MlHUcx4+hZWIGA8K4OS5Efg7O0I558X1/wPHDo6LQXNwcyAIUy5s0Tr0mjPghY8GCDRuus4XgDzx+Tag5H0lTfgUzECPZaaDowmN0C0rHEdj6PPT/8+ez757X93nen8/75ZxeiDX+WCt2FbyAu6UJiDSU4M/3G3Ap/ToKsiaxLe85lmPWU1/3RjrlG0o+Uqpo3iSJxSA1irYZ4dZYhZ6LNpy4NIjkKw6UP3Sn3BxvipoJJPcdkaTNPyd+1rlEdZQenrBgKNiK6igJqTo7P7sw0+hBQ8FqqmsJpwOr3qSu4scibJOaz418VoUWmw2mzkFoJQdczLYzW3IEUpkpmtL7Y+n0gCdmw5XZLbZwMmv1tLMygTJHtGiLVmZbD0VTznw8bU95hzTjqTisV2bzv9GeLgOFrfuAHk2asOGMMrtwLp4Sj6SR//Be2lVQgcUgZbap00C6GCOtrc2mrQtf4V6zMjvDnEbBi1m0lPYJLR8/h7OREnQxdia7kNHkQQhRUwDnreJMpph9U2ek6qt5tM+ngG6PdeBYRS/W1j7G72+7Uf+IJ13YraHKcS0d3EuU8iCVIrIz6dkTEw3GWegN55XYExqjWGodFJqPvNHjjMf+z/JRXlqDPT+dR8j6a3Dt/hUh1j+Qq1lGjYdaXPu6Shy97BAZTwKhKkhD07/FCEqsx7Mv2tF/uw+nXp1AX8ZTlMy7UXKoRfiHSYIzgbxDWilvZXaSo3ElswzzKKI4h3aVit7teZEGvrWJH75zCM6Dz9KgUn2OO8xuqmqHebQPSX4T8GN24J3VdPPky/RxhF1saVBmq5hdz7np9ntTxX13uE0rs82jq8njiBfZYl6j9NfV+CVCmS3PuzjJjwJeCqCwA9E4+6kyO8PsRU/9NlLdvSBaajXg6GVl9miiH+VxH9e0htOtv7KQ/LxYkZ3E7AkplAqLttA/2y14i9l5M43QayV4HBnFb8z+kNlxnEkof7cXs5uroyj5PR1ZH5TBnlOHNa022OdvoIX3rrBoDuen3Kmm/BWy8O5lDQWTi/tbv0VPzulj7B9P9k+FuFvaKyINbuwfDfuH2D+Z7J8i9s+X6Ov+Bqd8m+EjDcc2b9Kzf6yiaJtduPFe9FwMZ/8Y2D957J8y5PL9Ufy97jvaoM3fzP6xsH8kwd0S3KuVWct+kZ0h5yZ3u67FhgOrvkdXcTb7xyq4iys7xx3krhlW5ud6+P+/yTmXmTqR3t+N0wO1YjZcmS27wMzZ7azsReZIh2iLVmZbD3Uih7PbnnILmvFhcVivzJZnvqdrEGHrxvBo0ik2nFFmF87dQCLP0X/4PmTvyy5XYsuukf0hO2Hrgi/7R5kt71/w4kMspc1i+fhm9o+e3zeyfSzsnyqwDBDAeas4kylm32TvVV91YJ/P37g9pmX/JPBd2eyfEvSP1OLC7gZUjnfg4N7rSHkwjIjsSTx74sRgnAv/AUId4ho="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "6024c10a16bb0e48626d6156c7b4bc0638c2c80166f382604bbc36c20b133e5b"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "b9354fc605ce995f1aac3caa823738b34fd501f7a0ec1589da74409f86361859"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 1.2815959577733565e-05,
+                    "magnitude_mae": 0.0024515278315949207,
+                    "reference_edge_sites": 432,
+                    "matched_edge_sites": 432,
+                    "direction_error": 0.003298148669211805,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.9478326336905967,
+                    "mse": 5.122869277979675e-05,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 42.9048672602419,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 5.122869277979675e-05,
+                      "squared_error_sum": 0.022130795280872195,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": null,
+                    "reference_flat_sites": 0,
+                    "residual_neighbor_variation": 0.002066115935737587,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.0,
+                    "excursion_mean": 0.0,
+                    "excursion_max": 0.0,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_impulse",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "3e1763498c31e461445e5671c8d8c364b5fd398fd5954c5f5329d525d5157d6d",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYBgFhIAC49XtCoyhO24cmL8DRIP4+NWH7jh54bGt5rbHtiAaxMenHmQuSK1lH0QPiE9N80l1/yigLgCG+/YbB+R3uCzM3wGiQXz86uV3TL+zynb+iVW2IBrEx6ceZC5I7epVED0gPjXNJ9X9o4C6AJhnt4PyLCjsoXmZQPlzdfvJC8nA8iHZFkQTyu8gc0FqLfsgegilB1LNJ9X9pAAAPdiZAw=="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "2e1860c2ebf886b5e9c0da69ba0b9dd96eb08dbed5675ba2c89b7757e443a3e7"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "3e1763498c31e461445e5671c8d8c364b5fd398fd5954c5f5329d525d5157d6d"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.0004951499713083074,
+                    "magnitude_mae": 0.009905715864928688,
+                    "reference_edge_sites": 24,
+                    "matched_edge_sites": 24,
+                    "direction_error": 7.401486830834377e-17,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.2684806432294747,
+                    "mse": 0.003730181998656489,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 24.282699780883746,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.003730181998656489,
+                      "squared_error_sum": 1.6114386234196032,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.0036017414975411176,
+                    "reference_flat_sites": 408,
+                    "residual_neighbor_variation": 0.015163056953690213,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 4.2320170905441046e-06,
+                    "excursion_max": 7.617630762979388e-05,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              }
+            ],
+            "final_gain": 0.002056760247796774,
+            "split_means": {
+              "train": {
+                "image_count": 4,
+                "available_counts": {
+                  "metrics": {
+                    "mse": 4,
+                    "component_mse": 4,
+                    "magnitude_mae": 4,
+                    "direction_error": 4,
+                    "missing_edge_fraction": 4,
+                    "strength_ratio": 4
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 3,
+                    "residual_neighbor_variation": 4,
+                    "out_of_range_fraction": 4,
+                    "excursion_mean": 4,
+                    "excursion_max": 4
+                  }
+                },
+                "metrics": {
+                  "mse": 0.006549736720648098,
+                  "component_mse": 0.0015271304228270117,
+                  "magnitude_mae": 0.02425608217502811,
+                  "direction_error": 1.850371707708594e-17,
+                  "missing_edge_fraction": 0.0,
+                  "strength_ratio": 0.6354370296646036
+                },
+                "artifact_costs": {
+                  "false_edge_magnitude": 0.017878673659689454,
+                  "residual_neighbor_variation": 0.027050147295195726,
+                  "out_of_range_fraction": 0.08333333333333333,
+                  "excursion_mean": 1.1373480447218753e-05,
+                  "excursion_max": 0.0001333085383521393
+                }
+              },
+              "heldout": {
+                "image_count": 4,
+                "available_counts": {
+                  "metrics": {
+                    "mse": 4,
+                    "component_mse": 4,
+                    "magnitude_mae": 4,
+                    "direction_error": 4,
+                    "missing_edge_fraction": 4,
+                    "strength_ratio": 4
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 3,
+                    "residual_neighbor_variation": 4,
+                    "out_of_range_fraction": 4,
+                    "excursion_mean": 4,
+                    "excursion_max": 4
+                  }
+                },
+                "metrics": {
+                  "mse": 0.00954127634596923,
+                  "component_mse": 0.002104569678393361,
+                  "magnitude_mae": 0.033898942356414004,
+                  "direction_error": 0.0020851621225033896,
+                  "missing_edge_fraction": 0.0,
+                  "strength_ratio": 0.6709166853952747
+                },
+                "artifact_costs": {
+                  "false_edge_magnitude": 0.027562747554199702,
+                  "residual_neighbor_variation": 0.04724928226053203,
+                  "out_of_range_fraction": 0.12384259259259259,
+                  "excursion_mean": 1.4088271528736288e-05,
+                  "excursion_max": 0.00011426446144469082
+                }
+              }
+            }
+          },
+          {
+            "id": "mse_plus_edge",
+            "edge_weight": 4.0,
+            "initial_gain": 0.016108304262161255,
+            "history": [
+              {
+                "step": 1,
+                "gain_before": 0.016108304262161255,
+                "mse": 0.00655076796711143,
+                "edge_loss": 0.0015202599808061576,
+                "objective": 0.01263180789033606
+              },
+              {
+                "step": 2,
+                "gain_before": 0.023563560098409653,
+                "mse": 0.006551422194760618,
+                "edge_loss": 0.0015166409870807506,
+                "objective": 0.012617986143083619
+              },
+              {
+                "step": 3,
+                "gain_before": 0.030939940363168716,
+                "mse": 0.006552142490999425,
+                "edge_loss": 0.0015130782454196852,
+                "objective": 0.012604455472678164
+              },
+              {
+                "step": 4,
+                "gain_before": 0.0382382795214653,
+                "mse": 0.006552926740891431,
+                "edge_loss": 0.0015095706133178843,
+                "objective": 0.01259120919416297
+              },
+              {
+                "step": 5,
+                "gain_before": 0.04545940086245537,
+                "mse": 0.006553772623981994,
+                "edge_loss": 0.0015061174208463297,
+                "objective": 0.012578242307367312
+              },
+              {
+                "step": 6,
+                "gain_before": 0.052604127675294876,
+                "mse": 0.006554678161599404,
+                "edge_loss": 0.0015027173825282977,
+                "objective": 0.012565547691712595
+              },
+              {
+                "step": 7,
+                "gain_before": 0.059673260897397995,
+                "mse": 0.006555641160897256,
+                "edge_loss": 0.001499369864913433,
+                "objective": 0.012553120620550987
+              },
+              {
+                "step": 8,
+                "gain_before": 0.0666676014661789,
+                "mse": 0.0065566596328390245,
+                "edge_loss": 0.00149607388319945,
+                "objective": 0.012540955165636825
+              },
+              {
+                "step": 9,
+                "gain_before": 0.07358794659376144,
+                "mse": 0.006557731653768321,
+                "edge_loss": 0.0014928285758603786,
+                "objective": 0.012529045957209835
+              },
+              {
+                "step": 10,
+                "gain_before": 0.08043507486581802,
+                "mse": 0.006558855240822919,
+                "edge_loss": 0.0014896329669678093,
+                "objective": 0.012517387108694156
+              },
+              {
+                "step": 11,
+                "gain_before": 0.08720976114273071,
+                "mse": 0.006560028568992775,
+                "edge_loss": 0.0014864863462226885,
+                "objective": 0.012505973953883528
+              },
+              {
+                "step": 12,
+                "gain_before": 0.093912772834301,
+                "mse": 0.006561249820073693,
+                "edge_loss": 0.00148338766357395,
+                "objective": 0.012494800474369492
+              },
+              {
+                "step": 13,
+                "gain_before": 0.10054486989974976,
+                "mse": 0.006562517188726858,
+                "edge_loss": 0.001480336265362614,
+                "objective": 0.012483862250177315
+              },
+              {
+                "step": 14,
+                "gain_before": 0.10710679739713669,
+                "mse": 0.0065638289478329075,
+                "edge_loss": 0.0014773314162166585,
+                "objective": 0.01247315461269954
+              },
+              {
+                "step": 15,
+                "gain_before": 0.11359930038452148,
+                "mse": 0.00656518337794281,
+                "edge_loss": 0.0014743722729441743,
+                "objective": 0.012462672469719507
+              },
+              {
+                "step": 16,
+                "gain_before": 0.12002311646938324,
+                "mse": 0.00656657895729133,
+                "edge_loss": 0.0014714578645672208,
+                "objective": 0.012452410415560214
+              },
+              {
+                "step": 17,
+                "gain_before": 0.12637896835803986,
+                "mse": 0.0065680139699043905,
+                "edge_loss": 0.0014685876373580734,
+                "objective": 0.012442364519336684
+              },
+              {
+                "step": 18,
+                "gain_before": 0.13266757130622864,
+                "mse": 0.006569486856634442,
+                "edge_loss": 0.001465760890595907,
+                "objective": 0.01243253041901807
+              },
+              {
+                "step": 19,
+                "gain_before": 0.1388896405696869,
+                "mse": 0.006570996209377036,
+                "edge_loss": 0.0014629766396211193,
+                "objective": 0.012422902767861514
+              },
+              {
+                "step": 20,
+                "gain_before": 0.14504589140415192,
+                "mse": 0.006572540409858718,
+                "edge_loss": 0.0014602344067507875,
+                "objective": 0.012413478036861868
+              },
+              {
+                "step": 21,
+                "gain_before": 0.15113700926303864,
+                "mse": 0.006574118094765705,
+                "edge_loss": 0.0014575334575983828,
+                "objective": 0.012404251925159235
+              },
+              {
+                "step": 22,
+                "gain_before": 0.15716367959976196,
+                "mse": 0.006575727817953196,
+                "edge_loss": 0.0014548730109842029,
+                "objective": 0.012395219861890006
+              },
+              {
+                "step": 23,
+                "gain_before": 0.16312658786773682,
+                "mse": 0.006577368263849668,
+                "edge_loss": 0.0014522523932309294,
+                "objective": 0.012386377836773385
+              },
+              {
+                "step": 24,
+                "gain_before": 0.1690264195203781,
+                "mse": 0.0065790380836364785,
+                "edge_loss": 0.0014496709250006244,
+                "objective": 0.012377721783638976
+              },
+              {
+                "step": 25,
+                "gain_before": 0.17486383020877838,
+                "mse": 0.006580736029967275,
+                "edge_loss": 0.001447128008308564,
+                "objective": 0.01236924806320153
+              },
+              {
+                "step": 26,
+                "gain_before": 0.18063947558403015,
+                "mse": 0.00658246070376189,
+                "edge_loss": 0.00144462300558524,
+                "objective": 0.01236095272610285
+              },
+              {
+                "step": 27,
+                "gain_before": 0.18635401129722595,
+                "mse": 0.006584211094421493,
+                "edge_loss": 0.0014421551098729596,
+                "objective": 0.012352831533913332
+              },
+              {
+                "step": 28,
+                "gain_before": 0.1920080929994583,
+                "mse": 0.006585985739139105,
+                "edge_loss": 0.0014397241104464932,
+                "objective": 0.012344882180925078
+              },
+              {
+                "step": 29,
+                "gain_before": 0.19760236144065857,
+                "mse": 0.006587783742831417,
+                "edge_loss": 0.0014373288773880841,
+                "objective": 0.012337099252383753
+              },
+              {
+                "step": 30,
+                "gain_before": 0.20313744246959686,
+                "mse": 0.006589603810912971,
+                "edge_loss": 0.0014349691647883346,
+                "objective": 0.012329480470066309
+              },
+              {
+                "step": 31,
+                "gain_before": 0.20861396193504333,
+                "mse": 0.0065914448195955495,
+                "edge_loss": 0.0014326444040854414,
+                "objective": 0.012322022435937316
+              },
+              {
+                "step": 32,
+                "gain_before": 0.21403254568576813,
+                "mse": 0.006593305880313456,
+                "edge_loss": 0.0014303537065014009,
+                "objective": 0.01231472070631906
+              },
+              {
+                "step": 33,
+                "gain_before": 0.219393789768219,
+                "mse": 0.006595185793014398,
+                "edge_loss": 0.0014280967884536934,
+                "objective": 0.012307572946829172
+              },
+              {
+                "step": 34,
+                "gain_before": 0.22469832003116608,
+                "mse": 0.006597083561159706,
+                "edge_loss": 0.001425873056321404,
+                "objective": 0.012300575786445321
+              },
+              {
+                "step": 35,
+                "gain_before": 0.22994673252105713,
+                "mse": 0.006598998269658655,
+                "edge_loss": 0.0014236818485707777,
+                "objective": 0.012293725663941765
+              },
+              {
+                "step": 36,
+                "gain_before": 0.2351396083831787,
+                "mse": 0.0066009288914770205,
+                "edge_loss": 0.0014215227577151542,
+                "objective": 0.012287019922337637
+              },
+              {
+                "step": 37,
+                "gain_before": 0.24027754366397858,
+                "mse": 0.0066028745376837126,
+                "edge_loss": 0.001419395173829514,
+                "objective": 0.01228045523300177
+              },
+              {
+                "step": 38,
+                "gain_before": 0.2453611195087433,
+                "mse": 0.006604834284523742,
+                "edge_loss": 0.0014172986137487473,
+                "objective": 0.01227402873951873
+              },
+              {
+                "step": 39,
+                "gain_before": 0.2503909170627594,
+                "mse": 0.006606807251660242,
+                "edge_loss": 0.0014152325786922892,
+                "objective": 0.012267737566429399
+              },
+              {
+                "step": 40,
+                "gain_before": 0.2553674876689911,
+                "mse": 0.00660879267168423,
+                "edge_loss": 0.0014131964473573554,
+                "objective": 0.012261578461113653
+              },
+              {
+                "step": 41,
+                "gain_before": 0.2602914273738861,
+                "mse": 0.006610789523025147,
+                "edge_loss": 0.0014111899849838414,
+                "objective": 0.012255549462960513
+              },
+              {
+                "step": 42,
+                "gain_before": 0.26516327261924744,
+                "mse": 0.006612797164100568,
+                "edge_loss": 0.0014092124950760936,
+                "objective": 0.012249647144404942
+              },
+              {
+                "step": 43,
+                "gain_before": 0.26998355984687805,
+                "mse": 0.006614814761689535,
+                "edge_loss": 0.00140726356299873,
+                "objective": 0.012243869013684456
+              },
+              {
+                "step": 44,
+                "gain_before": 0.2747528553009033,
+                "mse": 0.006616841515354236,
+                "edge_loss": 0.001405342800224912,
+                "objective": 0.012238212716253884
+              },
+              {
+                "step": 45,
+                "gain_before": 0.2794716954231262,
+                "mse": 0.006618876735071392,
+                "edge_loss": 0.0014034496529660187,
+                "objective": 0.012232675346935467
+              },
+              {
+                "step": 46,
+                "gain_before": 0.28414061665534973,
+                "mse": 0.006620919692832095,
+                "edge_loss": 0.0014015836775033517,
+                "objective": 0.012227254402845502
+              },
+              {
+                "step": 47,
+                "gain_before": 0.28876012563705444,
+                "mse": 0.006622969747760088,
+                "edge_loss": 0.0013997444306364643,
+                "objective": 0.012221947470305944
+              },
+              {
+                "step": 48,
+                "gain_before": 0.29333075881004333,
+                "mse": 0.0066250260762963165,
+                "edge_loss": 0.0013979316082861901,
+                "objective": 0.012216752509441077
+              }
+            ],
+            "outputs": [
+              {
+                "id": "train_vertical_step",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "88da0fca92b6c1f0f2749e1c86a5a66be8785ab01bb8a9f98778352bb2b95426",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYEAFqX3se1evWmW3epWWfbFNiz0DQwMaHlU/qh63+hmhp/cAxe2ATPu1UW5AeQc0PKp+VD1u9al97XuAac0OlOaKbVhA8uh4VP2oejgGAF10LqQ="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "7411fc2586565125fc92c2b45e1ef2ea30294ac5988cd3270929ba5f18ecfbe7"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "88da0fca92b6c1f0f2749e1c86a5a66be8785ab01bb8a9f98778352bb2b95426"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.002546934571600428,
+                    "magnitude_mae": 0.041666666252745524,
+                    "reference_edge_sites": 72,
+                    "matched_edge_sites": 72,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.6997614498767588,
+                    "mse": 0.011298558417814382,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 19.469769645809087,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.011298558417814382,
+                      "squared_error_sum": 4.880977236495813,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.027482108244051538,
+                    "reference_flat_sites": 360,
+                    "residual_neighbor_variation": 0.04996746953463915,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 0.0029877229179773065,
+                    "excursion_max": 0.03309478238224983,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "train_horizontal_step",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "0e8d810fe659dbdf61c26042fcb4283b7ea3e4eb50955cef0e3856271f3da1b6",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYBhcILWPfS8pePWqVXakYS17UnCxTQtJmIGhYYThwQVmhJ7eQwoG+sGONMxgTwpeG+VGEmZgcBhheHCB1L72PaRgYBlhRxomrbwqtmGxJwUzkJg+hzoGAGKpQIA="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "fff654d858248e65755207409c028883d971791db21a040a202a820b26b0121f"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "0e8d810fe659dbdf61c26042fcb4283b7ea3e4eb50955cef0e3856271f3da1b6"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.002546934571600428,
+                    "magnitude_mae": 0.041666666252745524,
+                    "reference_edge_sites": 72,
+                    "matched_edge_sites": 72,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.6997614498767588,
+                    "mse": 0.011298558417814384,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 19.469769645809087,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.011298558417814384,
+                      "squared_error_sum": 4.880977236495814,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.027482108244051538,
+                    "reference_flat_sites": 360,
+                    "residual_neighbor_variation": 0.04996746953463915,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 0.0029877229179773065,
+                    "excursion_max": 0.03309478238224983,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "train_ramp",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "ab8cff6b908af41eda2ab40cfb14830b41e5a54b79b043aea1fa1934977202ae",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxj+nzMRot1i22PnpXdy0Xddj16u+z0d70Asrntd71QsgeK28eWBNpH12faZ56otGcaVT+qHkm9k9lUmwfM7bZAeTugOFjP4u51QPZFO/HYL2B9buKy9i3y+vZ+Ydaj6kfVo6hn+uwGTG8mwPS2C6wHlO70d2WA9e16sQic/kB6o+tf2mWe+Gk3qn5UPbJ6AAym0r8="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "da473bdbe34b12b7425961d0cdd29aed17c24c726c736cdfde9424b45011be2e"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "ab8cff6b908af41eda2ab40cfb14830b41e5a54b79b043aea1fa1934977202ae"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 1.69145782419797e-05,
+                    "magnitude_mae": 0.003411798272281885,
+                    "reference_edge_sites": 432,
+                    "matched_edge_sites": 432,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.9514284489883317,
+                    "mse": 6.0300928117001576e-05,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 42.196760033989804,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 6.0300928117001576e-05,
+                      "squared_error_sum": 0.02605000094654468,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": null,
+                    "reference_flat_sites": 0,
+                    "residual_neighbor_variation": 0.0020661134216370006,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.0,
+                    "excursion_mean": 0.0,
+                    "excursion_max": 0.0,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "train_impulse",
+                "split": "train",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "bca44ce4216ec6a7e657f535387a8992c1a6b2ccfa138cdbc4b0e6b37dfbdd9f",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYBjcQO1vwW61vx92391rsgdEg/j41X/Y/WQWi91X1V+2IBrEx6ceZC5IrWXfY1sQDeJT03xS3T8KqAuA4Q4M+y27U/vY94BoEB+/+i27w14cs62Ys9sWRIP4+NSDzAWpXb1qFVgPiE9N80l1/yigLgDm2V2gPAsKe2he3oVffQGwfGgBliVVtiCaUH4HmQtSa9mXDNZDKD2Qaj6p7h9qAAAmOLQf"
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "13141ec36c6b91f0b1929e4ddfc1256e0eaab1a248b8e88ba6c43d52835b3c5b"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "bca44ce4216ec6a7e657f535387a8992c1a6b2ccfa138cdbc4b0e6b37dfbdd9f"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.0004737949175905164,
+                    "magnitude_mae": 0.010326747148847827,
+                    "reference_edge_sites": 24,
+                    "matched_edge_sites": 24,
+                    "direction_error": 7.401486830834377e-17,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.30223298191707243,
+                    "mse": 0.0038509348230778154,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 24.14433831732291,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.0038509348230778154,
+                      "squared_error_sum": 1.6636038435696163,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.004365290317947246,
+                    "reference_flat_sites": 408,
+                    "residual_neighbor_variation": 0.016822969268141974,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 0.0006128663749054626,
+                    "excursion_max": 0.011031595058739185,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_diagonal_step",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "de0b3d3fa8a18a0f8fecfc754d3a313d82552084193be77da6f2c751d2ba17f9",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJyV1DFIw0AYBeDY0Uk6iJNglFJQOgXpYO4P6OYqghkEQYcuouhgQbB0qYOIk4tQlOImTqmCTR2yKAiCHYUMTuIguHUqeC/laKBJ7+7gbd/03t0ZRvrJ9fZaYdvzrccLe33uk21/rNIoW6xf+sHmg/3q3LDbswXKW6VEH7eB2WDXu4XIdjvVIZ9my26VTo4qpGcHXs32vbqtkI5F0K+qRbAF+lWxCHYTW8gsgo3FFjIb7zPphG2rtXNe89+zG7Zz1WDj4VSqh1373fKzL6f2/Nc+Oy6N0fR3IdHHrekdsm4nE9mDpZUhn2abtWV69hzSswOvZvte3TqkYxH0q2oRbIF+VSyC3cQWMotgY7GFzMb7TDq53t8T74P/PxP8/3H5//PGRtlifZK/pUX+Pmb4nb9jeesn0cdtYM7yt3QfWXSiastuhr8PgzQtaVrStKRjEfSrahFsgX5VLILdxBYyi2BjsYXMIv9nlNmw"
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "510383b6796d3a8c02c02ebee124a1c8422f5676a51dfc865ee2562801b0bb5f"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "de0b3d3fa8a18a0f8fecfc754d3a313d82552084193be77da6f2c751d2ba17f9"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.001906646208996146,
+                    "magnitude_mae": 0.036636108010874496,
+                    "reference_edge_sites": 132,
+                    "matched_edge_sites": 132,
+                    "direction_error": 0.0044450236991586765,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.8389290513419716,
+                    "mse": 0.010689458527538023,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 19.710442933373578,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.010689458527538023,
+                      "squared_error_sum": 4.617846083896426,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.014589512283027413,
+                    "reference_flat_sites": 300,
+                    "residual_neighbor_variation": 0.08139308849984611,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.16203703703703703,
+                    "excursion_mean": 0.0015725991904252657,
+                    "excursion_max": 0.02206319011747837,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_stripe",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "5813c96b2ac576f26720c9df994143bfecd94524a137b01ba09302c926c52bd2",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYICA1D72vatXrbJbvUrLvtimBYxBbJAYSI4BDYyqH1WPDGaEnt7DwNBgB2Tar41yA2MQGyQGkRtVP6oet/rUvvY9wPRlB0pfxTYs9iAMTX92ILlR9aPqsakHABu+zlg="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "1d22c0157a20e0d3ff0f2c7fe8d94a0b7973a9f33ab3757ec096218a0bea34b2"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "5813c96b2ac576f26720c9df994143bfecd94524a137b01ba09302c926c52bd2"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.005371574139466477,
+                    "magnitude_mae": 0.08333333250549105,
+                    "reference_edge_sites": 144,
+                    "matched_edge_sites": 144,
+                    "direction_error": 0.0,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.6997614498767588,
+                    "mse": 0.022597116835628768,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 16.459469689169275,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.022597116835628768,
+                      "squared_error_sum": 9.761954472991627,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.06870527061012884,
+                    "reference_flat_sites": 288,
+                    "residual_neighbor_variation": 0.09767847700100957,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.2222222222222222,
+                    "excursion_mean": 0.005975445835954613,
+                    "excursion_max": 0.03309478238224983,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_ramp",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "768742caa2bf9beae7fe699e9c8d31140481e3af37f2a6ed33396a564d6820f2",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJx9lH1QlFUUhzdgU1g0iGYAAZfYCWFtdoWQiLi/o8ZCC8aHmsjHWhiTMAHSsOqSjOAsoyYfxjCoCWQjVsYaCQrFuurAuCSoISAQCg4NUGCIOOwkpTN2X/r//fOdM+9z7z2/cx67+c6I5uOHWUCWA84ZNsAjshh3Y0+hdvMVfJA6CvlHz/BpyzKyWnxIcSKA8reEM6X0IpuQr0Cmehv2yEsRtqoB/6q6YAmdAp2yJ1+FG+UrFdQnVdHh6DpW4GdjZapwuMCAbv8alKnMiAsd5t8LmD4to25/L1qpWk2FjqHknHSPPffw5PVkXiuFqaEBOc1dUJunsDBmT8MZbmSe8qPlc8GUc4OR9oIz2n3DRNmmBiU9bwonXbmGZJdWwxiQJMquyQ6mR/kbKC7+PbrVEQPNmj2ibP42GlsbQ3B9n452Z8G+9ogou3BuPd1+kkjq/jQKyCrBhPykKDunWUvtbckkr84gx4dVsNZ/L8rW6ROpaV86uSRlU5qtHp6mNrS3DcPYvoDTEzIyZnpRxoySNHnh5G/T0hJDMqUWZVFbip4sPY3Ye/Aa5NUTyPv1BUrc5ErBg77klrKGbKNEA+nx1Dq5nd8jl7KuF9CG0OqII+MbmaWukxXfdYXi43XofJyLlisVOOjwLbbFXEbgF3ewqmYGIRPPsPWqjI3ZH2JD6j9ZhcIPQT8moD+8CBHjx7AssBH3c604f3EEP1y1QVdiRxv/+oTd8/yJ8Z5AmCG1OXMxO/PU6cWe6fS9UPE+HNshIe9DS0l74Azb/80k4/3gtURIJMXo0xxHfWkj9L1WRLmPwl1ng1PIi1S5bTnNOPezSg8nUbZEIqEiqTNJla9Q9E0J0re/KsrW90ppftCVCp56kufLHgg5EybKFvLeedadZm/K6UGSGg4P4kXZOr0rjRT40I6vXiNLXRSG1DtF2b0ad0qIVdDQrtVUPq7Dd7v3i7Kj3H3I6h1IseuDqGx2NzavK0VCbD38Ks2YH+zFNe9pxAZJKOSOjLz3upN0hYJK5GpyinyTbnoZMZxRhaFdJpxt6cBnT4cRu/4xKt5xoL1/vEQffu5F776+in4JeoPit75NdvNR3D9LuX9K2DlDB/OIlHD/yLl/wP2j4/4p5P4ph9VSB8WJs8jfYo5QSkO4f06yTPVvbI9cxv2j5P7Rcv9kcv8Y4auoQr6yHn3SRhyO9uH+0XP/mBnfLcb3ajFrwS+CM4S+Cbu9UmVCoWMrnJNSuX++ZHwXF2eO7yDfNe1ifgtj/79N6PPyuWbk3LgM7YUy1u77syhbcMHzJp5LuRWySyZmDBgSZddkN+NRfgfi4m/hVkc306z5W5QtZD62thtwHcDR7mlmX+skyi6ca8ftJ71Q949A8L7gcjG24BrBH4ITHB+6cf8EirKF+Wva9ztckmaQZlNw/7zF/0/m/jFw/5TCmFmDjJkGaPLM8Ld1YYlhGKlF02hLscHSo+L+ieRnZXD/HEDipkoED34Nt5TzsI1exUB6D1on7/N7zCLr+j/4D4WG10k="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "6024c10a16bb0e48626d6156c7b4bc0638c2c80166f382604bbc36c20b133e5b"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "768742caa2bf9beae7fe699e9c8d31140481e3af37f2a6ed33396a564d6820f2"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 9.396998480667702e-06,
+                    "magnitude_mae": 0.0021222289373323076,
+                    "reference_edge_sites": 432,
+                    "matched_edge_sites": 432,
+                    "direction_error": 0.0025995999202507837,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.9588411148243435,
+                    "mse": 3.3500554077618064e-05,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 44.74948009952346,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 3.3500554077618064e-05,
+                      "squared_error_sum": 0.014472239361531004,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": null,
+                    "reference_flat_sites": 0,
+                    "residual_neighbor_variation": 0.002066116989355045,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.0,
+                    "excursion_mean": 0.0,
+                    "excursion_max": 0.0,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "heldout_impulse",
+                "split": "heldout",
+                "prediction": {
+                  "shape": [
+                    3,
+                    12,
+                    12
+                  ],
+                  "dtype": "<f4",
+                  "sha256": "dbe73e8969de36a5289ea9bda46292dcc2f73b4a690d96c91314ec1399479474",
+                  "encoding": "base64-zlib-little-endian-float32-C",
+                  "payload": "eJxjYBgFhIDa34Ldan8/7L6712QPiAbx8av/sPvJLBa7r6q/bEE0iI9PPchckFrLvse2IBrEp6b5pLp/FFAXAMMdGPZbdqf2se8B0SA+fvVbdoe9OGZbMWe3LYgG8fGpB5kLUrt61SqwHhCfmuaT6v5RQF0AzLO7QHkWFPbQvLwLv/oCYPnQAixLqmxBNKH8DjIXpNayLxmsh1B6INV8Ut1PCgAAQU20Hw=="
+                },
+                "evaluation": {
+                  "schema_version": 1,
+                  "protocol": "RePixel-EdgePreservation-LinearSDR-v1",
+                  "reference": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "2e1860c2ebf886b5e9c0da69ba0b9dd96eb08dbed5675ba2c89b7757e443a3e7"
+                  },
+                  "prediction": {
+                    "shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "dtype": "<f4",
+                    "sha256": "dbe73e8969de36a5289ea9bda46292dcc2f73b4a690d96c91314ec1399479474"
+                  },
+                  "preprocessing": {
+                    "input_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "evaluated_shape": [
+                      3,
+                      12,
+                      12
+                    ],
+                    "input_dtype": "float32",
+                    "input_byte_order": "little",
+                    "accumulation_dtype": "float64",
+                    "crop_border": 0,
+                    "crop_units": "pixels_on_each_spatial_side",
+                    "crop_edges": {
+                      "top": 0,
+                      "bottom": 0,
+                      "left": 0,
+                      "right": 0
+                    },
+                    "clipping": "none",
+                    "color_conversion": "none",
+                    "resampling": "none",
+                    "quantization": "none",
+                    "prediction_range_policy": "finite_unclipped",
+                    "validation_extent": "complete_input_before_crop"
+                  },
+                  "contracts": {
+                    "reference": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    },
+                    "prediction": {
+                      "protocol_id": "ReplicateResidual-SDR-v1",
+                      "color_profile": "linear_srgb_d65_sdr_v1",
+                      "layout": "CHW",
+                      "channel_order": "RGB",
+                      "data_range": [
+                        0.0,
+                        1.0
+                      ],
+                      "exposure": 1.0
+                    }
+                  },
+                  "edge_definition": {
+                    "operator": "signed Sobel / 8 per component, per RGB channel",
+                    "padding": "replicate 1; complete image including borders; singleton axes supported",
+                    "component_mse_denominator": 864,
+                    "magnitude": "hypot(dx, dy)",
+                    "edge_threshold": 1e-06,
+                    "direction": "mean(1-cos) over reference edges; missing predicted edges cost 1",
+                    "zero_reference_policy": "direction, missing-edge fraction and strength ratio are null",
+                    "aggregation": "equal sample/channel/pixel weights; no dataset aggregation implied"
+                  },
+                  "metrics": {
+                    "component_mse": 0.0004737949175905164,
+                    "magnitude_mae": 0.010326747148847825,
+                    "reference_edge_sites": 24,
+                    "matched_edge_sites": 24,
+                    "direction_error": 7.401486830834377e-17,
+                    "direction_status": "ok",
+                    "missing_edge_fraction": 0.0,
+                    "strength_ratio": 0.30223298191707243,
+                    "mse": 0.003850934823077815,
+                    "psnr": {
+                      "protocol": "PSNR-PooledRGB-LinearSDR-v1",
+                      "value": 24.14433831732291,
+                      "status": "ok",
+                      "reason": null,
+                      "unit": "dB",
+                      "peak": 1.0,
+                      "mse": 0.003850934823077815,
+                      "squared_error_sum": 1.663603843569616,
+                      "element_count": 432,
+                      "aggregation": "pooled_RGB_squared_error_then_log"
+                    }
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 0.004365290317947246,
+                    "reference_flat_sites": 408,
+                    "residual_neighbor_variation": 0.016822969268141974,
+                    "neighbor_pairs": 792,
+                    "out_of_range_fraction": 0.1111111111111111,
+                    "excursion_mean": 0.0006128663749054626,
+                    "excursion_max": 0.011031595058739185,
+                    "definitions": {
+                      "false_edge_magnitude": "mean predicted magnitude at reference nonedge sites",
+                      "residual_neighbor_variation": "mean absolute adjacent residual difference; 0 if no pairs",
+                      "excursion": "distance outside nominal [0,1], without clipping",
+                      "limits": "numerical artifact proxies; no detector of every ringing or aliasing pattern"
+                    }
+                  }
+                }
+              }
+            ],
+            "final_gain": 0.2978530526161194,
+            "split_means": {
+              "train": {
+                "image_count": 4,
+                "available_counts": {
+                  "metrics": {
+                    "mse": 4,
+                    "component_mse": 4,
+                    "magnitude_mae": 4,
+                    "direction_error": 4,
+                    "missing_edge_fraction": 4,
+                    "strength_ratio": 4
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 3,
+                    "residual_neighbor_variation": 4,
+                    "out_of_range_fraction": 4,
+                    "excursion_mean": 4,
+                    "excursion_max": 4
+                  }
+                },
+                "metrics": {
+                  "mse": 0.006627088146705896,
+                  "component_mse": 0.0013961446597583378,
+                  "magnitude_mae": 0.02426796948165519,
+                  "direction_error": 1.850371707708594e-17,
+                  "missing_edge_fraction": 0.0,
+                  "strength_ratio": 0.6632960826647305
+                },
+                "artifact_costs": {
+                  "false_edge_magnitude": 0.01977650226868344,
+                  "residual_neighbor_variation": 0.02970600543976432,
+                  "out_of_range_fraction": 0.08333333333333333,
+                  "excursion_mean": 0.001647078052715019,
+                  "excursion_max": 0.019305289955809712
+                }
+              },
+              "heldout": {
+                "image_count": 4,
+                "available_counts": {
+                  "metrics": {
+                    "mse": 4,
+                    "component_mse": 4,
+                    "magnitude_mae": 4,
+                    "direction_error": 4,
+                    "missing_edge_fraction": 4,
+                    "strength_ratio": 4
+                  },
+                  "artifact_costs": {
+                    "false_edge_magnitude": 3,
+                    "residual_neighbor_variation": 4,
+                    "out_of_range_fraction": 4,
+                    "excursion_mean": 4,
+                    "excursion_max": 4
+                  }
+                },
+                "metrics": {
+                  "mse": 0.009292752685080554,
+                  "component_mse": 0.001940353066133452,
+                  "magnitude_mae": 0.03310460415063642,
+                  "direction_error": 0.0017611559048523835,
+                  "missing_edge_fraction": 0.0,
+                  "strength_ratio": 0.6999411494900366
+                },
+                "artifact_costs": {
+                  "false_edge_magnitude": 0.029220024403701167,
+                  "residual_neighbor_variation": 0.049490162939588175,
+                  "out_of_range_fraction": 0.12384259259259259,
+                  "excursion_mean": 0.0020402278503213354,
+                  "excursion_max": 0.016547391889616847
+                }
+              }
+            }
+          }
+        ],
+        "actual_updates": 96,
+        "promotion": "none; diagnostics only",
+        "elapsed_seconds": 1.5099725479994959
+      }
+    }
+  ],
+  "problems_encountered": [
+    "Initial exact ramp reduction assertion exposed a one-ULP grouping discrepancy; production loss/evaluator now implement one pooled component mean, matching the declared denominator without a tolerance change.",
+    "A ramp contains no reference-flat sites; a false-edge-only metric is consequently unavailable there. Aggregation explicitly records 3/4 defined images for this metric in each split and preserves the ramp row with null value.",
+    "One non-blocking pytest deprecation warning originates from installed anyio, not this code."
+  ],
+  "failed_approaches": [
+    "The initial separate-component mean reduction was mathematically equivalent but not bit-identical to the declared pooled rational oracle. It was replaced before the experiment. The first failed focused test remains recorded.",
+    "The first model-source lookup used an obsolete path and failed; corrected source discovery was read-only. No experimental trial failed, was restarted, omitted or tuned."
+  ],
+  "limitations": [
+    "Diagnostic-only original analytic data: four training images and four held-out source arrays, with related pattern families and one seed. No uncertainty estimate, representative natural-image/game quality or cross-environment determinism is established.",
+    "A one-parameter image-space sharpening filter is not a trained super-resolution architecture; neither S1/A1/O1 nor any architecture promotion has run. The accepted MSE-only engine, selected model configuration and promotion state remain untouched.",
+    "Derivative-only objectives ignore constant color/intensity offsets and have high-frequency nullspaces. Pixel MSE is retained; false-edge, neighbor-variation and overshoot proxies do not comprehensively detect all aliasing/ringing artifacts.",
+    "Sobel replication border responses differ from interior responses by design. No crop or scale-normalized multiresolution behavior is claimed.",
+    "Torch loss is CPU-only and FP32/FP64; GPU, AMP, half precision, bfloat16, non-RGB channels and other layouts are rejected or unimplemented. FP64 arithmetic overflow raises an error.",
+    "The CLI has an exclusive new destination and 30-second checked runtime budget; an interruption leaves the pre-execution declaration but does not provide resumable per-update optimizer checkpoints. The completed invocation retains both full histories and exact final scalar/output states.",
+    "Internal elapsed time includes optimizer/evaluation work but excludes module import and shell startup; this tiny runtime is not a model-latency benchmark.",
+    "Worker CPU/session/token resource totals beyond the documented commands remain unmeasured; no shared campaign accounting/state was modified."
+  ],
+  "technical_debt": [
+    "Any integration into the accepted training engine requires a separately reviewed objective/config/checkpoint-identity extension; this assignment deliberately exposes only a standalone loss.",
+    "Before general quality conclusions, authorize representative licensed data, multiple seeds/uncertainty, model-scale budgets and a separately fixed promotion protocol.",
+    "A future long-run diagnostic runner would need atomic incremental failure receipts and resumable optimizer state; current fixed 96-update CPU study is small and terminal evidence is fully retained."
+  ],
+  "next_tasks": [
+    "Coordinator independently review the scoped commit and recompute retained evidence; integrate only after acceptance.",
+    "A049/A050 may consume these results solely as measured original edge-diagnostic behavior and artifact tradeoffs, retaining all limitations."
+  ],
+  "handoff_instructions": [
+    "Import edge_loss/EdgeLoss/sobel_gradients from repixel.training.losses.edge. Reference and prediction are matching NCHW CPU FP32 or FP64 RGB tensors; reference must be linear SDR [0,1].",
+    "Load evaluation/edge_preservation.py as a standalone script/module; evaluate_edges requires the accepted explicit ImageContract arguments. It does not require Torch unless run_experiment is explicitly invoked.",
+    "Reproduce the frozen experiment once into a new private output path with PYTHONPATH=src, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1, PYTHONHASHSEED=0, CUDA_VISIBLE_DEVICES empty. Full declaration/hash and exact original retained evidence are embedded in this report; do not cherry-pick metrics or classify it as native SR quality evidence.",
+    "Only the five assigned files are proposed. No shared state, model factory, engine, policy, branch or other worker scope changed. Report status is authored completion; report-bound independent acceptance remains the coordinator responsibility."
+  ],
+  "next_acceptance_criteria": [
+    "Independent reviewer verifies source bindings, analytic tests, full report schema/Markdown render and exact assigned file scope.",
+    "Reviewer decodes stored reference/input/prediction arrays, validates their hashes, compares both matched objectives and includes all distortion/artifact costs.",
+    "No promotion or representative quality claims are attached to this diagnostic."
+  ],
+  "commit_references": [
+    {
+      "base_commit": "b6539ca8d688e0ded6f394e99147c72bb3a60ceb",
+      "scope": "detached A046 worker base; final worker and integration SHAs intentionally recorded externally to avoid self-reference"
+    }
+  ],
+  "completion_evidence": [
+    {
+      "source_bindings": [
+        {
+          "path": "src/repixel/training/losses/edge.py",
+          "sha256": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87",
+          "bytes": 4530
+        },
+        {
+          "path": "evaluation/edge_preservation.py",
+          "sha256": "996b729232edf3b7d25a4145d736cfe9ec02ed31ba2cbffc26f11fcf62d1846e",
+          "bytes": 18329
+        },
+        {
+          "path": "tests/test_edge_loss.py",
+          "sha256": "15e3aeea62671691b909a11ddcb54aba5d2b6c1f2767637b0fab6ea2b87d6d8b",
+          "bytes": 18371
+        }
+      ],
+      "focused_tests": "20 tests and 32 subtests passed",
+      "lint_format": "Ruff check/format and git diff --check passed",
+      "retained_experiment_sha256": "6eae8133ce0e3246e60f9ba5b01423bc1bf911f50965455a4971a9bac9fde93b",
+      "actual_optimizer_updates": 96,
+      "decoded_arrays": 32,
+      "exact_recomputed_metric_records": 16,
+      "independent_acceptance": "pending coordinator review; not claimed by author"
+    },
+    {
+      "retained_evidence_verifier_sha256": "3cae1f89262e122b4cc717480135762383d46ec337c5ec736582cd21fc30b0d8",
+      "retained_evidence_verifier_python": "import base64\nimport hashlib\nimport importlib.util\nimport json\nfrom pathlib import Path\nimport zlib\nimport numpy as np\n\nspec=importlib.util.spec_from_file_location('a046_verifier','evaluation/edge_preservation.py')\nevaluation=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(evaluation)\nreport=json.loads(Path('.agents/reports/agents/046.json').read_text())\nrecord=report['benchmark_results'][1]['experiment']\nassert record['protocol']==evaluation.default_protocol()\nassert record['protocol_sha256']==evaluation.canonical_hash(record['protocol'])\nassert record['actual_updates']==sum(len(t['history']) for t in record['trials'])==96\nassert [t['id'] for t in record['trials']]==['mse','mse_plus_edge']\nassert len({t['initial_gain'] for t in record['trials']})==1\nfor binding in record['source_bindings']:\n    content=Path(binding['path']).read_bytes()\n    assert len(content)==binding['bytes']\n    assert hashlib.sha256(content).hexdigest()==binding['sha256']\ndef decode(array):\n    raw=zlib.decompress(base64.b64decode(array['payload'],validate=True))\n    value=np.frombuffer(raw,dtype='<f4').reshape(array['shape'])\n    assert evaluation.array_identity(value)=={key:array[key] for key in ('shape','dtype','sha256')}\n    return value\nsources={}\nfor fixture,retained in zip(evaluation.make_fixtures(),record['samples']):\n    assert fixture['id']==retained['id'] and fixture['split']==retained['split']\n    for key in ('input','reference'):\n        np.testing.assert_array_equal(fixture[key],decode(retained[key]))\n    sources[fixture['id']]=fixture\nfor trial in record['trials']:\n    assert [h['step'] for h in trial['history']]==list(range(1,49))\n    assert len(trial['outputs'])==8\n    for row in trial['outputs']:\n        fixture=sources[row['id']]\n        prediction=decode(row['prediction'])\n        highpass=fixture['input']-evaluation._box3(fixture['input']).astype('<f4')\n        expected=fixture['input']+np.float32(trial['final_gain'])*highpass\n        np.testing.assert_array_equal(prediction,expected)\n        recomputed=evaluation.evaluate_edges(fixture['reference'],prediction,reference_contract=evaluation.SDR_CONTRACT,prediction_contract=evaluation.SDR_CONTRACT)\n        assert recomputed==row['evaluation']\nraw=(json.dumps(record,indent=2,allow_nan=False)+'\\n').encode()\nassert hashlib.sha256(raw).hexdigest()==report['benchmark_results'][1]['original_receipt_json_sha256']\nprint(json.dumps({'status':'passed','arrays_recovered':32,'measurements_exactly_recomputed':16,'optimizer_updates_retained':96,'source_bindings_verified':3,'embedded_raw_receipt_sha256':hashlib.sha256(raw).hexdigest()}))\n",
+      "purpose": "Exact executed verification source retained for independent reproduction; not another training trial."
+    }
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

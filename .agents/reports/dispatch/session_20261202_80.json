@@ -67,26 +67,41 @@
       "worker_task": "/root/a046",
       "worktree": "worktrees/a046",
       "base_commit": "b6539ca8d688e0ded6f394e99147c72bb3a60ceb",
-      "status": "running",
+      "status": "accepted",
       "spawn_observed_at": "2026-12-02T03:02:28.417518+00:00",
-      "evidence": "Actual collaboration.spawn_agent call in this session"
+      "evidence": "Actual collaboration.spawn_agent call in this session",
+      "worker_commit": "4e00f5ac2ea562a2ca456b7c10b75e3475034ed5",
+      "independent_review": ".agents/reports/audits/review-A046-continuation.json"
     },
     {
       "assignment": "A048",
       "worker_task": "/root/a048",
       "worktree": "worktrees/a048",
       "base_commit": "9399097d5045832566694d84a1b14a719afb06dd",
-      "status": "running",
+      "status": "accepted",
       "spawn_observed_at": "2026-12-02T03:16:38.892214+00:00",
-      "evidence": "Actual collaboration.spawn_agent call in this session"
+      "evidence": "Actual collaboration.spawn_agent call in this session",
+      "worker_commit": "4d5d16a87d31c6cbae61b9c50803931091754ad4",
+      "independent_review": ".agents/reports/audits/review-A048-continuation.json"
     },
     {
       "assignment": "A047",
       "worker_task": "/root/a047",
       "worktree": "worktrees/a047",
       "base_commit": "c524d49815a168528247d9a70ffd3b5f9b228a11",
-      "status": "running",
+      "status": "accepted",
       "spawn_observed_at": "2026-12-02T03:22:12.147184+00:00",
+      "evidence": "Actual collaboration.spawn_agent call in this session",
+      "worker_commit": "dd2aacee752a2e32e3c55a0111ede3779309a3d2",
+      "independent_review": ".agents/reports/audits/review-A047-continuation.json"
+    },
+    {
+      "assignment": "A049",
+      "worker_task": "/root/a049",
+      "worktree": "worktrees/a049",
+      "base_commit": "ca0a1527fa50ca40049583cb83f1fc3cb2c32fb9",
+      "status": "running",
+      "spawn_observed_at": "2026-12-02T03:38:39.952658+00:00",
       "evidence": "Actual collaboration.spawn_agent call in this session"
     }
   ],
@@ -128,8 +143,16 @@
     {
       "worker_task": "/root/review06_loss_evidence",
       "role": "Independent signed edge loss and retained experiment review",
-      "status": "running",
+      "status": "completed",
       "spawn_observed_at": "2026-12-02T03:22:37.740248+00:00",
+      "evidence": ".agents/reports/audits/review06-loss-evidence.json",
+      "worker_commit": "5a6928f936780e88325bc4d277a2f7c811657a9a"
+    },
+    {
+      "worker_task": "/root/support07_display_build",
+      "role": "Independent private display readiness and native build/ABI planning",
+      "status": "running",
+      "spawn_observed_at": "2026-12-02T03:29:14.745113+00:00",
       "evidence": "Actual collaboration.spawn_agent call in this session"
     }
   ],

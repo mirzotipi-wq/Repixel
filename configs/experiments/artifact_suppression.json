@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment_id": "A047-original-artifact-screens-v1",
+  "purpose": "fixed_synthetic_diagnostic_and_mitigation_costs_not_perceptual_quality",
+  "provenance": {
+    "creator": "RePixel A047 original analytic fixtures and formulas",
+    "license": "Apache-2.0",
+    "license_file": "LICENSE",
+    "external_assets": [],
+    "learned_weights": false
+  },
+  "input": {
+    "shape": [3, 12, 16],
+    "dtype": "<f4",
+    "contract": "ReplicateResidual-SDR-v1",
+    "color_profile": "linear_srgb_d65_sdr_v1",
+    "acquisition": "none_same_resolution_analytic_images_no_LR_HR_pair",
+    "crop_border": 0,
+    "metric_arithmetic": "float64_before_subtraction_filtering_and_reduction",
+    "prediction_clipping": false
+  },
+  "budget": {
+    "case_count": 10,
+    "evaluations_per_case": 2,
+    "max_total_metric_evaluations": 20,
+    "optimizer_updates": 0,
+    "max_study_wall_seconds": 10.0,
+    "max_retained_record_bytes": 1048576,
+    "external_command_timeout_seconds": 180,
+    "device": "cpu",
+    "gpu_seconds": 0,
+    "paid_api_calls": 0
+  },
+  "cases": [
+    {"id": "ringing_step", "method": "median3", "phase_period": 2},
+    {"id": "clean_step_median", "method": "median3", "phase_period": 2},
+    {"id": "clean_thin_line", "method": "median3", "phase_period": 2},
+    {"id": "checkerboard2_error", "method": "phase_balance", "phase_period": 2},
+    {"id": "checkerboard4_error", "method": "phase_balance", "phase_period": 4},
+    {"id": "genuine_checkerboard2", "method": "phase_balance", "phase_period": 2},
+    {"id": "genuine_checkerboard4", "method": "phase_balance", "phase_period": 4},
+    {"id": "axis_stripe_error", "method": "phase_balance", "phase_period": 2},
+    {"id": "blurred_step", "method": "unsharp3", "phase_period": 2},
+    {"id": "clean_step_unsharp", "method": "unsharp3", "phase_period": 2}
+  ],
+  "retention": "every_reference_original_prediction_and_modified_prediction_lossless_base64_raw_FP32_with_dtype_shape_and_content_digest",
+  "selection": "all_predeclared_cases_no_tuning_or_best_case_selection",
+  "limits": [
+    "Reference-aware numerical screens are not universal artifact classifiers or perceptual scores.",
+    "Mitigations use prediction only and can destroy genuine texture or introduce overshoot.",
+    "No training, model comparison, acquisition, S1 execution or promotion is performed."
+  ]
+}

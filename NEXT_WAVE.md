@@ -1,6 +1,6 @@
 # Active Wave5 and next dependency gates
 
-The Wave4 transition is independently approved in `.agents/reports/waves/04_audit.json`. A041–A043 are accepted; A044–A046 are running. A047/A048 may follow within capacity, A049 requires A041–A048 accepted, and A050 requires A041–A049 accepted. Canonical state supersedes this checkpoint prose. Wave6 remains gated on a separately prepared and reviewed complete Wave5 handoff.
+The Wave4 transition is independently approved in `.agents/reports/waves/04_audit.json`. A041–A048 are accepted. A049 is actively implementing matched architecture comparison after all dependencies passed, and A050 requires its independent acceptance. Canonical state supersedes this checkpoint prose. Wave6 remains gated on a separately prepared and reviewed complete Wave5 handoff.
 
 ## A041–A050: advanced spatial candidates and evidence
 

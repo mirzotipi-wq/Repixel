@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review06_loss_evidence",
+  "review_kind": "independent_evidence_review",
+  "assignment": "A046",
+  "status": "approved",
+  "tests_passed": true,
+  "decision": "Approve A046 as a tested standalone CPU edge loss, NumPy evaluator and retained original one-scalar sharpening diagnostic. No required implementation or report changes. Root remains responsible for integration and report-bound campaign acceptance.",
+  "created_at_utc": "2026-12-02T03:26:04Z",
+  "source_commit": "4e00f5ac2ea562a2ca456b7c10b75e3475034ed5",
+  "review_head": "1cacb23fcc5e5897006f6b25ca740889f45cb4b8",
+  "review_base": "c524d49",
+  "worker_base": "b6539ca8d688e0ded6f394e99147c72bb3a60ceb",
+  "report_path": ".agents/reports/agents/046.json",
+  "report_sha256": "317c9ef5878cdb771a15087681242ee11015208a0c75dee88ee170112b57c705",
+  "markdown_sha256": "649be5b6ccc0b322718cde4081fca4d4d43bb97b1dfbac12a307411e395620cd",
+  "owned_scope": [
+    ".agents/reports/audits/review06-loss-evidence.json"
+  ],
+  "reviewed_scope": [
+    ".agents/reports/agents/046.json",
+    ".agents/reports/agents/046.md",
+    "evaluation/edge_preservation.py",
+    "src/repixel/training/losses/edge.py",
+    "tests/test_edge_loss.py"
+  ],
+  "source_bindings": [
+    {
+      "path": "src/repixel/training/losses/edge.py",
+      "sha256": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87",
+      "bytes": 4530
+    },
+    {
+      "path": "evaluation/edge_preservation.py",
+      "sha256": "996b729232edf3b7d25a4145d736cfe9ec02ed31ba2cbffc26f11fcf62d1846e",
+      "bytes": 18329
+    },
+    {
+      "path": "tests/test_edge_loss.py",
+      "sha256": "15e3aeea62671691b909a11ddcb54aba5d2b6c1f2767637b0fab6ea2b87d6d8b",
+      "bytes": 18371
+    },
+    {
+      "path": ".agents/reports/agents/046.json",
+      "sha256": "317c9ef5878cdb771a15087681242ee11015208a0c75dee88ee170112b57c705",
+      "bytes": 183015
+    },
+    {
+      "path": ".agents/reports/agents/046.md",
+      "sha256": "649be5b6ccc0b322718cde4081fca4d4d43bb97b1dfbac12a307411e395620cd",
+      "bytes": 115709
+    }
+  ],
+  "runtime_dependency_binding": {
+    "path": "src/repixel/evaluation/spatial_metrics.py",
+    "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+    "bytes": 13067
+  },
+  "specification_bindings": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73"
+    },
+    {
+      "path": "research/implementation_spec.md",
+      "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad"
+    },
+    {
+      "path": ".agents/config/agent_registry.yaml",
+      "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276"
+    },
+    {
+      "path": ".agents/reports/contexts/A046.json",
+      "sha256": "a03bd2be34c39293d5d46f5657017e33a986c8b8048a80c532bc3c0d1ceae939"
+    },
+    {
+      "path": ".agents/schemas/report.schema.json",
+      "sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027"
+    },
+    {
+      "path": "scripts/report_assignment.py",
+      "sha256": "c41a9719b841acd8d414780b4ea76d03ea0fcf01e0fcfdfec5f9593ade05b9ac"
+    }
+  ],
+  "reviewed_material": [
+    "AGENTS.md, current PROJECT_STATUS.md and HANDOFF.md, complete A046 context and embedded Wave 4 concise handoff, frozen research/implementation_spec.md, exact A046 registry scope/dependencies/acceptance criteria.",
+    "Complete A046 source and tests, all report fields, embedded experiment including all source/prediction arrays, all 96 history records and 16 metric records, retained verifier source and SHA256, report schema and renderer.",
+    "Accepted spatial_metrics contracts, validation, pooled RGB MSE and PSNR. A045 is already accepted; its implementation/report/evidence was not mutated or re-adjudicated."
+  ],
+  "scope_checks": {
+    "exact_five_worker_files": true,
+    "all_five_bytes_match_worker_and_review_head": true,
+    "worker_commit_changes_only_registered_scope": true,
+    "review_head_changes_only_those_five_relative_to_root_base": true,
+    "all_report_context_source_bindings_checked_against_worker_source": true,
+    "runtime_receipt_source_bindings_match_review_source": true,
+    "selected_training_and_inference_factories_unchanged": true
+  },
+  "report_checks": {
+    "full_draft202012_schema_valid": true,
+    "required_field_count": 30,
+    "schema_array_field_count": 23,
+    "array_fields": [
+      "context_received",
+      "problems_investigated",
+      "research_conducted",
+      "decisions",
+      "alternatives_considered",
+      "tools_used",
+      "files_created",
+      "files_modified",
+      "implementation_details",
+      "commands_executed",
+      "tests_executed",
+      "test_results",
+      "benchmark_methodology",
+      "benchmark_results",
+      "problems_encountered",
+      "failed_approaches",
+      "limitations",
+      "technical_debt",
+      "next_tasks",
+      "handoff_instructions",
+      "next_acceptance_criteria",
+      "commit_references",
+      "completion_evidence"
+    ],
+    "markdown_byte_equivalent_to_authoritative_renderer": true,
+    "original_receipt_json_sha256": "6eae8133ce0e3246e60f9ba5b01423bc1bf911f50965455a4971a9bac9fde93b",
+    "original_receipt_bytes": 126443,
+    "retained_verifier_sha256": "3cae1f89262e122b4cc717480135762383d46ec337c5ec736582cd21fc30b0d8",
+    "source_binding_note": "Worker context bindings are verified at the worker commit, preserving historical HANDOFF/PROJECT_STATUS rather than assigning later coordinator documents to that source. All executable experiment bindings match the reviewed files."
+  },
+  "acceptance_criteria": [
+    {
+      "criterion": "Analytic fixtures verify edge magnitude, direction and border behavior.",
+      "result": "passed",
+      "evidence": [
+        "Focused suite: 20 tests and 32 subtests, zero skips. Hand ramp, step, impulse, corner, rotation, constant, singleton, batch normalization, gradcheck, invalid input and overflow cases pass.",
+        "Independent review constructs explicit clamped-tap Sobel matrices, separate from both production stencil implementations. Five shapes, including both singleton axes, match NumPy and Torch exactly.",
+        "Unit horizontal interior ramp is 1; normalized ramp fixture has interior 1/8 and border 1/16. Reversed step has signed direction cost 2; component loss uses 2*N*3*H*W and batch/channel weighting is explicit.",
+        "Independent D.T D gradient oracle checks all 18 prediction and 18 reference coordinates. A separate central finite-difference calculation checks 18 coordinates.",
+        "A nonconstant exact 0.25 offset gives zero edge component loss while retained pixel MSE is 1/16, confirming the explicitly disclosed derivative nullspace. Finite FP32 extremes remain measurable; extreme FP64 overflow rejects in focused tests."
+      ]
+    },
+    {
+      "criterion": "Quality gains are compared with distortion and artifact costs on identical data.",
+      "result": "passed_for_declared_diagnostic_only",
+      "evidence": [
+        "Eight exact authored 12x12 RGB arrays and all eight declared box degradations independently reconstructed. Eight reference identities and eight input identities are unique, with disjoint train/heldout hash sets; related analytic pattern families remain an explicit limitation.",
+        "Two objectives use the same seed 46 scalar initialization 0.016108304262161255, identical four training inputs, SGD learning rate 4, 48 final-update-only steps each and all four heldout inputs. Heldout targets are excluded from optimizer expressions.",
+        "All 96 retained gain transitions are nonzero and match the independent FP32 closed-form SGD arithmetic exactly, without running an optimizer or training experiment. All 288 retained objective scalars agree within 3.469446951953614e-18.",
+        "All 32 retained arrays decode with exact identities; all 16 final outputs reconstruct bitwise from retained inputs and gains. The author verifier recomputes all 16 complete metric records exactly; the independent matrix/fsum implementation agrees within declared arithmetic tolerances.",
+        "All per-image records, split means and available counts are retained. Every reported metric uses four images except false_edge_magnitude, which has exactly three available images per split/objective. The ramp is retained with null false-edge magnitude because it has zero reference-flat sites.",
+        "Heldout aggregate improvements coexist with artifact increases and per-image distortion regressions. The report explicitly states the train pixel-MSE and train magnitude-MAE harms. No clipping, favorable checkpoint selection, native-SR, perceptual-quality or promotion claim is present."
+      ]
+    }
+  ],
+  "mathematical_review": {
+    "loss": "L = (||Dx(P-R)||_2^2 + ||Dy(P-R)||_2^2) / (2*N*3*H*W); each channel uses the signed 3x3 Sobel stencil divided by 8 and clamped taps.",
+    "derivative": "dL/dP = (Dx.T Dx + Dy.T Dy)(P-R) / (N*3*H*W); reference derivative is the negative.",
+    "direction": "Mean 1-cosine over reference sites with magnitude > 1e-6; missing prediction costs 1 and opposite signed directions cost 2. np.clip applies only to rounding-limited cosine, never to prediction pixels.",
+    "normalization": "Fixed pooled component denominator, no image-edge-energy divisor. Pixel MSE remains pooled RGB over the complete image with peak-1 PSNR.",
+    "border": "Replicate padding includes global borders. Ramp normal derivative is half at the boundary; constant and singleton axes produce the declared zero responses.",
+    "precision": "Torch promotes before subtraction and square; evaluator accumulates FP64 from strict little-endian FP32 arrays. Loss accepts CPU FP32/FP64 only; reference is finite [0,1] and prediction remains finite/unclipped.",
+    "aggregation": "Equal-image means of defined values. excursion_max in the split summary is the mean of the four per-image maxima, as implied by the explicit equal-image aggregation; per-image maxima remain available.",
+    "independent_numerical_tolerances": {
+      "per_image_scalar_relative": 2e-12,
+      "per_image_scalar_absolute": 5e-16,
+      "history_scalar_relative": 1e-12,
+      "history_scalar_absolute": 2e-16,
+      "finite_difference_relative": 1e-08,
+      "finite_difference_absolute": 1e-11,
+      "transition_absolute_check": 5e-08,
+      "observed_maximum_transition_error": 0,
+      "observed_maximum_history_scalar_error": 3.469446951953614e-18,
+      "note": "The independent fsum/dot/hypot formulations can differ by FP64 rounding near zero direction error. Bitwise equality is claimed only for source arrays, final predictions, author metric reproduction and the actually observed 96 transition matches."
+    }
+  },
+  "quantitative_findings": {
+    "means_source": "Raw production means below are copied from and checked against the retained report, while independent arithmetic and every signed delta are retained in the independent-oracle command log.",
+    "heldout": {
+      "image_count": 4,
+      "false_edge_available_count": 3,
+      "mse": {
+        "pixel_mse": 0.00954127634596923,
+        "component_mse": 0.002104569678393361,
+        "magnitude_mae": 0.033898942356414004,
+        "direction_error": 0.0020851621225033896,
+        "false_edge_magnitude": 0.027562747554199702,
+        "residual_neighbor_variation": 0.04724928226053203,
+        "out_of_range_fraction": 0.12384259259259259,
+        "excursion_mean": 1.4088271528736288e-05,
+        "mean_image_excursion_max": 0.00011426446144469082
+      },
+      "mse_plus_edge": {
+        "pixel_mse": 0.009292752685080554,
+        "component_mse": 0.001940353066133452,
+        "magnitude_mae": 0.03310460415063642,
+        "direction_error": 0.0017611559048523835,
+        "false_edge_magnitude": 0.029220024403701167,
+        "residual_neighbor_variation": 0.049490162939588175,
+        "out_of_range_fraction": 0.12384259259259259,
+        "excursion_mean": 0.0020402278503213354,
+        "mean_image_excursion_max": 0.016547391889616847
+      },
+      "relative_change_percent": {
+        "pixel_mse": -2.6047213378707523,
+        "component_mse": -7.802859365781279,
+        "false_edge_magnitude": 6.012741822064638,
+        "residual_neighbor_variation": 4.7426766542186805
+      },
+      "per_image_distortion_regressions": [
+        "heldout_stripe",
+        "heldout_impulse"
+      ],
+      "interpretation": "The diagonal-step improvement dominates the four-image mean; two heldout images worsen in pixel MSE. Range-violation fraction is unchanged while the magnitude of violations rises."
+    },
+    "train": {
+      "image_count": 4,
+      "false_edge_available_count": 3,
+      "mse": {
+        "pixel_mse": 0.006549736720648098,
+        "component_mse": 0.0015271304228270117,
+        "magnitude_mae": 0.02425608217502811,
+        "false_edge_magnitude": 0.017878673659689454,
+        "residual_neighbor_variation": 0.027050147295195726,
+        "out_of_range_fraction": 0.08333333333333333,
+        "excursion_mean": 1.1373480447218753e-05,
+        "mean_image_excursion_max": 0.0001333085383521393
+      },
+      "mse_plus_edge": {
+        "pixel_mse": 0.006627088146705896,
+        "component_mse": 0.0013961446597583378,
+        "magnitude_mae": 0.02426796948165519,
+        "false_edge_magnitude": 0.01977650226868344,
+        "residual_neighbor_variation": 0.02970600543976432,
+        "out_of_range_fraction": 0.08333333333333333,
+        "excursion_mean": 0.001647078052715019,
+        "mean_image_excursion_max": 0.019305289955809712
+      },
+      "relative_change_percent": {
+        "pixel_mse": 1.1809852724911307,
+        "magnitude_mae": 0.04900752949839049
+      },
+      "per_image_distortion_regressions": [
+        "train_vertical_step",
+        "train_horizontal_step",
+        "train_impulse"
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "torch": "2.15.0+cpu",
+    "threads": 1
+  },
+  "commands": [
+    {
+      "purpose": "Focused tests",
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_edge_loss.py",
+      "exit_code": 0,
+      "wall_time_seconds": 3.406411952,
+      "stdout": "....................                     [100%]\n=============================== warnings summary ===============================\n../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n20 passed, 1 warning, 32 subtests passed in 2.50s\n",
+      "tests": 20,
+      "subtests": 32,
+      "skips": 0,
+      "warnings": 1,
+      "optimizer_updates": 0
+    },
+    {
+      "purpose": "Full report schema, Markdown and exact source scope",
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 /workspace/scratch/20cc09e585fc/.venv/bin/python - <<'PY'\nimport ast\nimport hashlib\nimport importlib.util\nimport json\nimport subprocess\nfrom pathlib import Path\nimport jsonschema\n\nroot=Path('.')\nreport=json.loads((root/'.agents/reports/agents/046.json').read_text())\nschema=json.loads((root/'.agents/schemas/report.schema.json').read_text())\njsonschema.Draft202012Validator.check_schema(schema)\njsonschema.Draft202012Validator(schema).validate(report)\narray_fields=[k for k,v in schema['properties'].items() if v.get('type')=='array']\nassert len(schema['required'])==30\nassert len(array_fields)==23 and all(isinstance(report[k],list) for k in array_fields)\nspec=importlib.util.spec_from_file_location('report_renderer',root/'scripts/report_assignment.py')\nrenderer=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(renderer)\nassert renderer.render(report).encode()==(root/'.agents/reports/agents/046.md').read_bytes()\nworker='4e00f5ac2ea562a2ca456b7c10b75e3475034ed5'\nroot_base='c524d49'\nreview='1cacb23fcc5e5897006f6b25ca740889f45cb4b8'\npaths=report['initial_repository_state']['assigned_scope']\nchanged=subprocess.check_output(['git','diff','--name-only',root_base,review],text=True).splitlines()\nassert set(paths)==set(changed) and len(changed)==5\nhashes=[]\nfor p in paths:\n    raw=(root/p).read_bytes()\n    assert raw==subprocess.check_output(['git','show',f'{worker}:{p}'])\n    assert raw==subprocess.check_output(['git','show',f'{review}:{p}'])\n    hashes.append({'path':p,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)})\nassert set(subprocess.check_output(['git','diff','--name-only',report['initial_repository_state']['commit'],worker],text=True).splitlines())==set(paths)\nfor section in ('context_received','implementation_details','completion_evidence'):\n    for item in report[section]:\n        if isinstance(item,dict):\n            for binding in item.get('source_bindings',[]):\n                raw=subprocess.check_output(['git','show',f\"{worker}:{binding['path']}\"])\n                assert hashlib.sha256(raw).hexdigest()==binding['sha256'],binding['path']\n                if 'bytes' in binding: assert len(raw)==binding['bytes']\nv=report['completion_evidence'][1]\nscript=v['retained_evidence_verifier_python']\nassert hashlib.sha256(script.encode()).hexdigest()==v['retained_evidence_verifier_sha256']\nast.parse(script)\nprint(json.dumps({'status':'passed','full_schema_required_fields':30,'array_fields':array_fields,'markdown_byte_parity':True,'changed_files':changed,'all_five_identical_to_worker_and_review':True,'source_hashes':hashes,'retained_verifier_sha256':v['retained_evidence_verifier_sha256']},indent=2))\nPY",
+      "chunk_id": "4c040e",
+      "wall_time_seconds": 0.212262514,
+      "exit_code": 0,
+      "original_token_count": 475,
+      "output": "{\n  \"status\": \"passed\",\n  \"full_schema_required_fields\": 30,\n  \"array_fields\": [\n    \"context_received\",\n    \"problems_investigated\",\n    \"research_conducted\",\n    \"decisions\",\n    \"alternatives_considered\",\n    \"tools_used\",\n    \"files_created\",\n    \"files_modified\",\n    \"implementation_details\",\n    \"commands_executed\",\n    \"tests_executed\",\n    \"test_results\",\n    \"benchmark_methodology\",\n    \"benchmark_results\",\n    \"problems_encountered\",\n    \"failed_approaches\",\n    \"limitations\",\n    \"technical_debt\",\n    \"next_tasks\",\n    \"handoff_instructions\",\n    \"next_acceptance_criteria\",\n    \"commit_references\",\n    \"completion_evidence\"\n  ],\n  \"markdown_byte_parity\": true,\n  \"changed_files\": [\n    \".agents/reports/agents/046.json\",\n    \".agents/reports/agents/046.md\",\n    \"evaluation/edge_preservation.py\",\n    \"src/repixel/training/losses/edge.py\",\n    \"tests/test_edge_loss.py\"\n  ],\n  \"all_five_identical_to_worker_and_review\": true,\n  \"source_hashes\": [\n    {\n      \"path\": \"src/repixel/training/losses/edge.py\",\n      \"sha256\": \"4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87\",\n      \"bytes\": 4530\n    },\n    {\n      \"path\": \"evaluation/edge_preservation.py\",\n      \"sha256\": \"996b729232edf3b7d25a4145d736cfe9ec02ed31ba2cbffc26f11fcf62d1846e\",\n      \"bytes\": 18329\n    },\n    {\n      \"path\": \"tests/test_edge_loss.py\",\n      \"sha256\": \"15e3aeea62671691b909a11ddcb54aba5d2b6c1f2767637b0fab6ea2b87d6d8b\",\n      \"bytes\": 18371\n    },\n    {\n      \"path\": \".agents/reports/agents/046.json\",\n      \"sha256\": \"317c9ef5878cdb771a15087681242ee11015208a0c75dee88ee170112b57c705\",\n      \"bytes\": 183015\n    },\n    {\n      \"path\": \".agents/reports/agents/046.md\",\n      \"sha256\": \"649be5b6ccc0b322718cde4081fca4d4d43bb97b1dfbac12a307411e395620cd\",\n      \"bytes\": 115709\n    }\n  ],\n  \"retained_verifier_sha256\": \"3cae1f89262e122b4cc717480135762383d46ec337c5ec736582cd21fc30b0d8\"\n}\n"
+    },
+    {
+      "purpose": "retained_verifier",
+      "key": "retained_verifier",
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 /workspace/scratch/20cc09e585fc/.venv/bin/python - <<'PY'\nimport ast,hashlib,json\nfrom pathlib import Path\nr=json.loads(Path('.agents/reports/agents/046.json').read_text())\nv=r['completion_evidence'][1]\ns=v['retained_evidence_verifier_python']\nassert hashlib.sha256(s.encode()).hexdigest()==v['retained_evidence_verifier_sha256']\nast.parse(s)\nprint('Verifier hash confirmed:',v['retained_evidence_verifier_sha256'])\nexec(compile(s,'<retained-a046-verifier>','exec'))\nPY",
+      "chunk_id": "8e0d5f",
+      "wall_time_seconds": 0.09082858,
+      "exit_code": 0,
+      "original_token_count": 85,
+      "output": "Verifier hash confirmed: 3cae1f89262e122b4cc717480135762383d46ec337c5ec736582cd21fc30b0d8\n{\"status\": \"passed\", \"arrays_recovered\": 32, \"measurements_exactly_recomputed\": 16, \"optimizer_updates_retained\": 96, \"source_bindings_verified\": 3, \"embedded_raw_receipt_sha256\": \"6eae8133ce0e3246e60f9ba5b01423bc1bf911f50965455a4971a9bac9fde93b\"}\n"
+    },
+    {
+      "purpose": "ruff_lint",
+      "key": "ruff_lint",
+      "command": "timeout 180s /workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff check src/repixel/training/losses/edge.py evaluation/edge_preservation.py tests/test_edge_loss.py",
+      "chunk_id": "2f494d",
+      "wall_time_seconds": 3.6015e-05,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "All checks passed!\n"
+    },
+    {
+      "purpose": "ruff_format",
+      "key": "ruff_format",
+      "command": "timeout 180s /workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format --check src/repixel/training/losses/edge.py evaluation/edge_preservation.py tests/test_edge_loss.py",
+      "chunk_id": "cfd126",
+      "wall_time_seconds": 3.2519e-05,
+      "exit_code": 0,
+      "original_token_count": 7,
+      "output": "3 files already formatted\n"
+    },
+    {
+      "purpose": "whitespace",
+      "key": "whitespace",
+      "command": "timeout 180s git diff --check",
+      "chunk_id": "a8acfe",
+      "wall_time_seconds": 3.1017e-05,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "purpose": "Independent mathematical and retained-evidence oracles",
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 /workspace/scratch/20cc09e585fc/.venv/bin/python - <<'PY'\nimport base64\nimport hashlib\nimport importlib.util\nimport json\nimport math\nimport platform\nfrom pathlib import Path\nimport zlib\nimport numpy as np\nimport torch\n\nroot=Path('.')\nreport=json.loads((root/'.agents/reports/agents/046.json').read_text())\nrecord=report['benchmark_results'][1]['experiment']\nspec=importlib.util.spec_from_file_location('a046_review_evaluator',root/'evaluation/edge_preservation.py')\nevaluation=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(evaluation)\nfrom repixel.training.losses.edge import edge_loss, sobel_gradients\n\nassert torch.get_num_threads()==1\nassert record['protocol']==report['benchmark_methodology'][0]['predeclared_protocol']==evaluation.default_protocol()\nassert record['protocol_sha256']==report['benchmark_methodology'][0]['protocol_sha256']\nassert record['protocol']['updates_per_objective']==48\nassert record['protocol']['total_updates']==record['actual_updates']==96\nassert record['protocol']['cpu_threads']==1\ninitial=float((torch.rand((),generator=torch.Generator(device='cpu').manual_seed(46))-0.5)/10)\nassert initial==record['initial_gain']==0.016108304262161255\n\ndef decode(a):\n    assert a['encoding']=='base64-zlib-little-endian-float32-C'\n    assert a['dtype']=='<f4'\n    raw=zlib.decompress(base64.b64decode(a['payload'],validate=True))\n    header={'dtype':a['dtype'],'shape':a['shape']}\n    prefix=json.dumps(header,sort_keys=True,separators=(',',':')).encode()+b'\\n'\n    assert hashlib.sha256(prefix+raw).hexdigest()==a['sha256']\n    assert len(raw)==4*math.prod(a['shape'])\n    return np.frombuffer(raw,dtype='<f4').reshape(a['shape'])\n\n# Independently construct linear convolution matrices by enumerating each\n# output/tap and clamping the integer tap coordinate. This shares no padded\n# differencing/reduction implementation with either production path.\ndef operators(h,w):\n    dx=np.zeros((h*w,h*w),dtype=np.float64)\n    dy=np.zeros_like(dx)\n    box=np.zeros_like(dx)\n    kx=np.array([[-1,0,1],[-2,0,2],[-1,0,1]],dtype=np.float64)/8\n    ky=kx.T\n    for y in range(h):\n        for x in range(w):\n            out=y*w+x\n            for j in range(-1,2):\n                for i in range(-1,2):\n                    source=min(max(y+j,0),h-1)*w+min(max(x+i,0),w-1)\n                    dx[out,source]+=kx[j+1,i+1]\n                    dy[out,source]+=ky[j+1,i+1]\n                    box[out,source]+=1\n    return dx,dy,box\n\ndef gradients(a):\n    h,w=a.shape[-2:]\n    dx,dy,_=operators(h,w)\n    flat=a.astype(np.float64).reshape(-1,h*w)\n    return (flat@dx.T).reshape(a.shape),(flat@dy.T).reshape(a.shape)\n\ndef oracle(reference,prediction):\n    rx,ry=gradients(reference)\n    px,py=gradients(prediction)\n    rm=np.sqrt(rx*rx+ry*ry)\n    pm=np.sqrt(px*px+py*py)\n    edges=rm>1e-6\n    found=pm>1e-6\n    costs=[]\n    for a,b,c,d,ra,pa in zip(rx[edges],ry[edges],px[edges],py[edges],rm[edges],pm[edges]):\n        costs.append(1 if pa<=1e-6 else 1-max(-1,min(1,(a*c+b*d)/(ra*pa))))\n    residual=prediction.astype(np.float64)-reference.astype(np.float64)\n    hdiff=np.diff(residual,axis=2)\n    vdiff=np.diff(residual,axis=1)\n    neighbor_count=hdiff.size+vdiff.size\n    excursion=np.maximum(np.maximum(-prediction.astype(np.float64),prediction.astype(np.float64)-1),0)\n    sse=math.fsum(float(a*a) for a in residual.ravel())\n    mse=sse/reference.size\n    return {\n        'metrics':{\n            'component_mse':math.fsum(float(a*a+b*b) for a,b in zip((px-rx).ravel(),(py-ry).ravel()))/(2*reference.size),\n            'magnitude_mae':math.fsum(float(a) for a in np.abs(pm-rm).ravel())/reference.size,\n            'reference_edge_sites':int(edges.sum()),\n            'matched_edge_sites':int((edges&found).sum()),\n            'direction_error':math.fsum(costs)/len(costs) if costs else None,\n            'missing_edge_fraction':float(np.count_nonzero(edges&~found)/edges.sum()) if edges.any() else None,\n            'strength_ratio':math.fsum(float(v) for v in pm[edges])/math.fsum(float(v) for v in rm[edges]) if edges.any() else None,\n            'mse':mse,\n            'psnr_db':-10*math.log10(mse) if mse else 'infinity'\n        },\n        'artifact_costs':{\n            'false_edge_magnitude':math.fsum(float(v) for v in pm[~edges])/(~edges).sum() if (~edges).any() else None,\n            'reference_flat_sites':int((~edges).sum()),\n            'residual_neighbor_variation':(math.fsum(float(v) for v in np.abs(hdiff).ravel())+math.fsum(float(v) for v in np.abs(vdiff).ravel()))/neighbor_count if neighbor_count else 0,\n            'neighbor_pairs':neighbor_count,\n            'out_of_range_fraction':float(np.count_nonzero(excursion)/prediction.size),\n            'excursion_mean':math.fsum(float(v) for v in excursion.ravel())/prediction.size,\n            'excursion_max':float(excursion.max())\n        }\n    }\n\n# Absolute conventions on anisotropic ramp, corner, sign reversal and offsets.\nramp=np.broadcast_to((np.arange(5)[None,:]/8),(3,4,5)).astype('<f4').copy()\nrx,ry=gradients(ramp)\nassert np.array_equal(rx,np.broadcast_to(np.array([1/16,1/8,1/8,1/8,1/16]),ramp.shape))\nassert np.count_nonzero(ry)==0\nstep=np.broadcast_to(np.array([0,0,1,1]),(3,2,4)).astype('<f4').copy()\nassert oracle(step,np.zeros_like(step))['metrics']['component_mse']==1/16\nassert oracle(step,1-step)['metrics']['direction_error']==2\noffset_ref=(np.indices((3,4,5)).sum(axis=0)%4/8).astype('<f4')\noffset_pred=offset_ref+np.float32(0.25)\noffset=oracle(offset_ref,offset_pred)\nassert offset['metrics']['component_mse']==0 and offset['metrics']['mse']==1/16\nassert float(edge_loss(torch.from_numpy(offset_pred[None]),torch.from_numpy(offset_ref[None])))==0\nassert evaluation.evaluate_edges(offset_ref,offset_pred,reference_contract=evaluation.SDR_CONTRACT,prediction_contract=evaluation.SDR_CONTRACT)['metrics']['mse']==1/16\nfor h,w in ((1,1),(1,5),(5,1),(2,3),(5,7)):\n    image=(np.arange(3*h*w,dtype=np.float64).reshape(3,h,w)%7)/8\n    nx,ny=gradients(image)\n    ex,ey=evaluation._gradients(image.astype('<f4'))\n    tx,ty=sobel_gradients(torch.tensor(image[None],dtype=torch.float64))\n    np.testing.assert_array_equal(nx,ex)\n    np.testing.assert_array_equal(ny,ey)\n    np.testing.assert_array_equal(nx,tx[0].numpy())\n    np.testing.assert_array_equal(ny,ty[0].numpy())\n\n# The gradient of ||D(P-R)||^2/(2M) is D.T D(P-R)/M.\n# Check every entry of a small FP64 input against this matrix derivative,\n# and use finite differences of the independent scalar function as a second oracle.\nrr=(np.arange(18).reshape(1,3,2,3)%6/8).astype(np.float64)\npp=rr*0.7+0.13\ndx,dy,_=operators(2,3)\nerror=(pp-rr).reshape(3,6)\nexpected_gradient=(error@(dx.T@dx+dy.T@dy))/pp.size\npt=torch.tensor(pp,dtype=torch.float64,requires_grad=True)\nrt=torch.tensor(rr,dtype=torch.float64,requires_grad=True)\nloss=edge_loss(pt,rt)\nloss.backward()\nnp.testing.assert_allclose(pt.grad.numpy().reshape(3,6),expected_gradient,rtol=1e-13,atol=1e-16)\nnp.testing.assert_allclose(rt.grad.numpy().reshape(3,6),-expected_gradient,rtol=1e-13,atol=1e-16)\ndef scalar(q):\n    e=(q-rr).reshape(3,6)\n    return ((e@dx.T)**2+(e@dy.T)**2).sum()/(2*q.size)\nfd=[]\nfor i in range(pp.size):\n    a=pp.copy().ravel(); b=pp.copy().ravel()\n    a[i]+=1e-6; b[i]-=1e-6\n    fd.append((scalar(a.reshape(pp.shape))-scalar(b.reshape(pp.shape)))/(2e-6))\nnp.testing.assert_allclose(fd,expected_gradient.ravel(),rtol=1e-8,atol=1e-11)\n\nsamples={}\ny,x=np.indices((12,12))\npatterns=[x>=6,y>=5,x/11,(x==6)&(y==5),x+y>=11,(x>=4)&(x<8),(2*x+y)/33,(x==3)&(y==8)]\ndx,dy,box=operators(12,12)\nids=record['protocol']['train_ids']+record['protocol']['heldout_ids']\nassert len(record['samples'])==8 and [s['id'] for s in record['samples']]==ids\nfor index,s in enumerate(record['samples']):\n    ref=decode(s['reference']); inp=decode(s['input'])\n    authored=(patterns[index][None]*np.array([1,0.75,0.5])[:,None,None]).astype('<f4')\n    np.testing.assert_array_equal(ref,authored)\n    blurred=((ref.astype(np.float64).reshape(3,144)@box.T)/9).reshape(3,12,12).astype('<f4')\n    np.testing.assert_array_equal(inp,blurred)\n    assert s['split']==('train' if index<4 else 'heldout')\n    samples[s['id']]={'ref':ref,'input':inp,'split':s['split']}\nrefs=[s['reference']['sha256'] for s in record['samples']]\ninputs=[s['input']['sha256'] for s in record['samples']]\nassert len(set(refs))==len(set(inputs))==8\nassert set(refs[:4]).isdisjoint(refs[4:])\nassert set(inputs[:4]).isdisjoint(inputs[4:])\n\n# Verify all stored transitions without optimizer or training invocations:\n# each history gain is an independent input to a closed-form linear objective.\n# The matrix derivative is mathematical FP64; Torch autograd rounds the\n# prediction's adjoint to FP32, so the transition check allows 5e-8 absolute.\ntrain_ref=np.stack([samples[k]['ref'] for k in ids[:4]])\ntrain_input=np.stack([samples[k]['input'] for k in ids[:4]])\nblur2=((train_input.astype(np.float64).reshape(12,144)@box.T)/9).reshape(train_input.shape).astype('<f4')\nhighpass=train_input-blur2\nhigh_flat=highpass.astype(np.float64).reshape(12,144)\nDhigh_x=high_flat@dx.T; Dhigh_y=high_flat@dy.T\ntransition_errors=[]\nhistory_metric_errors=[]\nall_oracle_rows=[]\nraw_means={}\ncounts={}\nper_image_deltas=[]\nfor t in record['trials']:\n    weight={'mse':0.0,'mse_plus_edge':4.0}[t['id']]\n    assert t['edge_weight']==weight and t['initial_gain']==initial\n    hist=t['history']\n    assert len(hist)==48 and [h['step'] for h in hist]==list(range(1,49))\n    assert hist[0]['gain_before']==initial\n    gains=[h['gain_before'] for h in hist]+[t['final_gain']]\n    assert all(a!=b for a,b in zip(gains,gains[1:]))\n    for n,h in enumerate(hist):\n        g=np.float32(h['gain_before'])\n        prediction=train_input+g*highpass\n        e=(prediction.astype(np.float64)-train_ref.astype(np.float64)).reshape(12,144)\n        dex=e@dx.T; dey=e@dy.T\n        mse=math.fsum(float(v*v) for v in e.ravel())/e.size\n        edge=math.fsum(float(a*a+b*b) for a,b in zip(dex.ravel(),dey.ravel()))/(2*e.size)\n        objective=mse+weight*edge\n        for key,val in (('mse',mse),('edge_loss',edge),('objective',objective)):\n            history_metric_errors.append(abs(val-h[key]))\n            np.testing.assert_allclose(val,h[key],rtol=1e-12,atol=2e-16)\n        derivative=2*np.sum(e*high_flat)/e.size+weight*np.sum(dex*Dhigh_x+dey*Dhigh_y)/e.size\n        expected_next=float(np.float32(g-np.float32(4)*np.float32(derivative)))\n        transition_errors.append(abs(expected_next-gains[n+1]))\n        assert abs(expected_next-gains[n+1])<=5e-8,(t['id'],n,expected_next,gains[n+1])\n    rows=[]\n    assert [o['id'] for o in t['outputs']]==ids\n    for o in t['outputs']:\n        s=samples[o['id']]\n        assert o['split']==s['split']\n        prediction=decode(o['prediction'])\n        input_blur=((s['input'].astype(np.float64).reshape(3,144)@box.T)/9).reshape(3,12,12).astype('<f4')\n        reconstructed=s['input']+np.float32(t['final_gain'])*(s['input']-input_blur)\n        np.testing.assert_array_equal(prediction,reconstructed)\n        independent=oracle(s['ref'],prediction)\n        for section,values in independent.items():\n            for key,val in values.items():\n                actual=o['evaluation']['metrics']['psnr']['value'] if key=='psnr_db' else o['evaluation'][section][key]\n                if val is None: assert actual is None\n                elif isinstance(val,str): assert actual==val\n                else: np.testing.assert_allclose(actual,val,rtol=2e-12,atol=5e-16)\n        assert o['evaluation']['preprocessing']['clipping']=='none'\n        assert o['evaluation']['preprocessing']['crop_border']==0\n        rows.append({'id':o['id'],'split':o['split'],**independent})\n    all_oracle_rows.append({'trial':t['id'],'rows':rows})\n    raw_means[t['id']]={}\n    counts[t['id']]={}\n    for split in ('train','heldout'):\n        selected=[o for o in rows if o['split']==split]\n        assert len(selected)==4\n        retained=t['split_means'][split]\n        assert retained['image_count']==4\n        raw_means[t['id']][split]={}\n        counts[t['id']][split]={}\n        for section,keys in retained['available_counts'].items():\n            raw_means[t['id']][split][section]={}\n            counts[t['id']][split][section]={}\n            for key,count in keys.items():\n                vals=[o[section][key] for o in selected if o[section][key] is not None]\n                mean=math.fsum(vals)/len(vals) if vals else None\n                assert count==len(vals)==(3 if key=='false_edge_magnitude' else 4)\n                np.testing.assert_allclose(mean,retained[section][key],rtol=2e-12,atol=5e-16)\n                raw_means[t['id']][split][section][key]=mean\n                counts[t['id']][split][section][key]=len(vals)\n        assert retained==report['benchmark_results'][0]['train_and_heldout_means'][t['id']][split]\n        ramp=next(o for o in selected if o['id'].endswith('ramp'))\n        assert ramp['artifact_costs']['false_edge_magnitude'] is None\n        assert ramp['artifact_costs']['reference_flat_sites']==0\n\n# Preserve direction and size of every displayed scalar change, including harms.\ndeltas={}\nfor split in ('train','heldout'):\n    deltas[split]={}\n    for section,base in raw_means['mse'][split].items():\n        deltas[split][section]={}\n        for key,a in base.items():\n            b=raw_means['mse_plus_edge'][split][section][key]\n            deltas[split][section][key]={'mse':a,'mse_plus_edge':b,'absolute_delta':b-a,'relative_change_percent':100*(b-a)/a if a else None}\nfor row0,row1 in zip(all_oracle_rows[0]['rows'],all_oracle_rows[1]['rows']):\n    assert row0['id']==row1['id']\n    per_image_deltas.append({'id':row0['id'],'split':row0['split'],\n        'pixel_mse_delta':row1['metrics']['mse']-row0['metrics']['mse'],\n        'edge_mse_delta':row1['metrics']['component_mse']-row0['metrics']['component_mse'],\n        'false_edge_delta':None if row0['artifact_costs']['false_edge_magnitude'] is None else row1['artifact_costs']['false_edge_magnitude']-row0['artifact_costs']['false_edge_magnitude'],\n        'excursion_mean_delta':row1['artifact_costs']['excursion_mean']-row0['artifact_costs']['excursion_mean']})\nprint(json.dumps({\n    'status':'passed',\n    'method':'Independent integer-tap convolution matrices, fsum metric reductions, analytic D.T D derivatives and finite differences; no optimizer, backward training or run_experiment invocation',\n    'environment':{'python':platform.python_version(),'numpy':np.__version__,'torch':torch.__version__,'threads':torch.get_num_threads()},\n    'counts':{'decoded_arrays':32,'exact_authored_sources':8,'exact_box_degradations':8,'retained_output_reconstructions':16,'independent_per_image_metric_records':16,'history_steps_validated':96,'nonzero_recorded_gain_transitions':96,'history_objective_scalars':288,'finite_difference_coordinates':18,'matrix_vs_loss_gradient_coordinates':36,'special_shapes':5},\n    'maximum_history_metric_absolute_error':max(history_metric_errors),\n    'maximum_transition_absolute_error':max(transition_errors),\n    'transition_absolute_tolerance':5e-8,\n    'reference_hashes':refs,'input_hashes':inputs,\n    'available_counts':counts,\n    'raw_means_and_signed_deltas':deltas,\n    'all_per_image_selected_deltas':per_image_deltas\n},indent=2,allow_nan=False))\nPY",
+      "chunk_id": "3c98d8",
+      "wall_time_seconds": 1.991186743,
+      "exit_code": 0,
+      "original_token_count": 2821,
+      "output": "{\n  \"status\": \"passed\",\n  \"method\": \"Independent integer-tap convolution matrices, fsum metric reductions, analytic D.T D derivatives and finite differences; no optimizer, backward training or run_experiment invocation\",\n  \"environment\": {\n    \"python\": \"3.12.16\",\n    \"numpy\": \"2.3.5\",\n    \"torch\": \"2.15.0+cpu\",\n    \"threads\": 1\n  },\n  \"counts\": {\n    \"decoded_arrays\": 32,\n    \"exact_authored_sources\": 8,\n    \"exact_box_degradations\": 8,\n    \"retained_output_reconstructions\": 16,\n    \"independent_per_image_metric_records\": 16,\n    \"history_steps_validated\": 96,\n    \"nonzero_recorded_gain_transitions\": 96,\n    \"history_objective_scalars\": 288,\n    \"finite_difference_coordinates\": 18,\n    \"matrix_vs_loss_gradient_coordinates\": 36,\n    \"special_shapes\": 5\n  },\n  \"maximum_history_metric_absolute_error\": 3.469446951953614e-18,\n  \"maximum_transition_absolute_error\": 0.0,\n  \"transition_absolute_tolerance\": 5e-08,\n  \"reference_hashes\": [\n    \"7411fc2586565125fc92c2b45e1ef2ea30294ac5988cd3270929ba5f18ecfbe7\",\n    \"fff654d858248e65755207409c028883d971791db21a040a202a820b26b0121f\",\n    \"da473bdbe34b12b7425961d0cdd29aed17c24c726c736cdfde9424b45011be2e\",\n    \"13141ec36c6b91f0b1929e4ddfc1256e0eaab1a248b8e88ba6c43d52835b3c5b\",\n    \"510383b6796d3a8c02c02ebee124a1c8422f5676a51dfc865ee2562801b0bb5f\",\n    \"1d22c0157a20e0d3ff0f2c7fe8d94a0b7973a9f33ab3757ec096218a0bea34b2\",\n    \"6024c10a16bb0e48626d6156c7b4bc0638c2c80166f382604bbc36c20b133e5b\",\n    \"2e1860c2ebf886b5e9c0da69ba0b9dd96eb08dbed5675ba2c89b7757e443a3e7\"\n  ],\n  \"input_hashes\": [\n    \"829904026efb2378bb8ebed1493b35654643923f4a9a30063b983263236e6d00\",\n    \"fbb7c9456881217c829399f165b6d59df311befa95df2840b5f20f9587af63bc\",\n    \"6579564298c93d35629b1dad71e02aec27ea0a2644d9091b3288c4ab827ec675\",\n    \"32a09c9482429e3a48d162519b20129ac10bd2e06f2caff94b6a151b308f90f7\",\n    \"0b946ef2f1dafda13599d67dbc0def17a5431630d60df4c30568a6cf442d8bac\",\n    \"4d22f78a6b9d831fa9076570c508e444c610733f9db6044361057fd00cb1cac2\",\n    \"d0ab9ade77b2048c158b45c5a2df18cb67e304ffb7d246c3ae21373a5f3b4735\",\n    \"0530795b05c44d2311c46cd79ee61112e1acb091acdb22f5935914892a25c077\"\n  ],\n  \"available_counts\": {\n    \"mse\": {\n      \"train\": {\n        \"metrics\": {\n          \"mse\": 4,\n          \"component_mse\": 4,\n          \"magnitude_mae\": 4,\n          \"direction_error\": 4,\n          \"missing_edge_fraction\": 4,\n          \"strength_ratio\": 4\n        },\n        \"artifact_costs\": {\n          \"false_edge_magnitude\": 3,\n          \"residual_neighbor_variation\": 4,\n          \"out_of_range_fraction\": 4,\n          \"excursion_mean\": 4,\n          \"excursion_max\": 4\n        }\n      },\n      \"heldout\": {\n        \"metrics\": {\n          \"mse\": 4,\n          \"component_mse\": 4,\n          \"magnitude_mae\": 4,\n          \"direction_error\": 4,\n          \"missing_edge_fraction\": 4,\n          \"strength_ratio\": 4\n        },\n        \"artifact_costs\": {\n          \"false_edge_magnitude\": 3,\n          \"residual_neighbor_variation\": 4,\n          \"out_of_range_fraction\": 4,\n          \"excursion_mean\": 4,\n          \"excursion_max\": 4\n        }\n      }\n    },\n    \"mse_plus_edge\": {\n      \"train\": {\n        \"metrics\": {\n          \"mse\": 4,\n          \"component_mse\": 4,\n          \"magnitude_mae\": 4,\n          \"direction_error\": 4,\n          \"missing_edge_fraction\": 4,\n          \"strength_ratio\": 4\n        },\n        \"artifact_costs\": {\n          \"false_edge_magnitude\": 3,\n          \"residual_neighbor_variation\": 4,\n          \"out_of_range_fraction\": 4,\n          \"excursion_mean\": 4,\n          \"excursion_max\": 4\n        }\n      },\n      \"heldout\": {\n        \"metrics\": {\n          \"mse\": 4,\n          \"component_mse\": 4,\n          \"magnitude_mae\": 4,\n          \"direction_error\": 4,\n          \"missing_edge_fraction\": 4,\n          \"strength_ratio\": 4\n        },\n        \"artifact_costs\": {\n          \"false_edge_magnitude\": 3,\n          \"residual_neighbor_variation\": 4,\n          \"out_of_range_fraction\": 4,\n          \"excursion_mean\": 4,\n          \"excursion_max\": 4\n        }\n      }\n    }\n  },\n  \"raw_means_and_signed_deltas\": {\n    \"train\": {\n      \"metrics\": {\n        \"mse\": {\n          \"mse\": 0.006549736720648097,\n          \"mse_plus_edge\": 0.006627088146705896,\n          \"absolute_delta\": 7.735142605779909e-05,\n          \"relative_change_percent\": 1.1809852724911538\n        },\n        \"component_mse\": {\n          \"mse\": 0.0015271304228270117,\n          \"mse_plus_edge\": 0.001396144659758338,\n          \"absolute_delta\": -0.0001309857630686737,\n          \"relative_change_percent\": -8.577247961977857\n        },\n        \"magnitude_mae\": {\n          \"mse\": 0.02425608217502811,\n          \"mse_plus_edge\": 0.02426796948165519,\n          \"absolute_delta\": 1.1887306627079985e-05,\n          \"relative_change_percent\": 0.04900752949838739\n        },\n        \"direction_error\": {\n          \"mse\": 9.25185853854297e-18,\n          \"mse_plus_edge\": 9.25185853854297e-18,\n          \"absolute_delta\": 0.0,\n          \"relative_change_percent\": 0.0\n        },\n        \"missing_edge_fraction\": {\n          \"mse\": 0.0,\n          \"mse_plus_edge\": 0.0,\n          \"absolute_delta\": 0.0,\n          \"relative_change_percent\": null\n        },\n        \"strength_ratio\": {\n          \"mse\": 0.6354370296646035,\n          \"mse_plus_edge\": 0.6632960826647304,\n          \"absolute_delta\": 0.02785905300012692,\n          \"relative_change_percent\": 4.384235053917379\n        }\n      },\n      \"artifact_costs\": {\n        \"false_edge_magnitude\": {\n          \"mse\": 0.017878673659689454,\n          \"mse_plus_edge\": 0.01977650226868344,\n          \"absolute_delta\": 0.001897828608993988,\n          \"relative_change_percent\": 10.615041390195342\n        },\n        \"residual_neighbor_variation\": {\n          \"mse\": 0.027050147295195722,\n          \"mse_plus_edge\": 0.02970600543976432,\n          \"absolute_delta\": 0.002655858144568597,\n          \"relative_change_percent\": 9.818276091384886\n        },\n        \"out_of_range_fraction\": {\n          \"mse\": 0.08333333333333333,\n          \"mse_plus_edge\": 0.08333333333333333,\n          \"absolute_delta\": 0.0,\n          \"relative_change_percent\": 0.0\n        },\n        \"excursion_mean\": {\n          \"mse\": 1.1373480447218753e-05,\n          \"mse_plus_edge\": 0.001647078052715019,\n          \"absolute_delta\": 0.0016357045722678002,\n          \"relative_change_percent\": 14381.741630089951\n        },\n        \"excursion_max\": {\n          \"mse\": 0.0001333085383521393,\n          \"mse_plus_edge\": 0.019305289955809712,\n          \"absolute_delta\": 0.019171981417457573,\n          \"relative_change_percent\": 14381.660510607426\n        }\n      }\n    },\n    \"heldout\": {\n      \"metrics\": {\n        \"mse\": {\n          \"mse\": 0.009541276345969227,\n          \"mse_plus_edge\": 0.009292752685080556,\n          \"absolute_delta\": -0.00024852366088867067,\n          \"relative_change_percent\": -2.604721337870704\n        },\n        \"component_mse\": {\n          \"mse\": 0.002104569678393361,\n          \"mse_plus_edge\": 0.0019403530661334517,\n          \"absolute_delta\": -0.00016421661225990945,\n          \"relative_change_percent\": -7.802859365781285\n        },\n        \"magnitude_mae\": {\n          \"mse\": 0.033898942356414004,\n          \"mse_plus_edge\": 0.033104604150636416,\n          \"absolute_delta\": -0.000794338205777588,\n          \"relative_change_percent\": -2.343253655013492\n        },\n        \"direction_error\": {\n          \"mse\": 0.002085162122503374,\n          \"mse_plus_edge\": 0.0017611559048523726,\n          \"absolute_delta\": -0.00032400621765100134,\n          \"relative_change_percent\": -15.538658320822105\n        },\n        \"missing_edge_fraction\": {\n          \"mse\": 0.0,\n          \"mse_plus_edge\": 0.0,\n          \"absolute_delta\": 0.0,\n          \"relative_change_percent\": null\n        },\n        \"strength_ratio\": {\n          \"mse\": 0.6709166853952746,\n          \"mse_plus_edge\": 0.6999411494900366,\n          \"absolute_delta\": 0.029024464094762004,\n          \"relative_change_percent\": 4.32609066469439\n        }\n      },\n      \"artifact_costs\": {\n        \"false_edge_magnitude\": {\n          \"mse\": 0.02756274755419971,\n          \"mse_plus_edge\": 0.029220024403701167,\n          \"absolute_delta\": 0.001657276849501458,\n          \"relative_change_percent\": 6.012741822064616\n        },\n        \"residual_neighbor_variation\": {\n          \"mse\": 0.04724928226053203,\n          \"mse_plus_edge\": 0.049490162939588175,\n          \"absolute_delta\": 0.0022408806790561453,\n          \"relative_change_percent\": 4.742676654218689\n        },\n        \"out_of_range_fraction\": {\n          \"mse\": 0.12384259259259259,\n          \"mse_plus_edge\": 0.12384259259259259,\n          \"absolute_delta\": 0.0,\n          \"relative_change_percent\": 0.0\n        },\n        \"excursion_mean\": {\n          \"mse\": 1.4088271528736288e-05,\n          \"mse_plus_edge\": 0.0020402278503213354,\n          \"absolute_delta\": 0.002026139578792599,\n          \"relative_change_percent\": 14381.747077062071\n        },\n        \"excursion_max\": {\n          \"mse\": 0.00011426446144469082,\n          \"mse_plus_edge\": 0.016547391889616847,\n          \"absolute_delta\": 0.016433127428172156,\n          \"relative_change_percent\": 14381.660947246082\n        }\n      }\n    }\n  },\n  \"all_per_image_selected_deltas\": [\n    {\n      \"id\": \"train_vertical_step\",\n      \"split\": \"train\",\n      \"pixel_mse_delta\": 0.0001102817838424374,\n      \"edge_mse_delta\": -0.0002482169222094801,\n      \"false_edge_delta\": 0.0024649685032879162,\n      \"excursion_mean_delta\": 0.002967091965628141\n    },\n    {\n      \"id\": \"train_horizontal_step\",\n      \"split\": \"train\",\n      \"pixel_mse_delta\": 0.0001102817838424374,\n      \"edge_mse_delta\": -0.0002482169222094801,\n      \"false_edge_delta\": 0.0024649685032879162,\n      \"excursion_mean_delta\": 0.002967091965628141\n    },\n    {\n      \"id\": \"train_ramp\",\n      \"split\": \"train\",\n      \"pixel_mse_delta\": -3.191068787500415e-05,\n      \"edge_mse_delta\": -6.154154137943632e-06,\n      \"false_edge_delta\": null,\n      \"excursion_mean_delta\": 0.0\n    },\n    {\n      \"id\": \"train_impulse\",\n      \"split\": \"train\",\n      \"pixel_mse_delta\": 0.00012075282442132679,\n      \"edge_mse_delta\": -2.1355053717790932e-05,\n      \"false_edge_delta\": 0.0007635488204061282,\n      \"excursion_mean_delta\": 0.0006086343578149185\n    },\n    {\n      \"id\": \"heldout_diagonal_step\",\n      \"split\": \"heldout\",\n      \"pixel_mse_delta\": -0.0013176828969587075,\n      \"edge_mse_delta\": -0.00041144588948884876,\n      \"false_edge_delta\": -0.001954139530121534,\n      \"excursion_mean_delta\": 0.0015617400260991956\n    },\n    {\n      \"id\": \"heldout_stripe\",\n      \"split\": \"heldout\",\n      \"pixel_mse_delta\": 0.0002205635676848748,\n      \"edge_mse_delta\": -0.00022064654473593227,\n      \"false_edge_delta\": 0.00616242125821978,\n      \"excursion_mean_delta\": 0.005934183931256282\n    },\n    {\n      \"id\": \"heldout_ramp\",\n      \"split\": \"heldout\",\n      \"pixel_mse_delta\": -1.7728138702178686e-05,\n      \"edge_mse_delta\": -3.418961097065863e-06,\n      \"false_edge_delta\": null,\n      \"excursion_mean_delta\": 0.0\n    },\n    {\n      \"id\": \"heldout_impulse\",\n      \"split\": \"heldout\",\n      \"pixel_mse_delta\": 0.00012075282442132679,\n      \"edge_mse_delta\": -2.1355053717790932e-05,\n      \"false_edge_delta\": 0.0007635488204061282,\n      \"excursion_mean_delta\": 0.0006086343578149185\n    }\n  ]\n}\n",
+      "optimizer_updates": 0
+    }
+  ],
+  "counts": {
+    "decoded_arrays": 32,
+    "exact_authored_sources": 8,
+    "exact_box_degradations": 8,
+    "retained_output_reconstructions": 16,
+    "independent_per_image_metric_records": 16,
+    "history_steps_validated": 96,
+    "nonzero_recorded_gain_transitions": 96,
+    "history_objective_scalars": 288,
+    "finite_difference_coordinates": 18,
+    "matrix_vs_loss_gradient_coordinates": 36,
+    "special_shapes": 5
+  },
+  "execution_accounting": {
+    "worker_retained_experiment_optimizer_updates": 96,
+    "review_optimizer_updates": 0,
+    "review_experiment_invocations": 0,
+    "focused_suite_executions_claimed": 1,
+    "retained_verifier_executions": 2,
+    "retained_verifier_environment_note": "First read-and-execute verifier used the same venv but did not explicitly override environment; a second execution with the full mandated CPU/one-thread environment is logged above. Both passed. Only one 20-test focused suite was run.",
+    "review_numeric_commands_all_bounded_seconds": 180,
+    "worker_limit_seconds": 1800,
+    "no_external_data_or_weights_acquired": true,
+    "gpu_execution": false,
+    "paid_api_execution": false,
+    "resource_limitation": "Only tool command wall durations and the bounded commands are recorded. Session/model CPU, tokens, billing and broader campaign resources are not independently measured here."
+  },
+  "limitations": [
+    "Approval concerns the exact five-file A046 worker payload and its stated diagnostic contract; it is not a promotion, native 2x/4x SR study, S1/A1/O1 execution, learned perceptual metric, representative image/game quality result or GPU claim.",
+    "The one-scalar sharpening study uses four original training and four heldout images from related analytic families, one seed and no uncertainty estimate. Hash-disjoint source arrays do not establish family-level or real-world independence.",
+    "The retained 96-update execution is corroborated by source, complete histories, exact transition arithmetic and final arrays. This reviewer did not retrain or independently witness the historical optimizer calls.",
+    "The retained protocol agrees with source and report, and the CLI creates an exclusive declaration before its training call. Exact message timing of the author's separate coordinator predeclaration is not independently provable from the final receipt alone.",
+    "Derivative losses ignore constant offsets and have high-frequency nullspaces. False-edge, residual-variation and excursion measurements are numerical proxies; they do not detect every ringing/aliasing artifact or establish visual preference.",
+    "The tiny runner has a checked runtime ceiling and exclusive destination but no resumable per-update optimizer checkpoints or atomic incremental failure receipts. This is openly disclosed technical debt, not a completed capability.",
+    "Only the focused 20-test suite, retained verifiers, independent mathematical probes and scoped lint/format/schema/source checks were executed. Full integrated tests, hosted Ubuntu CI, GPU/AMP and representative quality studies were not run in this review.",
+    "The sole focused-test warning is from installed anyio's deprecated pytest CallSpec2 import. No focused test was skipped.",
+    "Corrected A045 was already accepted by the coordinator and is outside this review's change scope; no accepted report, implementation, promotion or campaign-state file was changed."
+  ],
+  "required_changes": [],
+  "nonblocking_observations": [
+    "Preserve all per-image rows when citing the heldout mean: stripe and impulse pixel-MSE regressions are not erased by the aggregate improvement.",
+    "When summarizing excursion_max, identify the split value as the mean of per-image maxima, not the maximum over all split pixels.",
+    "Retain explicit 3/4 availability for false_edge_magnitude, and do not replace ramp nulls with zero."
+  ],
+  "handoff": "Root may integrate this audit and independently accept the report bound to SHA256 317c9ef5878cdb771a15087681242ee11015208a0c75dee88ee170112b57c705. This audit performs no campaign-state update.",
+  "audit_packaging": {
+    "initial_staged_whitespace_check": {
+      "command": "timeout 180s git diff --cached --check",
+      "exit_code": 2,
+      "output": ".agents/reports/audits/review06-loss-evidence.json:378: new blank line at EOF.",
+      "resolution": "Removed the extra trailing blank line from this audit file only; no implementation or accepted report changed."
+    }
+  }
+}
