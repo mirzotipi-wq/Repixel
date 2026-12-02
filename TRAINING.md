@@ -1,53 +1,201 @@
-# Training: prerequisites and future recipe
+# Bounded CPU training and reproducibility
 
-## Availability
+## Available workflow
 
-The inspected foundation has no dataset loader, trainable RePixel model, training entry point, downloadable checkpoint, or accepted quality evaluation. Installing the optional PyTorch dependency does not create those features. The historical host had CPU-only PyTorch `2.15.0+cpu`; GPU availability must be checked afresh after recovery.
+A021–A028 provide provenance-checked original data, aligned CPU datasets,
+injected FP32 MSE training, pickle-free checkpoints and immutable local experiment
+records. A029 adds explicit CPU reproducibility controls and resource proposals.
+There is still no accepted useful-quality RePixel model, GPU training backend or
+real-time graphics result. Small scalar fixtures establish numeric behavior only.
+The current continuation permits bounded original-data CPU checks; see
+[the continuation contract](docs/CONTINUATION_80.md). A030 owns the separate P0
+integration and acceptance run.
 
-This document specifies the evidence a future training implementation must produce. It intentionally provides no invented `train.py` command or placeholder checkpoint. Implementation belongs to the registered dataset, training, and spatial-model assignments after their prerequisites are accepted.
+## Configure reproducibility before constructing the run
 
-## Before acquiring data
+The public API is:
 
-Create a provenance manifest before any download. Record source URL, dataset/version identifier, license text or stable license reference, intended use, attribution, redistribution restrictions, file checksums, and the decision approving use. Record the same information for external pretrained weights. The project Apache-2.0 license applies to original code and does not supply missing data or weight permissions.
+```python
+from repixel.training.reproducibility import configure_cpu
 
-Define the split rule before training. Keep related source images, nearby frames, and derived crops from leaking across the intended evaluation boundary. Preserve a manifest of exactly which files and transformations define each split. Describe any synthetic generator, seeds, scene assets, renderer version, and output conventions.
+environment = configure_cpu(2026, threads=1, deterministic=True)
+```
 
-## Recipe contract
+Call it before constructing the model, optimizer, shuffled data or stochastic
+transforms. It seeds Python's global `random`, NumPy's legacy global RNG and
+PyTorch's default **CPU** generator. It sets and reads back Torch intra-op and
+inter-op thread counts, enables deterministic algorithms with errors rather than
+warnings for known unsupported operations, and returns a JSON-compatible record.
+`deterministic=False` explicitly disables that enforcement and is recorded.
+Integer seeds must be in `0..2**32-1`, and integer thread requests in `1..64`.
+The practical thread cap rejects oversized requests before runtime imports or
+mutation; choose a count compatible with the recorded CPU affinity and run budget.
+Booleans are rejected as seeds/thread counts.
 
-A future runnable recipe should be a reviewed configuration plus source commit, with these recorded fields:
+Imports remain lazy. Importing this module works with the standard library alone;
+calling it without NumPy or optional PyTorch raises a clear dependency error
+before seeds/settings change. The CPU generator is seeded directly: this function
+does not seed GPUs, initialize their runtime, choose a device or start training.
 
-| Area | Required information |
-| --- | --- |
-| Data | Manifest/checksum, split, decoding, color domain, valid range, crop/alignment rules |
-| Degradation | Scale, kernel or process, order of operations, parameter distributions, randomness |
-| Model | Architecture identifier, full parameters, tensor layout, expected dimensions, initialization |
-| Objective | Loss components, exact weights, reduction, masking, metric definitions |
-| Optimization | Optimizer, schedule, batch size, accumulation, precision, clipping, stopping rule |
-| Resources | Device, memory allowance, time/step budget, worker count, authorization if expensive |
-| Reproducibility | Seeds, software/hardware versions, deterministic settings and known limitations |
-| Checkpointing | Save interval, format version, model and optimizer state, RNG/sampler progress, checksums |
-| Evaluation | Held-out manifest, baseline, metric versions, evaluation interval and promotion rule |
-| Artifacts | Logs, failures, checkpoint paths, resume command, final result status |
+PyTorch allows setting inter-op threads only once, before inter-op work. Repeating
+`configure_cpu` with the same **actual** inter-op count works because it skips that
+setter. An attempted incompatible change after initialization raises with a
+new-process instruction before changing other controls or RNGs. Always configure
+early. Configuration is process-global and is not transactional: a successful
+initial inter-op change cannot be rolled back after a later runtime failure.
+Do not configure concurrently with another training thread.
 
-A seed alone is not the complete experiment description. The implementation must disclose which operations and environments were actually checked for reproducibility and which remain uncertain.
+### Process startup and truthful environment records
 
-## Staged execution once code exists
+Launch a fresh process with startup controls, for example:
 
-1. **Data contract checks:** decode a small approved fixture set, verify shapes and ranges, reproduce pair generation, and reject invalid metadata. Do not start with a large download.
-2. **Forward/backward smoke check:** run a tiny bounded CPU case, verify finite values and expected tensor shapes, and preserve its result. This tests plumbing only.
-3. **Checkpoint/resume test:** compare an uninterrupted controlled run with a stop-and-resume run under the declared reproducibility conditions. Check model, optimizer, schedule, and data-position state as applicable.
-4. **Small experiment:** use an approved finite budget and fixed split; record wall time, steps, loss, validation results, and resource use. Include a baseline with the same data convention.
-5. **Quality evaluation:** evaluate the selected checkpoint on the held-out protocol from [Benchmarks](BENCHMARKS.md), report per-image and aggregate evidence, and inspect failure cases.
-6. **Larger training:** proceed only when the small experiment justifies the cost and the required data, hardware, and spending authorization exist.
+```bash
+PYTHONHASHSEED=2026 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  python -m pytest tests/test_reproducibility.py -q -s
+```
 
-CI may run small deterministic smoke checks once an implementation is present. It must not automatically start long GPU training, acquire large datasets, or call a paid provider.
+`PYTHONHASHSEED` takes effect when Python starts. Changing `os.environ` later does
+not change this interpreter's hash secret. The function leaves it untouched and
+records the observed variable, the interpreter's hash-randomization flag, and
+`effective_seed=null`: the environment value alone cannot prove the effective
+startup seed. Likewise, recorded OpenMP/MKL/OpenBLAS variables are observations;
+set them before runtime imports. Torch's two thread counts do not constrain all
+NumPy BLAS pools or every OS thread.
 
-## Checkpoints and interruption
+The record includes actual requested/read-back settings, CPU initial seed,
+Python/NumPy/Torch versions, OS/kernel/architecture/distribution, CPU/affinity
+counts and CUDA build metadata. GPU runtime availability is deliberately not
+probed. It records no memory, step or wall limit as enforced: those remain the
+engine's and process supervisor's responsibility. Attach the returned record to
+A028's `provenance["environment"]`; preserve source, config, protocol and manifest
+hashes alongside it. See [experiment tracking](experiments/README.md).
 
-Checkpoint writes should preserve the last valid checkpoint on interruption. A loader must validate version, architecture identity, data assumptions, and required state before resuming. Document whether resumption is exact under tested conditions or merely continues optimization from an approximate state. Preserve the original experiment ID and add a resume event; do not count recovery as a new successful experiment.
+### Scope of reproducibility
 
-Validate external checkpoint provenance before loading it. Define a supported trust boundary and serialization format in the implementation rather than assuming arbitrary downloaded objects are safe.
+A fixed global seed does not seed independent `numpy.random.default_rng()` or
+`torch.Generator` instances. Supply their seeds explicitly and retain their states
+when they affect a run. Keep dataset order, source/split manifests and software
+versions fixed. A025's loader worker seeding must also be explicit; the conservative
+CPU preset uses zero worker processes. Parallel reductions, unsupported operators,
+uninitialized memory and version/hardware changes remain possible differences.
+Deterministic enforcement covers operations supported by the installed runtime;
+it is not a cross-platform or cross-version bitwise guarantee.
 
-## Claims and completion
+The focused test starts **two fresh CPU processes**, each with seed 2026 and one
+Torch intra/inter-op thread. Each constructs an original scalar phase model with
+Torch-random initialization, Python-random backgrounds and NumPy-random phase
+amplitudes, then performs four real SGD updates through A026. It compares initial
+and final parameters, every committed parameter value and every loss with
+`atol=1e-8, rtol=0`, and requires actual nonzero parameter change, matching data
+hashes and four callback/update records. These eight updates are an A029 unit
+fixture, not P0. A separate process checks repeated configuration, different-seed
+streams, locked inter-op rejection, hash-startup semantics, strict deterministic
+flags and CPU-only seeding. Process timeouts bound the checks. See the exact local
+results in [.agents/reports/agents/029.json](.agents/reports/agents/029.json).
 
-A decreasing training loss, a successful forward pass, or overfitting a tiny fixture is insufficient evidence of a useful upscaler. A completed training assignment must identify the code, approved data, recipe, actual command, resulting checkpoint, evaluation evidence, cost, and remaining limitations. If hardware is unavailable, mark the hardware-dependent work blocked and preserve the runnable prerequisites. Do not fabricate a trained model or relabel synthetic checks as production quality.
+## Runnable CPU preset and disabled GPU proposals
+
+[`configs/training/resource_presets.json`](configs/training/resource_presets.json)
+selects `cpu_smoke` by default. It contains an exact seven-key A026 configuration:
+CPU, FP32, MSE, batch size 1, accumulation 1, four absolute steps and 45 seconds
+per engine invocation. Its reproducibility settings select seed 2026 and one
+thread; its startup environment fixes hash/BLAS/OpenMP settings. The focused
+training test executes this preset now.
+
+```python
+import json
+from pathlib import Path
+from repixel.training.reproducibility import configure_cpu
+
+presets = json.loads(Path("configs/training/resource_presets.json").read_text())
+preset = presets["presets"][presets["default"]]
+environment = configure_cpu(**preset["reproducibility"])
+engine_config = preset["engine_config"]
+# Pass only engine_config to train_steps; construct approved data/model separately.
+```
+
+The 1 GiB CPU RSS ceiling is a planning constraint, **not enforcement**. Peak RSS
+is unmeasured and stays `null`. Reserve remaining campaign resources before work,
+retain finite step/wall budgets and a cancellation callback, and use an external
+process supervisor for hard time/memory enforcement. A026's wall checks are
+cooperative: an individual operation can overrun the deadline. A preset neither
+authorizes a larger experiment nor resets any campaign allowance.
+
+All GPU entries are disabled, require explicit authorization and have no runnable
+engine configuration. A026 accepts only CPU FP32. Their capacity labels describe
+hypothetical devices, not detected or tested hardware:
+
+| GPU proposal | VRAM capacity | Planning working budget | LR patch / batch | Illustrative tensor bytes |
+| --- | ---: | ---: | --- | ---: |
+| `gpu_4gib_proposal` | 4 GiB | 2 GiB | 64×64 / 1 | 5,584,128 |
+| `gpu_8gib_proposal` | 8 GiB | 4 GiB | 128×128 / 2 | 42,284,288 |
+| `gpu_12gib_proposal` | 12 GiB | 6 GiB | 192×192 / 2 | 94,713,088 |
+| `gpu_24gib_proposal` | 24 GiB | 12 GiB | 256×256 / 4 | 335,885,568 |
+
+Every figure in the last column is **estimated and unmeasured**. It assumes the
+prospective 4× Res16x3-R's 21,328 parameters from the accepted research, FP32
+weights/gradients/two Adam moments, eight live LR 16-channel activation buffers
+and four live HR RGB buffers. For LR side `p` and batch `b`, the arithmetic is
+`16*21328 + 4*b*p**2*(8*16 + 4*3*4**2)` bytes. The activation counts are a planning
+assumption, not an observed autograd graph. See [the model research](research/cnn_residual.md)
+and [the reconciled protocol](research/implementation_spec.md).
+
+Total peak VRAM and measured peak VRAM remain `null`. Backend workspaces, actual
+tensor lifetimes/copies, allocator fragmentation/caching, context/library memory,
+display use and other processes are omitted. These estimates do not establish
+that a workload fits. GPU implementation, source/license approval, a finite
+authorized profiling run and observed peak memory are prerequisites to enabling
+a GPU recipe. Expensive training, GPU jobs and paid APIs require authorization;
+no preset or CI test starts them automatically.
+
+## Data, checkpoint and evidence contracts
+
+Before acquiring data or weights, create the approved source/license manifest
+with source URL/version, license reference, attribution, intended use,
+redistribution limits and checksums. Original code's Apache-2.0 license supplies
+no missing external rights. Keep related images, frames and derived crops within
+one source-disjoint split; record generator/formula, seeds and transformations.
+See [data manifests](datasets/manifests/README.md) and [dataset acquisition](datasets/README.md).
+
+A run must record data/split/degradation, architecture/initialization, objective,
+optimizer/schedule, batch/accumulation, precision, stop rules, environment,
+checkpoint lineage and held-out evaluation protocol. A decreasing training loss
+is evidence of optimization only. Useful image-quality, hardware and latency
+claims require their own accepted evaluation; see [benchmarks](BENCHMARKS.md).
+
+A027 checkpoints contain the full configuration and manifest with canonical JSON
+hashes, model/optimizer/scheduler state, global Python/NumPy/CPU Torch RNG states,
+absolute completed steps, source/protocol hashes, lineage and the next-sample
+cursor `{batch_index, sample_offset}`. The format is bounded, typed JSON plus
+numeric bytes; it does not use pickle. Loading validates but does not mutate the
+model or restore RNGs automatically. Consult the exact payload in
+[`checkpoint.py`](src/repixel/training/checkpoint.py).
+
+For resume, configure the CPU runtime first, reconstruct model/optimizer/data,
+load validated states, then restore the saved RNG states immediately before
+continuing at the saved cursor and absolute step count. Calling `configure_cpu`
+after RNG restoration would overwrite checkpoint progress. Save at a committed
+optimizer boundary with no pending gradients. Custom generators and prefetch
+queues need caller-owned state; they are not captured by A027.
+
+A028 starts with `start_run({**engine_config, "tracking_dir": path}, provenance)`.
+Append `{"status": "running"}` immediately before training, forward actual A026
+callback mappings, save a checkpoint before the terminal event, attach the
+returned checkpoint checksum to the engine result, and call `finish_run` with
+that actual result. A resumed run is a new child preserving its parent's immutable
+history. Never relabel a failed/interrupted result as completed or substitute
+zero for unmeasured memory, compute or billing.
+
+## Focused verification
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest tests/test_reproducibility.py -q -s
+PYTHONPATH=src python -S -m unittest discover -s tests -p test_reproducibility.py -v
+python -m ruff check src/repixel/training/reproducibility.py tests/test_reproducibility.py
+python -m ruff format --check src/repixel/training/reproducibility.py tests/test_reproducibility.py
+```
+
+The standard-library invocation runs import/config/preset checks and explicitly
+skips the two runtime tests. The Ubuntu 24.04 CPU-neural CI profile installs Torch
+and executes both; the ordinary lightweight profile collects them without Torch.
+Local Linux execution is not evidence of a local Ubuntu host or GPU execution.

@@ -59,6 +59,34 @@
       ],
       "host": "Ubuntu 24.04.5, Python 3.12.16, CPU Torch 2.15.0+cpu",
       "limitation": "No GPU execution or reconstruction-quality result."
+    },
+    {
+      "head_sha": "c4f5dfd570f07b8814899c32253ae8fdba1fefc1",
+      "workflow_run_id": 46772648245,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46772648245",
+      "jobs": [
+        {
+          "id": 143089898459,
+          "name": "governance",
+          "conclusion": "success"
+        },
+        {
+          "id": 143089897829,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "torch_install_and_test_steps_executed": true,
+          "pytest_summary": "333 passed, 1 skipped, 729 subtests passed in 11.78s",
+          "skip_reason": "tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable",
+          "actual_multiprocess_torch_tensor_transport": "passed; only recorded skip was optional JSON Schema validator"
+        },
+        {
+          "id": 143089898362,
+          "name": "reference-and-lint",
+          "conclusion": "success"
+        }
+      ],
+      "host": "Ubuntu 24.04.5, Python 3.12.16, CPU Torch 2.15.0+cpu",
+      "limitation": "CPU correctness and local evidence paths only; no GPU or useful reconstruction-quality claim."
     }
   ]
 }

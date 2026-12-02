@@ -1,34 +1,32 @@
-# Next implementation wave and entry gates
+# Next implementation wave
 
-## Final session checkpoint — 2026-12-01
+## Entry gate
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).
+The active owner continuation covers A021–A100, executed by distinct workers in dependency order. A021–A029 are accepted at this checkpoint; A030 clean-checkout integration remains before Wave 3 exit. Read [Handoff](HANDOFF.md), canonical state and the [continuation record](docs/CONTINUATION_80.md). The original twenty-assignment resource pause is historical; the reviewed migration preserves its clock and history.
 
-## Finish Wave 2 first
+Wave 4 requires all A021–A030 accepted, a full source-bound Wave 3 archive, an independently reviewed complete concise handoff, verified next-wave contexts under unchanged limits, and remaining authorized resources. It is not started by this document.
 
-The foundation is accepted; see its [closeout](.agents/reports/handoffs/wave_01_closeout.md). At documentation source `c3655bdf38b5228547e72258d1b494facad8ef0a` on 2026-12-01, seven research topic studies and license coverage are accepted. A019's integrated experiment plan and A020's independent audit still gate research-wave completion. Consult canonical state for later decisions.
+## A031–A040: spatial models and evaluation
 
-Before A021–A030 dispatch, require accepted A019/A020 evidence, a complete Wave 2 archive, a separately reviewed concise context with verified full-archive hash/source revision, unchanged context caps, and sufficient authorized resources. The pinned one-hour wall clock began 21:00:16 UTC; ordinary pause/resume or a new campaign does not renew it. [Handoff](HANDOFF.md) explains the required authorization and reviewed policy migration at exhaustion.
-
-## A021–A030: proposed implementation instructions
-
-These descriptions follow the checked-in registry. A019/A020 findings may justify reviewed refinements before execution; they do not silently change another worker's scope.
-
-| Assignment | Implement | Acceptance evidence |
+| Assignment | Implement | Required evidence |
 | --- | --- | --- |
-| A021 — Acquisition | Manifest-driven, explicitly requested downloads | Dry-run makes no network call; opt-in acquisition rejects checksum errors, unsafe archives and missing license metadata |
-| A022 — Provenance and splits | Licensed artifact manifests and deterministic train/validation/test partitions | Source, attribution, checksum and split identity recorded; duplicate content and split leakage detected |
-| A023 — Paired degradation | Deterministic HR/LR pair generation under the research conventions | Aligned 2x/4x fixtures with valid dimensions; source, seed and degradation parameters preserved |
-| A024 — Synthetic sequences | Bounded images and motion sequences with known depth/vectors | Seeded edges, textures, occlusions and translating objects reproduce exact ground truth; no real-game equivalence claim |
-| A025 — Loaders and augmentation | Optional PyTorch loaders and aligned paired transforms | HR/LR and vector geometry preserved; CPU tests cover seeds, batches, corrupt data and missing optional dependencies |
-| A026 — Training loop | Bounded optimizer updates, accumulation and explicit precision/device controls | Real CPU updates with finite loss; configurable batches/accumulation; unsupported precision rejected clearly |
-| A027 — Checkpoints | Atomic model/optimizer/scheduler/RNG/configuration saves and resume | Interrupted writes preserve the last valid checkpoint; corrupt inputs rejected; resumed CPU control matches declared tolerance |
-| A028 — Experiment lineage | Local run/config/commit/data/timing/metric records | Planned/running/failed/completed states and actual steps remain distinct; resume preserves immutable prior measurements |
-| A029 — Reproducibility and presets | Deterministic controls and documented memory presets | Two seeded CPU runs agree within stated tolerances; nondeterminism disclosed; memory estimates labeled and GPU expense authorized |
-| A030 — Independent acceptance | Clean-checkout dataset/training/resume audit | Synthetic CPU workflow creates a valid checkpoint and traceable record; license gaps, leakage and unsupported hardware claims block acceptance |
+| A031 | Plain24-R native 2x/4x CNN | Finite forward/backward, odd shapes, exact parameter counts and serialized configuration |
+| A032 | Res16x3-R residual feature model | Shape-preserving residual blocks, real gradients and recorded architecture settings |
+| A033 | Shuffle and reconstruction helpers | Exact phase/channel ordering and borders; actual bounded CPU timings; GPU unavailable explicitly |
+| A034 | Classical interpolation baselines | Fixed reference versions, shared input/output geometry and explicit preprocessing |
+| A035 | Spatial PSNR/SSIM protocol | Identity/perturbation fixtures, edge cases, domains, denominators and comparable evidence |
+| A036 | Optional perceptual evaluation | Explicit dependency/weight provenance; no implicit model download; unavailable result when unsupported |
+| A037 | Bounded spatial training composition | Genuine CPU updates and checkpoint/resume; long experiments require separate opt-in |
+| A038 | Checkpoint-backed spatial inference | Actual accepted checkpoint loading, tile/border behavior and explicit unsupported/corrupt input errors |
+| A039 | Fair spatial benchmark | Shared split/checkpoint/protocol identities, measured quality and CPU timing with sample counts |
+| A040 | Independent end-to-end audit | Clean-checkout actual training/inference/evaluation and accurate maturity limits |
 
-## Evidence boundary
+The exact scopes, dependencies and acceptance criteria remain in `.agents/config/agent_registry.yaml`. Critical shared APIs must be agreed before parallel editing; a worker does not silently widen another worker's scope.
 
-[Research](RESEARCH.md) supplies the current specifications and license decisions. No acquisition is implied by reading a source, citing a paper, or accepting its research note. Record the exact data/weight license and checksum before an explicitly approved download.
+## Frozen numerical contract
 
-Future CPU smoke training would establish bounded plumbing and optimizer behavior, not useful reconstruction quality. Held-out quality, temporal stability, hardware compatibility and latency need their own [training](TRAINING.md) and [benchmark](BENCHMARKS.md) evidence. No implementation or completed Wave 3 assignment is claimed by this plan.
+Use `ReplicateResidual-SDR-v1` in `research/implementation_spec.md`. Stored samples are CHW FP32 linear SDR RGB; batches are NCHW. Native scales are 2 and 4. Inputs lie in [0,1], while predictions remain unclipped for loss and evaluation. Paired LR is the float64 nonoverlapping mean of stored FP32 HR, cast to FP32, with explicit bottom/right crop metadata.
+
+Both selected neural candidates use replication padding before every learned 3x3 convolution and add the same half-pixel bilinear RGB baseline. Plain24-R has 13,692/21,504 parameters at 2x/4x; Res16x3-R has 16,108/21,328. Non-head weights use the frozen normal initialization and zero biases; residual head weights and biases start at zero. Initial output must equal the baseline. The first head update precedes meaningful trunk gradients, so a test must not falsely require nonzero trunk gradients at initialization.
+
+Original synthetic CPU checks establish implementation behavior only. Useful reconstruction quality, representative held-out scenes, temporal stability, hardware acceleration and real-time claims need their own measured evidence. Optional metric weights, external data and paid/GPU work remain subject to their explicit authorization and provenance gates.

@@ -1,50 +1,44 @@
 # Project status
 
-## Continuation in progress — 2026-12-01
+## Active continuation
 
-**28/100 assignments accepted.** Nine of the requested eighty distinct workers have been dispatched. A021–A028 are independently accepted: source and split validation, exact paired degradation, original synthetic fixtures, aligned loading/augmentation, real bounded CPU training, atomic exact-resume checkpoints, and immutable local experiment history. Seed controls and resource presets are in progress, followed by a clean-checkout integration audit. The reviewed continuation preserves the original campaign history. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The dated checkpoints below are historical.
+**29/100 assignments accepted.** Ten distinct continuation workers have been dispatched. A021–A029 are accepted, including verified seeded CPU controls and disabled, explicitly estimated GPU resource proposals. A030 is independently auditing the complete data/training/checkpoint/lineage workflow before the spatial-model wave. Canonical state is authoritative for later progress; registration, dispatch, authored completion and independent acceptance remain different records.
 
+| Wave | State at this checkpoint | Scope |
+| --- | --- | --- |
+| 1: A001–A010 | Accepted, transition reviewed | Engineering foundation and governance |
+| 2: A011–A020 | Accepted, transition reviewed | Numerical, architecture, temporal and provenance research |
+| 3: A021–A030 | Nine accepted; final audit pending acceptance | Data, CPU training, recovery and evidence |
+| 4–10: A031–A100 | Pending | Spatial/temporal models, runtime, renderer/SDK, robustness and final audits |
 
-## Final session checkpoint — 2026-12-01
+## Current capability
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).
+The data toolkit validates full source/license/attribution/content/split records, generates original spatial and analytic temporal fixtures, builds exact native 2x/4x LR/HR pairs, and loads/augments aligned tensors. Source identity and runtime-transformed samples remain distinct. External acquisitions remain blocked under the current approved data scope.
 
-## Dated checkpoint — 2026-12-01
+The training engine performs real CPU FP32 MSE updates with accumulation, cooperative cancellation and accurate actual-step accounting. Atomic pickle-free checkpoints include model/optimizer/scheduler/RNG, a mid-input-batch cursor, and embedded config/manifest/source identities. Deterministic uninterrupted, repeated and resumed scalar runs agree exactly in the tested environment. Immutable run records preserve terminal state, parent checkpoint lineage, prior measurements, UTC/monotonic timing and explicit unknown usage.
 
-This documentation checkpoint uses source `c3655bdf38b5228547e72258d1b494facad8ef0a` and canonical state revision 39. That snapshot has accepted A001–A018: the independently audited foundation, seven topic studies, and their research-license review. A019's experiment integration and A020's independent research audit are not accepted in that snapshot. This is not a Wave 2 completion claim. Later results must be read from canonical state and the corresponding closeout evidence.
+These are experimental CPU data/training capabilities. No complete learned RePixel architecture or useful-quality trained model, temporal reconstruction backend, Vulkan inference engine, renderer, or game integration is accepted yet. Analytic motion fixtures are not a temporal reconstruction implementation. Existing C/C++ code still validates buffer layouts rather than processing pixels.
 
-The [accepted Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) records the combined implementation checks, independent audit, full archive, concise handoff, source revision, and verified context hashes. Earlier pending-foundation wording in historical worker reports remains historical. [Research](RESEARCH.md) indexes the accepted topic notes and license register.
+## Verification and evidence
 
-## Implemented capability
+The [published twenty-eight-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/c4f5dfd570f07b8814899c32253ae8fdba1fefc1) passed [Ubuntu 24.04 CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46772648245), including actual CPU PyTorch execution. That job passed 333 tests and 729 subtests, with only the optional JSON Schema validator skipped. The lightweight profile passed with explicitly skipped Torch-dependent tests. Standard-library governance passed 145 tests. Local integrated verification passed 333 tests and 729 subtests with one explicit sandbox AF_UNIX transport skip; hosted multiprocess Torch transport executed successfully.
 
-The foundation provides persistent campaign state, dependency/scope scheduling, report/review gates, pinned policy, explicit trusted local command execution, durable reservations/settlement, cancellation, conservative orphan recovery, reproducible state views, bounded context, and proposal-only workflow improvement. Its native C/C++ API validates CPU buffer layouts; it does not process pixels or run a model.
-
-Research now supplies sampling, CNN/residual, upsampling, attention, temporal, flow/antialiasing, depth/HDR, and provenance specifications. These are research outputs. Tiny CPU PixelShuffle/indexing checks support their worked examples only.
-
-At the historical checkpoint below there was no dataset or training pipeline. The current continuation has accepted the A021–A026 data pipeline and bounded CPU training engine. No complete trainable RePixel model, accepted resumable checkpoint workflow, temporal reconstruction implementation, Vulkan inference, renderer, or graphics quality/performance result is yet accepted. This refresh does not change the capability matrix or any maturity rating. The [CPU environment record](.agents/reports/benchmarks/environment-current-cpu.json) describes Debian 13, Python 3.12.16 and PyTorch 2.15.0+cpu, with no available CUDA/device paths; Ubuntu 24.04 remains the CI target.
-
-## Sources of current progress
+The execution host is Linux Debian 13 with Python 3.12.16 and CPU Torch 2.15.0+cpu. CPU checks do not establish GPU availability, cross-device compatibility, real-time performance or useful reconstruction quality. [Hosted CI records](.agents/reports/audits/continuation-hosted-ci.json) and [local checks](.agents/reports/audits/continuation-28-checks.json) retain exact source/run boundaries.
 
 | Record | Meaning |
 | --- | --- |
-| `.agents/state/project_state.json` | Canonical attempts, reports/reviews, policy, clock and local execution ledger |
-| `.agents/config/agent_registry.yaml` | Planned scopes, dependencies and acceptance criteria; registration is not execution |
-| `.agents/reports/agents/` and `.agents/reports/audits/` | Actual author evidence and independent decisions for named revisions |
-| `.agents/reports/handoffs/` | Accepted full archives, concise contexts, source snapshots and closeouts |
-| `export-state` output | Derived task/agent/wave views carrying canonical revision and digest |
+| `.agents/state/project_state.json` | Canonical attempts, report snapshots/reviews, policy, original clock and local accounting |
+| `.agents/config/agent_registry.yaml` | Planned scopes, dependencies and acceptance criteria |
+| `.agents/reports/dispatch/continuation_80.json` | Genuinely spawned continuation workers; dispatch alone is not acceptance |
+| `.agents/reports/agents/` and `.agents/reports/audits/` | Actual author evidence and independent source-bound decisions |
+| `.agents/reports/handoffs/` | Full wave archives, concise contexts, source snapshots and closeouts |
+| `.agents/reports/audits/continuation-publications.json` | Exact worker-file mappings to accessible GitHub source checkpoints |
 
-```bash
-python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state
-python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state
-```
+## Current gate and limits
 
-Do not treat local-command counts, planned identities, submitted execution reports, and accepted assignments as interchangeable. External/session token usage, worker compute and provider billing remain unknown; zero owned-local ledger charges do not establish zero external usage.
+Finish A030, independently accept all ten Wave 3 assignments, then review the full/concise handoff and every next-wave context before spatial-model dispatch. The [continuation migration](.agents/config/continuation_20261201.json) extends the original campaign to 43,200 total wall seconds and 14,400 owned-local command seconds while preserving history. Context caps and three-worker concurrency remain unchanged; API/GPU allowances remain zero. [Handoff](HANDOFF.md) gives the active clock and continuation procedure.
 
-## Immediate gate and budget
-
-A019 must reconcile the accepted studies into falsifiable experiments and implementation prerequisites. A020 must independently review that integrated specification. Only then may the coordinator accept the full Wave 2 archive and reviewed concise context, verify source/hash bindings under unchanged limits, and consider A021–A030 within the available budget.
-
-The pinned 3,600-second wall clock started at 2026-12-01 21:00:16 UTC. Its nominal limit is approximately 22:00:16 UTC; inspect live state before dispatch. Pausing, resuming, restarting, or creating another campaign is not authorization to reset this work's allowance. Exhaustion requires user-authorized, separately reviewed policy migration with history preserved, not ordinary resume. See [Handoff](HANDOFF.md).
+External/session token usage, worker compute and billing remain unknown. A zero owned-local ledger charge does not mean zero session resource use. Current acceptance is not a production-readiness claim. The versioned capability matrix is a dated earlier assessment; A097 will reassess all subsystems against the final implementation evidence.
 
 ## Maturity definitions
 
@@ -65,8 +59,6 @@ The user mandate names ten levels. The following evidence interpretation governs
 
 These are evidence requirements for RePixel, not assertions that the current code satisfies them.
 
-## Publication and historical evidence
+## Historical checkpoints
 
-[PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) was merged after explicit owner authorization. Main is the only branch; the merged review branch was deleted after ancestry and exact-tree checks. The [main integration record](docs/MAIN_INTEGRATION.md) preserves the merge and CI references. This publication step leaves the campaign at 20 accepted assignments and does not promote product maturity.
-
-The [workspace incident](.agents/reports/audits/workspace_recovery.md), [hosted checkpoints](.agents/reports/audits/hosted-ci-checkpoints.json), and Wave 1 closeout preserve earlier results at their actual revisions. The coordinator must record subsequent integration/closeout hashes rather than reattribute old passes to new source.
+The original twenty-assignment pause, accepted research handoff and earlier foundation results remain in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md), [Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) and [main integration record](docs/MAIN_INTEGRATION.md). They retain their original source/time/resource boundaries. The owner subsequently authorized this continuation; the reviewed migration and ongoing source-bound records document that change without rewriting history.

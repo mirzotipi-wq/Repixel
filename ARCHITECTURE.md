@@ -2,9 +2,9 @@
 
 ## Scope and architectural decision
 
-RePixel has two separate concerns: an engineering control system and a future graphics reconstruction implementation. The currently inspected control system is real executable Python code. The graphics package is an initial namespace, and neural, temporal, and GPU subsystems remain future work. Architectural choices follow the [Linux-reference-first decision](.agents/intelligence/architectural_decisions/0001-linux-reference-first.md); the [ADR index](docs/adr/README.md) explains how to extend it.
+RePixel contains an engineering control system and an experimental data/CPU-training toolkit for future graphics reconstruction. Both are executable Python implementations. Complete learned spatial models, temporal reconstruction and GPU inference remain future work at the A021–A028 checkpoint. Architectural choices follow the [Linux-reference-first decision](.agents/intelligence/architectural_decisions/0001-linux-reference-first.md); the [ADR index](docs/adr/README.md) explains how to extend it.
 
-This document describes the recovered core reviewed at `0de0b25` and the context/handoff source integrated at `d7b4db0`. A009 adds the local execution, pinned policy and derived-view integration described below; its author report and integration audit await independent acceptance. See [Project status](PROJECT_STATUS.md) for the current integration boundary.
+The control-system contracts below originated in the recovered foundation and are independently accepted through A010. Research is accepted through A020, and the current data/training contracts through A028. Historical source-bound reports remain authoritative for their original checks. See [Project status](PROJECT_STATUS.md) for subsequent integration and capability boundaries.
 
 ## Source and responsibility map
 
@@ -22,7 +22,8 @@ This document describes the recovered core reviewed at `0de0b25` and the context
 | [context_builder.py](.agents/orchestration/context_builder.py) | Repository-confined, budgeted source snippets and prior-handoff context | Token counts are estimates; no execution or task completion |
 | [wave_manager.py](.agents/orchestration/wave_manager.py) | Build evidence summaries and block incomplete wave handoffs | Readiness does not promote tasks or authenticate reviewers |
 | [report_assignment.py](scripts/report_assignment.py) | Validate required report fields and render Markdown | Structural report validation is not independent acceptance |
-| [src/repixel](src/repixel/__init__.py) | Reusable graphics-package namespace and version | No implemented neural reconstruction API at this baseline |
+| [src/repixel/data](src/repixel/data) | Source/split validation, original fixtures, exact degradation, injected loading and aligned augmentation | Original CPU synthetic scope; no approved external acquisition |
+| [src/repixel/training](src/repixel/training) | Injected CPU updates, explicit checkpoint recovery and immutable local tracking | Composition is caller-owned; no complete learned RePixel model or GPU training |
 | [pyproject.toml](pyproject.toml) | Python package metadata and optional dependency groups | Declaring an optional dependency does not implement its feature |
 
 The registry defines planned scopes. The shared resource policy is normalized and pinned in canonical state; the local adapter enforces its allocation and command bounds. External/manual execution remains outside local metering. The improvement modules, native CPU buffer contract and CI definitions are integrated source; inspect their actual reports and independent acceptance for verified behavior. Directory names and planned scopes alone do not establish availability.
@@ -68,6 +69,20 @@ The three exported state views derive from one canonical revision and hash. Thei
 The recovered context integration exposes `build_context(root, task, files=None, ...)`. It confines source reads to repository files, records source hashes and truncation, and bounds serialized context size. Its token estimate is the ceiling of compact JSON UTF-8 bytes divided by four; this is not provider token billing. Directory/glob scopes are not expanded automatically. A later-wave task requires the immediately preceding complete handoff to fit in full; it is not silently truncated.
 
 The wave module exposes `build_handoff`, `write_handoff`, and `require_wave_complete`. It prefers preserved report snapshots from canonical state, carries forward limitations and debt, and reports blockers for missing or unresolved acceptance evidence. Written artifacts use `.agents/reports/handoffs/wave_NN.json` and `.md`. A ready-for-review handoff is an evidence package, not an automatic state transition or proof of independent review. These helpers have no standalone campaign-execution CLI; the coordinator or reviewed integration calls them explicitly.
+
+## Data and CPU training composition
+
+A022 defines the complete `SampleRecord-v1` envelope and canonical array identity. Source/license/attribution/generator information and source-disjoint splits are metadata contracts; validating a manifest does not read its referenced files. A025's injected loader verifies the supplied canonical dtype, shape and exact bytes before producing CPU tensors. The loader callback owns safe path resolution and decoding. Stored arrays are CHW and batches NCHW, with one metadata record per member.
+
+A023 implements the selected native 2x/4x degradation: crop bottom/right to aligned dimensions, average each block in float64 from stored FP32 HR, and store FP32 LR. A024 provides original spatial patterns and analytic temporal scenes. Temporal point sampling has a distinct protocol; its sequence-level source manifest is immutable across frames. Extents use [W,H], viewport origins [x,y], and crop/degradation coordinates [H,W]/[y,x]. A025 transforms paired arrays and temporal vectors/masks/jitter together while retaining original storage references and provenance.
+
+A026 receives the model, optimizer and batch iterable explicitly. It accepts exactly the seven engine configuration keys documented in `training/engine.py`; the selected path is CPU FP32 MSE. It splits input batches into microbatches and divides accumulated summed squared-error gradients by the actual target element count, including short final groups. Cancellation or timeout discards unfinished accumulation. A returned optimizer step is counted immediately, even if a subsequent check or callback fails. An optimizer exception can leave an uncertain state; the engine does not claim rollback. Operation-boundary deadlines are cooperative, so a caller-owned process supervisor is needed for hard enforcement.
+
+The engine does not invoke checkpoint or tracking code. The composition owner creates the run, forwards step callbacks, saves explicit state at a committed optimizer boundary, and records the terminal engine result. A027's atomic bounded checkpoint contains typed JSON/base64 CPU state with embedded full configuration/manifest, source hashes, RNG, progress and `{batch_index,sample_offset}`. The returned checkpoint identity hashes the body, not the complete file. Loading validates and returns data without mutating model, optimizer, scheduler or RNG. The caller reconstructs objects and data position before restoring RNG and continuing; pending gradients and worker-prefetch queues are not captured.
+
+A028 stores immutable planned/running/terminal events in a local hash chain. Its semantic configuration excludes the storage directory; the absolute run directory remains part of the persistent run identity. A child resume requires a terminal parent, matching actual steps and checkpoint hash, and unchanged source/config/protocol/manifest identities. Final results preserve updates missed by a deadline callback. Measurements retain their clock domain, and unmeasured usage stays null with a reason. These integrity checks do not authenticate a caller's measurements or the contents of a separately referenced checkpoint.
+
+These modules support original scalar CPU correctness tests and exact same-environment resumption. They do not establish useful learned reconstruction quality, temporal accumulation, GPU execution or real-time performance.
 
 ## Graphics boundaries and implemented native contract
 

@@ -1,59 +1,59 @@
 # RePixel
 
-## Continuation in progress — 2026-12-01
+RePixel is a Linux research project building vendor-independent neural graphics reconstruction. It currently provides an auditable engineering system and an executable data/CPU-training toolkit. Ubuntu 24.04 is the CI target; local host details are recorded with each result.
 
-**28/100 assignments accepted.** Nine of the requested eighty distinct workers have been dispatched. A021–A028 are independently accepted: source and split validation, exact paired degradation, original synthetic fixtures, aligned loading/augmentation, real bounded CPU training, atomic exact-resume checkpoints, and immutable local experiment history. Seed controls and resource presets are in progress, followed by a clean-checkout integration audit. The reviewed continuation preserves the original campaign history. See [continuation method and evidence](docs/CONTINUATION_80.md) and canonical state for live progress. The dated checkpoints below are historical.
+## Active continuation
 
+**29/100 assignments accepted.** Ten distinct continuation workers have been dispatched. A021–A029 are accepted, including verified seeded CPU controls and disabled, explicitly estimated GPU resource proposals. A030 is independently auditing the complete data/training/checkpoint/lineage workflow before the spatial-model wave. Canonical state is authoritative for later progress; registration, dispatch, authored completion and independent acceptance remain different records.
 
-## Final session checkpoint — 2026-12-01
+`main` is the only repository branch. Each worker uses a scoped detached checkout; tested changes receive an independent report-bound review before integration. The original twenty-assignment pause and previous research/foundation evidence remain preserved in the [wave closeouts](.agents/reports/handoffs/).
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).
+## Implemented capabilities
 
-RePixel is a Linux research project working toward vendor-independent neural graphics reconstruction. The current implementation is an auditable engineering foundation: persistent campaigns, dependency-aware scheduling, bounded local command execution, review gates, context/handoff tools, and a small native image-buffer contract.
+| Subsystem | Executable scope |
+| --- | --- |
+| Campaign governance | Persistent state, dependency/scope scheduling, independent report acceptance, bounded context and reviewed wave handoffs |
+| Trusted local execution | Pinned resources, durable reservations/settlement, cancellation and explicit recovery; external/session usage remains unmeasured |
+| Data identity and acquisition | Approved original-local acquisition checks, exact content hashes, source/license/attribution validation and split-leakage rejection |
+| Synthetic data | Original bounded spatial patterns and analytic translating scenes with known motion, depth and visibility |
+| Paired loading | Exact native 2x/4x box-mean degradation, aligned augmentation, optional CPU Torch datasets, batching and reproducible workers |
+| CPU training | Real FP32 optimizer updates, weighted gradient accumulation, cooperative cancellation/deadlines and accurate failure counts |
+| Checkpoint recovery | Bounded pickle-free atomic files with model/optimizer/scheduler/RNG/cursor and source/config/manifest identities; exact CPU resume tests |
+| Experiment history | Immutable planned/running/terminal records, measured clock domains, actual steps and parent checkpoint lineage |
+| Native SDK foundation | C/C++ CPU buffer-layout validation and explicit capability flags; no native image processing yet |
 
-**There is no released trained model, validated reconstruction-quality result, temporal reconstruction implementation, real-time Vulkan inference engine, or renderer.** The current Python data and CPU training APIs are experimental implementations; complete model training and inference remain pending. See [Project status](PROJECT_STATUS.md) for the implemented scope and [Roadmap](ROADMAP.md) for evidence required to advance it.
+There is no released trained RePixel model, useful reconstruction-quality result, temporal reconstruction backend, real-time Vulkan inference, renderer, or game integration at this checkpoint. Tiny scalar CPU training establishes numerical behavior and recovery plumbing. It does not establish image quality or hardware performance.
 
-## What is implemented
+## Verified checkpoints
 
-- A registry of 100 planned assignments across ten waves, with allocations, actual execution evidence, and independently accepted work recorded separately.
-- Durable canonical campaign state, dependency/scope scheduling, report snapshots, review promotion, interruption, and resumption.
-- Explicit `run-local` execution of one trusted argument-vector command with a pinned resource policy, durable reservations, bounded output, cancellation, settlement, and conservative orphan recovery.
-- Reproducible task, agent, and wave exports derived from a named canonical revision and hash.
-- Bounded repository context, evidence-based handoff helpers, and workflow-improvement proposals that require separate review before activation.
-- Original synthetic image and temporal fixtures, exact paired downsampling, source/content hashes, split-leakage checks, and aligned tensor loading/augmentation.
-- A bounded CPU training engine with genuine optimizer updates, weighted gradient accumulation, cooperative cancellation/deadlines, and explicit failed-update accounting.
-- C/C++ CPU buffer-layout validation and Ubuntu 24.04 CI configuration. The native API does not process images or execute a neural model.
+The [twenty-eight-assignment source checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/c4f5dfd570f07b8814899c32253ae8fdba1fefc1) passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46772648245): standard-library governance, the lightweight reference profile, and actual CPU PyTorch tests. The CPU-neural job passed **333 tests and 729 subtests**; its only skip was the optional JSON Schema validator. Actual multiprocess tensor loading ran on the hosted runner. Source-bound details and later results live in [CI evidence](.agents/reports/audits/continuation-hosted-ci.json).
 
-The foundation passed independent implementation and handoff/context review; the [Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) preserves its exact evidence. Seven topic studies and their license review are also accepted and indexed in [Research](RESEARCH.md). A019's integrated experiment specification and A020's independent audit still gate Wave 2 completion; consult live state for subsequent acceptance.
+Local verification of that checkpoint also passed 333 tests and 729 subtests, with one explicit AF_UNIX tensor-transport skip caused by the local sandbox. Local two-worker NumPy transport and single-process Torch batching passed. [Continuation checks](.agents/reports/audits/continuation-28-checks.json) preserve the exact command and host boundary.
 
-There is **no configured external LLM provider and no automatic recurring execution**. Starting a campaign or claiming a task does not launch an agent. `run-local` observes owned local process time; manual/external worker usage remains unmeasured. Trusted child programs retain their ordinary account permissions: this is not a filesystem, network, GPU, or provider-billing sandbox. [Architecture](ARCHITECTURE.md), [Development](DEVELOPMENT.md), and [Security](SECURITY.md) define these boundaries.
+## Work with the repository
 
-## First checks
-
-Use Python 3.12 or newer on Linux. Ubuntu 24.04 LTS is the required development and CI target; record the actual host separately.
+Use Python 3.12 or newer and the pinned dependency profiles in [Development](DEVELOPMENT.md). NumPy/Pillow support lightweight references; PyTorch is optional for neural/training execution. No external dataset or pretrained weight is acquired implicitly.
 
 ```bash
-python3 --version
-python3 .agents/orchestration/orchestrator.py --help
-python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v
 python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state
 python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state
+python3 -m unittest discover -s .agents/tests -p 'test_*.py' -v
 ```
 
-A missing state directory requires investigation before initialization. [Handoff](HANDOFF.md) supplies continuation commands, and [Development](DEVELOPMENT.md) covers installation, native builds, local execution, and recovery.
+For implementation work, read [AGENTS.md](AGENTS.md), [Handoff](HANDOFF.md), and the exact registry assignment. Do not initialize replacement state when an existing campaign is present. See [Training](TRAINING.md), [experiment tracking](experiments/README.md), and [synthetic data](datasets/synthetic/README.md) for API contracts and limitations.
 
 ## Project memory
 
 | Need | Source |
 | --- | --- |
-| Actual capability and acceptance | [Project status](PROJECT_STATUS.md), canonical state, reports and reviews |
-| Resume or prepare the next wave | [Handoff](HANDOFF.md), [Next wave](NEXT_WAVE.md) |
-| Plan research and experiments | [Research](RESEARCH.md), [Training](TRAINING.md), [Benchmarks](BENCHMARKS.md) |
-| Inspect limits and decisions | [Known issues](KNOWN_ISSUES.md), [Technical debt](TECHNICAL_DEBT.md), [Lessons](LESSONS_LEARNED.md) |
-| Make a scoped contribution | [Contributing](CONTRIBUTING.md), [AGENTS](AGENTS.md), [Campaign requirements](docs/CAMPAIGN_REQUIREMENTS.md) |
+| Actual acceptance and capability | [Project status](PROJECT_STATUS.md), canonical state, worker reports and independent reviews |
+| Continue the current work | [Handoff](HANDOFF.md), [Next wave](NEXT_WAVE.md), [continuation record](docs/CONTINUATION_80.md) |
+| Numerical and provenance specifications | [Research](RESEARCH.md), [implementation contract](research/implementation_spec.md), [license register](research/license_register.json) |
+| Experiments and evaluation | [Training](TRAINING.md), [Benchmarks](BENCHMARKS.md), [experiment history](experiments/README.md) |
+| Boundaries and remaining work | [Security](SECURITY.md), [Known issues](KNOWN_ISSUES.md), [Technical debt](TECHNICAL_DEBT.md), [Roadmap](ROADMAP.md) |
 
-The owner authorized [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1), which is now merged into `main`. The merged review branch was deleted after verifying that its entire history and identical file tree were preserved. Main is the only branch and the destination for future reviewed work. [Handoff](HANDOFF.md) records continuation and the pinned campaign wall-budget boundary; pause/resume or a new campaign must not reset that allowance.
+There is no configured external LLM provider or recurring execution service. Current independent workers are explicitly launched by the coordinator in this session. Trusted child programs retain their normal account permissions; the repository orchestrator is not a filesystem, network, GPU or billing sandbox.
 
 ## License
 
-Original project code is [Apache-2.0](LICENSE). Datasets, pretrained weights, papers, dependencies, and other external material retain their own terms. Consult the [third-party policy](third_party/README.md) and [license inventory](third_party/licenses.json) before acquisition or redistribution. No dataset or pretrained model is bundled by this foundation.
+Original project code and original generated fixtures are [Apache-2.0](LICENSE). External papers, dependencies, datasets and weights retain their own terms. Consult the [third-party policy](third_party/README.md) and [license inventory](third_party/licenses.json) before acquisition or redistribution. No external dataset or pretrained model is bundled.

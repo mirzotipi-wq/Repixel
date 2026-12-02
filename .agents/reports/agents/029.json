@@ -1,0 +1,183 @@
+{
+  "agent_id": "029",
+  "specialization": "CPU reproducibility and resource presets",
+  "objective": "Implement configure_cpu, runnable conservative CPU settings and disabled estimated GPU presets.",
+  "initial_repository_state": {
+    "worker": "/root/a029",
+    "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a029",
+    "base": "00c8845eaf172e7a0b4afaee63d9edea9f1e0c3c",
+    "status": "Clean detached checkout; A021\u2013A028 accepted."
+  },
+  "context_received": [
+    "Read AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, wave_02_closeout.md, docs/CONTINUATION_80.md, exact A029 registry entry and complete assigned context.",
+    "Inspected A026 engine/base config, A027 checkpoint payload and A028 tracking/experiments documentation.",
+    "Same worker/attempt continued after the environment update; original campaign history and reviewed continuation remain unchanged."
+  ],
+  "problems_investigated": [
+    "Once-only inter-op thread control, CPU-only RNG seeds, actual deterministic flags, startup hash semantics, optional dependency absence and unmeasured memory."
+  ],
+  "research_conducted": [
+    "Inspected installed Torch manual_seed source and set_num_interop_threads documentation; used accepted model research for parameter accounting. No external acquisition."
+  ],
+  "decisions": [
+    "Seed global Python, legacy NumPy and default CPU Torch RNGs lazily.",
+    "Skip inter-op setter when actual setting matches; incompatible locked changes fail before other settings/RNGs mutate.",
+    "Validate threads in 1..64 before importing/mutating runtime, following coordinator feedback.",
+    "Record observed host/software/controls; leave effective startup hash seed and unmeasured limits unknown.",
+    "Use two separate four-update A026 unit fixtures; keep GPU entries disabled and explicitly authorization-gated."
+  ],
+  "alternatives_considered": [
+    "Rejected all-device torch.manual_seed, unconditional inter-op resets, runtime hash-seed claims and unmeasured GPU-fit claims."
+  ],
+  "tools_used": [
+    "functions.exec, exec_command, apply_patch, write_stdin, Python, pytest, unittest, Ruff, Git and repository report/scope scripts."
+  ],
+  "files_created": [
+    "src/repixel/training/reproducibility.py",
+    "configs/training/resource_presets.json",
+    "tests/test_reproducibility.py",
+    ".agents/reports/agents/029.json",
+    ".agents/reports/agents/029.md"
+  ],
+  "files_modified": [
+    "TRAINING.md"
+  ],
+  "implementation_details": [
+    "configure_cpu(seed, *, threads=1, deterministic=True) validates, applies and reads back CPU settings; missing dependencies raise explicitly.",
+    "CPU preset contains exactly the seven accepted A026 config fields and zero loader workers.",
+    "Four GPU capacity proposals disclose heuristic tensor accounting, omitted allocations and null total/measured peak VRAM.",
+    "Tests exercise stdlib imports, invalid settings, optional dependencies, actual thread/deterministic controls and two fresh real training runs."
+  ],
+  "reasoning": [
+    "Read-back controls and actual optimizer changes support narrow reproducibility evidence. Fresh processes isolate irreversible inter-op settings from other tests."
+  ],
+  "commands_executed": [
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/training/reproducibility.py tests/test_reproducibility.py",
+    "timeout 90s env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest tests/test_reproducibility.py -q -s",
+    "PYTHONPATH=src python3 -S -m unittest discover -s tests -p test_reproducibility.py -v",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/training/reproducibility.py tests/test_reproducibility.py",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/training/reproducibility.py tests/test_reproducibility.py",
+    "git diff --check",
+    "python3 scripts/report_assignment.py .agents/reports/agents/029.json",
+    "git diff --cached --check",
+    "python3 scripts/validate_scope.py A029 00c8845eaf172e7a0b4afaee63d9edea9f1e0c3c HEAD"
+  ],
+  "tests_executed": [
+    "Focused pytest with optional CPU Torch installed.",
+    "Standard-library unittest with -S.",
+    "Ruff lint, Ruff format check and Git whitespace checks."
+  ],
+  "test_results": [
+    {
+      "pytest": "6 passed; 24 subtests passed in 10.15 seconds.",
+      "stdlib": "6 tests in 0.024 seconds: 4 passed, 2 explicit optional-runtime skips.",
+      "ruff": "Lint and format checks passed; two files already formatted.",
+      "whitespace": "Passed.",
+      "scope": "Passed: exactly six allocated files and no violations on authored snapshot before this report-only finalization; final commit checked again for coordinator handoff."
+    }
+  ],
+  "benchmark_methodology": [
+    "Numeric correctness fixture, not a quality/performance benchmark. Two fresh processes, seed 2026, CPU FP32, one intra/inter-op thread, four SGD(0.1) updates each through A026.",
+    "Original inline phase formulas use Torch-random initialization, Python-random backgrounds and NumPy-random amplitudes. Compare initial/final/every committed parameter and losses at atol=1e-8, rtol=0.",
+    "Each subprocess has a 30-second timeout; outer command has a 90-second timeout. Different-seed control only samples RNGs; no P0 rerun."
+  ],
+  "benchmark_results": {
+    "environment": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "torch": "2.15.0+cpu",
+      "system": "Linux",
+      "kernel": "6.18.64",
+      "distribution": "Debian GNU/Linux 13 (trixie)",
+      "machine": "x86_64",
+      "logical_cpus": 9,
+      "affinity_cpus": 9,
+      "intra_op_threads": 1,
+      "inter_op_threads": 1,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": false,
+      "seed": 2026,
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED_environment": "2026",
+      "effective_hash_seed": null,
+      "cuda_build": null,
+      "gpu_runtime_probed": false
+    },
+    "completed_steps_each_run": 4,
+    "initial_parameter_each_run": 0.002519153291359544,
+    "final_parameter_each_run": 0.030195511877536774,
+    "committed_parameters_each_run": [
+      0.011667369864881039,
+      0.021240437403321266,
+      0.025347942486405373,
+      0.030195511877536774
+    ],
+    "losses_each_run": [
+      0.0020922463801172045,
+      0.002291089751654201,
+      0.0004217899663166867,
+      0.0005874729508327113
+    ],
+    "engine_elapsed_seconds": [
+      0.00840145000074699,
+      0.0024703460003365763
+    ],
+    "data_sha256_each_run": "3930dcfeebb82131191d0d78480526c261660b831587d1ffce9fb569d6082ebb",
+    "atol": 1e-08,
+    "rtol": 0,
+    "maximum_absolute_difference": 0,
+    "measured_peak_rss_bytes": null,
+    "measured_peak_vram_bytes": null
+  },
+  "problems_encountered": [
+    "Coordinator requested narrowing the initial broad thread bound to 64; applied and verified.",
+    "Inherited anyio plugin emitted one pytest deprecation warning."
+  ],
+  "failed_approaches": [
+    "Initial duplicate delete/add TRAINING.md patch was rejected without changes; corrected.",
+    "Guessed training documentation paths were absent; inspected accepted module/experiments documentation.",
+    "Environment update cleared in-memory tool evidence; report uses the exact already-returned test output, without rerunning training."
+  ],
+  "limitations": [
+    "Only the original CPU fixture and recorded local stack establish measured repeatability; no cross-version/hardware guarantee.",
+    "Custom generators, loader state and NumPy BLAS pools require caller controls.",
+    "Settings are process-global and not transactional; successful inter-op changes cannot be rolled back.",
+    "Memory ceilings are advisory, peaks unmeasured and engine wall limits cooperative.",
+    "No GPU job, P0 acceptance, quality result or external usage/billing measurement."
+  ],
+  "technical_debt": [
+    "GPU-capable implementation and authorized measured profiling remain prerequisites to enabling GPU recipes.",
+    "A030 owns integrated training/checkpoint/tracking acceptance."
+  ],
+  "next_tasks": [
+    "Coordinator reviews and integrates the scoped commit.",
+    "A030 runs the separate integrated acceptance checks."
+  ],
+  "handoff_instructions": [
+    "Configure CPU before constructing model/data; attach returned environment to A028 provenance.",
+    "Pass only seven-key engine_config to A026/A027. Restore checkpoint RNGs after construction/configuration, immediately before resumed work.",
+    "Keep GPU presets disabled and preserve actual result/checkpoint lineage and unknown measurements."
+  ],
+  "next_acceptance_criteria": [
+    "Independent coordinator review and final six-file scope check; authored completion is not acceptance.",
+    "A030 separately verifies end-to-end dataset, checkpoint and tracking behavior."
+  ],
+  "commit_references": [
+    "Base 00c8845eaf172e7a0b4afaee63d9edea9f1e0c3c; coordinator records final source/integration SHA separately."
+  ],
+  "completion_evidence": [
+    {
+      "worker": "/root/a029",
+      "source_sha256": {
+        "src/repixel/training/reproducibility.py": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316",
+        "configs/training/resource_presets.json": "5733163a5c364b3bd56a92b0e652a82a83e52424855775b3e0873bc82bea5ed9",
+        "tests/test_reproducibility.py": "f28fcf2f2d5135e34e092f12b948c82a4ef49eeac329cc8de175738d4d9cd195",
+        "TRAINING.md": "9722ee4bce1c65a441d4cbc0330cc22ed257c1a85e1d207a00d6209b04f038b7"
+      }
+    }
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

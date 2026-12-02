@@ -3,8 +3,8 @@
 The owner requested eighty agents on 2026-12-01 to complete the eighty assignments
 that remained unaccepted after A001–A020. The coordinator is executing that request
 in dependency order with three concurrent workers, the available worker capacity.
-Each assignment has a distinct spawned worker, scoped implementation, recorded
-tests, and an independent coordinator review. Registration or dispatch alone does
+Each assignment receives a distinct spawned worker, scoped implementation,
+recorded tests, and an independent coordinator review before acceptance. Registration or dispatch alone does
 not count as acceptance.
 
 ## Authorization and preserved history

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "default": "cpu_smoke",
+  "memory_estimate_assumptions": {
+    "status": "estimated_unmeasured",
+    "model": "prospective Res16x3-R at 4x, 21328 parameters; research/cnn_residual.md",
+    "parameter_state": "FP32 parameters, gradients and two Adam moments: 16 * 21328 bytes",
+    "activation_state": "Heuristic eight LR 16-channel buffers and four HR RGB buffers, all FP32",
+    "tensor_bytes_formula": "16*21328 + 4*batch_size*lr_patch_size**2*(8*16 + 4*3*4**2)",
+    "omitted": [
+      "Actual autograd tensor lifetimes and copies",
+      "Backend workspaces and allocator caching/fragmentation",
+      "Device context, loaded libraries, display use and other processes"
+    ],
+    "interpretation": "Illustrative tensor accounting, not estimated total peak VRAM or a fit guarantee. Profile an authorized finite workload on each target before enabling any GPU recipe."
+  },
+  "presets": {
+    "cpu_smoke": {
+      "enabled": true,
+      "supported_by_current_engine": true,
+      "purpose": "Bounded original-data correctness fixture; no useful image-quality claim",
+      "reproducibility": {"seed": 2026, "threads": 1, "deterministic": true},
+      "startup_environment": {"PYTHONHASHSEED": "2026", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"},
+      "data_loader_workers": 0,
+      "engine_config": {
+        "device": "cpu",
+        "precision": "fp32",
+        "loss": "mse",
+        "batch_size": 1,
+        "accumulation_steps": 1,
+        "max_steps": 4,
+        "max_wall_seconds": 45.0
+      },
+      "memory": {
+        "max_rss_bytes": 1073741824,
+        "measured_peak_rss_bytes": null,
+        "status": "planning_ceiling_unmeasured",
+        "enforcement": "Advisory here; requires an external process supervisor. Engine wall checks are cooperative."
+      }
+    },
+    "gpu_4gib_proposal": {
+      "enabled": false,
+      "supported_by_current_engine": false,
+      "requires_explicit_authorization": true,
+      "engine_config": null,
+      "device_capacity_bytes": 4294967296,
+      "planning_working_budget_bytes": 2147483648,
+      "proposal": {"batch_size": 1, "lr_patch_size": 64, "accumulation_steps": 1},
+      "memory_status": "estimated_unmeasured",
+      "estimated_tensor_bytes": 5584128,
+      "estimated_total_peak_vram_bytes": null,
+      "measured_peak_vram_bytes": null
+    },
+    "gpu_8gib_proposal": {
+      "enabled": false,
+      "supported_by_current_engine": false,
+      "requires_explicit_authorization": true,
+      "engine_config": null,
+      "device_capacity_bytes": 8589934592,
+      "planning_working_budget_bytes": 4294967296,
+      "proposal": {"batch_size": 2, "lr_patch_size": 128, "accumulation_steps": 1},
+      "memory_status": "estimated_unmeasured",
+      "estimated_tensor_bytes": 42284288,
+      "estimated_total_peak_vram_bytes": null,
+      "measured_peak_vram_bytes": null
+    },
+    "gpu_12gib_proposal": {
+      "enabled": false,
+      "supported_by_current_engine": false,
+      "requires_explicit_authorization": true,
+      "engine_config": null,
+      "device_capacity_bytes": 12884901888,
+      "planning_working_budget_bytes": 6442450944,
+      "proposal": {"batch_size": 2, "lr_patch_size": 192, "accumulation_steps": 1},
+      "memory_status": "estimated_unmeasured",
+      "estimated_tensor_bytes": 94713088,
+      "estimated_total_peak_vram_bytes": null,
+      "measured_peak_vram_bytes": null
+    },
+    "gpu_24gib_proposal": {
+      "enabled": false,
+      "supported_by_current_engine": false,
+      "requires_explicit_authorization": true,
+      "engine_config": null,
+      "device_capacity_bytes": 25769803776,
+      "planning_working_budget_bytes": 12884901888,
+      "proposal": {"batch_size": 4, "lr_patch_size": 256, "accumulation_steps": 1},
+      "memory_status": "estimated_unmeasured",
+      "estimated_tensor_bytes": 335885568,
+      "estimated_total_peak_vram_bytes": null,
+      "measured_peak_vram_bytes": null
+    }
+  }
+}

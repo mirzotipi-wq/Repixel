@@ -1,18 +1,14 @@
-# Session handoff
+# Active continuation handoff
 
-## Final session checkpoint — 2026-12-01
+## Current work
 
-**20/100 assignments accepted; campaign paused for the pinned wall-budget boundary.** A019 integrated specification is accepted. A020 independent research audit is accepted. Wave2 handoff transition is **approved; dispatch remains blocked by resources**. No Wave3 task started. Read the [session closeout](.agents/reports/handoffs/wave_02_closeout.md) for actual counts, evidence and continuation gates. Earlier dated18-assignment paragraphs below describe their historical checkpoint and are superseded by this notice. [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1) is merged into `main`, the only repository branch. The reviewed work and its commit history are preserved. See the [main integration record](docs/MAIN_INTEGRATION.md).
+The owner requested eighty distinct workers to complete A021–A100 after the original twenty accepted assignments. This continuation is active. **A001–A029 are independently accepted; A030 clean-checkout integration audit is running.** Read canonical state for subsequent progress. The previous twenty-assignment pause is historical and remains preserved in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md).
 
-## Current checkpoint
-
-As of 2026-12-01 at source `c3655bdf38b5228547e72258d1b494facad8ef0a` / state revision 39, A001–A018 are accepted. The [Wave 1 closeout](.agents/reports/handoffs/wave_01_closeout.md) establishes independent foundation and actual handoff/context acceptance. [Research](RESEARCH.md) indexes the seven accepted topic studies and license coverage. A019's integrated specification and A020's independent audit still gate Wave 2 completion; use live state for newer decisions.
-
-The foundation is operational within its documented trusted-local scope. No ML/data/training pipeline, trained model, temporal reconstruction implementation, Vulkan runtime, renderer, or quality benchmark exists. Tiny CPU tensor/PixelShuffle checks are research or environment evidence, not trained inference.
+The current implementation includes source and split validation, original synthetic fixtures, exact paired degradation, aligned tensor loading, bounded real CPU optimizer updates, atomic pickle-free checkpoint recovery, and immutable local experiment history. Exact deterministic CPU resumption is tested. These capabilities establish data/training plumbing, not useful reconstruction quality, a complete RePixel neural model, GPU inference, or game integration.
 
 ## Inspect before continuing
 
-Preserve user changes and read AGENTS, the latest accepted closeout, the current assignment, and its prerequisite reports:
+Read AGENTS.md, the assigned registry entry, current state, the latest independently accepted wave transition, and its linked reports. Preserve accepted work and ongoing worker changes.
 
 ```bash
 git status --short
@@ -21,27 +17,26 @@ python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state
 python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state
 ```
 
-The registry and canonical state decide which task is ready. Do not repeat accepted work, count a resumed A007 follow-up as another independent worker, or create a fresh campaign to erase previous attempts. Actual local-command interfaces and recovery semantics remain in [Development](DEVELOPMENT.md) and [Architecture](ARCHITECTURE.md).
+`.agents/reports/dispatch/continuation_80.json` records genuinely spawned workers. A resumed worker retains the same identity and attempt; it is not an additional agent. Registration, dispatch, authored completion and independent acceptance remain separate facts. The coordinator must inspect and test a scoped commit before recording a report-bound independent approval. Do not repeat accepted tasks or create a replacement campaign.
 
-## Wall-budget boundary
+## Authorization and resources
 
-The existing campaign pins `max_campaign_wall_seconds` to **3600**. Its recorded clock began **2026-12-01 21:00:16 UTC** (21:00:16.561446 in the snapshot), giving a nominal limit near **22:00:16 UTC**. Wall time includes pauses and restarts. Check the current ledger before new dispatch or bounded execution; do not infer remaining time from an old documentation timestamp.
+The current request authorizes implementation and bounded original-data CPU checks needed for the remaining assignments. The independently reviewed [continuation migration](.agents/config/continuation_20261201.json) preserves the original campaign clock, policy history, accepted reports, attempts, events and accounting. Its total wall allowance is **43,200 seconds**, starting from the original **2026-12-01 21:00:16.561446 UTC** clock, and its owned-local command allowance is **14,400 seconds**. Live state and its policy hash are authoritative; the original resource-limits file remains historical input to the migrated policy.
 
-**Pause/resume, process restart, a replacement state directory, or a new campaign must not reset the allowance for this work.** At exhaustion, preserve state, reports, reservations and pending tasks. Continued execution requires the user's explicit authorization and a separately reviewed, versioned policy migration that preserves history and prior policy. The current CLI has no ordinary resume/reset shortcut for this change, and a larger `--resource-limits` file is not an authorized bypass.
+Three independent workers can run concurrently alongside the coordinator. Paid API and GPU allowances remain zero; external datasets and weights remain blocked without their separate artifact-specific authorization. Long or expensive training is outside this continuation. Manual/external worker tokens, compute and billing remain unknown; the owned-command ledger does not measure those totals.
 
-Manual/external worker tokens, compute and billing remain unknown. Owned-local accounting cannot establish the session's total cost or unused external allowance. API/GPU authorization remains zero. Local commands are trusted argv under normal account permissions, without OS isolation or external billing enforcement.
+Pausing, resuming, restarting, replacing state or creating a new campaign does not renew an exhausted allowance. Read [continuation method and evidence](docs/CONTINUATION_80.md) for the migration and publication details.
 
-## Finish research before implementation
+## Finish the current wave
 
-1. Accept A019 only after it reconciles the studies, conventions, license decisions, hypotheses, controls, metrics, stopping criteria and next-wave prerequisites.
-2. Have A020 independently audit the integrated research and actual evidence. Resolve blockers or preserve them explicitly; authored completion is not acceptance.
-3. Generate the full Wave 2 archive and source snapshot from accepted state. Independently review a concise context under [ADR0002](.agents/intelligence/architectural_decisions/0002-bounded-handoff-context.md), binding it to the full archive hash and state revision. Include it unchanged within the existing byte/token caps.
-4. Record actual source/publication hashes, accepted state revision, full/concise hashes, verification outcomes, unresolved limits and budget disposition in the closeout. Gate later dispatch on all of these, including remaining authorized resources.
+A029 has verified actual seeded CPU repeats and clearly labeled disabled GPU memory estimates. A030 now audits the accepted public APIs from a clean integrated checkout using the selected bounded P0 experiment. P0 uses sixteen original examples, three four-update trajectories, twelve actual optimizer updates in total, at most ninety seconds aggregate, one GiB RSS and thirty-two MiB retained artifacts. Exact same-environment parameters/optimizer state and traceable source/config/manifest/checkpoint identities are required. This is a plumbing check only.
 
-[Next wave](NEXT_WAVE.md) maps A021–A030 to the registry's implementation objectives. It does not authorize acquisition, training, budget expansion, or bypassing A019/A020.
+After all ten Wave 3 assignments are accepted, generate the full archive and a source-state snapshot. Prepare a complete concise handoff under the unchanged 32,768-byte and 8,000-estimated-token context limits. Have the independent wave auditor verify the archive, state, concise handoff and all next-wave contexts by hash before dispatching A031–A040. Preserve unresolved limitations and use the registry's exact scopes/dependencies.
 
 ## Publication and recovery
 
-Reviewed work is merged into `main` through [PR #1](https://github.com/mirzotipi-wq/Repixel/pull/1), following explicit owner authorization. Main is the only repository branch. Future scoped parallel work uses detached worktrees and integrates reviewed commits into main. Historical reports and handoffs retain the earlier approval boundary as dated evidence; the [main integration record](docs/MAIN_INTEGRATION.md) documents its resolution. Publication does not restart the paused campaign.
+`main` is the only repository branch under the owner's existing instruction. Workers use detached worktrees, commit allocated files locally and send their tested SHA to the coordinator. Reviewed work is integrated and regularly published to main. This environment publishes through the connected GitHub Git Data API; each public commit is verified to have exactly the reviewed local file-tree SHA before local main is synchronized. The [publication map](.agents/reports/audits/continuation-publications.json) binds local worker commits to accessible public source snapshots and exact file-blob identities.
 
-The earlier [workspace incident](.agents/reports/audits/workspace_recovery.md) and [accepted foundation evidence](.agents/reports/handoffs/wave_01_closeout.md) remain the historical record. Preserve their commit/run bindings; do not replace them with today's counts or claim their tests were rerun by this documentation follow-up.
+The accepted checkpoint at [c4f5dfd](https://github.com/mirzotipi-wq/Repixel/commit/c4f5dfd570f07b8814899c32253ae8fdba1fefc1) contains twenty-eight accepted assignments. Its local combined run passed 333 tests and 729 subtests, with one explicit AF_UNIX tensor-sharing capability skip. Earlier [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46771336513) passed the twenty-six-assignment checkpoint, including the actual CPU PyTorch job. Check source-bound CI records for later results.
+
+The earlier [workspace recovery record](.agents/reports/audits/workspace_recovery.md), [main integration record](docs/MAIN_INTEGRATION.md), and prior wave closeouts remain historical evidence. Do not reattribute their results to new source or erase earlier failures.

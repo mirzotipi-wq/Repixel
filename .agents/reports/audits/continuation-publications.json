@@ -205,6 +205,58 @@
           "blob_sha": "8c4b0019499b75a603363e2623b2875a069208cb"
         }
       ]
+    },
+    {
+      "assignment": "A027",
+      "local_worker_commit": "06454db1688059a9551e1ba0eb7bede731bd36f7",
+      "public_source_checkpoint": "c4f5dfd570f07b8814899c32253ae8fdba1fefc1",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/training/checkpoint.py",
+          "blob_sha": "8a43eec40a30405022e2db651038eee589ae1e0d"
+        },
+        {
+          "path": "tests/test_checkpoint.py",
+          "blob_sha": "e8f9bafa9c61a6e53e8d970f2f8772f80c64e771"
+        },
+        {
+          "path": ".agents/reports/agents/027.json",
+          "blob_sha": "f5d890511611ee8c37ab281ce170a70d75bca515"
+        },
+        {
+          "path": ".agents/reports/agents/027.md",
+          "blob_sha": "bc9d0c29d12ab080c3046e2be9fb9a89de753229"
+        }
+      ]
+    },
+    {
+      "assignment": "A028",
+      "local_worker_commit": "b09ec0a0084fde81597bfc37ae391b0d2cda22d3",
+      "public_source_checkpoint": "c4f5dfd570f07b8814899c32253ae8fdba1fefc1",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/training/tracking.py",
+          "blob_sha": "ff9e55edd9cb8508a9cc2e275cc35f8e0f088d66"
+        },
+        {
+          "path": "experiments/README.md",
+          "blob_sha": "69a1d726d037bcbd664103d8a7e67727682d25c4"
+        },
+        {
+          "path": "tests/test_tracking.py",
+          "blob_sha": "b3c95fb956d291978a779f4b6ee5dca6fff32078"
+        },
+        {
+          "path": ".agents/reports/agents/028.json",
+          "blob_sha": "92c5b2c5b719ace4231df25fea4c800674ccda3c"
+        },
+        {
+          "path": ".agents/reports/agents/028.md",
+          "blob_sha": "985ad75861f4a27020df53b9c5ce67e13d6f9f48"
+        }
+      ]
     }
   ]
 }
