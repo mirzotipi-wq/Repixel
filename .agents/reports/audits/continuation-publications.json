@@ -497,6 +497,87 @@
           "blob_sha": "bb5c4a3c8b5447078cbe23a09413cefd196a594c"
         }
       ]
+    },
+    {
+      "assignment": "A037",
+      "local_worker_commit": "01f27893d549e5702cd9cdd185fbf188867b30fe",
+      "public_source_checkpoint": "90c79f163a0682fa865ab814d9e84f26b18cb760",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "training/train_spatial.py",
+          "blob_sha": "0cfb5feb8d9e71345fec506449afe8c80b809fae"
+        },
+        {
+          "path": "configs/training/spatial.json",
+          "blob_sha": "b5d9ea38a2d9899ca9a9ea43315d23989dd57836"
+        },
+        {
+          "path": "tests/test_spatial_training.py",
+          "blob_sha": "962e01b1bd30426b447644bc04bb0fa4b2f11c18"
+        },
+        {
+          "path": ".agents/reports/agents/037.json",
+          "blob_sha": "ad517d399fcba71596237ef9d60f852d3feb7dea"
+        },
+        {
+          "path": ".agents/reports/agents/037.md",
+          "blob_sha": "d6f5c5980ebe56cbd4847bf4aaa47eac2ad8c058"
+        }
+      ]
+    },
+    {
+      "assignment": "A038",
+      "local_worker_commit": "78ca242d90ee82ef76e6e13b7c6e834ed74d7769",
+      "public_source_checkpoint": "90c79f163a0682fa865ab814d9e84f26b18cb760",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "inference/spatial.py",
+          "blob_sha": "087e7ab0be3de0b2bddeb96e6eb7a0949c556997"
+        },
+        {
+          "path": "src/repixel/inference/spatial.py",
+          "blob_sha": "30d7ab87b2f9d82a60414a7da207fd014d40a72d"
+        },
+        {
+          "path": "tests/test_spatial_inference.py",
+          "blob_sha": "71e112ef0a0dc655574cec53c27c5cd3d81423bc"
+        },
+        {
+          "path": ".agents/reports/agents/038.json",
+          "blob_sha": "c1f5bf063b649af9209df5022b322ce9a8688c2e"
+        },
+        {
+          "path": ".agents/reports/agents/038.md",
+          "blob_sha": "f5ac064ddbed33e95afbd58ebeebf7c3fba75ebd"
+        }
+      ]
+    }
+  ],
+  "supplementary_corrections": [
+    {
+      "assignment": "A031",
+      "kind": "root-authored strict built-in integer scale validation; independently reviewed by existing A031 worker",
+      "local_source_commit": "c029302a2da3c9169890d1351720b057e1348529",
+      "public_source_checkpoint": "90c79f163a0682fa865ab814d9e84f26b18cb760",
+      "files": [
+        {
+          "path": "src/repixel/models/spatial/cnn.py",
+          "blob_sha": "5da4b9948b82c5ce1325ee5d1c27dfbc867e20ca"
+        },
+        {
+          "path": "tests/test_spatial_cnn.py",
+          "blob_sha": "309ce46d674346a906ce9575ab510ecf43ae1566"
+        }
+      ],
+      "all_correction_file_blobs_verified_equal": true,
+      "independent_review": {
+        "path": ".agents/reports/audits/a031-config-correction-review.json",
+        "blob_sha": "0ec1643a21ac0bcf4f18f3d7792b6bd4b2c2edf5"
+      },
+      "original_assignment_publication_preserved": "8913a9eb99b71981f4a3dee32cffcfaa61a4e119",
+      "new_worker_or_assignment": false
     }
   ]
 }

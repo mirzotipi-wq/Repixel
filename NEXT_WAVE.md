@@ -2,7 +2,7 @@
 
 ## Entry gate
 
-The active owner continuation covers A021–A100, executed by distinct workers in dependency order. A021–A038 are accepted at this checkpoint; A039 controlled evaluation is running. The source-bound Wave 3 transition is independently approved. Read [Handoff](HANDOFF.md), canonical state and the [continuation record](docs/CONTINUATION_80.md). The original twenty-assignment resource pause is historical; the reviewed migration preserves its clock and history.
+The active owner continuation covers A021–A100, executed by distinct workers in dependency order. A021–A039 are accepted at this checkpoint; A040 is auditing the integrated workflow. The source-bound Wave 3 transition is independently approved. Read [Handoff](HANDOFF.md), canonical state and the [continuation record](docs/CONTINUATION_80.md). The original twenty-assignment resource pause is historical; the reviewed migration preserves its clock and history.
 
 Wave 4 requires all A021–A030 accepted, a full source-bound Wave 3 archive, an independently reviewed complete concise handoff, verified next-wave contexts under unchanged limits, and remaining authorized resources. It is not started by this document.
 

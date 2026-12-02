@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "protocol_id": "spatial-original-plumbing-benchmark-v1",
+  "purpose": "original_fixture_plumbing_only_not_S1",
+  "scales": [2, 4],
+  "architectures": ["Plain24-R", "Res16x3-R"],
+  "baselines": ["bilinear", "bicubic", "lanczos3"],
+  "fixture": {
+    "lr_height": 12,
+    "lr_width": 16,
+    "sources": [
+      {"split": "train", "family": "texture", "seed": 3910},
+      {"split": "train", "family": "ramp", "seed": 3911},
+      {"split": "validation", "family": "sinusoid", "seed": 3912},
+      {"split": "test", "family": "checkerboard", "seed": 3913},
+      {"split": "test", "family": "edge", "seed": 3914}
+    ],
+    "generation": "A024_generate_spatial_defaults_then_A023_make_pair",
+    "source_id_template": "original-a039-s{scale}-{index}",
+    "sample_id_template": "a039-s{scale}-{index}",
+    "external_assets": false
+  },
+  "training": {
+    "recipe_id": "spatial-mse-plumbing-v1",
+    "seed": 39,
+    "optimizer_updates_per_model_scale": 2,
+    "loss": "mse",
+    "optimizer": {
+      "name": "Adam", "lr": 0.001, "betas": [0.9, 0.999],
+      "eps": 1e-8, "weight_decay": 0.0, "amsgrad": false
+    },
+    "batch_size": 1,
+    "accumulation_steps": 1,
+    "input_batch_size": 1,
+    "epochs": 1,
+    "max_wall_seconds_per_run": 10.0,
+    "selection": "terminal_checkpoint_after_exactly_two_updates",
+    "validation_use": "retained_only_no_selection_or_updates",
+    "test_use": "evaluation_only_no_selection_or_updates"
+  },
+  "evaluation": {
+    "split": "test",
+    "color_profile": "linear_srgb_d65_sdr_v1",
+    "exposure": 1.0,
+    "layout": "CHW",
+    "channels": "RGB",
+    "dtype": "<f4",
+    "crop_border": 0,
+    "prediction_clipping": "none",
+    "data_range": [0.0, 1.0],
+    "psnr": "PSNR-PooledRGB-LinearSDR-v1",
+    "ssim": "SSIM-Gaussian11-LinearSDR-RGB-v1",
+    "lpips": "report_actual_availability_no_weights",
+    "aggregation": "per_image_no_cross_scale_or_dataset_ranking",
+    "tile_size": null
+  },
+  "timing": {
+    "warmup_calls": 1,
+    "measured_calls": 5,
+    "clock": "perf_counter_ns",
+    "median": "statistics.median_of_five",
+    "tail": "p95_nearest_rank_ceil_0.95_times_n_equals_max_for_five",
+    "order": "scale_then_architecture_then_baseline_then_sample_id",
+    "neural_boundary": "A038_predict_public_api_including_validation_hashes_copies_and_receipt",
+    "baseline_boundary": "A034_upscale_public_api_including_validation_weights_and_allocation",
+    "cross_family_latency_comparable": false,
+    "kernel_only": "unavailable_not_instrumented",
+    "excluded": ["training", "checkpoint_load", "input_disk_load", "tensor_to_numpy_view", "metrics", "artifact_writes"]
+  },
+  "runtime": {
+    "device": "cpu", "precision": "fp32", "threads": 1,
+    "deterministic": true, "subprocess_timeout_seconds": 120
+  },
+  "claims": {
+    "superiority": false,
+    "useful_quality": false,
+    "representative_performance": false,
+    "S1": false,
+    "automatic_promotion": false
+  }
+}

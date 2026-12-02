@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/a037",
+  "review_kind": "same_worker_supplemental_A039_scientific_and_provenance_peer_review",
+  "continuation_of_assignment": "A037",
+  "new_worker": false,
+  "new_assignment": false,
+  "new_attempt": false,
+  "recorded_at": "2026-12-02T01:59:33.763742+00:00",
+  "reviewed_worktree": "/workspace/scratch/6182f1039fa3/worktrees/a039",
+  "source_base": "cd02d62eb22bd41eafeb79cedf0fe8cc65618a7a",
+  "initial_frozen_source_bindings": [
+    {
+      "path": "benchmarks/spatial.py",
+      "sha256": "e1c9d8d143b1d8d8640dcc99a74bf5b2ae77ec014b93d06df1b0083888d9dd62"
+    },
+    {
+      "path": "benchmarks/protocols/spatial.json",
+      "sha256": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58"
+    },
+    {
+      "path": "tests/test_spatial_benchmark.py",
+      "sha256": "a3a92c218d9d3da9b63796099c7b8338bbeac1124fb5a4666b15b2e1c8302fad"
+    }
+  ],
+  "protocol_canonical_sha256": "cdfc1645decd0ba8990179440fa9ff82feef721849dd5756f51d2bebece620b9",
+  "root_predeclaration": {
+    "commit": "100b2592cfa41292c5a5c746117fb1b984f7c1d5",
+    "path": ".agents/reports/audits/a039-protocol-declaration.json",
+    "file_sha256": "77d2d0d857bb01afbffe25ae53b066a73bddf489bfd53070d20dd17d120b9ae5",
+    "protocol_file_sha256": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+    "protocol_canonical_sha256": "cdfc1645decd0ba8990179440fa9ff82feef721849dd5756f51d2bebece620b9",
+    "observed_at": "2026-12-02T01:53:32.246773+00:00",
+    "scope": "Independent coordinator observed exact frozen protocol before receiving A039 execution results; trusted attestation, not authenticated external registry."
+  },
+  "artifact_review": {
+    "source_boundary": "Original frozen CLI before requested benchmark UUID/UTC/CPU-model metadata addition; do not attribute these timings to later source bytes.",
+    "result_path": "/workspace/scratch/6182f1039fa3/worktrees/a039/.a039-benchmark-observed/result.json",
+    "result_file_sha256": "e4bd20e875f996ee7e8c0ad08af03c8ea4cabf5e05cd14ee002b39a41010aaf6",
+    "canonical_plan_sha256": "9f5f3053311fc4e78b7555e5eebaff0f461392cf08d3399a6dbff89d9f6a9d84",
+    "status": "completed",
+    "actual_returned_optimizer_updates": 8,
+    "training_runs": 4,
+    "updates_per_run": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "rows": 20,
+    "observed_supervisor_seconds": 4.633587663,
+    "artifact_bytes": 2535760,
+    "source_file_hashes_recorded_in_result": {
+      "benchmarks/spatial.py": "e1c9d8d143b1d8d8640dcc99a74bf5b2ae77ec014b93d06df1b0083888d9dd62",
+      "benchmarks/protocols/spatial.json": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+      "training/train_spatial.py": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae",
+      "research/implementation_spec.md": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+      "research/license_register.json": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+      "src/repixel/data/synthetic.py": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "src/repixel/data/degradation.py": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+      "src/repixel/data/manifests.py": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+      "src/repixel/data/dataset.py": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2",
+      "src/repixel/data/augmentation.py": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb",
+      "src/repixel/models/spatial/cnn.py": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+      "src/repixel/models/spatial/residual.py": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+      "src/repixel/models/spatial/upsampling.py": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+      "src/repixel/training/engine.py": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b",
+      "src/repixel/training/checkpoint.py": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4",
+      "src/repixel/training/reproducibility.py": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316",
+      "src/repixel/training/tracking.py": "0d6e111586329f8bc1b2b4a9b08e66d281581383240f293e1f7710ae558c33f6",
+      "src/repixel/inference/spatial.py": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251",
+      "src/repixel/baselines.py": "3bcdb2b24a379fb52f18dca7941b31aee798273f3598155b7c7bcc874ca85a3d",
+      "src/repixel/evaluation/spatial_metrics.py": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+      "src/repixel/evaluation/perceptual.py": "d206324d6c6ab00c7d3ec2dddf165d929531f08a6e5d7733241baa34bf5c0e69"
+    },
+    "analysis_results": {
+      "source_array_hashes_verified": 20,
+      "source_descriptor_hashes_verified": 10,
+      "checkpoint_body_and_file_hashes_verified": 4,
+      "checkpoint_committed_steps_and_all_Adam_steps": 2,
+      "checkpoint_data_cursor": {
+        "batch_index": 2,
+        "sample_offset": 0
+      },
+      "parameter_counts": {
+        "Plain24-R_2": 13692,
+        "Res16x3-R_2": 16108,
+        "Plain24-R_4": 21504,
+        "Res16x3-R_4": 21328
+      },
+      "head_nonzero_element_counts_in_plan_order": [
+        2280,
+        1740,
+        8256,
+        6960
+      ],
+      "output_hashes_verified": 20,
+      "independent_float64_MSE_PSNR_recalculations": 20,
+      "raw_timing_samples_verified": 100,
+      "timing_summary": "Every median is sorted(raw)[2], every nearest-rank p95 is max(raw); no tail-population inference.",
+      "same_image_target_domain_groups": 4,
+      "same_image_comparisons": 40,
+      "within_family_latency_comparable": 16,
+      "cross_family_latency_incomparable": 24
+    }
+  },
+  "scientific_assessment": [
+    "Actual source directly composes accepted A037 run_training, A038 load/predict, A034 interpolation and A035 metrics; checkpoints and inference receipts bind observed arrays/config/source/model identities.",
+    "All four runs require exactly two returned updates and a valid terminal checkpoint. Config, checkpoint, callbacks, Adam counters and tracker terminal evidence agree. No requested count is substituted for a returned count.",
+    "Two fixed train originals feed updates once each. One validation original is retained solely for identity, with no validation selection. The terminal checkpoint is preselected by exact update count; two test originals are evaluation-only.",
+    "The protocol was independently recorded by root before execution, is hard-bound to its immutable canonical hash and is also stored with full plan/config/manifest hashes before the first update.",
+    "All methods within each image use identical LR/HR identity, native scale,linear-SDR RGB,exposure1.0,CHW FP32,no clipping,no crop and identical PSNR/SSIM contracts. No cross-scale or dataset aggregate ranking is made.",
+    "Timing boundaries explicitly include each public API's validation/copy/allocation costs. Neural and interpolation timings have different overheads and are marked incomparable. Five samples support only descriptive median/max, not representative tail latency or kernel timing.",
+    "The comparator explicitly rejects declared image/source/split/scale/domain/crop/checkpoint-step/training-budget mismatches; it is not an authenticity validator for arbitrary edited result files.",
+    "All20 measured outputs,raw inputs,manifests,full configs,plan,checkpoints and receipts are retained. Their hashes permit later verification; no inference or optimization was rerun for this review."
+  ],
+  "limitations": [
+    "Only two analytic test images per scale and two tiny optimizer updates per model; no S1/L1,useful quality,generalization,representative performance or superiority inference.",
+    "Checkerboard test LR is spatially constant within every channel at both scales (a039-s2-3,a039-s4-3); identical interpolation outputs/metrics there are expected.",
+    "The same families,seeds and generative code are reused across scales; scale-specific identities do not make them independent natural-image observations.",
+    "Fixed execution order,one warmup,five calls,tiny inputs and shared-host conditions cannot establish robust latency rankings. Kernel-only latency,peak memory and GPU behavior are unavailable.",
+    "Integrity hashes and stored reports are trusted-local evidence,not authenticated measurements. Existing artifacts are local retained files,not by themselves a durable remote publication.",
+    "The original CLI lacks the newly added benchmark UUID/UTC/CPU-model metadata; its raw timings and artifact findings remain attributed only to its original frozen source. They are not relabeled as a final-source execution.",
+    "CPU model labels are reported hardware metadata,not a unique machine,frequency,governor or load identity. Even matched final environments support only the explicitly descriptive timing scope.",
+    "Final A039 report/schema/scope and durable20row embedding remain coordinator finalization gates. Root final19-test result is separately source-bound and attributed to root; this peer performed no new fullsuite,training or inference execution."
+  ],
+  "findings": [],
+  "pending_root_requested_correction": {
+    "description": "Root requested benchmark UUID,UTC start/end,observed CPU model or explicit null reason,and conservative cross-experiment comparison when hardware is unknown.",
+    "status": "resolved_in_final_source_and_tests_reviewed_read_only",
+    "numerical_protocol_change": false
+  },
+  "approval": {
+    "status": "approved",
+    "scientific_and_provenance_source_review_approved": true,
+    "blockers": [],
+    "summary": "The final frozen benchmark is a scientifically bounded,source-bound original-fixture composition with honest limits and no unsupported superiority claim. Existing old-source CLI artifacts independently verify numerical/data/state/timing arithmetic; metadata correction is separately inspected. This is supplemental peer review,not A039 task-state acceptance."
+  },
+  "execution_boundary": {
+    "new_training_runs": 0,
+    "new_inference_runs": 0,
+    "new_full_test_runs": 0,
+    "read_only_artifact_analysis_performed": true,
+    "checkpoint_state_loaded_without_restoration_or_training": true,
+    "repository_mutations": false,
+    "original_report_or_state_edits": false
+  },
+  "commands_summary": [
+    "Read frozen runtime/protocol/tests and independently checked provided SHA256 identities.",
+    "Read committed root pre-execution protocol record100b259 and original frozen CLI result.",
+    "Read-only NumPy/Python analysis verified rawsource/output hashes,checkpoint contents,tracker terminal records,independent MSE/PSNR and raw timing arithmetic; no benchmark/training/inference invocation.",
+    "Read-only final metadata source/test inspection and exact SHA256 checks; original CLI result file rehashed unchanged after the source correction.",
+    "Read-only SHA256/JSON verification of root captured final receipt and20recorded output/fullmetric equality against independently checked originalCLI artifacts; no execution repeated."
+  ],
+  "final_frozen_source_bindings": [
+    {
+      "path": "benchmarks/spatial.py",
+      "sha256": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+      "bytes": 33179
+    },
+    {
+      "path": "benchmarks/protocols/spatial.json",
+      "sha256": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+      "bytes": 2956
+    },
+    {
+      "path": "tests/test_spatial_benchmark.py",
+      "sha256": "189dfbcbb436b1fa0df0ab9a1fac7321fa07de1fb69b3556e6520f4e110af27f",
+      "bytes": 22627
+    }
+  ],
+  "final_metadata_review": {
+    "reviewed_at": "2026-12-02T02:01:15.616195+00:00",
+    "scope": "Read-only inspection of metadata source/tests; no benchmark,training,inference or test invocation.",
+    "changes_verified": [
+      "Supervisor persists UUIDv4 experiment identity and timezone-aware UTC start before launching child; end is recorded in supervisor result,including returned child failure and timeout paths.",
+      "Child reports and per-image rows carry supervisor experiment_id. Existing source/body/config/manifest/plan identities remain bound.",
+      "CPU identity reads at most131072bytes from /proc/cpuinfo,retains bounded observed model/vendor labels,architecture and source; unavailable labels/read errors have explicit reasons. The observation is included in canonical environment_sha256.",
+      "Rows retain cpu_identity_status. Cross-experiment latency is refused when either CPU observation is unavailable. Unequal environment hashes,public API boundaries or warmup/sample counts remain incompatible.",
+      "New nontraining mocked tests cover distinct UUIDs and UTC timestamps after child failure,bounded observed/missing CPU identity,and same-run versus cross-run unknown-hardware comparison. Complete-suite assertions check experiment IDs and environment hashes in actual outputs."
+    ],
+    "protocol_changed": false,
+    "numerical_recipe_changed": false,
+    "assessment": "Root-requested identity/hardware metadata correction is satisfied without changing the predeclared data,training,metrics or timing sample protocol."
+  },
+  "separate_final_root_evidence": {
+    "receipt_path": "/workspace/scratch/6182f1039fa3/a039-root-benchmark-receipt.json",
+    "receipt_file_sha256": "f97c2803315b3079f9bb483f311d35b9f8be7f3a65d028740b93a52b6f17c191",
+    "execution_owner": "/root",
+    "peer_did_not_execute_this_run": true,
+    "root_reported_suite": "19 tests,44 subtests passed in6.51s;8returnedoptimizerupdates and20rows from the existing class.result,without an additional benchmark invocation.",
+    "peer_read_only_consistency_check": "Verified captured result status/count,UUID/UTC/observedCPU fields and equality of all20 recorded output raw hashes/fullmetrics with the original independently inspected CLI artifacts. Final timings remain distinct fresh root measurements.",
+    "source_boundary": "Finalff77dd... runtime/189dfbc... tests and unchangedprotocol; originalCLI findings remain separately bound above.",
+    "experiment_id": "cde26132-3136-4e45-82fc-a4011c7f9650",
+    "started_at_utc": "2026-12-02T02:00:39.909908+00:00",
+    "ended_at_utc": "2026-12-02T02:00:44.390178+00:00",
+    "cpu_identity": {
+      "status": "observed",
+      "model_names": [
+        "INTEL(R) XEON(R) PLATINUM 8573C"
+      ],
+      "vendor_ids": [
+        "GenuineIntel"
+      ],
+      "architecture": "x86_64",
+      "source": "/proc/cpuinfo",
+      "maximum_read_bytes": 131072,
+      "reason": null,
+      "scope": "reported_CPU_model_not_unique_machine_or_clock_identity"
+    },
+    "numeric_rows_matching_prior_artifacts": 20,
+    "root_owns_acceptance_and_run_attestation": true
+  }
+}

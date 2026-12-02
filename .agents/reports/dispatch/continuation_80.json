@@ -196,8 +196,17 @@
       "worker_task": "/root/a039",
       "worktree": "worktrees/a039",
       "base_commit": "cd02d62eb22bd41eafeb79cedf0fe8cc65618a7a",
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call after independently accepted A031\u2013A038 dependencies and source-bound inference peer review",
+      "worker_commit": "10ae573444f1c402cded2c89af5bc82f3d0ef430"
+    },
+    {
+      "assignment": "A040",
+      "worker_task": "/root/a040",
+      "worktree": "worktrees/a040",
+      "base_commit": "c8aea5e23d993926c78765d27b4cd7e8955196d9",
       "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call after independently accepted A031\u2013A038 dependencies and source-bound inference peer review"
+      "evidence": "Actual collaboration.spawn_agent call after A031\u2013A039 independently accepted; scoped end-to-end audit precedes separate same-worker transition review"
     }
   ],
   "counts_are_not_acceptance": true
