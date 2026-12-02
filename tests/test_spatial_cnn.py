@@ -6,6 +6,7 @@ useful reconstruction model or constitute the deferred S1 experiment.
 
 import builtins
 from copy import deepcopy
+from enum import IntEnum
 import importlib.util
 import json
 import math
@@ -311,7 +312,10 @@ class Plain24RTests(unittest.TestCase):
             models[2].load_state_dict(models[0].state_dict(), strict=True)
 
     def test_scale_rejects_coercions_and_unsupported_values(self):
-        for scale in (True, False, None, "2", 2.0, 4.0, 0, 1, 3, -2, 8):
+        class Scale(IntEnum):
+            TWO = 2
+
+        for scale in (True, False, None, "2", 2.0, 4.0, 0, 1, 3, -2, 8, Scale.TWO):
             for operation in (Plain24R, default_config):
                 with self.subTest(scale=scale, operation=operation.__name__):
                     with self.assertRaises((TypeError, ValueError)):

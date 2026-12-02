@@ -1,11 +1,11 @@
 # Technical debt
 
-This register separates deliberate foundation tradeoffs from future product features. Spatial and temporal reconstruction are planned work; their absence is not disguised as a minor cleanup task.
+This register separates deliberate foundation tradeoffs from future product features. Selected spatial models and bounded training/resume now execute; useful-quality evidence, temporal reconstruction and accelerated runtime work remain separate objectives.
 
 | Item | Current tradeoff and risk | Next concrete step | Done when |
 | --- | --- | --- | --- |
-| Policy integration acceptance | A009 pins normalized policy and restricts overrides; the earlier K001 defect must be closed against the combined head | Independently review actual policy/default/retry/concurrency behavior and migration limits | Combined public-interface checks pass and the accepting review names the source revision |
-| Durable local execution acceptance | A009 adds canonical reservations, settlement, cancellation, and conservative orphan recovery | Independently verify restart/failure/recovery evidence; preserve charges and unknown fields | K002 closure names the tested combined head; external/manual usage remains explicitly unmeasured |
+| Policy regression maintenance | A009/A010 closed the original K001 defect for the accepted local scope | Preserve reviewed policy migrations and rerun relevant integration checks for future changes | Every policy change retains independent source-bound approval and prior history |
+| Durable local execution boundary | A009/A010 accepted reservations, settlement, cancellation and conservative recovery for owned commands | Maintain restart/failure coverage and explicit external/manual unknowns | Future changes preserve the accepted local guarantees without implying external usage metering |
 | External execution and isolation | Owned local elapsed time does not measure provider usage or isolate arbitrary commands | Define a separately authorized adapter and external containment before expanding use | Actual provider/worker usage and ownership controls have independent evidence; no inferred billing enforcement |
 | Bounded handoff maintenance | Full evidence exceeds worker-context caps; a concise summary can become stale | Review ADR0002 and bind the concise handoff to full archive hash and state revision | Every material blocker survives review and the complete chosen file fits unchanged |
 | Dependency artifact reproducibility | Exact pins and complete advisory rows do not establish hash-locked binary provenance or cover all transitive/bundled code | Define release artifacts, hashes, notices and reviewed audit scope before distribution | The actual release artifact set and its provenance are reproducible and independently checked |
@@ -18,10 +18,10 @@ This register separates deliberate foundation tradeoffs from future product feat
 
 ## Prioritization
 
-Complete independent acceptance of the implemented local execution path before adding autonomous adapters or widening allowed spending. Conservative orphan recovery can exhaust the remaining budget; retain that evidence rather than resetting caps to continue. Keep the core usable with the Python standard library. A dependency or abstraction is justified by a demonstrated need, not by the size of the original directory plan.
+The local execution path has independent acceptance; new autonomous adapters or spending changes still require their own reviewed scope and evidence. Conservative orphan recovery can exhaust the remaining budget; retain that evidence rather than resetting caps to continue. Keep the core usable with the Python standard library. A dependency or abstraction is justified by a demonstrated need, not by the size of the original directory plan.
 
 Refactoring must preserve prior evidence, task identity, and event history. Do not erase failed attempts, silently reset budgets, or weaken gates to make an integration look complete. Architectural changes require rationale, independent review, and the applicable tests.
 
 ## Deferred decisions
 
-The first trained architecture, dataset selection, image conventions, checkpoint format, operator-export coverage, Vulkan device strategy, and renderer integration are research decisions still to be supported by primary sources and experiments. Their open questions live in [Research](RESEARCH.md), with training and measurement contracts in [Training](TRAINING.md) and [Benchmarks](BENCHMARKS.md).
+Two fixed spatial architectures, original-data conventions and a bounded pickle-free checkpoint format are implemented. Useful-quality training/data selection, operator-export coverage, Vulkan execution and renderer integration still need their own implementation and measured evidence. Their open questions live in [Research](RESEARCH.md), with training and measurement contracts in [Training](TRAINING.md) and [Benchmarks](BENCHMARKS.md).

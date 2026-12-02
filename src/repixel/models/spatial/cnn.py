@@ -44,6 +44,8 @@ def default_config(scale: int) -> dict[str, object]:
     unknown fields reject instead of silently selecting a different model.
     The parameter count includes all trainable convolution weights and biases.
     """
+    if type(scale) is not int:
+        raise TypeError("scale must be a JSON integer, not bool or a coercion")
     scale = validate_scale(scale)
     return {
         "schema_version": 1,
@@ -140,6 +142,8 @@ class Plain24R(nn.Module):
 
     def __init__(self, scale: int):
         super().__init__()
+        if type(scale) is not int:
+            raise TypeError("scale must be a JSON integer, not bool or a coercion")
         self.scale = validate_scale(scale)
         self.trunk = nn.Sequential(
             make_conv3x3(3, 24),

@@ -413,6 +413,90 @@
           "blob_sha": "86a6d563b789a3343f468c06c4bd3e4521343af6"
         }
       ]
+    },
+    {
+      "assignment": "A031",
+      "local_worker_commit": "f68c49515945a8cd4910aca54ca9434ee5f0ba32",
+      "public_source_checkpoint": "8913a9eb99b71981f4a3dee32cffcfaa61a4e119",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/models/spatial/cnn.py",
+          "blob_sha": "a29162733fdc5e219853d8f7594ee61d10c6cd10"
+        },
+        {
+          "path": "configs/models/spatial_cnn.json",
+          "blob_sha": "62f9d082327949049e0cd3896075d4e7214d9d93"
+        },
+        {
+          "path": "tests/test_spatial_cnn.py",
+          "blob_sha": "935a7d6ba9d4bdb628f804374b273d9aceb52655"
+        },
+        {
+          "path": ".agents/reports/agents/031.json",
+          "blob_sha": "a6a0114be6c302acf6060df88bede10b87db9cc8"
+        },
+        {
+          "path": ".agents/reports/agents/031.md",
+          "blob_sha": "9046818de24a404a26f7b781f89befdc7edb7a15"
+        }
+      ]
+    },
+    {
+      "assignment": "A032",
+      "local_worker_commit": "46c6294a30b1976b365db94112897f064b4957b8",
+      "public_source_checkpoint": "8913a9eb99b71981f4a3dee32cffcfaa61a4e119",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/models/spatial/residual.py",
+          "blob_sha": "bc83e419d9d359cdce5d03925e43e93a06220cc4"
+        },
+        {
+          "path": "configs/models/spatial_residual.json",
+          "blob_sha": "18ac906266bdc5614eeb88eeca1558280133a22e"
+        },
+        {
+          "path": "tests/test_spatial_residual.py",
+          "blob_sha": "fa0445d2121bb7c6bf4412e8f26ed39b1c381164"
+        },
+        {
+          "path": ".agents/reports/agents/032.json",
+          "blob_sha": "92b1b3a61825c36c04c515fbe7bc224d0da3aaf2"
+        },
+        {
+          "path": ".agents/reports/agents/032.md",
+          "blob_sha": "59e6cc79cf001f8bf30576be635290259c3f4a88"
+        }
+      ]
+    },
+    {
+      "assignment": "A036",
+      "local_worker_commit": "b554b27be16487b8a9d3f8d15241bfcd5c00a79c",
+      "public_source_checkpoint": "8913a9eb99b71981f4a3dee32cffcfaa61a4e119",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/evaluation/perceptual.py",
+          "blob_sha": "a0ca964ddec0f8e3b5af4cb6f4c49288cb284fce"
+        },
+        {
+          "path": "tests/test_perceptual_metrics.py",
+          "blob_sha": "5cb9f746a314b0bbaf97e9ed01b6821dfebb242f"
+        },
+        {
+          "path": "evaluation/perceptual_protocol.md",
+          "blob_sha": "e3b5778ea224688d3e8b20fb686d1f72057880d9"
+        },
+        {
+          "path": ".agents/reports/agents/036.json",
+          "blob_sha": "5a84ff1f684828942cb64c24837e1f1b7dd22bdf"
+        },
+        {
+          "path": ".agents/reports/agents/036.md",
+          "blob_sha": "bb5c4a3c8b5447078cbe23a09413cefd196a594c"
+        }
+      ]
     }
   ]
 }

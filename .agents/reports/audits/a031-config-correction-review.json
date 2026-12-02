@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "review_kind": "supplementary_independent_review_of_root_authored_correction",
+  "reviewer": "/root/a031",
+  "correction_author": "/root",
+  "status": "approved",
+  "decision": "Approve the narrow built-in-int scale correction at the exact reviewed commit; no remaining blocker found in the strict JSON scale boundary.",
+  "identity_boundary": {
+    "original_assignment": "A031",
+    "same_worker_continuation": true,
+    "reviewer_authored_original_A031": true,
+    "reviewer_authored_correction": false,
+    "independent_of_correction_author": true,
+    "new_assignment": false,
+    "new_attempt": false,
+    "additional_distinct_workers": 0,
+    "assignment_status_changed_by_reviewer": false
+  },
+  "original_source": {
+    "local_commit": "f68c49515945a8cd4910aca54ca9434ee5f0ba32",
+    "original_author": "/root/a031",
+    "published_commit_as_reported_by_coordinator": "8913a9eb99b71981f4a3dee32cffcfaa61a4e119",
+    "original_report_file_sha256": "235c53c78fb3f3af0634789bdb875f40e8e1298a16c9dc08ddfcac0b4d6949bc",
+    "original_report_canonical_sha256": "324bd9a26600236d5eb1ccf877e4f71c2c0895911073da5d5fb4a0be3ae9ee64",
+    "defect": "The original scale validator accepted int subclasses. Because default_config derived expected scale directly from that value, recursive exact-type config validation compared the same enum type and accepted it. Constructor and to_config retained the enum, although JSON roundtrip converted it to a built-in int.",
+    "independent_reproduction": {
+      "torch": "2.15.0+cpu",
+      "bug_reproduced": true,
+      "cases": [
+        {
+          "input": "<Scale.TWO: 2>",
+          "config_scale_type": "Scale",
+          "constructor_scale_type": "Scale",
+          "builder_scale_type": "Scale",
+          "exported_scale_type": "Scale",
+          "json_dump_decodes_as_builtin_int": true
+        },
+        {
+          "input": "<Scale.FOUR: 4>",
+          "config_scale_type": "Scale",
+          "constructor_scale_type": "Scale",
+          "builder_scale_type": "Scale",
+          "exported_scale_type": "Scale",
+          "json_dump_decodes_as_builtin_int": true
+        }
+      ],
+      "source_sha256": "57c94bf9e8e35ff331de2877c2fcfb8dffd9afedfce4dcb1ede55952bc949e7f",
+      "test_sha256": "8bfc93e9c1a1883a232af04a079678633859071290c2c680017b4699db6c629e"
+    },
+    "reproduction_exit_code": 0,
+    "reproduction_exec_wall_seconds": 1.5435378979999999
+  },
+  "reviewed_source": {
+    "commit": "c029302a2da3c9169890d1351720b057e1348529",
+    "parent_commit": "2d8c422adb2c8455ed3cb746755292d41298cf05",
+    "changed_files": [
+      "src/repixel/models/spatial/cnn.py",
+      "tests/test_spatial_cnn.py"
+    ],
+    "source_bindings": [
+      {
+        "path": "src/repixel/models/spatial/cnn.py",
+        "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+        "bytes": 7388
+      },
+      {
+        "path": "tests/test_spatial_cnn.py",
+        "sha256": "086bae0d94f82be4dcb762267cc8bdd2c6d9255e17cd63d4c452ce3e071ebf80",
+        "bytes": 24573
+      }
+    ],
+    "diff_summary": "Exactly two built-in-int guards in default_config and Plain24R.__init__, plus an IntEnum import and enum fixture in the existing three-API scale-rejection test loop.",
+    "diff_check_passed": true,
+    "preserved_bindings": [
+      {
+        "path": "configs/models/spatial_cnn.json",
+        "sha256": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+        "bytes": 1204
+      },
+      {
+        "path": "src/repixel/models/spatial/upsampling.py",
+        "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+        "bytes": 7361
+      },
+      {
+        "path": ".agents/reports/agents/031.json",
+        "sha256": "235c53c78fb3f3af0634789bdb875f40e8e1298a16c9dc08ddfcac0b4d6949bc",
+        "bytes": 27007
+      },
+      {
+        "path": ".agents/reports/agents/031.md",
+        "sha256": "d167899c66144b3a2fa1a3ddb17fb60283ce023bf64db5957e39cec39ba5c63f",
+        "bytes": 24440
+      }
+    ]
+  },
+  "findings": [
+    "Both public scale entry points require type(scale) is int before delegating native value validation. bool, IntEnum and ordinary int subclasses cannot enter the serialized record.",
+    "build_model calls guarded default_config before constructing its expected configuration or allocating model parameters; deriving expected scale can no longer normalize an invalid enum type into acceptance.",
+    "The direct constructor guard executes before any convolution construction or RNG consumption. Shared A033 validate_scale and numerical operators are unchanged.",
+    "Valid built-in scales2/4 produce unchanged complete configs, exactly identical initial parameter tensors and equal post-construction RNG states under matched initial RNG state.",
+    "Original accepted A031 JSON/Markdown, default config and accepted shared upsampling source are byte-identical between the original worker commit and the reviewed correction commit.",
+    "The reviewer’s original source/report remains historical evidence for the original source; these supplementary results do not rewrite or expand its prior test claim."
+  ],
+  "reviewer_executions": {
+    "method": "Loaded exact corrected runtime/test Git blobs in memory with compile/exec and ran only three selected original test methods. The accepted shared helper and JSON fixture were verified byte-identical to the target commit before use. No working tree source was replaced.",
+    "targeted_tests": {
+      "passed": 3,
+      "subtests_passed": 79,
+      "skipped": 0,
+      "test_names": [
+        "test_scale_rejects_coercions_and_unsupported_values",
+        "test_config_rejects_changed_identity_architecture_or_contract",
+        "test_repository_config_is_complete_and_directly_buildable"
+      ],
+      "log": "test_scale_rejects_coercions_and_unsupported_values (a031_review_corrected_tests.Plain24RTests.test_scale_rejects_coercions_and_unsupported_values) ... ok\ntest_config_rejects_changed_identity_architecture_or_contract (a031_review_corrected_tests.Plain24RTests.test_config_rejects_changed_identity_architecture_or_contract) ... ok\ntest_repository_config_is_complete_and_directly_buildable (a031_review_corrected_tests.Plain24RTests.test_repository_config_is_complete_and_directly_buildable) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\n"
+    },
+    "supplemental_rejection_cases": [
+      {
+        "scale_type": "Scale",
+        "value": 2,
+        "api": "default_config",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "Scale",
+        "value": 2,
+        "api": "Plain24R",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "Scale",
+        "value": 2,
+        "api": "build_model",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "Scale",
+        "value": 4,
+        "api": "default_config",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "Scale",
+        "value": 4,
+        "api": "Plain24R",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "Scale",
+        "value": 4,
+        "api": "build_model",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "CustomInt",
+        "value": 2,
+        "api": "default_config",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "CustomInt",
+        "value": 2,
+        "api": "Plain24R",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "CustomInt",
+        "value": 2,
+        "api": "build_model",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "CustomInt",
+        "value": 4,
+        "api": "default_config",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "CustomInt",
+        "value": 4,
+        "api": "Plain24R",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      },
+      {
+        "scale_type": "CustomInt",
+        "value": 4,
+        "api": "build_model",
+        "error": "scale must be a JSON integer, not bool or a coercion",
+        "rng_unchanged": true,
+        "no_convolution_allocation": true
+      }
+    ],
+    "builtin_int_controls": [
+      {
+        "scale": 2,
+        "parameter_count": 13692,
+        "config_unchanged": true,
+        "exact_json_types": true,
+        "initial_parameters_unchanged": true,
+        "construction_rng_consumption_unchanged": true
+      },
+      {
+        "scale": 4,
+        "parameter_count": 21504,
+        "config_unchanged": true,
+        "exact_json_types": true,
+        "initial_parameters_unchanged": true,
+        "construction_rng_consumption_unchanged": true
+      }
+    ],
+    "exit_code": 0,
+    "exec_wall_seconds": 2.133162774,
+    "torch": "2.15.0+cpu",
+    "optimizer_updates": 0,
+    "test_command": "env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 30s /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -B - <<'PY'\nimport hashlib\nimport io\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nfrom types import ModuleType\nimport unittest\nfrom unittest.mock import patch\nfrom enum import IntEnum\nimport torch\n\ntarget=\"c029302a2da3c9169890d1351720b057e1348529\"\nparent=\"2d8c422adb2c8455ed3cb746755292d41298cf05\"\noriginal=\"f68c49515945a8cd4910aca54ca9434ee5f0ba32\"\nsource_path=\"src/repixel/models/spatial/cnn.py\"\ntests_path=\"tests/test_spatial_cnn.py\"\ndef blob(commit, path):\n    return subprocess.check_output([\"git\",\"show\",commit+\":\"+path])\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\ndef load_source(data, name, filename):\n    module=ModuleType(name)\n    module.__file__=str(Path(filename).resolve())\n    module.__package__=name.rpartition(\".\")[0]\n    sys.modules[name]=module\n    exec(compile(data,module.__file__,\"exec\"),module.__dict__)\n    return module\n\nchanged=subprocess.check_output([\"git\",\"diff\",\"--name-only\",parent,target],text=True).splitlines()\nassert changed==[source_path,tests_path],changed\nsubprocess.run([\"git\",\"diff\",\"--check\",parent,target],check=True)\npreserved=[]\nfor path in (\"configs/models/spatial_cnn.json\",\"src/repixel/models/spatial/upsampling.py\",\n             \".agents/reports/agents/031.json\",\".agents/reports/agents/031.md\"):\n    original_bytes=blob(original,path)\n    target_bytes=blob(target,path)\n    assert original_bytes==target_bytes,path\n    assert Path(path).read_bytes()==target_bytes,path\n    preserved.append({\"path\":path,\"sha256\":sha(target_bytes),\"bytes\":len(target_bytes)})\noriginal_module=load_source(blob(original,source_path),\"a031_review_original\",source_path)\ncorrected=load_source(blob(target,source_path),\"repixel.models.spatial.cnn\",source_path)\ntest_module=load_source(blob(target,tests_path),\"a031_review_corrected_tests\",tests_path)\n\nclass CountingResult(unittest.TextTestResult):\n    def __init__(self,*args,**kwargs):\n        super().__init__(*args,**kwargs)\n        self.passed_subtests=0\n    def addSubTest(self,test,subtest,err):\n        super().addSubTest(test,subtest,err)\n        if err is None:\n            self.passed_subtests+=1\nselected=[\n    \"test_scale_rejects_coercions_and_unsupported_values\",\n    \"test_config_rejects_changed_identity_architecture_or_contract\",\n    \"test_repository_config_is_complete_and_directly_buildable\",\n]\nsuite=unittest.TestSuite(test_module.Plain24RTests(name) for name in selected)\nlog=io.StringIO()\nresult=unittest.TextTestRunner(stream=log,verbosity=2,resultclass=CountingResult).run(suite)\nassert result.wasSuccessful(),log.getvalue()\nassert result.testsRun==3 and not result.skipped\n\nclass Scale(IntEnum):\n    TWO=2\n    FOUR=4\nclass CustomInt(int):\n    pass\nrejected=[]\nfor value in (Scale.TWO,Scale.FOUR,CustomInt(2),CustomInt(4)):\n    for api in (\"default_config\",\"Plain24R\",\"build_model\"):\n        cfg=corrected.default_config(int(value))\n        cfg[\"scale\"]=value\n        args=(cfg,) if api==\"build_model\" else (value,)\n        rng_before=torch.get_rng_state()\n        with patch.object(corrected,\"make_conv3x3\",side_effect=AssertionError(\"allocated before rejection\")):\n            try:\n                getattr(corrected,api)(*args)\n            except TypeError as exc:\n                error=str(exc)\n            else:\n                raise AssertionError((api,value,\"accepted non-built-in int\"))\n        assert torch.equal(rng_before,torch.get_rng_state()),(api,value)\n        rejected.append({\"scale_type\":type(value).__name__,\"value\":int(value),\"api\":api,\n                         \"error\":error,\"rng_unchanged\":True,\"no_convolution_allocation\":True})\n\ndef exact_json_types(value):\n    if type(value) is dict:\n        assert all(type(key) is str for key in value)\n        for child in value.values():\n            exact_json_types(child)\n    elif type(value) is list:\n        for child in value:\n            exact_json_types(child)\n    else:\n        assert type(value) in (str,int,float,bool,type(None)),type(value)\nvalid=[]\nsaved_rng=torch.get_rng_state()\ntry:\n    for scale,count in ((2,13692),(4,21504)):\n        expected=original_module.default_config(scale)\n        actual=corrected.default_config(scale)\n        assert actual==expected\n        exact_json_types(actual)\n        assert json.loads(json.dumps(actual,allow_nan=False))==actual\n        torch.random.default_generator.manual_seed(31031)\n        rng_before=torch.get_rng_state()\n        old_model=original_module.Plain24R(scale)\n        original_rng_after=torch.get_rng_state()\n        torch.set_rng_state(rng_before)\n        new_model=corrected.Plain24R(scale)\n        assert torch.equal(original_rng_after,torch.get_rng_state())\n        for name, value in old_model.state_dict().items():\n            assert torch.equal(value,new_model.state_dict()[name]),name\n        assert sum(p.numel() for p in new_model.parameters())==count\n        assert type(new_model.scale) is int\n        assert new_model.to_config()==expected\n        valid.append({\"scale\":scale,\"parameter_count\":count,\"config_unchanged\":True,\n                      \"exact_json_types\":True,\"initial_parameters_unchanged\":True,\n                      \"construction_rng_consumption_unchanged\":True})\nfinally:\n    torch.set_rng_state(saved_rng)\n\nprint(json.dumps({\n    \"source_commit\":target,\"parent_commit\":parent,\n    \"changed_files\":changed,\n    \"reviewed_bindings\":[{\"path\":p,\"sha256\":sha(blob(target,p)),\"bytes\":len(blob(target,p))}\n                         for p in (source_path,tests_path)],\n    \"preserved_bindings\":preserved,\n    \"targeted_tests\":{\"passed\":result.testsRun,\"subtests_passed\":result.passed_subtests,\n                      \"skipped\":len(result.skipped),\"test_names\":selected,\"log\":log.getvalue()},\n    \"supplemental_rejection_cases\":rejected,\n    \"builtin_int_controls\":valid,\n    \"optimizer_updates\":0,\n    \"torch\":torch.__version__,\n    \"working_tree_clean_after_review\":not subprocess.check_output([\"git\",\"status\",\"--porcelain\"],text=True).strip(),\n},indent=2))\n\nPY",
+    "verification_source": "import hashlib\nimport io\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nfrom types import ModuleType\nimport unittest\nfrom unittest.mock import patch\nfrom enum import IntEnum\nimport torch\n\ntarget=\"c029302a2da3c9169890d1351720b057e1348529\"\nparent=\"2d8c422adb2c8455ed3cb746755292d41298cf05\"\noriginal=\"f68c49515945a8cd4910aca54ca9434ee5f0ba32\"\nsource_path=\"src/repixel/models/spatial/cnn.py\"\ntests_path=\"tests/test_spatial_cnn.py\"\ndef blob(commit, path):\n    return subprocess.check_output([\"git\",\"show\",commit+\":\"+path])\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\ndef load_source(data, name, filename):\n    module=ModuleType(name)\n    module.__file__=str(Path(filename).resolve())\n    module.__package__=name.rpartition(\".\")[0]\n    sys.modules[name]=module\n    exec(compile(data,module.__file__,\"exec\"),module.__dict__)\n    return module\n\nchanged=subprocess.check_output([\"git\",\"diff\",\"--name-only\",parent,target],text=True).splitlines()\nassert changed==[source_path,tests_path],changed\nsubprocess.run([\"git\",\"diff\",\"--check\",parent,target],check=True)\npreserved=[]\nfor path in (\"configs/models/spatial_cnn.json\",\"src/repixel/models/spatial/upsampling.py\",\n             \".agents/reports/agents/031.json\",\".agents/reports/agents/031.md\"):\n    original_bytes=blob(original,path)\n    target_bytes=blob(target,path)\n    assert original_bytes==target_bytes,path\n    assert Path(path).read_bytes()==target_bytes,path\n    preserved.append({\"path\":path,\"sha256\":sha(target_bytes),\"bytes\":len(target_bytes)})\noriginal_module=load_source(blob(original,source_path),\"a031_review_original\",source_path)\ncorrected=load_source(blob(target,source_path),\"repixel.models.spatial.cnn\",source_path)\ntest_module=load_source(blob(target,tests_path),\"a031_review_corrected_tests\",tests_path)\n\nclass CountingResult(unittest.TextTestResult):\n    def __init__(self,*args,**kwargs):\n        super().__init__(*args,**kwargs)\n        self.passed_subtests=0\n    def addSubTest(self,test,subtest,err):\n        super().addSubTest(test,subtest,err)\n        if err is None:\n            self.passed_subtests+=1\nselected=[\n    \"test_scale_rejects_coercions_and_unsupported_values\",\n    \"test_config_rejects_changed_identity_architecture_or_contract\",\n    \"test_repository_config_is_complete_and_directly_buildable\",\n]\nsuite=unittest.TestSuite(test_module.Plain24RTests(name) for name in selected)\nlog=io.StringIO()\nresult=unittest.TextTestRunner(stream=log,verbosity=2,resultclass=CountingResult).run(suite)\nassert result.wasSuccessful(),log.getvalue()\nassert result.testsRun==3 and not result.skipped\n\nclass Scale(IntEnum):\n    TWO=2\n    FOUR=4\nclass CustomInt(int):\n    pass\nrejected=[]\nfor value in (Scale.TWO,Scale.FOUR,CustomInt(2),CustomInt(4)):\n    for api in (\"default_config\",\"Plain24R\",\"build_model\"):\n        cfg=corrected.default_config(int(value))\n        cfg[\"scale\"]=value\n        args=(cfg,) if api==\"build_model\" else (value,)\n        rng_before=torch.get_rng_state()\n        with patch.object(corrected,\"make_conv3x3\",side_effect=AssertionError(\"allocated before rejection\")):\n            try:\n                getattr(corrected,api)(*args)\n            except TypeError as exc:\n                error=str(exc)\n            else:\n                raise AssertionError((api,value,\"accepted non-built-in int\"))\n        assert torch.equal(rng_before,torch.get_rng_state()),(api,value)\n        rejected.append({\"scale_type\":type(value).__name__,\"value\":int(value),\"api\":api,\n                         \"error\":error,\"rng_unchanged\":True,\"no_convolution_allocation\":True})\n\ndef exact_json_types(value):\n    if type(value) is dict:\n        assert all(type(key) is str for key in value)\n        for child in value.values():\n            exact_json_types(child)\n    elif type(value) is list:\n        for child in value:\n            exact_json_types(child)\n    else:\n        assert type(value) in (str,int,float,bool,type(None)),type(value)\nvalid=[]\nsaved_rng=torch.get_rng_state()\ntry:\n    for scale,count in ((2,13692),(4,21504)):\n        expected=original_module.default_config(scale)\n        actual=corrected.default_config(scale)\n        assert actual==expected\n        exact_json_types(actual)\n        assert json.loads(json.dumps(actual,allow_nan=False))==actual\n        torch.random.default_generator.manual_seed(31031)\n        rng_before=torch.get_rng_state()\n        old_model=original_module.Plain24R(scale)\n        original_rng_after=torch.get_rng_state()\n        torch.set_rng_state(rng_before)\n        new_model=corrected.Plain24R(scale)\n        assert torch.equal(original_rng_after,torch.get_rng_state())\n        for name, value in old_model.state_dict().items():\n            assert torch.equal(value,new_model.state_dict()[name]),name\n        assert sum(p.numel() for p in new_model.parameters())==count\n        assert type(new_model.scale) is int\n        assert new_model.to_config()==expected\n        valid.append({\"scale\":scale,\"parameter_count\":count,\"config_unchanged\":True,\n                      \"exact_json_types\":True,\"initial_parameters_unchanged\":True,\n                      \"construction_rng_consumption_unchanged\":True})\nfinally:\n    torch.set_rng_state(saved_rng)\n\nprint(json.dumps({\n    \"source_commit\":target,\"parent_commit\":parent,\n    \"changed_files\":changed,\n    \"reviewed_bindings\":[{\"path\":p,\"sha256\":sha(blob(target,p)),\"bytes\":len(blob(target,p))}\n                         for p in (source_path,tests_path)],\n    \"preserved_bindings\":preserved,\n    \"targeted_tests\":{\"passed\":result.testsRun,\"subtests_passed\":result.passed_subtests,\n                      \"skipped\":len(result.skipped),\"test_names\":selected,\"log\":log.getvalue()},\n    \"supplemental_rejection_cases\":rejected,\n    \"builtin_int_controls\":valid,\n    \"optimizer_updates\":0,\n    \"torch\":torch.__version__,\n    \"working_tree_clean_after_review\":not subprocess.check_output([\"git\",\"status\",\"--porcelain\"],text=True).strip(),\n},indent=2))\n"
+  },
+  "coordinator_attestations": {
+    "attribution": "Reported by /root; not independently rerun as a whole suite by this reviewer.",
+    "correction_suite": "19 tests and149 subtests passed in2.81 seconds",
+    "ruff": "Lint and formatting checks passed",
+    "publication": "Original accepted source/report durably published at8913a9eb99b71981f4a3dee32cffcfaa61a4e119; this reviewer did not query the remote publication."
+  },
+  "preservation": {
+    "repository_files_written_by_reviewer": [],
+    "canonical_state_changed_by_reviewer": false,
+    "original_report_modified_by_reviewer": false,
+    "branches_created_by_reviewer": false,
+    "public_refs_changed_by_reviewer": false,
+    "original_worktree_clean_after_review": true,
+    "receipt_is_the_only_written_artifact": true
+  },
+  "limitations": [
+    "Supplementary review of a root-authored correction by the same original A031 worker; it is not a new worker, assignment, attempt, acceptance counter or report replacement.",
+    "Only the concrete JSON scale boundary and adjacent valid construction behavior were rechecked. No whole suite, frozen P0, training update, GPU execution, external artifact acquisition or benchmark ran in this review.",
+    "The reviewer is independent of the correction author but authored the original implementation containing the confirmed defect.",
+    "Remote durability and the full19-test correction run are separately attributed coordinator attestations; the reviewer independently executed only the bounded3-test/79-subtest subset and12 supplemental rejection checks.",
+    "Earlier CPU-only, useful-quality, export and performance limitations remain unchanged."
+  ],
+  "reviewed_at": "2026-12-02T01:29:18.826175+00:00"
+}

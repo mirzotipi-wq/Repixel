@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "recipe_id": "spatial-mse-plumbing-v1",
+  "protocol": {
+    "id": "ReplicateResidual-SDR-v1",
+    "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+    "color_profile": "linear_srgb_d65_sdr_v1",
+    "exposure": 1.0
+  },
+  "model": {
+    "schema_version": 1,
+    "architecture": "Plain24-R",
+    "protocol": "ReplicateResidual-SDR-v1",
+    "scale": 2,
+    "parameter_count": 13692,
+    "settings": {
+      "input_channels": 3,
+      "output_channels": 3,
+      "feature_channels": 24,
+      "trunk_convolutions": 3,
+      "activation": "relu_after_each_trunk_convolution",
+      "convolution": {
+        "kernel_size": 3,
+        "stride": 1,
+        "padding": 1,
+        "padding_mode": "replicate",
+        "dilation": 1,
+        "groups": 1,
+        "bias": true
+      },
+      "initialization": {
+        "non_head_weights": "normal(0,sqrt(2/(9*Cin)))",
+        "non_head_bias": 0.0,
+        "head_weights": 0.0,
+        "head_bias": 0.0
+      },
+      "reconstruction": {
+        "head_channels": 12,
+        "pixel_shuffle_scale": 2,
+        "pixel_shuffle_stages": 1,
+        "baseline": "bilinear_half_pixel_edge_clamp",
+        "align_corners": false,
+        "antialias": false,
+        "baseline_additions": 1
+      },
+      "input": {
+        "layout": "NCHW",
+        "dtype": "float32",
+        "color_profile": "linear_srgb_d65_sdr_v1",
+        "range": [
+          0.0,
+          1.0
+        ],
+        "exposure": 1.0
+      },
+      "output_clamp": false,
+      "normalization": null,
+      "dropout": false
+    }
+  },
+  "engine": {
+    "device": "cpu",
+    "precision": "fp32",
+    "loss": "mse",
+    "batch_size": 1,
+    "accumulation_steps": 2,
+    "max_steps": 4,
+    "max_wall_seconds": 15.0
+  },
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "amsgrad": false
+  },
+  "seed": 19,
+  "reproducibility": {
+    "threads": 1,
+    "deterministic": true
+  },
+  "data": {
+    "split": "train",
+    "order": "sample_id_ascending",
+    "epochs": 8,
+    "input_batch_size": 3,
+    "format": "raw-c-order-v1"
+  }
+}

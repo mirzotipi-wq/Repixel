@@ -1283,6 +1283,55 @@
       "sequence": 152,
       "task_id": "A036",
       "timestamp": "2026-12-02T01:24:52.676799+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 153,
+      "sha256": "bc601e27857a48e50c4fd2693884f436fe3f12db2ba02cbd074ae8fe22d0ce33",
+      "task_id": "A037",
+      "timestamp": "2026-12-02T01:33:48.720103+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 154,
+      "task_id": "A037",
+      "timestamp": "2026-12-02T01:33:48.729113+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 155,
+      "sha256": "8119a4cabe564ac6121537a05dcbf8c3eb01fb155739724fb8ac65f8ff39d01e",
+      "task_id": "A038",
+      "timestamp": "2026-12-02T01:47:47.319641+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-coordinator",
+      "sequence": 156,
+      "task_id": "A038",
+      "timestamp": "2026-12-02T01:47:47.326131+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 157,
+      "task_id": "A039",
+      "timestamp": "2026-12-02T01:47:47.677418+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 158,
+      "task_id": "A039",
+      "timestamp": "2026-12-02T01:47:47.684554+00:00"
     }
   ],
   "local_execution_budget": {
@@ -1390,7 +1439,7 @@
     "schema_version": 1
   },
   "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
-  "revision": 86,
+  "revision": 89,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -24136,14 +24185,42 @@
       "attempts": [
         {
           "allocated_at": "2026-12-02T01:17:33.715027+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-02T01:33:48.718730+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "bc601e27857a48e50c4fd2693884f436fe3f12db2ba02cbd074ae8fe22d0ce33"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read the complete training adapter, versioned recipe and original tests. Verified full configuration/protocol/data/source identity binding, train-only deterministic batches, committed post-step cursor, strict Adam/model restoration, immutable parent linkage and separate checkpoint storage.",
+                "Independent final focused run passed 17 tests and 45 subtests in 8.80 seconds. Its receipt records 45 returned optimizer updates across 29 invocations, including a real CLI update; final three source/config/test hashes exactly match.",
+                "For both architectures at native 2x/4x, three uninterrupted updates equal one plus two resumed updates in model/Adam/global RNG/cursor/predictions. Nonzero learned head/trunk updates are asserted; parent checkpoint and event bytes remain unchanged.",
+                "Cancellation with pending accumulation, post-update missing callback, callback and optimizer faults, nonfinite post-update state, checkpoint write failure, zero budgets and malformed identities/data/weights exercise actual failure boundaries. Unknown early draft update totals remain explicitly unknown.",
+                "Coordinator interoperability findings were corrected before final verification: optional A022 schema_id is accepted, actual worktree dirtiness is recorded alongside exact code hashes, and the fixed Adam beta contract matches inference.",
+                "Final report schema/23 arrays/Markdown/scope passed against the recorded accepted dependency base. Main also carries the independently reviewed CNN integer-enum correction, whose valid-scale construction/numerics are proved unchanged in its supplementary receipt."
+              ],
+              "limitations": [
+                "Bounded CPU FP32 MSE/Adam original-fixture plumbing only; deferred S1 Adam-L1, useful quality, generalization, GPU and real-time behavior remain unmeasured.",
+                "Exact resume is limited to the tested same environment, sorted finite original identity pairs, no worker prefetch/augmentation/custom RNG and committed optimizer boundaries. Arbitrary external callback side effects are outside the guarantee.",
+                "CPU controls mutate process-global RNG/threads nontransactionally. Limits are cooperative; blocking kernels, callbacks or filesystem work require an external supervisor for hard preemption.",
+                "The adapter requires explicit local raw data and approved hashes; no acquisition or hidden generator fallback. Parent tracking uses absolute paths and is not relocatable.",
+                "Checksums bind integrity, not authenticated provenance. Source_commit denotes checkout ancestry when dirty; exact executed code is separately hashed. Session usage and run-local peak memory remain unmeasured.",
+                "Uncatchable death or tracking I/O failure may leave running metadata without an invented terminal result. Uncertain or invalid optimizer/model state produces no claimed resumable checkpoint."
+              ],
+              "recorded_at": "2026-12-02T01:33:48.729088+00:00",
+              "report_sha256": "bc601e27857a48e50c4fd2693884f436fe3f12db2ba02cbd074ae8fe22d0ce33",
+              "reviewer": "root-coordinator",
+              "source_commit": "01f27893d549e5702cd9cdd185fbf188867b30fe",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-02T01:17:33.720942+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -24160,9 +24237,897 @@
       ],
       "id": "A037",
       "objective": "Connect approved data, models, loss and checkpoints into a reproducible command.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "037",
+        "alternatives_considered": [
+          "Rejected changing max_steps for a partial run because the target belongs to immutable full identity; stop_requested provides interruption without changing config.",
+          "Rejected equating fetched input batches with updates, and rejected inventing missing callback events. Successful optimizer calls commit cursor independently; only actual callbacks enter tracking.",
+          "Rejected torch.save/torch.load/pickle and hidden model/data fallback; accepted A027 typed JSON/base64 checkpoint and explicit trusted expected identities are used.",
+          "Rejected checkpoints inside A028 run directories after the initial test exposed its strict event-directory rule.",
+          "Rejected unrestricted beta tuning when A038 cross-review identified drift from the agreed fixed recipe; training and inference now share exact[0.9,0.999]."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+            "exit_code": 1,
+            "result": "12 failure entries including4 architecture/scale subcases,9 passed tests,29 passed subtests in7.79s. A028 rejected unexpected checkpoint files in event-only run directories. Some failures occurred after real updates; the printed3-returned-summary counter was incomplete and must not be treated as the invocation total.",
+            "source_boundary": "Initial draft before checkpoint-directory correction"
+          },
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+            "exit_code": 0,
+            "result": "17 tests/44 subtests passed in8.21s;46 returned optimizer updates. Subsequent inspection found a class-level mock invoked nested hooks and this specific resume test allowed absent parent checkpoint to fall back to a fresh initial call; test was strengthened before final acceptance.",
+            "source_boundary": "Checkpoint-directory correction, before stronger missing-callback test"
+          },
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+            "exit_code": 0,
+            "result": "17 tests/44 subtests passed in8.44s;45 returned optimizer updates. Parent checkpoint existence and exactly2 remaining resumed updates are now asserted.",
+            "source_boundary": "Stronger missing-callback instance hook and immutable checkpoint-byte test"
+          },
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+            "exit_code": 0,
+            "result": "17 tests/45 subtests passed in8.55s;45 returned optimizer updates across29 recipe invocations, including one CLI subprocess.",
+            "source_boundary": "Final runtime/config/test bindings in completion_evidence"
+          },
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s tests -p test_spatial_training.py -v",
+            "exit_code": 0,
+            "result": "17 discovered,2 passed,15 explicit optional-Torch-unavailable skips;0 neural updates."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format training/train_spatial.py tests/test_spatial_training.py",
+            "exit_code": 0,
+            "result": "Both final files formatted."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check training/train_spatial.py tests/test_spatial_training.py",
+            "exit_code": 0,
+            "result": "All checks passed."
+          },
+          "Read-only Git HEAD/status and exact SHA256 source/config/context/dependency bindings; no push, branch, canonical-state mutation or full-repository P0 rerun.",
+          {
+            "command": "python3 scripts/report_assignment.py .agents/reports/agents/037.json",
+            "exit_code": 0,
+            "result": "Rendered all30 fields from authoritative JSON; no handwritten Markdown divergence."
+          }
+        ],
+        "commit_references": [
+          {
+            "role": "original allocation",
+            "sha": "36c24a100042200a3d0afd946082f760d9b5295b"
+          },
+          {
+            "role": "base after coordinator accepted A032 integration; final authored scope base",
+            "sha": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40"
+          },
+          {
+            "role": "accepted A032 worker commit; dependency not A037 authorship",
+            "sha": "46c6294a30b1976b365db94112897f064b4957b8"
+          },
+          "Final A037 worker SHA is supplied outside this self-referential report; root records independent integration SHA."
+        ],
+        "completion_evidence": [
+          {
+            "source_bindings": [
+              {
+                "bytes": 34099,
+                "path": "training/train_spatial.py",
+                "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae"
+              },
+              {
+                "bytes": 2179,
+                "path": "configs/training/spatial.json",
+                "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+              },
+              {
+                "bytes": 29818,
+                "path": "tests/test_spatial_training.py",
+                "sha256": "ddcf5d3c3058e395129e4f9d97dbba07d17332507a3481eccdcf7c13b62507a1"
+              }
+            ],
+            "source_boundary": "Final worker runtime/config/test tests used exactly these bytes"
+          },
+          {
+            "accepted_dependency_bindings": [
+              {
+                "bytes": 20582,
+                "path": "src/repixel/data/manifests.py",
+                "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf"
+              },
+              {
+                "bytes": 5392,
+                "path": "src/repixel/data/degradation.py",
+                "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+              },
+              {
+                "bytes": 24889,
+                "path": "src/repixel/data/synthetic.py",
+                "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988"
+              },
+              {
+                "bytes": 9008,
+                "path": "src/repixel/data/dataset.py",
+                "sha256": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2"
+              },
+              {
+                "bytes": 12974,
+                "path": "src/repixel/data/augmentation.py",
+                "sha256": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb"
+              },
+              {
+                "bytes": 14390,
+                "path": "src/repixel/training/engine.py",
+                "sha256": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b"
+              },
+              {
+                "bytes": 24038,
+                "path": "src/repixel/training/checkpoint.py",
+                "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4"
+              },
+              {
+                "bytes": 31518,
+                "path": "src/repixel/training/tracking.py",
+                "sha256": "0d6e111586329f8bc1b2b4a9b08e66d281581383240f293e1f7710ae558c33f6"
+              },
+              {
+                "bytes": 6511,
+                "path": "src/repixel/training/reproducibility.py",
+                "sha256": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316"
+              },
+              {
+                "bytes": 7361,
+                "path": "src/repixel/models/spatial/upsampling.py",
+                "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+              },
+              {
+                "bytes": 7158,
+                "path": "src/repixel/models/spatial/cnn.py",
+                "sha256": "57c94bf9e8e35ff331de2877c2fcfb8dffd9afedfce4dcb1ede55952bc949e7f"
+              },
+              {
+                "bytes": 8055,
+                "path": "src/repixel/models/spatial/residual.py",
+                "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950"
+              }
+            ]
+          },
+          {
+            "actual_final_run": "17 passed,45 subtests passed,0 neural skips in8.55s",
+            "actual_returned_optimizer_updates": 45,
+            "four_model_scale_trajectories": "each3 uninterrupted versus1+2 resumed;24 of the45 final-suite updates",
+            "full_default_config_hash": "62e3207b969d887f2ce841fea704c41082a8699816505c313b7d56dc13bb972d",
+            "invocation_committed_counts": [
+              1,
+              2,
+              1,
+              1,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              0,
+              1,
+              0,
+              1,
+              2,
+              3,
+              0,
+              3,
+              3,
+              1,
+              2,
+              0,
+              0
+            ]
+          },
+          "Source/config/test readiness and exact hashes were sent to root before report finalization; root requested and reviewed interoperability/provenance changes. Root reproduction/acceptance is separately recorded.",
+          "No external data/weights, GPU/paid API, extra worker, branch/push, canonical state edit or outside-scope implementation occurred. Temporary fixture/checkpoint/run files were task-owned and cleaned by tests.",
+          {
+            "independent_review_attestation": "Coordinator /root inspected complete final runtime and tests, including optional A022 schema_id and observed dirty-source provenance, found no remaining blocker, and independently reproduced17 tests45 subtests in8.80s with45 actual returned optimizer updates across29 invocations.",
+            "later_dependency_note": "Root subsequently described a separately reviewed narrow A031 enum-scale rejection correction on main. This worker did not author or integrate it; built-in2/4 config, initialization and RNG behavior are unchanged per root. This report binds the worker checked-out dependency bytes.",
+            "source_boundary": "Root confirmed all three final runtime/config/test byte hashes match the exact bindings in this report. This is separate coordinator evidence, not a worker-run claim."
+          },
+          "Complete report and generated Markdown pass local schema,all23 array-type checks,24 exact file-byte/source bindings and renderer parity. Final SHA and scope gate are supplied separately to avoid self-reference."
+        ],
+        "context_received": [
+          {
+            "bindings": [
+              {
+                "bytes": 3932,
+                "path": "AGENTS.md",
+                "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73"
+              },
+              {
+                "bytes": 8779,
+                "path": "PROJECT_STATUS.md",
+                "sha256": "40f9b1be8d1b0962f38fb2672abd1b99ddd31e60cc054b7351769f3b2558618d"
+              },
+              {
+                "bytes": 5874,
+                "path": "HANDOFF.md",
+                "sha256": "ba9508fa19132688e72e960e00fdccc259d4b484cb0ab1dfd9ba4e07794cb484"
+              },
+              {
+                "bytes": 165544,
+                "path": ".agents/config/agent_registry.yaml",
+                "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276"
+              },
+              {
+                "bytes": 31363,
+                "path": ".agents/reports/contexts/A037.json",
+                "sha256": "020094c48b339e13ba3f1c281facf59f33a938f67302b68cd36e9f3856504280"
+              },
+              {
+                "bytes": 24784,
+                "path": ".agents/reports/handoffs/wave_03_context.json",
+                "sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58"
+              },
+              {
+                "bytes": 31774,
+                "path": ".agents/reports/waves/03_audit.json",
+                "sha256": "6d1d004c0092485e64ce98ea1a1df62d7415090cf217af82b0df1d485b63f3cd"
+              },
+              {
+                "bytes": 18495,
+                "path": "research/implementation_spec.md",
+                "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad"
+              },
+              {
+                "bytes": 86210,
+                "path": "research/license_register.json",
+                "sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7"
+              }
+            ]
+          },
+          "Read exact registry A037, its approved context, complete concise Wave 3 handoff and critical public A022-A029 contracts; targeted prior A026-A031 implementation/evidence/limitations and approved Wave 3 transition.",
+          "Root authorized only five allocated files, original nonconstant formula-generated fixtures and small CPU updates; no additional worker, external acquisition, GPU/API spend or long training.",
+          "Coordinated complete checkpoint configuration and model allowlist with root, A032 and A038. Root independently supplied accepted A032 dependency boundary."
+        ],
+        "decisions": [
+          "Versioned full config has exactly schema_version,recipe_id,protocol,model,engine,optimizer,seed,reproducibility,data. recipe_id=spatial-mse-plumbing-v1; deferred twelve-run Adam-L1 S1 is unimplemented and never claimed.",
+          "Plain24-R and Res16x3-R are an explicit lazy module allowlist; full model config is byte-canonical-equivalent to the selected default_config(native_scale). No shared model factory was added outside scope.",
+          "Full canonical config hash is A027 config_hash and tracker source_hashes.run_config; tracker config_sha256 remains engine-only. Checkpoint source_hashes exactly derive the full embedded A022 manifest.",
+          "Adam uses fixed betas[0.9,0.999], zero weight decay, no AMSGrad, no scheduler, foreach/fused/capturable/differentiable/maximize disabled. LR and epsilon are bounded explicit floats.",
+          "Preload and validate only train tensors; validate full combined manifest metadata/split disjointness. Require original uncropped identity pairs, embedded A024 source descriptors, complete rights and exact A023 LR/HR content.",
+          "Build a finite deterministic sorted-sample epoch schedule with logical input batches. Supply explicit microbatches no larger than engine batch_size and commit the exact next-sample cursor with an Adam post-step hook, independently of observed on_step events.",
+          "Configure CPU before model/optimizer reconstruction, validate full CPU FP32 finite model/Adam state, restore state dictionaries, then restore global Python/legacy NumPy/CPU Torch RNG immediately before resumed work.",
+          "Store checkpoints at tracking_root/checkpoints/<run-id>.rpx outside event-only run directories. Validate/checksum one bounded resume snapshot before parsing it through A027; preserve parent records and create a new child run.",
+          "Larger finite recipes require explicit allow_long_run/--allow-long-run; no long recipe was executed. Default4 updates/15s remains conservative, with absolute targets unchanged across interruption/resume."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Checkpoint-in-run-directory draft and the insufficient mocked missing-callback assertion are preserved as failed/corrected approaches above; final tests exercise corrected boundaries.",
+          "Initial failed suite performed some optimizer updates before tracking exceptions. Its aggregate actual update total was not captured because exceptions prevented returned-summary accounting; no invented total is assigned. Subsequent per-invocation receipts are explicit and source-scoped."
+        ],
+        "files_created": [
+          "training/train_spatial.py",
+          "configs/training/spatial.json",
+          "tests/test_spatial_training.py",
+          ".agents/reports/agents/037.json",
+          ".agents/reports/agents/037.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Import executable adapter by file path if needed in tests; use default_config(scale,architecture),canonical_hash(value),protocol_hash(),run_training(config,manifest,*,data_root,tracking_dir,expected_config_hash,expected_manifest_hash,expected_protocol_hash,resume_checkpoint=None,expected_checkpoint_hash=None,allow_long_run=False,stop_requested=None,on_step=None).",
+          "Explicit test-only fixture helper: tests/test_spatial_training.py original_fixture(data_root,scale=2) writes raw .bin buffers and manifest.json containing real A024 original descriptors, exact A023 pairs and schema_id=SampleRecord-v1. Runtime never calls that helper or generates a fallback.",
+          "CLI: PYTHONPATH=src python training/train_spatial.py --config CONFIG --manifest MANIFEST --data-root DATA --tracking-dir RUNS --expected-config-hash APPROVED_FULL_CONFIG_SHA --expected-manifest-hash APPROVED_MANIFEST_SHA --expected-protocol-hash APPROVED_SPEC_FILE_SHA. Add --resume-checkpoint PATH --expected-checkpoint-hash APPROVED_BODY_SHA for a child. SIGINT/SIGTERM request cooperative stop.",
+          "Use the exact full configs/training/spatial.json or default_config(native_scale,architecture); changing only model.scale is invalid because its complete head/count/settings must agree. Default full config canonical hash62e3207b969d887f2ce841fea704c41082a8699816505c313b7d56dc13bb972d.",
+          "Require caller-approved full hashes, independently approved protocol file bytes and exact A027 BODY checksum. Do not substitute the file SHA or derive trusted identities from the same untrusted checkpoint. Keep absolute engine max_steps unchanged between parent and child.",
+          "Preserve all parent checkpoint and history bytes. Terminal checkpoint body SHA identifies a resumable boundary; checkpoint_error or checkpoint_path=None means no valid saved continuation was established.",
+          "Final source scope is dependency base5db536a7bc28fd2596c5c94e4ddb22a207ab4a40 to final worker SHA. Original allocation36c24a100042200a3d0afd946082f760d9b5295b is historical provenance, not the authored-diff base after root integrated A032."
+        ],
+        "implementation_details": [
+          "training/train_spatial.py provides optional-dependency-safe CLI import/help, canonical_hash, bounded read_json, protocol_hash, default_config, validate_config, RawArrayLoader and run_training. Training itself lazily imports NumPy/Torch.",
+          "Strict recipe bounds: batch/accumulation1..16, absolute max_steps0..512, finite wall0..3600s, epochs1..1024 and logical batch1..64. More than32 updates,60s or32epochs requires explicit opt-in. CPU controls are one thread and deterministic algorithms.",
+          "Raw inputs are exact CHW little-endian FP32 C-order bytes. Descriptor-relative O_NOFOLLOW opening rejects traversal, absolute paths, intermediate/final symlinks and special files. Manifest cap1MiB,64records,4MiB/array,32MiB aggregate references. PairDataset independently validates content/dtype/shape/range.",
+          "A022 recognized optional envelope schema_id=SampleRecord-v1 is accepted and exercised by actual fixtures; unknown envelope keys reject. Training samples must share shape; held-out arrays are never loaded for updates.",
+          "run_training requires expected full config/manifest/protocol hashes and, for resume, expected checkpoint BODY hash. Full parent terminal checkpoint count/body/lineage and tracker semantic identities must agree.",
+          "Checkpoint state preserves full model, Adam first/second moments and scalar steps, scheduler=None, all three global RNG states, committed logical-batch/sample-offset cursor, complete recipe/manifest/source/protocol identities and immutable run lineage.",
+          "Model keys, exact shapes, CPU/FP32 dtype and finite values are validated before strict load_state_dict. Adam parameter IDs/groups/hyperparameters and finite correctly shaped FP32 moment/step tensors are checked; mismatched counters or negative second moments reject.",
+          "Actual callback events and terminal engine results remain separate. Runtime callbacks can fail after a committed update; valid state can resume. Uncertain optimizer calls, invalid state or checkpoint write failure never produce a claimed resumable success. Original engine_result and checkpoint_error are explicit in returned summary.",
+          "Tracking environment includes observed source_worktree_dirty and source_commit_role=checkout_ancestry_actual_code_bound_by_source_hashes. Exact adapter/model/data/training code hashes identify executed source independently of HEAD.",
+          "Tests explicitly persist five nonconstant original A024 formulas per scale, using exact A023 pairs and real source descriptors: three train, one validation, one test. No fixture generation occurs implicitly in the runtime."
+        ],
+        "initial_repository_state": {
+          "dependency_integration_base": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40",
+          "execution_identity": "/root/a037",
+          "integration_history": "Root advanced this detached worktree to independently accepted A032 main source before source tests. A037 did not author, cherry-pick or claim A032 model/config/tests or canonical state. Final authored scope is compared against dependency_integration_base.",
+          "original_allocation_base": "36c24a100042200a3d0afd946082f760d9b5295b",
+          "source_state": "Three A037 implementation/config/test files and two report files are new. Accepted A021-A035 data/training/model components were consumed without edits. Runtime Git HEAD identifies checkout ancestry; exact source hashes and observed dirty state identify executed working bytes.",
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a037"
+        },
+        "limitations": [
+          "Only CPU FP32 eager MSE Adam plumbing is implemented. The deferred twelve-run Adam-L1 S1 experiment, useful reconstruction quality, representative game data, GPU/real-time performance, temporal processing and production maturity are not established.",
+          "Original fixtures are small nonconstant analytic patterns with explicit manifests; they do not measure generalization, visual superiority or useful quality. No benchmark or full-repository P0 rerun was executed.",
+          "Exact resume evidence is same CPU/software environment with zero loader workers, deterministic sorted order, no augmentation and committed optimizer boundaries. Worker prefetch, custom RNGs, partially accumulated gradients and arbitrary external callback side effects are outside the guarantee.",
+          "CPU runtime controls change process-global state nontransactionally. Cooperative engine cancellation/wall limits do not preempt a blocking kernel, callback or filesystem operation; hard termination requires an external supervisor.",
+          "This narrow loader accepts original identity, uncropped A024-style source descriptors and same-shaped training pairs. It does not acquire external data, decode image formats, crop/augment, support arbitrary generated source layouts or silently generate missing inputs.",
+          "Checkpoint/tracker hashes verify integrity and supplied identity, not authenticated origin or legal truth. Trusted expected config/manifest/protocol/checkpoint hashes must come from an independently approved caller.",
+          "Tracker absolute run IDs require the parent local history to remain at its original path. No cross-environment or relocated-history resume claim.",
+          "RNG/thread reconfiguration and object reconstruction occur before tracker child validation; a rejected resume may already have changed process-global controls even though it performs no updates or tracking mutation.",
+          "Uncatchable process death or terminal tracker I/O failure can leave running metadata without a terminal event. The adapter reports no invented recovery state. Checkpoint artifacts are separate from immutable event directories.",
+          "Run-local peak memory, session token/compute usage, external billing and GPU availability/performance were not measured. Local Linux checks do not claim Ubuntu24.04 hosted CI.",
+          "Coordinator independent acceptance, main integration and publication remain separate from authored completion."
+        ],
+        "next_acceptance_criteria": [
+          "Independent final-source CPU reproduction passes17 tests45 subtests with45 actual returned optimizer updates, including both architectures/scales and the one-update CLI.",
+          "Full report has exactly30 fields and23 array-valued list fields, passes local Draft202012 schema, matches rendered Markdown and binds final source/config/test bytes.",
+          "Final git diff from accepted dependency base contains exactly the five A037 paths; shared dependencies, canonical state, branches and public refs are unchanged by this worker.",
+          "No CPU smoke/plumbing evidence is relabeled S1, useful visual quality, GPU/real-time capability or production acceptance."
+        ],
+        "next_tasks": [
+          "Coordinator independently reproduce final scoped source, validate report/schema/render and five-file commit scope, then accept/integrate/publish on main.",
+          "A038 consume settled full config/model/protocol/body identities for inference without importing executable training into reusable inference.",
+          "A039/A040 may compose original_fixture and this bounded run API for their separately scoped evaluation/acceptance; any results remain plumbing until representative quality evidence exists."
+        ],
+        "objective": "Compose approved original data, selected native spatial models, real bounded CPU FP32 MSE Adam updates, identity-bound pickle-free checkpoints and immutable exact-resume tracking without claiming S1 or useful visual quality.",
+        "problems_encountered": [
+          "Initial adapter placed checkpoint files within A028 run directories; the strict tracker rejected them. Corrected to a sibling checkpoints directory, with no tracker weakening.",
+          "A post-update-stop test originally patched the Adam class method and caused nested post-hook invocation. Its missing checkpoint unintentionally allowed a new run. Replaced with one instance post-hook and asserted nonnull parent checkpoint, no checkpoint error, correct2 remaining updates and exact resumed state.",
+          "Root source review requested valid optional A022 schema_id support and explicit dirty-working-tree provenance. Both were applied and final focused suite rerun.",
+          "A038 review identified variable beta acceptance outside its agreed exact recipe. Tightened to[0.9,0.999] and added rejection coverage.",
+          "External anyio pytest plugin emits PytestRemovedIn10Warning for CallSpec2; no final adapter assertions failed."
+        ],
+        "problems_investigated": [
+          "A026 emits actual terminal update counts even when cancellation prevents on_step; iterator advancement alone cannot identify committed samples.",
+          "A028 hashes exactly seven engine keys, so its config_sha256 cannot identify architecture, optimizer, seed or full recipe. A027 requires full expected config/manifest identities and an independently checked protocol hash.",
+          "Safe raw file loading, actual original source descriptors and exact A023 pair content must be checked before training; manifest declarations alone do not validate arrays.",
+          "Torch state_dict loading can silently cast weights or replace optimizer hyperparameters unless the adapter validates complete state first.",
+          "A028 run directories are event-only. Checkpoints must be stored separately and linked by their returned body checksum before terminal tracking."
+        ],
+        "reasoning": "The composed command is only credible if actual committed optimizer progress, data ordering, full recipe identity, saved state and immutable lineage agree. The post-step cursor hook resolves missing callbacks without guessing measurements. Strict typed state checks prevent silent casts or optimizer recipe replacement, and the complete run hash closes the tracker engine-only identity gap. Tiny original nonconstant inputs exercise learned weights and recovery while avoiding unsupported S1, generalization or useful-quality claims.",
+        "research_conducted": [
+          "Local source/API inspection of accepted data, engine, checkpoint, tracking, CPU reproducibility and selected architecture contracts. No new internet literature search or acquisition was needed.",
+          "Read A024 source manifest construction and A023 exact float64-mean-to-FP32 degradation; test fixtures use those actual public APIs rather than A022 constant fixture metadata.",
+          "Verified the selected runtime stack is Python3.12.16, NumPy2.3.5, Torch2.15.0+cpu on Linux6.18.64/glibc2.41; this local host is distinct from Ubuntu24.04 CI."
+        ],
+        "specialization": "Spatial training engineer",
+        "status": "completed",
+        "technical_debt": [
+          "Reusable training package extraction is outside this five-file allocation; training/train_spatial.py currently hosts the explicit adapter and recipe validation. A038 independently implements compatible reusable inference validation.",
+          "The accepted A028 tracker revalidates full event chains per append and uses absolute local IDs. Longer opt-in recipes remain bounded but can incur quadratic cumulative tracking work; they were not run.",
+          "A future quality study needs separately reviewed data/quality protocol and an actual L1 engine implementation before claiming deferred S1 execution.",
+          "A future fixture/data CLI may explicitly generate approved samples; the current training command intentionally requires supplied manifest/raw files and has no hidden fallback."
+        ],
+        "test_results": [
+          {
+            "actual_returned_optimizer_updates": 45,
+            "exit_code": 0,
+            "invocation_committed_counts": [
+              1,
+              2,
+              1,
+              1,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              0,
+              1,
+              0,
+              1,
+              2,
+              3,
+              0,
+              3,
+              3,
+              1,
+              2,
+              0,
+              0
+            ],
+            "passed": 17,
+            "pytest_elapsed_seconds": 8.55,
+            "skipped": 0,
+            "subtests_passed": 45,
+            "suite": "final tests/test_spatial_training.py"
+          },
+          "Model weights, full nonempty Adam state, global RNG, cursor and predictions match bit-for-bit for all four architecture/scale resume trajectories in this environment.",
+          "Every model starts at its exact baseline; real tiny updates change both head and subsequent trunk tensors and produce non-baseline learned predictions. This proves plumbing only.",
+          "Held-out validation/test raw files are deliberately absent in the train-only test; two actual updates use only train samples, including a final single-sample accumulation group.",
+          "No terminal callback is fabricated for an unobserved step. The tested post-update stop has1 actual update,0 callback measurements, a valid checkpoint and an exact2-update resumed continuation.",
+          "Source/manifest/config/lineage mismatch, raw corruption/traversal/symlink/FIFO and invalid model/Adam restore cases reject. Invalid or uncertain model/optimizer states have no resumable checkpoint.",
+          "System Python:2 import/JSON tests pass,15 neural cases explicitly skipped because optional Torch is unavailable. This is not neural coverage.",
+          "Final scoped Ruff lint and format --check passed; complete report schema,30 fields,23 list arrays,24 exact file bindings and renderer parity passed. Final commit scope is verified separately after the commit exists."
+        ],
+        "tests_executed": [
+          "Final focused optional-CPU-Torch suite:17 tests45 subtests, actual45 returned optimizer updates on tiny originals.",
+          "Four real architecture/native-scale trajectories: each uninterrupted3 updates versus interrupted1 plus resumed2; exact model/Adam/RNG/cursor/prediction equality and nonzero head/trunk learning.",
+          "Missing callback after a returned update preserves actual count and committed sample cursor without inventing an event; pending accumulation cancellation replays uncommitted samples exactly.",
+          "Partial data-exhaustion groups, zero target/wall budget, callback failure, optimizer exception, post-update nonfinite model and checkpoint write failure preserve truthful state/results.",
+          "Strict config/model/optimizer/trusted hashes/protocol/source/split/lineage/cursor validation and safe raw-loader/path/byte/degradation bounds.",
+          "Actual CLI subprocess performs one real update and emits parseable bounded summary; stdlib help import does not load Torch.",
+          "System Python optional-dependency absence path and scoped lint/format/report/scope gates.",
+          "Full Draft202012 report schema, exact30-field/23-array checks,24 file-byte/source bindings and exact scripts/report_assignment.py rendering parity passed; no benchmark arrays populated."
+        ],
+        "tools_used": [
+          "functions.exec and exec_command for scoped local source inspection, Python implementation, CPU tests and Git.",
+          "apply_patch for allocated source/test edits; Ruff for lint/format.",
+          "collaboration messages with root, A032 and A038; no subagent spawned.",
+          "scripts/report_assignment.py and jsonschema Draft202012Validator for complete report/render checks; scripts/validate_scope.py for final commit scope."
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-02T01:33:48.718730+00:00",
+          "report": {
+            "agent_id": "037",
+            "alternatives_considered": [
+              "Rejected changing max_steps for a partial run because the target belongs to immutable full identity; stop_requested provides interruption without changing config.",
+              "Rejected equating fetched input batches with updates, and rejected inventing missing callback events. Successful optimizer calls commit cursor independently; only actual callbacks enter tracking.",
+              "Rejected torch.save/torch.load/pickle and hidden model/data fallback; accepted A027 typed JSON/base64 checkpoint and explicit trusted expected identities are used.",
+              "Rejected checkpoints inside A028 run directories after the initial test exposed its strict event-directory rule.",
+              "Rejected unrestricted beta tuning when A038 cross-review identified drift from the agreed fixed recipe; training and inference now share exact[0.9,0.999]."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+                "exit_code": 1,
+                "result": "12 failure entries including4 architecture/scale subcases,9 passed tests,29 passed subtests in7.79s. A028 rejected unexpected checkpoint files in event-only run directories. Some failures occurred after real updates; the printed3-returned-summary counter was incomplete and must not be treated as the invocation total.",
+                "source_boundary": "Initial draft before checkpoint-directory correction"
+              },
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+                "exit_code": 0,
+                "result": "17 tests/44 subtests passed in8.21s;46 returned optimizer updates. Subsequent inspection found a class-level mock invoked nested hooks and this specific resume test allowed absent parent checkpoint to fall back to a fresh initial call; test was strengthened before final acceptance.",
+                "source_boundary": "Checkpoint-directory correction, before stronger missing-callback test"
+              },
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+                "exit_code": 0,
+                "result": "17 tests/44 subtests passed in8.44s;45 returned optimizer updates. Parent checkpoint existence and exactly2 remaining resumed updates are now asserted.",
+                "source_boundary": "Stronger missing-callback instance hook and immutable checkpoint-byte test"
+              },
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q -s tests/test_spatial_training.py",
+                "exit_code": 0,
+                "result": "17 tests/45 subtests passed in8.55s;45 returned optimizer updates across29 recipe invocations, including one CLI subprocess.",
+                "source_boundary": "Final runtime/config/test bindings in completion_evidence"
+              },
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s tests -p test_spatial_training.py -v",
+                "exit_code": 0,
+                "result": "17 discovered,2 passed,15 explicit optional-Torch-unavailable skips;0 neural updates."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format training/train_spatial.py tests/test_spatial_training.py",
+                "exit_code": 0,
+                "result": "Both final files formatted."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check training/train_spatial.py tests/test_spatial_training.py",
+                "exit_code": 0,
+                "result": "All checks passed."
+              },
+              "Read-only Git HEAD/status and exact SHA256 source/config/context/dependency bindings; no push, branch, canonical-state mutation or full-repository P0 rerun.",
+              {
+                "command": "python3 scripts/report_assignment.py .agents/reports/agents/037.json",
+                "exit_code": 0,
+                "result": "Rendered all30 fields from authoritative JSON; no handwritten Markdown divergence."
+              }
+            ],
+            "commit_references": [
+              {
+                "role": "original allocation",
+                "sha": "36c24a100042200a3d0afd946082f760d9b5295b"
+              },
+              {
+                "role": "base after coordinator accepted A032 integration; final authored scope base",
+                "sha": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40"
+              },
+              {
+                "role": "accepted A032 worker commit; dependency not A037 authorship",
+                "sha": "46c6294a30b1976b365db94112897f064b4957b8"
+              },
+              "Final A037 worker SHA is supplied outside this self-referential report; root records independent integration SHA."
+            ],
+            "completion_evidence": [
+              {
+                "source_bindings": [
+                  {
+                    "bytes": 34099,
+                    "path": "training/train_spatial.py",
+                    "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae"
+                  },
+                  {
+                    "bytes": 2179,
+                    "path": "configs/training/spatial.json",
+                    "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+                  },
+                  {
+                    "bytes": 29818,
+                    "path": "tests/test_spatial_training.py",
+                    "sha256": "ddcf5d3c3058e395129e4f9d97dbba07d17332507a3481eccdcf7c13b62507a1"
+                  }
+                ],
+                "source_boundary": "Final worker runtime/config/test tests used exactly these bytes"
+              },
+              {
+                "accepted_dependency_bindings": [
+                  {
+                    "bytes": 20582,
+                    "path": "src/repixel/data/manifests.py",
+                    "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf"
+                  },
+                  {
+                    "bytes": 5392,
+                    "path": "src/repixel/data/degradation.py",
+                    "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+                  },
+                  {
+                    "bytes": 24889,
+                    "path": "src/repixel/data/synthetic.py",
+                    "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988"
+                  },
+                  {
+                    "bytes": 9008,
+                    "path": "src/repixel/data/dataset.py",
+                    "sha256": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2"
+                  },
+                  {
+                    "bytes": 12974,
+                    "path": "src/repixel/data/augmentation.py",
+                    "sha256": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb"
+                  },
+                  {
+                    "bytes": 14390,
+                    "path": "src/repixel/training/engine.py",
+                    "sha256": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b"
+                  },
+                  {
+                    "bytes": 24038,
+                    "path": "src/repixel/training/checkpoint.py",
+                    "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4"
+                  },
+                  {
+                    "bytes": 31518,
+                    "path": "src/repixel/training/tracking.py",
+                    "sha256": "0d6e111586329f8bc1b2b4a9b08e66d281581383240f293e1f7710ae558c33f6"
+                  },
+                  {
+                    "bytes": 6511,
+                    "path": "src/repixel/training/reproducibility.py",
+                    "sha256": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316"
+                  },
+                  {
+                    "bytes": 7361,
+                    "path": "src/repixel/models/spatial/upsampling.py",
+                    "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+                  },
+                  {
+                    "bytes": 7158,
+                    "path": "src/repixel/models/spatial/cnn.py",
+                    "sha256": "57c94bf9e8e35ff331de2877c2fcfb8dffd9afedfce4dcb1ede55952bc949e7f"
+                  },
+                  {
+                    "bytes": 8055,
+                    "path": "src/repixel/models/spatial/residual.py",
+                    "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950"
+                  }
+                ]
+              },
+              {
+                "actual_final_run": "17 passed,45 subtests passed,0 neural skips in8.55s",
+                "actual_returned_optimizer_updates": 45,
+                "four_model_scale_trajectories": "each3 uninterrupted versus1+2 resumed;24 of the45 final-suite updates",
+                "full_default_config_hash": "62e3207b969d887f2ce841fea704c41082a8699816505c313b7d56dc13bb972d",
+                "invocation_committed_counts": [
+                  1,
+                  2,
+                  1,
+                  1,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  0,
+                  3,
+                  3,
+                  1,
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "Source/config/test readiness and exact hashes were sent to root before report finalization; root requested and reviewed interoperability/provenance changes. Root reproduction/acceptance is separately recorded.",
+              "No external data/weights, GPU/paid API, extra worker, branch/push, canonical state edit or outside-scope implementation occurred. Temporary fixture/checkpoint/run files were task-owned and cleaned by tests.",
+              {
+                "independent_review_attestation": "Coordinator /root inspected complete final runtime and tests, including optional A022 schema_id and observed dirty-source provenance, found no remaining blocker, and independently reproduced17 tests45 subtests in8.80s with45 actual returned optimizer updates across29 invocations.",
+                "later_dependency_note": "Root subsequently described a separately reviewed narrow A031 enum-scale rejection correction on main. This worker did not author or integrate it; built-in2/4 config, initialization and RNG behavior are unchanged per root. This report binds the worker checked-out dependency bytes.",
+                "source_boundary": "Root confirmed all three final runtime/config/test byte hashes match the exact bindings in this report. This is separate coordinator evidence, not a worker-run claim."
+              },
+              "Complete report and generated Markdown pass local schema,all23 array-type checks,24 exact file-byte/source bindings and renderer parity. Final SHA and scope gate are supplied separately to avoid self-reference."
+            ],
+            "context_received": [
+              {
+                "bindings": [
+                  {
+                    "bytes": 3932,
+                    "path": "AGENTS.md",
+                    "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73"
+                  },
+                  {
+                    "bytes": 8779,
+                    "path": "PROJECT_STATUS.md",
+                    "sha256": "40f9b1be8d1b0962f38fb2672abd1b99ddd31e60cc054b7351769f3b2558618d"
+                  },
+                  {
+                    "bytes": 5874,
+                    "path": "HANDOFF.md",
+                    "sha256": "ba9508fa19132688e72e960e00fdccc259d4b484cb0ab1dfd9ba4e07794cb484"
+                  },
+                  {
+                    "bytes": 165544,
+                    "path": ".agents/config/agent_registry.yaml",
+                    "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276"
+                  },
+                  {
+                    "bytes": 31363,
+                    "path": ".agents/reports/contexts/A037.json",
+                    "sha256": "020094c48b339e13ba3f1c281facf59f33a938f67302b68cd36e9f3856504280"
+                  },
+                  {
+                    "bytes": 24784,
+                    "path": ".agents/reports/handoffs/wave_03_context.json",
+                    "sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58"
+                  },
+                  {
+                    "bytes": 31774,
+                    "path": ".agents/reports/waves/03_audit.json",
+                    "sha256": "6d1d004c0092485e64ce98ea1a1df62d7415090cf217af82b0df1d485b63f3cd"
+                  },
+                  {
+                    "bytes": 18495,
+                    "path": "research/implementation_spec.md",
+                    "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad"
+                  },
+                  {
+                    "bytes": 86210,
+                    "path": "research/license_register.json",
+                    "sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7"
+                  }
+                ]
+              },
+              "Read exact registry A037, its approved context, complete concise Wave 3 handoff and critical public A022-A029 contracts; targeted prior A026-A031 implementation/evidence/limitations and approved Wave 3 transition.",
+              "Root authorized only five allocated files, original nonconstant formula-generated fixtures and small CPU updates; no additional worker, external acquisition, GPU/API spend or long training.",
+              "Coordinated complete checkpoint configuration and model allowlist with root, A032 and A038. Root independently supplied accepted A032 dependency boundary."
+            ],
+            "decisions": [
+              "Versioned full config has exactly schema_version,recipe_id,protocol,model,engine,optimizer,seed,reproducibility,data. recipe_id=spatial-mse-plumbing-v1; deferred twelve-run Adam-L1 S1 is unimplemented and never claimed.",
+              "Plain24-R and Res16x3-R are an explicit lazy module allowlist; full model config is byte-canonical-equivalent to the selected default_config(native_scale). No shared model factory was added outside scope.",
+              "Full canonical config hash is A027 config_hash and tracker source_hashes.run_config; tracker config_sha256 remains engine-only. Checkpoint source_hashes exactly derive the full embedded A022 manifest.",
+              "Adam uses fixed betas[0.9,0.999], zero weight decay, no AMSGrad, no scheduler, foreach/fused/capturable/differentiable/maximize disabled. LR and epsilon are bounded explicit floats.",
+              "Preload and validate only train tensors; validate full combined manifest metadata/split disjointness. Require original uncropped identity pairs, embedded A024 source descriptors, complete rights and exact A023 LR/HR content.",
+              "Build a finite deterministic sorted-sample epoch schedule with logical input batches. Supply explicit microbatches no larger than engine batch_size and commit the exact next-sample cursor with an Adam post-step hook, independently of observed on_step events.",
+              "Configure CPU before model/optimizer reconstruction, validate full CPU FP32 finite model/Adam state, restore state dictionaries, then restore global Python/legacy NumPy/CPU Torch RNG immediately before resumed work.",
+              "Store checkpoints at tracking_root/checkpoints/<run-id>.rpx outside event-only run directories. Validate/checksum one bounded resume snapshot before parsing it through A027; preserve parent records and create a new child run.",
+              "Larger finite recipes require explicit allow_long_run/--allow-long-run; no long recipe was executed. Default4 updates/15s remains conservative, with absolute targets unchanged across interruption/resume."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Checkpoint-in-run-directory draft and the insufficient mocked missing-callback assertion are preserved as failed/corrected approaches above; final tests exercise corrected boundaries.",
+              "Initial failed suite performed some optimizer updates before tracking exceptions. Its aggregate actual update total was not captured because exceptions prevented returned-summary accounting; no invented total is assigned. Subsequent per-invocation receipts are explicit and source-scoped."
+            ],
+            "files_created": [
+              "training/train_spatial.py",
+              "configs/training/spatial.json",
+              "tests/test_spatial_training.py",
+              ".agents/reports/agents/037.json",
+              ".agents/reports/agents/037.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Import executable adapter by file path if needed in tests; use default_config(scale,architecture),canonical_hash(value),protocol_hash(),run_training(config,manifest,*,data_root,tracking_dir,expected_config_hash,expected_manifest_hash,expected_protocol_hash,resume_checkpoint=None,expected_checkpoint_hash=None,allow_long_run=False,stop_requested=None,on_step=None).",
+              "Explicit test-only fixture helper: tests/test_spatial_training.py original_fixture(data_root,scale=2) writes raw .bin buffers and manifest.json containing real A024 original descriptors, exact A023 pairs and schema_id=SampleRecord-v1. Runtime never calls that helper or generates a fallback.",
+              "CLI: PYTHONPATH=src python training/train_spatial.py --config CONFIG --manifest MANIFEST --data-root DATA --tracking-dir RUNS --expected-config-hash APPROVED_FULL_CONFIG_SHA --expected-manifest-hash APPROVED_MANIFEST_SHA --expected-protocol-hash APPROVED_SPEC_FILE_SHA. Add --resume-checkpoint PATH --expected-checkpoint-hash APPROVED_BODY_SHA for a child. SIGINT/SIGTERM request cooperative stop.",
+              "Use the exact full configs/training/spatial.json or default_config(native_scale,architecture); changing only model.scale is invalid because its complete head/count/settings must agree. Default full config canonical hash62e3207b969d887f2ce841fea704c41082a8699816505c313b7d56dc13bb972d.",
+              "Require caller-approved full hashes, independently approved protocol file bytes and exact A027 BODY checksum. Do not substitute the file SHA or derive trusted identities from the same untrusted checkpoint. Keep absolute engine max_steps unchanged between parent and child.",
+              "Preserve all parent checkpoint and history bytes. Terminal checkpoint body SHA identifies a resumable boundary; checkpoint_error or checkpoint_path=None means no valid saved continuation was established.",
+              "Final source scope is dependency base5db536a7bc28fd2596c5c94e4ddb22a207ab4a40 to final worker SHA. Original allocation36c24a100042200a3d0afd946082f760d9b5295b is historical provenance, not the authored-diff base after root integrated A032."
+            ],
+            "implementation_details": [
+              "training/train_spatial.py provides optional-dependency-safe CLI import/help, canonical_hash, bounded read_json, protocol_hash, default_config, validate_config, RawArrayLoader and run_training. Training itself lazily imports NumPy/Torch.",
+              "Strict recipe bounds: batch/accumulation1..16, absolute max_steps0..512, finite wall0..3600s, epochs1..1024 and logical batch1..64. More than32 updates,60s or32epochs requires explicit opt-in. CPU controls are one thread and deterministic algorithms.",
+              "Raw inputs are exact CHW little-endian FP32 C-order bytes. Descriptor-relative O_NOFOLLOW opening rejects traversal, absolute paths, intermediate/final symlinks and special files. Manifest cap1MiB,64records,4MiB/array,32MiB aggregate references. PairDataset independently validates content/dtype/shape/range.",
+              "A022 recognized optional envelope schema_id=SampleRecord-v1 is accepted and exercised by actual fixtures; unknown envelope keys reject. Training samples must share shape; held-out arrays are never loaded for updates.",
+              "run_training requires expected full config/manifest/protocol hashes and, for resume, expected checkpoint BODY hash. Full parent terminal checkpoint count/body/lineage and tracker semantic identities must agree.",
+              "Checkpoint state preserves full model, Adam first/second moments and scalar steps, scheduler=None, all three global RNG states, committed logical-batch/sample-offset cursor, complete recipe/manifest/source/protocol identities and immutable run lineage.",
+              "Model keys, exact shapes, CPU/FP32 dtype and finite values are validated before strict load_state_dict. Adam parameter IDs/groups/hyperparameters and finite correctly shaped FP32 moment/step tensors are checked; mismatched counters or negative second moments reject.",
+              "Actual callback events and terminal engine results remain separate. Runtime callbacks can fail after a committed update; valid state can resume. Uncertain optimizer calls, invalid state or checkpoint write failure never produce a claimed resumable success. Original engine_result and checkpoint_error are explicit in returned summary.",
+              "Tracking environment includes observed source_worktree_dirty and source_commit_role=checkout_ancestry_actual_code_bound_by_source_hashes. Exact adapter/model/data/training code hashes identify executed source independently of HEAD.",
+              "Tests explicitly persist five nonconstant original A024 formulas per scale, using exact A023 pairs and real source descriptors: three train, one validation, one test. No fixture generation occurs implicitly in the runtime."
+            ],
+            "initial_repository_state": {
+              "dependency_integration_base": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40",
+              "execution_identity": "/root/a037",
+              "integration_history": "Root advanced this detached worktree to independently accepted A032 main source before source tests. A037 did not author, cherry-pick or claim A032 model/config/tests or canonical state. Final authored scope is compared against dependency_integration_base.",
+              "original_allocation_base": "36c24a100042200a3d0afd946082f760d9b5295b",
+              "source_state": "Three A037 implementation/config/test files and two report files are new. Accepted A021-A035 data/training/model components were consumed without edits. Runtime Git HEAD identifies checkout ancestry; exact source hashes and observed dirty state identify executed working bytes.",
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a037"
+            },
+            "limitations": [
+              "Only CPU FP32 eager MSE Adam plumbing is implemented. The deferred twelve-run Adam-L1 S1 experiment, useful reconstruction quality, representative game data, GPU/real-time performance, temporal processing and production maturity are not established.",
+              "Original fixtures are small nonconstant analytic patterns with explicit manifests; they do not measure generalization, visual superiority or useful quality. No benchmark or full-repository P0 rerun was executed.",
+              "Exact resume evidence is same CPU/software environment with zero loader workers, deterministic sorted order, no augmentation and committed optimizer boundaries. Worker prefetch, custom RNGs, partially accumulated gradients and arbitrary external callback side effects are outside the guarantee.",
+              "CPU runtime controls change process-global state nontransactionally. Cooperative engine cancellation/wall limits do not preempt a blocking kernel, callback or filesystem operation; hard termination requires an external supervisor.",
+              "This narrow loader accepts original identity, uncropped A024-style source descriptors and same-shaped training pairs. It does not acquire external data, decode image formats, crop/augment, support arbitrary generated source layouts or silently generate missing inputs.",
+              "Checkpoint/tracker hashes verify integrity and supplied identity, not authenticated origin or legal truth. Trusted expected config/manifest/protocol/checkpoint hashes must come from an independently approved caller.",
+              "Tracker absolute run IDs require the parent local history to remain at its original path. No cross-environment or relocated-history resume claim.",
+              "RNG/thread reconfiguration and object reconstruction occur before tracker child validation; a rejected resume may already have changed process-global controls even though it performs no updates or tracking mutation.",
+              "Uncatchable process death or terminal tracker I/O failure can leave running metadata without a terminal event. The adapter reports no invented recovery state. Checkpoint artifacts are separate from immutable event directories.",
+              "Run-local peak memory, session token/compute usage, external billing and GPU availability/performance were not measured. Local Linux checks do not claim Ubuntu24.04 hosted CI.",
+              "Coordinator independent acceptance, main integration and publication remain separate from authored completion."
+            ],
+            "next_acceptance_criteria": [
+              "Independent final-source CPU reproduction passes17 tests45 subtests with45 actual returned optimizer updates, including both architectures/scales and the one-update CLI.",
+              "Full report has exactly30 fields and23 array-valued list fields, passes local Draft202012 schema, matches rendered Markdown and binds final source/config/test bytes.",
+              "Final git diff from accepted dependency base contains exactly the five A037 paths; shared dependencies, canonical state, branches and public refs are unchanged by this worker.",
+              "No CPU smoke/plumbing evidence is relabeled S1, useful visual quality, GPU/real-time capability or production acceptance."
+            ],
+            "next_tasks": [
+              "Coordinator independently reproduce final scoped source, validate report/schema/render and five-file commit scope, then accept/integrate/publish on main.",
+              "A038 consume settled full config/model/protocol/body identities for inference without importing executable training into reusable inference.",
+              "A039/A040 may compose original_fixture and this bounded run API for their separately scoped evaluation/acceptance; any results remain plumbing until representative quality evidence exists."
+            ],
+            "objective": "Compose approved original data, selected native spatial models, real bounded CPU FP32 MSE Adam updates, identity-bound pickle-free checkpoints and immutable exact-resume tracking without claiming S1 or useful visual quality.",
+            "problems_encountered": [
+              "Initial adapter placed checkpoint files within A028 run directories; the strict tracker rejected them. Corrected to a sibling checkpoints directory, with no tracker weakening.",
+              "A post-update-stop test originally patched the Adam class method and caused nested post-hook invocation. Its missing checkpoint unintentionally allowed a new run. Replaced with one instance post-hook and asserted nonnull parent checkpoint, no checkpoint error, correct2 remaining updates and exact resumed state.",
+              "Root source review requested valid optional A022 schema_id support and explicit dirty-working-tree provenance. Both were applied and final focused suite rerun.",
+              "A038 review identified variable beta acceptance outside its agreed exact recipe. Tightened to[0.9,0.999] and added rejection coverage.",
+              "External anyio pytest plugin emits PytestRemovedIn10Warning for CallSpec2; no final adapter assertions failed."
+            ],
+            "problems_investigated": [
+              "A026 emits actual terminal update counts even when cancellation prevents on_step; iterator advancement alone cannot identify committed samples.",
+              "A028 hashes exactly seven engine keys, so its config_sha256 cannot identify architecture, optimizer, seed or full recipe. A027 requires full expected config/manifest identities and an independently checked protocol hash.",
+              "Safe raw file loading, actual original source descriptors and exact A023 pair content must be checked before training; manifest declarations alone do not validate arrays.",
+              "Torch state_dict loading can silently cast weights or replace optimizer hyperparameters unless the adapter validates complete state first.",
+              "A028 run directories are event-only. Checkpoints must be stored separately and linked by their returned body checksum before terminal tracking."
+            ],
+            "reasoning": "The composed command is only credible if actual committed optimizer progress, data ordering, full recipe identity, saved state and immutable lineage agree. The post-step cursor hook resolves missing callbacks without guessing measurements. Strict typed state checks prevent silent casts or optimizer recipe replacement, and the complete run hash closes the tracker engine-only identity gap. Tiny original nonconstant inputs exercise learned weights and recovery while avoiding unsupported S1, generalization or useful-quality claims.",
+            "research_conducted": [
+              "Local source/API inspection of accepted data, engine, checkpoint, tracking, CPU reproducibility and selected architecture contracts. No new internet literature search or acquisition was needed.",
+              "Read A024 source manifest construction and A023 exact float64-mean-to-FP32 degradation; test fixtures use those actual public APIs rather than A022 constant fixture metadata.",
+              "Verified the selected runtime stack is Python3.12.16, NumPy2.3.5, Torch2.15.0+cpu on Linux6.18.64/glibc2.41; this local host is distinct from Ubuntu24.04 CI."
+            ],
+            "specialization": "Spatial training engineer",
+            "status": "completed",
+            "technical_debt": [
+              "Reusable training package extraction is outside this five-file allocation; training/train_spatial.py currently hosts the explicit adapter and recipe validation. A038 independently implements compatible reusable inference validation.",
+              "The accepted A028 tracker revalidates full event chains per append and uses absolute local IDs. Longer opt-in recipes remain bounded but can incur quadratic cumulative tracking work; they were not run.",
+              "A future quality study needs separately reviewed data/quality protocol and an actual L1 engine implementation before claiming deferred S1 execution.",
+              "A future fixture/data CLI may explicitly generate approved samples; the current training command intentionally requires supplied manifest/raw files and has no hidden fallback."
+            ],
+            "test_results": [
+              {
+                "actual_returned_optimizer_updates": 45,
+                "exit_code": 0,
+                "invocation_committed_counts": [
+                  1,
+                  2,
+                  1,
+                  1,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  0,
+                  3,
+                  3,
+                  1,
+                  2,
+                  0,
+                  0
+                ],
+                "passed": 17,
+                "pytest_elapsed_seconds": 8.55,
+                "skipped": 0,
+                "subtests_passed": 45,
+                "suite": "final tests/test_spatial_training.py"
+              },
+              "Model weights, full nonempty Adam state, global RNG, cursor and predictions match bit-for-bit for all four architecture/scale resume trajectories in this environment.",
+              "Every model starts at its exact baseline; real tiny updates change both head and subsequent trunk tensors and produce non-baseline learned predictions. This proves plumbing only.",
+              "Held-out validation/test raw files are deliberately absent in the train-only test; two actual updates use only train samples, including a final single-sample accumulation group.",
+              "No terminal callback is fabricated for an unobserved step. The tested post-update stop has1 actual update,0 callback measurements, a valid checkpoint and an exact2-update resumed continuation.",
+              "Source/manifest/config/lineage mismatch, raw corruption/traversal/symlink/FIFO and invalid model/Adam restore cases reject. Invalid or uncertain model/optimizer states have no resumable checkpoint.",
+              "System Python:2 import/JSON tests pass,15 neural cases explicitly skipped because optional Torch is unavailable. This is not neural coverage.",
+              "Final scoped Ruff lint and format --check passed; complete report schema,30 fields,23 list arrays,24 exact file bindings and renderer parity passed. Final commit scope is verified separately after the commit exists."
+            ],
+            "tests_executed": [
+              "Final focused optional-CPU-Torch suite:17 tests45 subtests, actual45 returned optimizer updates on tiny originals.",
+              "Four real architecture/native-scale trajectories: each uninterrupted3 updates versus interrupted1 plus resumed2; exact model/Adam/RNG/cursor/prediction equality and nonzero head/trunk learning.",
+              "Missing callback after a returned update preserves actual count and committed sample cursor without inventing an event; pending accumulation cancellation replays uncommitted samples exactly.",
+              "Partial data-exhaustion groups, zero target/wall budget, callback failure, optimizer exception, post-update nonfinite model and checkpoint write failure preserve truthful state/results.",
+              "Strict config/model/optimizer/trusted hashes/protocol/source/split/lineage/cursor validation and safe raw-loader/path/byte/degradation bounds.",
+              "Actual CLI subprocess performs one real update and emits parseable bounded summary; stdlib help import does not load Torch.",
+              "System Python optional-dependency absence path and scoped lint/format/report/scope gates.",
+              "Full Draft202012 report schema, exact30-field/23-array checks,24 file-byte/source bindings and exact scripts/report_assignment.py rendering parity passed; no benchmark arrays populated."
+            ],
+            "tools_used": [
+              "functions.exec and exec_command for scoped local source inspection, Python implementation, CPU tests and Git.",
+              "apply_patch for allocated source/test edits; Ruff for lint/format.",
+              "collaboration messages with root, A032 and A038; no subagent spawned.",
+              "scripts/report_assignment.py and jsonschema Draft202012Validator for complete report/render checks; scripts/validate_scope.py for final commit scope."
+            ]
+          },
+          "sha256": "bc601e27857a48e50c4fd2693884f436fe3f12db2ba02cbd074ae8fe22d0ce33"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read the complete training adapter, versioned recipe and original tests. Verified full configuration/protocol/data/source identity binding, train-only deterministic batches, committed post-step cursor, strict Adam/model restoration, immutable parent linkage and separate checkpoint storage.",
+          "Independent final focused run passed 17 tests and 45 subtests in 8.80 seconds. Its receipt records 45 returned optimizer updates across 29 invocations, including a real CLI update; final three source/config/test hashes exactly match.",
+          "For both architectures at native 2x/4x, three uninterrupted updates equal one plus two resumed updates in model/Adam/global RNG/cursor/predictions. Nonzero learned head/trunk updates are asserted; parent checkpoint and event bytes remain unchanged.",
+          "Cancellation with pending accumulation, post-update missing callback, callback and optimizer faults, nonfinite post-update state, checkpoint write failure, zero budgets and malformed identities/data/weights exercise actual failure boundaries. Unknown early draft update totals remain explicitly unknown.",
+          "Coordinator interoperability findings were corrected before final verification: optional A022 schema_id is accepted, actual worktree dirtiness is recorded alongside exact code hashes, and the fixed Adam beta contract matches inference.",
+          "Final report schema/23 arrays/Markdown/scope passed against the recorded accepted dependency base. Main also carries the independently reviewed CNN integer-enum correction, whose valid-scale construction/numerics are proved unchanged in its supplementary receipt."
+        ],
+        "limitations": [
+          "Bounded CPU FP32 MSE/Adam original-fixture plumbing only; deferred S1 Adam-L1, useful quality, generalization, GPU and real-time behavior remain unmeasured.",
+          "Exact resume is limited to the tested same environment, sorted finite original identity pairs, no worker prefetch/augmentation/custom RNG and committed optimizer boundaries. Arbitrary external callback side effects are outside the guarantee.",
+          "CPU controls mutate process-global RNG/threads nontransactionally. Limits are cooperative; blocking kernels, callbacks or filesystem work require an external supervisor for hard preemption.",
+          "The adapter requires explicit local raw data and approved hashes; no acquisition or hidden generator fallback. Parent tracking uses absolute paths and is not relocatable.",
+          "Checksums bind integrity, not authenticated provenance. Source_commit denotes checkout ancestry when dirty; exact executed code is separately hashed. Session usage and run-local peak memory remain unmeasured.",
+          "Uncatchable death or tracking I/O failure may leave running metadata without an invented terminal result. Uncertain or invalid optimizer/model state produces no claimed resumable checkpoint."
+        ],
+        "recorded_at": "2026-12-02T01:33:48.729088+00:00",
+        "report_sha256": "bc601e27857a48e50c4fd2693884f436fe3f12db2ba02cbd074ae8fe22d0ce33",
+        "reviewer": "root-coordinator",
+        "source_commit": "01f27893d549e5702cd9cdd185fbf188867b30fe",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "training/train_spatial.py",
         "configs/training/spatial.json",
@@ -24170,7 +25135,7 @@
         ".agents/reports/agents/037.json",
         ".agents/reports/agents/037.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Real spatial training recipe",
       "wave": 4
     },
@@ -24183,14 +25148,42 @@
       "attempts": [
         {
           "allocated_at": "2026-12-02T01:22:20.078904+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-02T01:47:47.319341+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "8119a4cabe564ac6121537a05dcbf8c3eb01fb155739724fb8ac65f8ff39d01e"
+          ],
+          "reviews": [
+            {
+              "evidence": [
+                "Read the complete reusable inference module, CLI and meaningful tests. Verified caller-trusted complete config, checkpoint manifest, protocol and BODY identity, snapshot decoding of the exact same bounded bytes, strict pre-load model state, and preservation of caller CPU RNG/runtime controls.",
+                "Independent final frozen-source run passed 21 tests and 108 subtests in 14.93 seconds with no skips. All three final runtime/CLI/test hashes match the reviewed bytes and the committed author tree.",
+                "Root independently reproduced four actual returned A037 optimizer updates, two for Plain24-R native2 and two for Res16x3-R native4. Their nonzero trained heads produced unseen validation shapes [3,34,38] and [3,68,76], with full/tile max absolute difference 0.0. The separate 24 original nonzero untrained-head geometry cases also observed 0.0; asserted tolerance remains 2e-6 absolute/relative.",
+                "Existing A031 independently reviewed checkpoint identity/state/RNG/geometry and executed four directional learned-path controls with actual A027 serialization, 31x37 LR inputs and 7x9 cores. Correct halos4/8 matched full inference and global borders exactly; reducing halo by one failed in every architecture/scale, with errors from 0.00025522708892822266 to 0.6122201681137085. Independent scalar-oracle maximum was 2.384185791015625e-7. This peer check performed zero optimizer updates and adds no worker or assignment.",
+                "Malformed model state is rejected before state application; rechecksummed NaN/Inf fixtures exercise loading rather than an already-rejecting save API. Source path replacement, wrong trusted identities, unsupported domains/devices, changed loaded weights, allocation limits, raw-path safety and actual CLI output are meaningfully covered.",
+                "Verified all 19 author source/dependency/original-context bindings, supplementary peer receipt hash a746eed327c8da9f247b9a913dd03782d553a67c122ab5fbc70b63fc8e4d0c61, complete report schema/list arrays, exact Markdown renderer and five-file scope against accepted dependency base4c3411d87f1876eecabde0b1ecf4b74fe44e00d6. Peer receipt is preserved separately under audits."
+              ],
+              "limitations": [
+                "Bounded CPU FP32 eager original-data plumbing only. Useful reconstruction quality, deferred Adam-L1 S1, representative data, temporal/GPU/runtime performance and production maturity remain unestablished.",
+                "Trusted expected identities are caller-supplied; hashes establish byte integrity, not authenticated provenance or legal truth. Checkpoint source ancestors and raw-input trusted root remain caller-controlled.",
+                "Observed full/tile equality is specific to this environment and cases. Mathematical receptive support and native phase are validated; cross-platform bit identity is not claimed.",
+                "Caller must serialize input/predictor mutations and global RNG use. Resource counts bound allocations/work, not blocking kernel/filesystem execution or process RSS.",
+                "Output is raw unclipped FP32 with explicit identity/domain. A crash can leave an incomplete newly created directory; no two-file atomic publication or display conversion is claimed.",
+                "A037/inference recipe validation is intentionally duplicated within current scopes and needs coordinated maintenance. Session billing, worker compute and accelerator capacity remain unknown."
+              ],
+              "recorded_at": "2026-12-02T01:47:47.326114+00:00",
+              "report_sha256": "8119a4cabe564ac6121537a05dcbf8c3eb01fb155739724fb8ac65f8ff39d01e",
+              "reviewer": "root-coordinator",
+              "source_commit": "78ca242d90ee82ef76e6e13b7c6e834ed74d7769",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-02T01:22:20.088066+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -24207,9 +25200,933 @@
       ],
       "id": "A038",
       "objective": "Load compatible checkpoints and reconstruct images under declared device and color contracts.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "038",
+        "alternatives_considered": [
+          "Rejected two original-source reads for header/body versus decode because replacement can race. One verified source snapshot is used.",
+          "Rejected training executable imports in reusable inference, silent casting/fallback and zero-head-only tiling evidence.",
+          "Rejected generic PNG/gamma conversion, encoded-as-linear relabeling and overlap blending; explicit raw data and exact learned-halo crops satisfy the scoped inference contract."
+        ],
+        "benchmark_methodology": [],
+        "benchmark_results": [],
+        "commands_executed": [
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_inference.py -s",
+            "exit_code": 1,
+            "result": "3 failure entries (one combined-split fixture plus two NaN/Inf subcases),18 passed tests,104 passed subtests in6.67s. Runtime geometry receipt covered24 nonzero-head cases with max absolute difference0.0. No optimizer updates in this invocation.",
+            "source_boundary": "Initial runtime/test draft before fixture corrections; original allocation base"
+          },
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_inference.py -s",
+            "exit_code": 0,
+            "result": "20 tests106 subtests passed in8.10s;24 nonzero-head geometry cases max absolute difference0.0;0 actual training updates.",
+            "source_boundary": "Corrected split seeds and malformed serialized nonfinite fixtures, before A037 composition addition"
+          },
+          {
+            "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_inference.py -s",
+            "exit_code": 0,
+            "result": "21 tests and 108 subtests passed in 20.21 seconds; no skips. Four actual returned optimizer updates across two A037 child invocations. The 24-case original nonzero-head geometry matrix and two actual trained-head compositions each recorded maximum absolute tile/full difference 0.0; additional batching/layout cases also passed their declared tolerances.",
+            "source_boundary": "Final runtime/test hashes in completion_evidence at accepted dependency base"
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format inference/spatial.py src/repixel/inference/spatial.py tests/test_spatial_inference.py",
+            "exit_code": 0,
+            "result": "Scoped files formatted; test-only followups were formatted before final run."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check inference/spatial.py src/repixel/inference/spatial.py tests/test_spatial_inference.py",
+            "exit_code": 0,
+            "result": "All checks passed on final source/test bytes."
+          },
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check inference/spatial.py src/repixel/inference/spatial.py tests/test_spatial_inference.py",
+            "exit_code": 0,
+            "result": "3 files already formatted."
+          },
+          "Read-only scoped Git status/HEAD, exact registry entry, source/context/dependency SHA256 and environment inspection; no full-repo P0/redundant full-repo suite, branch, push or canonical-state write.",
+          {
+            "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/038.json",
+            "exit_code": 0,
+            "result": "Authoritative JSON rendered with the repository renderer; schema, array counts, bindings and exact-render parity are checked in the report validation command.",
+            "source_boundary": "Report-only completion after frozen runtime/test checks"
+          },
+          {
+            "command": "Inline Python Draft202012Validator + scripts/report_assignment.py validate/render + exact SHA256/byte bindings",
+            "exit_code": 0,
+            "result": "All 30 fields, all 23 list-array fields, exact Markdown rendering and 19 source/dependency/original-context byte bindings verified. Initial ad-hoc binding iterator encountered a string completion entry; filtering only mapping entries corrected the verifier without source/report evidence changes."
+          }
+        ],
+        "commit_references": [
+          {
+            "role": "original allocation base",
+            "sha": "f0fd8e121e0d473e8d8fa88542fbe364dfd512db"
+          },
+          {
+            "role": "accepted dependency integration and final authored scope base",
+            "sha": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6"
+          },
+          {
+            "role": "accepted A037 worker dependency; not A038 authorship",
+            "sha": "01f27893d549e5702cd9cdd185fbf188867b30fe"
+          },
+          "Final A038 worker SHA and committed scope receipt are supplied externally; coordinator owns independent integration/publication SHA."
+        ],
+        "completion_evidence": [
+          {
+            "source_bindings": [
+              {
+                "bytes": 4250,
+                "path": "inference/spatial.py",
+                "sha256": "96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41"
+              },
+              {
+                "bytes": 34699,
+                "path": "src/repixel/inference/spatial.py",
+                "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251"
+              },
+              {
+                "bytes": 43191,
+                "path": "tests/test_spatial_inference.py",
+                "sha256": "beaec57022e71470a4a0ae9428ca2781fb5f7bae0139238b0721e6e97de5f08d"
+              }
+            ],
+            "source_boundary": "Final authored runtime/CLI/test bytes used in21test108subtest worker run and independently reproduced by root",
+            "source_worktree_dirty": true
+          },
+          {
+            "accepted_dependency_bindings": [
+              {
+                "bytes": 34099,
+                "path": "training/train_spatial.py",
+                "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae"
+              },
+              {
+                "bytes": 2179,
+                "path": "configs/training/spatial.json",
+                "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+              },
+              {
+                "bytes": 7388,
+                "path": "src/repixel/models/spatial/cnn.py",
+                "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e"
+              },
+              {
+                "bytes": 8055,
+                "path": "src/repixel/models/spatial/residual.py",
+                "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950"
+              },
+              {
+                "bytes": 7361,
+                "path": "src/repixel/models/spatial/upsampling.py",
+                "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+              },
+              {
+                "bytes": 24038,
+                "path": "src/repixel/training/checkpoint.py",
+                "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4"
+              },
+              {
+                "bytes": 20582,
+                "path": "src/repixel/data/manifests.py",
+                "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf"
+              },
+              {
+                "bytes": 5392,
+                "path": "src/repixel/data/degradation.py",
+                "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+              },
+              {
+                "bytes": 24889,
+                "path": "src/repixel/data/synthetic.py",
+                "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988"
+              },
+              {
+                "bytes": 18495,
+                "path": "research/implementation_spec.md",
+                "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad"
+              }
+            ]
+          },
+          {
+            "pytest_elapsed_seconds": 20.21,
+            "worker_final_evidence": "21tests108subtests,no skips,4 actual returned optimizer updates across two A037 child invocations;24 original untrained nonzero-head tile cases plus2 real trained-head compositions;all observed tile absolute differences0.0 under2e-6 atol/rtol"
+          },
+          {
+            "attribution": "Separate coordinator execution,not another worker-run claim.",
+            "independent_coordinator_attestation": "Root inspected complete frozen runtime/CLI and meaningful tests,reported no blocker,and independently reproduced21tests108subtests in14.93s with2 actual A037 updates each for Plain2/Res4,nonzero trained heads,unseen validation identities,expected shapes and tile/full difference0.0. The24 separate original nonzero-head geometry cases also observed0.0."
+          },
+          "Scoped source/test readiness and exact hashes were sent to root/A031 before report finalization. Private source/array/checkpoint/output/tracking fixtures were bounded and cleaned by tests; no external artifacts or quality/performance claims.",
+          {
+            "blockers": [],
+            "case_count": 4,
+            "independent_peer_review_receipt": "/workspace/scratch/6182f1039fa3/a038-peer-review.json",
+            "maximum_full_tile_error": 0,
+            "maximum_scalar_oracle_error": 2.384185791015625e-07,
+            "minimum_halo_minus_one_error": 0.00025522708892822266,
+            "optimizer_updates": 0,
+            "ownership": "Existing A031 supplementary review only; coordinator owns final acceptance and persistence of the complete independent receipt.",
+            "reviewer": "/root/a031",
+            "sha256": "a746eed327c8da9f247b9a913dd03782d553a67c122ab5fbc70b63fc8e4d0c61",
+            "source_bound_to_frozen_runtime_tests": true,
+            "status": "approved"
+          },
+          {
+            "final_commit_scope": "Verified externally after the worker commit exists; only the five registered A038 paths are authorized.",
+            "report_validation": {
+              "array_fields": 23,
+              "bound_file_bytes_verified": 19,
+              "exact_markdown": "pass",
+              "fields": 30,
+              "schema": "pass"
+            }
+          }
+        ],
+        "context_received": [
+          {
+            "original_allocation_context_bindings": [
+              {
+                "bytes": 3932,
+                "path": "AGENTS.md",
+                "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73"
+              },
+              {
+                "bytes": 8779,
+                "path": "PROJECT_STATUS.md",
+                "sha256": "40f9b1be8d1b0962f38fb2672abd1b99ddd31e60cc054b7351769f3b2558618d"
+              },
+              {
+                "bytes": 5874,
+                "path": "HANDOFF.md",
+                "sha256": "ba9508fa19132688e72e960e00fdccc259d4b484cb0ab1dfd9ba4e07794cb484"
+              },
+              {
+                "bytes": 165544,
+                "path": ".agents/config/agent_registry.yaml",
+                "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276"
+              },
+              {
+                "bytes": 31401,
+                "path": ".agents/reports/contexts/A038.json",
+                "sha256": "69431c2f1344a1bb8e8c8d6806a30ace52004b78fa19ad5bf30ae7695b5d0760"
+              },
+              {
+                "bytes": 2511,
+                "path": ".agents/reports/handoffs/wave_03_closeout.md",
+                "sha256": "f122ca09ad6f408d520a1a97fdea236ec95085987de16df559bc6f3be50a2c7e"
+              }
+            ]
+          },
+          "Read AGENTS, project status, handoff, Wave 3 closeout, exact A038 registry/task/context and accepted A022/A023/A024/A027/A031/A032/A033 contracts needed for inference. No external artifact acquisition or research was required.",
+          "Root assigned only three runtime/test files and two report files, original bounded CPU fixtures, no GPU/paid API, no outside-scope edits, extra workers, branch or push.",
+          "Coordinated the complete A037 recipe/manifest/raw checkpoint boundary early with its real independent worker. Shared version, recipe, protocol, architecture configuration, fixed Adam betas and bounded scalar rules are checked independently without importing executable training code into reusable inference.",
+          "Root approved immutable-snapshot body verification and separate current-input versus checkpoint dataset identity. A031 supplied supplementary read-only peer review as the existing A031 worker; A038 spawned no worker."
+        ],
+        "decisions": [
+          "Only exact full Plain24-R/Res16x3-R configurations, native integer2/4 and CPU FP32; explicit unsupported-operation errors and no fallback/substitution/resize.",
+          "Require caller-trusted full configuration, checkpoint manifest, protocol SHA and A027 BODY SHA. Hash one bounded source read and decode the identical immutable private snapshot through public A027 load_checkpoint.",
+          "Preserve CPU RNG around construction; use eval/inference_mode without applying saved optimizer/RNG or changing caller thread/default precision/default device/determinism controls.",
+          "Require explicit CHW/NCHW layout, color profile/exposure/scale and separately trusted input manifest/sample IDs; match exact canonical input content and keep raw predictions unclipped.",
+          "Use exact LR halo4/8 and global-coordinate HR crop/write rectangles with no overlap averaging. Tight FP32 tolerance agreement does not imply bit identity across environments.",
+          "Provide raw-FP32-only CLI/artifacts, strict file/path/JSON/shape bounds and no image-format/color conversion. Checkpoint dataset identity remains separate from current input sample/split identity."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "The first fixture-only failures and their exact command/results are preserved above. No runtime gate was weakened to accommodate them.",
+          "Checkpoint source-path re-read was rejected during design review; it was not shipped. The tested immutable snapshot preserves the expected identity even after the original path is replaced."
+        ],
+        "files_created": [
+          "inference/spatial.py",
+          "src/repixel/inference/spatial.py",
+          "tests/test_spatial_inference.py",
+          ".agents/reports/agents/038.json",
+          ".agents/reports/agents/038.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Use load_spatial_checkpoint(path,expected_config=FULL_JSON,expected_manifest=FULL_CHECKPOINT_DATASET_MANIFEST,expected_protocol_hash=TRUSTED_SPEC_SHA,expected_checkpoint_hash=TRUSTED_A027_BODY_SHA,device=\"cpu\"). Expected config/manifest objects themselves must be trusted. No optimizer/RNG checkpoint state is applied.",
+          "Call predictor.predict(cpu_fp32_tensor,layout=\"CHW\" or \"NCHW\",scale=2 or4,color_profile=\"linear_srgb_d65_sdr_v1\",exposure=1.0,input_manifest=SEPARATE_VALIDATED_INPUTS,expected_input_manifest_hash=TRUSTED_INPUT_SHA,sample_ids=ORDERED_IDS,tile_size=None orpositive_int or(H,W)). Returns(tensor,record) in declared layout with unclipped values.",
+          "load_raw_input(root,manifest,expected_manifest_hash=HASH,sample_id=ID,scale=S) reads manifested exact CHW little-endian FP32 raw bytes. write_prediction(new_directory,tensor,record) creates prediction.f32 and result.json exclusively.",
+          "CLI requires checkpoint/body hash,full config/config hash,checkpoint dataset manifest/hash,protocol hash,input manifest/hash,input root/sample ID,scale,CHW layout,color profile,exposure and new output-dir; optional tile-size H W and device cpu. See inference/spatial.py --help for the exact argument names/example.",
+          "Never substitute whole-file SHA for A027 BODY SHA,derive trusted expected identities from an untrusted checkpoint itself,rename validation/test input as train,cast/clip raw predictions for metrics or describe tolerance agreement as general bit identity.",
+          "Final authored diff base is4c3411d87f1876eecabde0b1ecf4b74fe44e00d6; preserve original allocationf0fd8e121e0d473e8d8fa88542fbe364dfd512db as historical provenance. Runtime/test files were frozen before root/A031 review; final commit SHA is supplied outside this report to avoid self-reference."
+        ],
+        "implementation_details": [
+          "Reusable API: canonical_json_hash, load_json_document, validate_config, load_spatial_checkpoint, SpatialPredictor.predict, load_raw_input and write_prediction. Torch remains lazy until inference/configuration is requested; CLI help does not load Torch or training/train_spatial.",
+          "A037 full config validation covers schema_version1, recipe_id=spatial-mse-plumbing-v1, exact protocol/color/exposure, complete selected model config/count/settings, exact seven engine fields, Adam fixed[0.9,0.999]/zero decay/noAMSGrad, seed uint32, one-thread deterministic recipe and finite sorted train schedule.",
+          "Fixed parameter counts are13692/21504 for Plain24-R2/4 and16108/21328 for Res16x3-R2/4. Model state keys/shapes/dense ordinary tensor type/CPU FP32/finiteness and standard module metadata are checked before strict load_state_dict. Rechecking model-state digest prevents accidental post-load weight changes from retaining the old checkpoint identity.",
+          "Input metadata is validated through A022 and matched against actual tensors. Original source descriptors are retained in metadata.source_manifest; their canonical hashes, source/generator/seed/color/exposure/rights identity and HR-source digest declarations must agree. Inference does not claim to reread source HR data.",
+          "Resource and geometry validation precede input copy, model execution and output allocation. Tile rectangles cover every global HR pixel exactly once. Model output shape/dtype/device/finiteness is checked without clamping.",
+          "Raw input loading opens the trusted root and every relative directory/leaf with NOFOLLOW, rejects unsafe manifest paths and special files, verifies exact shape byte length before reading, and checks canonical content SHA. There is no NPY or pickle decoder.",
+          "JSON inputs reject duplicate keys, nonfinite values, excessive size/nesting, empty/special files and final symlinks. Checkpoint source paths use bounded final-NOFOLLOW reads; their ancestor directories are caller-controlled/trusted.",
+          "Result records include full model configuration, checkpoint body/config/model-config/manifest/protocol/source/model-state identities, original lineage/completed_steps, separate input identity, shape/layout/domain, requested/actual device, fallback=None, actual Torch controls, unclipped raw/content hashes/range and tiling geometry.",
+          "write_prediction verifies output bytes against the record and exclusively creates a new directory. It never overwrites an existing directory. A crash may leave only the newly created output directory incomplete.",
+          "Actual A037 composition tests run in separate child processes to contain its documented process-global training setup. Two tiny updates per Plain2/Res4 create real checkpoints with nonzero trained heads; unseen17x19 validation input then exercises full/tile inference."
+        ],
+        "initial_repository_state": {
+          "dependency_integration_base": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6",
+          "execution_identity": "/root/a038",
+          "integration_history": "Root advanced this detached checkout to accepted A037 plus the separately reviewed strict built-in-int CNN scale correction. A038 did not author or integrate those dependency/canonical-state changes. Final authored scope compares against dependency_integration_base.",
+          "original_allocation_base": "f0fd8e121e0d473e8d8fa88542fbe364dfd512db",
+          "source_commit_role": "checkout ancestry; exact executed runtime/test bytes are bound in completion_evidence",
+          "source_worktree_dirty_during_final_test": true,
+          "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a038"
+        },
+        "limitations": [
+          "Only bounded original-data CPU FP32 eager inference is implemented. No external/pretrained weights,representative game imagery,useful visual quality,GPU execution/latency,real-time renderer,temporal pipeline or production maturity is established.",
+          "Four tiny accepted A037 updates prove training/checkpoint/inference compatibility only. Deferred S1 is Adam-L1; this MSE plumbing evidence is not S1 or a superiority claim.",
+          "Checksums bind supplied integrity/identity,not authenticated authorship or legal truth. Trusted expected full config/manifest/protocol/BODY hashes must come from the caller independent of an untrusted checkpoint.",
+          "Current input must have a validated original A024-style source descriptor and explicit SampleRecord-v1 content identity. Arbitrary external images,PNG/NPY,pickle,unknown color domains and implicit preprocessing are unsupported.",
+          "The reusable API trusts caller-supplied expected protocol bytes/hash provenance; it does not discover an approval authority. Accepted A037 compositions supplied the exact reviewed research/implementation_spec.md SHA.",
+          "Exact tiling means matching learned receptive fields,global borders and native phase. Observed maximum difference0.0 in these tests is not a guarantee of bit identity across Torch versions,hardware or convolution shape algorithms; assertions use2e-6 absolute/relative tolerance.",
+          "Caller must serialize mutations of inputs/predictor. Torch CPU RNG preservation is a scoped save/restore and not a thread-safe transaction against concurrent global RNG users. Thread/determinism settings remain caller-owned and are recorded.",
+          "Raw inputs reject links in every relative component below the trusted root. Metadata/checkpoint path ancestors are caller-controlled/trusted; final files are NOFOLLOW regular bounded snapshots.",
+          "Resource limits bound dimensions/allocations/model work counts,not hard process time or a blocking filesystem/kernel. No latency or peak-RSS benchmark was performed.",
+          "Raw output publication uses a newly created private directory and per-file flush/fsync; a crash may leave that new directory incomplete. There is no two-file atomic commit or power-loss durability guarantee.",
+          "Local validation does not claim hosted Ubuntu24.04 CI. Session tokens,external compute/billing and GPU capability were not measured. Authored completion,independent acceptance,main integration and publication remain distinct."
+        ],
+        "next_acceptance_criteria": [
+          "Exact final runtime/test byte hashes match independent review; root final focused21tests108subtests reproduce meaningful success/failure boundaries and4 actual tiny A037 updates.",
+          "All30 report fields and23 array/list fields validate against schema and exact scripts/report_assignment.py Markdown rendering. Final commit contains only the five registered A038 paths.",
+          "Independent learned directional halo controls agree at fixed4/8 and detect a one-pixel-short halo at native2/4 before completion is promoted.",
+          "No full-repository P0 repetition,external data/weights,GPU/paidAPI,branch/push,extra worker or canonical-state mutation is attributed to A038."
+        ],
+        "next_tasks": [
+          "Coordinator finish independent report-bound acceptance,scoped main integration and durable publication after worker commit verification.",
+          "A039 consume the explicit predictor/raw identities for controlled baseline/model evaluation; preserve input split and checkpoint training dataset distinction.",
+          "A040 independently compose full selected training/inference/metrics/baselines without turning tiny CPU plumbing into useful-quality,S1 or GPU claims."
+        ],
+        "objective": "Load exact compatible original checkpoints and reconstruct native 2x/4x RGB with explicit CPU FP32 linear-SDR, configuration, provenance, corruption, resource and tiled-global-geometry contracts.",
+        "problems_encountered": [
+          "Initial combined-split fixture used identical generated bytes in train and validation despite distinct labels. Accepted A022 correctly rejected leakage; changed validation seed/source content before final tests.",
+          "Initial NaN/Inf weight fixtures attempted public A027 save,which already rejects nonfinite tensors. Corrected tests mutate the actual typed serialized tensor bytes and recompute its body/header checksum,then verify pipeline rejection before state application.",
+          "A037 initially allowed arbitrary finite beta pairs despite the agreed fixed recipe. Early cross-worker coordination tightened its separately owned validator to exact[0.9,0.999] before acceptance.",
+          "External anyio pytest plugin emitted one PytestRemovedIn10Warning about CallSpec2; no final inference/test assertions failed."
+        ],
+        "problems_investigated": [
+          "A027 returns validated payload but not the verified BODY digest; separately reading a header and then reopening the original path can bind inference to different bytes after replacement.",
+          "Torch load_state_dict may silently cast dtype or accept mismatched semantic configuration unless keys, shapes, CPU/FP32 type and finite state are checked before applying state.",
+          "Zero-initialized residual heads only exercise the bilinear baseline. Learned tiling tests must use nonzero head weights and the longest actual learned receptive field.",
+          "The checkpoint manifest contains all combined splits for leakage validation; only train samples were used for updates. Current unseen inputs require their own manifest/sample/content identity.",
+          "Color, exposure, layout and source licensing cannot be inferred from raw floats. Safe raw loading must bind exact bytes, shape and provenance without header/pickle decoding, path traversal or implicit casting."
+        ],
+        "reasoning": "Inference identity is meaningful only when the exact decoded checkpoint bytes, complete architecture/run contract, approved source manifest and actual input pixels are bound independently. The immutable snapshot closes the pathname replacement race; strict pre-load tensors close silent casting; unchanged CPU RNG avoids inference perturbing a surrounding experiment. Fixed receptive-field halos and global native-scale coordinates preserve mathematical full-image behavior while nonzero learned paths ensure tests exercise convolution boundaries. Tiny real A037 compositions prove compatibility without implying quality, S1 execution or GPU capability.",
+        "research_conducted": [
+          "Local accepted-source/API inspection; no external literature search, data or pretrained weight acquisition.",
+          "Derived and checked the selected learned receptive fields and native shuffle/bilinear phase against actual A031/A032/A033 implementation.",
+          "Observed Debian13/Linux6.18.64 x86_64,Python3.12.16,NumPy2.3.5,Torch2.15.0+cpu. This local runtime is distinct from Ubuntu24.04 hosted CI."
+        ],
+        "specialization": "Checkpoint-backed spatial inference engineer",
+        "status": "completed",
+        "technical_debt": [
+          "A037 recipe validation is deliberately duplicated in reusable inference because executable training imports are disallowed and shared-validator extraction was outside both scopes. Future changes need coordinated versioned validators/tests.",
+          "Bounded full-frame output still allocates the whole output tensor; tiling bounds model activations,not output storage. Streaming output and larger production image workloads are outside the current API.",
+          "Broader color/input formats,representative licensed datasets,quality evaluation and accelerator paths need separate explicit protocols and acceptance."
+        ],
+        "test_results": [
+          {
+            "actual_returned_optimizer_updates": 4,
+            "exit_code": 0,
+            "passed": 21,
+            "pytest_elapsed_seconds": 20.21,
+            "skipped": 0,
+            "subtests_passed": 108,
+            "suite": "final tests/test_spatial_inference.py",
+            "training_invocation_updates": [
+              2,
+              2
+            ]
+          },
+          {
+            "actual_training_updates_in_those_fixtures": 0,
+            "allowed_atol": 2e-06,
+            "allowed_rtol": 2e-06,
+            "maximum_absolute_fp32_difference": 0.0,
+            "meaning": "Observed numerical equality in this runtime,not a general bit-identity guarantee.",
+            "untrained_original_nonzero_head_tile_cases": 24
+          },
+          {
+            "actual_a037_compositions": [
+              {
+                "actual_returned_optimizer_updates": 2,
+                "architecture": "Plain24-R",
+                "checkpoint_body_sha256": "45546a9b89490934428bf6d829a762c803adec8418509c65d6a2d2cfba474e8c",
+                "maximum_absolute_fp32_tile_difference": 0.0,
+                "output_shape": [
+                  3,
+                  34,
+                  38
+                ],
+                "scale": 2
+              },
+              {
+                "actual_returned_optimizer_updates": 2,
+                "architecture": "Res16x3-R",
+                "checkpoint_body_sha256": "e14414b1af08759be56df20e5ab1079f34af6fb324a3483a7cdb90cc11f9956f",
+                "maximum_absolute_fp32_tile_difference": 0.0,
+                "output_shape": [
+                  3,
+                  68,
+                  76
+                ],
+                "scale": 4
+              }
+            ],
+            "artifact_retention": "Private test fixtures/checkpoints/tracking directories removed by owned TemporaryDirectory cleanup.",
+            "quality_claim": null
+          },
+          "Final source/test lint and formatting passed. Root independently inspected full reusable runtime/CLI and meaningful tests and found no remaining blocker. Report/schema/render and final committed scope are recorded separately after execution.",
+          {
+            "attribution": "Separate A031 peer execution, not worker-authored execution or another assignment.",
+            "cases": [
+              {
+                "architecture": "Plain24-R",
+                "complete_single_coverage": true,
+                "full_vs_scalar_learned_path_max_abs": 1.4901161193847656e-08,
+                "global_border_tiled_vs_full_max_abs": 0,
+                "halo_minus_one_max_abs": 0.6122201681137085,
+                "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                "required_halo_lr": 4,
+                "scale": 2,
+                "tiled_vs_full_max_abs": 0
+              },
+              {
+                "architecture": "Plain24-R",
+                "complete_single_coverage": true,
+                "full_vs_scalar_learned_path_max_abs": 1.1920928955078125e-07,
+                "global_border_tiled_vs_full_max_abs": 0,
+                "halo_minus_one_max_abs": 0.20116102695465088,
+                "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                "required_halo_lr": 4,
+                "scale": 4,
+                "tiled_vs_full_max_abs": 0
+              },
+              {
+                "architecture": "Res16x3-R",
+                "complete_single_coverage": true,
+                "full_vs_scalar_learned_path_max_abs": 1.1920928955078125e-07,
+                "global_border_tiled_vs_full_max_abs": 0,
+                "halo_minus_one_max_abs": 0.0005381107330322266,
+                "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                "required_halo_lr": 8,
+                "scale": 2,
+                "tiled_vs_full_max_abs": 0
+              },
+              {
+                "architecture": "Res16x3-R",
+                "complete_single_coverage": true,
+                "full_vs_scalar_learned_path_max_abs": 2.384185791015625e-07,
+                "global_border_tiled_vs_full_max_abs": 0,
+                "halo_minus_one_max_abs": 0.00025522708892822266,
+                "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                "required_halo_lr": 8,
+                "scale": 4,
+                "tiled_vs_full_max_abs": 0
+              }
+            ],
+            "execution_kind": "single bounded directional CPU correctness check",
+            "independent_peer": "/root/a031",
+            "optimizer_updates": 0
+          },
+          "Final report/schema/field-array/source-binding/render gates passed. Committed scope is verified after the worker SHA exists; no self-referential SHA is embedded in this report."
+        ],
+        "tests_executed": [
+          "Final focused21 tests108 subtests,no skips;4 actual A037 optimizer updates across two bounded child processes.",
+          "Actual A027 serialization/load and reference inference for both supported models at native2/4; deliberately nonzero original untrained head weights with completed_steps0.",
+          "24 full/tile comparisons over odd17x19,tiny1x1,1x7,7x1,2x3 shapes,both scales and both learned architectures; exact one-owner HR coverage,halo geometry,phase and global-edge bounds.",
+          "Additional NCHW batching/order and noncontiguous CHW cases; explicit insufficient-halo disagreement; unclipped above-one predictions and raw output hash roundtrip.",
+          "Corrupt body/header/format/truncation,whole-file versus BODY digest confusion,path replacement after snapshot,wrong model keys/shapes/dtypes,malformed rechecksummed NaN/Inf,full-config/manifest/protocol/step-count mismatch.",
+          "Unsupported device/scale/color/exposure/layout/autocast,input range/content/shape,sample identity,changed loaded weights,allocation/tile limits before copy/model call,raw corruption/header/traversal/final/intermediate symlink,JSON duplicate/nonfinite/depth/size failures.",
+          "Actual CLI subprocess reads explicit local original raw inputs/checkpoint,emits unclipped FP32 plus identity record,and explicitly rejects CUDA without a GPU probe.",
+          "Final source-bound root independent reproduction separately passed21 tests108 subtests in14.93s with4 actual returned A037 optimizer updates; this is coordinator evidence,not additional worker execution.",
+          "Existing A031 worker independently ran one four-case directional learned-path oracle at both architectures/native scales. Correct halos matched full/global-border predictions; halo-minus-one failed above 1e-5 in all four cases. This separate peer execution performed zero optimizer updates and introduced no new assignment or worker.",
+          "Final report validation: Draft202012 schema, exactly 30 fields, 23 list-array fields, 19 source/dependency/context byte bindings and exact repository-renderer Markdown parity passed."
+        ],
+        "tools_used": [
+          "functions.exec/exec_command/apply_patch for scoped local implementation, hashes, CPU commands and Git.",
+          "collaboration messages with root,A037 and the existing A031 supplementary reviewer; no worker spawned.",
+          "Ruff,pytest/unittest assertions,actual accepted A027 serializer/loader and accepted A037 training API in bounded isolated composition subprocesses.",
+          "scripts/report_assignment.py,jsonschema Draft202012Validator and scripts/validate_scope.py for report/render/scope gates."
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-02T01:47:47.319341+00:00",
+          "report": {
+            "agent_id": "038",
+            "alternatives_considered": [
+              "Rejected two original-source reads for header/body versus decode because replacement can race. One verified source snapshot is used.",
+              "Rejected training executable imports in reusable inference, silent casting/fallback and zero-head-only tiling evidence.",
+              "Rejected generic PNG/gamma conversion, encoded-as-linear relabeling and overlap blending; explicit raw data and exact learned-halo crops satisfy the scoped inference contract."
+            ],
+            "benchmark_methodology": [],
+            "benchmark_results": [],
+            "commands_executed": [
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_inference.py -s",
+                "exit_code": 1,
+                "result": "3 failure entries (one combined-split fixture plus two NaN/Inf subcases),18 passed tests,104 passed subtests in6.67s. Runtime geometry receipt covered24 nonzero-head cases with max absolute difference0.0. No optimizer updates in this invocation.",
+                "source_boundary": "Initial runtime/test draft before fixture corrections; original allocation base"
+              },
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_inference.py -s",
+                "exit_code": 0,
+                "result": "20 tests106 subtests passed in8.10s;24 nonzero-head geometry cases max absolute difference0.0;0 actual training updates.",
+                "source_boundary": "Corrected split seeds and malformed serialized nonfinite fixtures, before A037 composition addition"
+              },
+              {
+                "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_inference.py -s",
+                "exit_code": 0,
+                "result": "21 tests and 108 subtests passed in 20.21 seconds; no skips. Four actual returned optimizer updates across two A037 child invocations. The 24-case original nonzero-head geometry matrix and two actual trained-head compositions each recorded maximum absolute tile/full difference 0.0; additional batching/layout cases also passed their declared tolerances.",
+                "source_boundary": "Final runtime/test hashes in completion_evidence at accepted dependency base"
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format inference/spatial.py src/repixel/inference/spatial.py tests/test_spatial_inference.py",
+                "exit_code": 0,
+                "result": "Scoped files formatted; test-only followups were formatted before final run."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check inference/spatial.py src/repixel/inference/spatial.py tests/test_spatial_inference.py",
+                "exit_code": 0,
+                "result": "All checks passed on final source/test bytes."
+              },
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check inference/spatial.py src/repixel/inference/spatial.py tests/test_spatial_inference.py",
+                "exit_code": 0,
+                "result": "3 files already formatted."
+              },
+              "Read-only scoped Git status/HEAD, exact registry entry, source/context/dependency SHA256 and environment inspection; no full-repo P0/redundant full-repo suite, branch, push or canonical-state write.",
+              {
+                "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/038.json",
+                "exit_code": 0,
+                "result": "Authoritative JSON rendered with the repository renderer; schema, array counts, bindings and exact-render parity are checked in the report validation command.",
+                "source_boundary": "Report-only completion after frozen runtime/test checks"
+              },
+              {
+                "command": "Inline Python Draft202012Validator + scripts/report_assignment.py validate/render + exact SHA256/byte bindings",
+                "exit_code": 0,
+                "result": "All 30 fields, all 23 list-array fields, exact Markdown rendering and 19 source/dependency/original-context byte bindings verified. Initial ad-hoc binding iterator encountered a string completion entry; filtering only mapping entries corrected the verifier without source/report evidence changes."
+              }
+            ],
+            "commit_references": [
+              {
+                "role": "original allocation base",
+                "sha": "f0fd8e121e0d473e8d8fa88542fbe364dfd512db"
+              },
+              {
+                "role": "accepted dependency integration and final authored scope base",
+                "sha": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6"
+              },
+              {
+                "role": "accepted A037 worker dependency; not A038 authorship",
+                "sha": "01f27893d549e5702cd9cdd185fbf188867b30fe"
+              },
+              "Final A038 worker SHA and committed scope receipt are supplied externally; coordinator owns independent integration/publication SHA."
+            ],
+            "completion_evidence": [
+              {
+                "source_bindings": [
+                  {
+                    "bytes": 4250,
+                    "path": "inference/spatial.py",
+                    "sha256": "96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41"
+                  },
+                  {
+                    "bytes": 34699,
+                    "path": "src/repixel/inference/spatial.py",
+                    "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251"
+                  },
+                  {
+                    "bytes": 43191,
+                    "path": "tests/test_spatial_inference.py",
+                    "sha256": "beaec57022e71470a4a0ae9428ca2781fb5f7bae0139238b0721e6e97de5f08d"
+                  }
+                ],
+                "source_boundary": "Final authored runtime/CLI/test bytes used in21test108subtest worker run and independently reproduced by root",
+                "source_worktree_dirty": true
+              },
+              {
+                "accepted_dependency_bindings": [
+                  {
+                    "bytes": 34099,
+                    "path": "training/train_spatial.py",
+                    "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae"
+                  },
+                  {
+                    "bytes": 2179,
+                    "path": "configs/training/spatial.json",
+                    "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+                  },
+                  {
+                    "bytes": 7388,
+                    "path": "src/repixel/models/spatial/cnn.py",
+                    "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e"
+                  },
+                  {
+                    "bytes": 8055,
+                    "path": "src/repixel/models/spatial/residual.py",
+                    "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950"
+                  },
+                  {
+                    "bytes": 7361,
+                    "path": "src/repixel/models/spatial/upsampling.py",
+                    "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+                  },
+                  {
+                    "bytes": 24038,
+                    "path": "src/repixel/training/checkpoint.py",
+                    "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4"
+                  },
+                  {
+                    "bytes": 20582,
+                    "path": "src/repixel/data/manifests.py",
+                    "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf"
+                  },
+                  {
+                    "bytes": 5392,
+                    "path": "src/repixel/data/degradation.py",
+                    "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+                  },
+                  {
+                    "bytes": 24889,
+                    "path": "src/repixel/data/synthetic.py",
+                    "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988"
+                  },
+                  {
+                    "bytes": 18495,
+                    "path": "research/implementation_spec.md",
+                    "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad"
+                  }
+                ]
+              },
+              {
+                "pytest_elapsed_seconds": 20.21,
+                "worker_final_evidence": "21tests108subtests,no skips,4 actual returned optimizer updates across two A037 child invocations;24 original untrained nonzero-head tile cases plus2 real trained-head compositions;all observed tile absolute differences0.0 under2e-6 atol/rtol"
+              },
+              {
+                "attribution": "Separate coordinator execution,not another worker-run claim.",
+                "independent_coordinator_attestation": "Root inspected complete frozen runtime/CLI and meaningful tests,reported no blocker,and independently reproduced21tests108subtests in14.93s with2 actual A037 updates each for Plain2/Res4,nonzero trained heads,unseen validation identities,expected shapes and tile/full difference0.0. The24 separate original nonzero-head geometry cases also observed0.0."
+              },
+              "Scoped source/test readiness and exact hashes were sent to root/A031 before report finalization. Private source/array/checkpoint/output/tracking fixtures were bounded and cleaned by tests; no external artifacts or quality/performance claims.",
+              {
+                "blockers": [],
+                "case_count": 4,
+                "independent_peer_review_receipt": "/workspace/scratch/6182f1039fa3/a038-peer-review.json",
+                "maximum_full_tile_error": 0,
+                "maximum_scalar_oracle_error": 2.384185791015625e-07,
+                "minimum_halo_minus_one_error": 0.00025522708892822266,
+                "optimizer_updates": 0,
+                "ownership": "Existing A031 supplementary review only; coordinator owns final acceptance and persistence of the complete independent receipt.",
+                "reviewer": "/root/a031",
+                "sha256": "a746eed327c8da9f247b9a913dd03782d553a67c122ab5fbc70b63fc8e4d0c61",
+                "source_bound_to_frozen_runtime_tests": true,
+                "status": "approved"
+              },
+              {
+                "final_commit_scope": "Verified externally after the worker commit exists; only the five registered A038 paths are authorized.",
+                "report_validation": {
+                  "array_fields": 23,
+                  "bound_file_bytes_verified": 19,
+                  "exact_markdown": "pass",
+                  "fields": 30,
+                  "schema": "pass"
+                }
+              }
+            ],
+            "context_received": [
+              {
+                "original_allocation_context_bindings": [
+                  {
+                    "bytes": 3932,
+                    "path": "AGENTS.md",
+                    "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73"
+                  },
+                  {
+                    "bytes": 8779,
+                    "path": "PROJECT_STATUS.md",
+                    "sha256": "40f9b1be8d1b0962f38fb2672abd1b99ddd31e60cc054b7351769f3b2558618d"
+                  },
+                  {
+                    "bytes": 5874,
+                    "path": "HANDOFF.md",
+                    "sha256": "ba9508fa19132688e72e960e00fdccc259d4b484cb0ab1dfd9ba4e07794cb484"
+                  },
+                  {
+                    "bytes": 165544,
+                    "path": ".agents/config/agent_registry.yaml",
+                    "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276"
+                  },
+                  {
+                    "bytes": 31401,
+                    "path": ".agents/reports/contexts/A038.json",
+                    "sha256": "69431c2f1344a1bb8e8c8d6806a30ace52004b78fa19ad5bf30ae7695b5d0760"
+                  },
+                  {
+                    "bytes": 2511,
+                    "path": ".agents/reports/handoffs/wave_03_closeout.md",
+                    "sha256": "f122ca09ad6f408d520a1a97fdea236ec95085987de16df559bc6f3be50a2c7e"
+                  }
+                ]
+              },
+              "Read AGENTS, project status, handoff, Wave 3 closeout, exact A038 registry/task/context and accepted A022/A023/A024/A027/A031/A032/A033 contracts needed for inference. No external artifact acquisition or research was required.",
+              "Root assigned only three runtime/test files and two report files, original bounded CPU fixtures, no GPU/paid API, no outside-scope edits, extra workers, branch or push.",
+              "Coordinated the complete A037 recipe/manifest/raw checkpoint boundary early with its real independent worker. Shared version, recipe, protocol, architecture configuration, fixed Adam betas and bounded scalar rules are checked independently without importing executable training code into reusable inference.",
+              "Root approved immutable-snapshot body verification and separate current-input versus checkpoint dataset identity. A031 supplied supplementary read-only peer review as the existing A031 worker; A038 spawned no worker."
+            ],
+            "decisions": [
+              "Only exact full Plain24-R/Res16x3-R configurations, native integer2/4 and CPU FP32; explicit unsupported-operation errors and no fallback/substitution/resize.",
+              "Require caller-trusted full configuration, checkpoint manifest, protocol SHA and A027 BODY SHA. Hash one bounded source read and decode the identical immutable private snapshot through public A027 load_checkpoint.",
+              "Preserve CPU RNG around construction; use eval/inference_mode without applying saved optimizer/RNG or changing caller thread/default precision/default device/determinism controls.",
+              "Require explicit CHW/NCHW layout, color profile/exposure/scale and separately trusted input manifest/sample IDs; match exact canonical input content and keep raw predictions unclipped.",
+              "Use exact LR halo4/8 and global-coordinate HR crop/write rectangles with no overlap averaging. Tight FP32 tolerance agreement does not imply bit identity across environments.",
+              "Provide raw-FP32-only CLI/artifacts, strict file/path/JSON/shape bounds and no image-format/color conversion. Checkpoint dataset identity remains separate from current input sample/split identity."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "The first fixture-only failures and their exact command/results are preserved above. No runtime gate was weakened to accommodate them.",
+              "Checkpoint source-path re-read was rejected during design review; it was not shipped. The tested immutable snapshot preserves the expected identity even after the original path is replaced."
+            ],
+            "files_created": [
+              "inference/spatial.py",
+              "src/repixel/inference/spatial.py",
+              "tests/test_spatial_inference.py",
+              ".agents/reports/agents/038.json",
+              ".agents/reports/agents/038.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Use load_spatial_checkpoint(path,expected_config=FULL_JSON,expected_manifest=FULL_CHECKPOINT_DATASET_MANIFEST,expected_protocol_hash=TRUSTED_SPEC_SHA,expected_checkpoint_hash=TRUSTED_A027_BODY_SHA,device=\"cpu\"). Expected config/manifest objects themselves must be trusted. No optimizer/RNG checkpoint state is applied.",
+              "Call predictor.predict(cpu_fp32_tensor,layout=\"CHW\" or \"NCHW\",scale=2 or4,color_profile=\"linear_srgb_d65_sdr_v1\",exposure=1.0,input_manifest=SEPARATE_VALIDATED_INPUTS,expected_input_manifest_hash=TRUSTED_INPUT_SHA,sample_ids=ORDERED_IDS,tile_size=None orpositive_int or(H,W)). Returns(tensor,record) in declared layout with unclipped values.",
+              "load_raw_input(root,manifest,expected_manifest_hash=HASH,sample_id=ID,scale=S) reads manifested exact CHW little-endian FP32 raw bytes. write_prediction(new_directory,tensor,record) creates prediction.f32 and result.json exclusively.",
+              "CLI requires checkpoint/body hash,full config/config hash,checkpoint dataset manifest/hash,protocol hash,input manifest/hash,input root/sample ID,scale,CHW layout,color profile,exposure and new output-dir; optional tile-size H W and device cpu. See inference/spatial.py --help for the exact argument names/example.",
+              "Never substitute whole-file SHA for A027 BODY SHA,derive trusted expected identities from an untrusted checkpoint itself,rename validation/test input as train,cast/clip raw predictions for metrics or describe tolerance agreement as general bit identity.",
+              "Final authored diff base is4c3411d87f1876eecabde0b1ecf4b74fe44e00d6; preserve original allocationf0fd8e121e0d473e8d8fa88542fbe364dfd512db as historical provenance. Runtime/test files were frozen before root/A031 review; final commit SHA is supplied outside this report to avoid self-reference."
+            ],
+            "implementation_details": [
+              "Reusable API: canonical_json_hash, load_json_document, validate_config, load_spatial_checkpoint, SpatialPredictor.predict, load_raw_input and write_prediction. Torch remains lazy until inference/configuration is requested; CLI help does not load Torch or training/train_spatial.",
+              "A037 full config validation covers schema_version1, recipe_id=spatial-mse-plumbing-v1, exact protocol/color/exposure, complete selected model config/count/settings, exact seven engine fields, Adam fixed[0.9,0.999]/zero decay/noAMSGrad, seed uint32, one-thread deterministic recipe and finite sorted train schedule.",
+              "Fixed parameter counts are13692/21504 for Plain24-R2/4 and16108/21328 for Res16x3-R2/4. Model state keys/shapes/dense ordinary tensor type/CPU FP32/finiteness and standard module metadata are checked before strict load_state_dict. Rechecking model-state digest prevents accidental post-load weight changes from retaining the old checkpoint identity.",
+              "Input metadata is validated through A022 and matched against actual tensors. Original source descriptors are retained in metadata.source_manifest; their canonical hashes, source/generator/seed/color/exposure/rights identity and HR-source digest declarations must agree. Inference does not claim to reread source HR data.",
+              "Resource and geometry validation precede input copy, model execution and output allocation. Tile rectangles cover every global HR pixel exactly once. Model output shape/dtype/device/finiteness is checked without clamping.",
+              "Raw input loading opens the trusted root and every relative directory/leaf with NOFOLLOW, rejects unsafe manifest paths and special files, verifies exact shape byte length before reading, and checks canonical content SHA. There is no NPY or pickle decoder.",
+              "JSON inputs reject duplicate keys, nonfinite values, excessive size/nesting, empty/special files and final symlinks. Checkpoint source paths use bounded final-NOFOLLOW reads; their ancestor directories are caller-controlled/trusted.",
+              "Result records include full model configuration, checkpoint body/config/model-config/manifest/protocol/source/model-state identities, original lineage/completed_steps, separate input identity, shape/layout/domain, requested/actual device, fallback=None, actual Torch controls, unclipped raw/content hashes/range and tiling geometry.",
+              "write_prediction verifies output bytes against the record and exclusively creates a new directory. It never overwrites an existing directory. A crash may leave only the newly created output directory incomplete.",
+              "Actual A037 composition tests run in separate child processes to contain its documented process-global training setup. Two tiny updates per Plain2/Res4 create real checkpoints with nonzero trained heads; unseen17x19 validation input then exercises full/tile inference."
+            ],
+            "initial_repository_state": {
+              "dependency_integration_base": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6",
+              "execution_identity": "/root/a038",
+              "integration_history": "Root advanced this detached checkout to accepted A037 plus the separately reviewed strict built-in-int CNN scale correction. A038 did not author or integrate those dependency/canonical-state changes. Final authored scope compares against dependency_integration_base.",
+              "original_allocation_base": "f0fd8e121e0d473e8d8fa88542fbe364dfd512db",
+              "source_commit_role": "checkout ancestry; exact executed runtime/test bytes are bound in completion_evidence",
+              "source_worktree_dirty_during_final_test": true,
+              "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a038"
+            },
+            "limitations": [
+              "Only bounded original-data CPU FP32 eager inference is implemented. No external/pretrained weights,representative game imagery,useful visual quality,GPU execution/latency,real-time renderer,temporal pipeline or production maturity is established.",
+              "Four tiny accepted A037 updates prove training/checkpoint/inference compatibility only. Deferred S1 is Adam-L1; this MSE plumbing evidence is not S1 or a superiority claim.",
+              "Checksums bind supplied integrity/identity,not authenticated authorship or legal truth. Trusted expected full config/manifest/protocol/BODY hashes must come from the caller independent of an untrusted checkpoint.",
+              "Current input must have a validated original A024-style source descriptor and explicit SampleRecord-v1 content identity. Arbitrary external images,PNG/NPY,pickle,unknown color domains and implicit preprocessing are unsupported.",
+              "The reusable API trusts caller-supplied expected protocol bytes/hash provenance; it does not discover an approval authority. Accepted A037 compositions supplied the exact reviewed research/implementation_spec.md SHA.",
+              "Exact tiling means matching learned receptive fields,global borders and native phase. Observed maximum difference0.0 in these tests is not a guarantee of bit identity across Torch versions,hardware or convolution shape algorithms; assertions use2e-6 absolute/relative tolerance.",
+              "Caller must serialize mutations of inputs/predictor. Torch CPU RNG preservation is a scoped save/restore and not a thread-safe transaction against concurrent global RNG users. Thread/determinism settings remain caller-owned and are recorded.",
+              "Raw inputs reject links in every relative component below the trusted root. Metadata/checkpoint path ancestors are caller-controlled/trusted; final files are NOFOLLOW regular bounded snapshots.",
+              "Resource limits bound dimensions/allocations/model work counts,not hard process time or a blocking filesystem/kernel. No latency or peak-RSS benchmark was performed.",
+              "Raw output publication uses a newly created private directory and per-file flush/fsync; a crash may leave that new directory incomplete. There is no two-file atomic commit or power-loss durability guarantee.",
+              "Local validation does not claim hosted Ubuntu24.04 CI. Session tokens,external compute/billing and GPU capability were not measured. Authored completion,independent acceptance,main integration and publication remain distinct."
+            ],
+            "next_acceptance_criteria": [
+              "Exact final runtime/test byte hashes match independent review; root final focused21tests108subtests reproduce meaningful success/failure boundaries and4 actual tiny A037 updates.",
+              "All30 report fields and23 array/list fields validate against schema and exact scripts/report_assignment.py Markdown rendering. Final commit contains only the five registered A038 paths.",
+              "Independent learned directional halo controls agree at fixed4/8 and detect a one-pixel-short halo at native2/4 before completion is promoted.",
+              "No full-repository P0 repetition,external data/weights,GPU/paidAPI,branch/push,extra worker or canonical-state mutation is attributed to A038."
+            ],
+            "next_tasks": [
+              "Coordinator finish independent report-bound acceptance,scoped main integration and durable publication after worker commit verification.",
+              "A039 consume the explicit predictor/raw identities for controlled baseline/model evaluation; preserve input split and checkpoint training dataset distinction.",
+              "A040 independently compose full selected training/inference/metrics/baselines without turning tiny CPU plumbing into useful-quality,S1 or GPU claims."
+            ],
+            "objective": "Load exact compatible original checkpoints and reconstruct native 2x/4x RGB with explicit CPU FP32 linear-SDR, configuration, provenance, corruption, resource and tiled-global-geometry contracts.",
+            "problems_encountered": [
+              "Initial combined-split fixture used identical generated bytes in train and validation despite distinct labels. Accepted A022 correctly rejected leakage; changed validation seed/source content before final tests.",
+              "Initial NaN/Inf weight fixtures attempted public A027 save,which already rejects nonfinite tensors. Corrected tests mutate the actual typed serialized tensor bytes and recompute its body/header checksum,then verify pipeline rejection before state application.",
+              "A037 initially allowed arbitrary finite beta pairs despite the agreed fixed recipe. Early cross-worker coordination tightened its separately owned validator to exact[0.9,0.999] before acceptance.",
+              "External anyio pytest plugin emitted one PytestRemovedIn10Warning about CallSpec2; no final inference/test assertions failed."
+            ],
+            "problems_investigated": [
+              "A027 returns validated payload but not the verified BODY digest; separately reading a header and then reopening the original path can bind inference to different bytes after replacement.",
+              "Torch load_state_dict may silently cast dtype or accept mismatched semantic configuration unless keys, shapes, CPU/FP32 type and finite state are checked before applying state.",
+              "Zero-initialized residual heads only exercise the bilinear baseline. Learned tiling tests must use nonzero head weights and the longest actual learned receptive field.",
+              "The checkpoint manifest contains all combined splits for leakage validation; only train samples were used for updates. Current unseen inputs require their own manifest/sample/content identity.",
+              "Color, exposure, layout and source licensing cannot be inferred from raw floats. Safe raw loading must bind exact bytes, shape and provenance without header/pickle decoding, path traversal or implicit casting."
+            ],
+            "reasoning": "Inference identity is meaningful only when the exact decoded checkpoint bytes, complete architecture/run contract, approved source manifest and actual input pixels are bound independently. The immutable snapshot closes the pathname replacement race; strict pre-load tensors close silent casting; unchanged CPU RNG avoids inference perturbing a surrounding experiment. Fixed receptive-field halos and global native-scale coordinates preserve mathematical full-image behavior while nonzero learned paths ensure tests exercise convolution boundaries. Tiny real A037 compositions prove compatibility without implying quality, S1 execution or GPU capability.",
+            "research_conducted": [
+              "Local accepted-source/API inspection; no external literature search, data or pretrained weight acquisition.",
+              "Derived and checked the selected learned receptive fields and native shuffle/bilinear phase against actual A031/A032/A033 implementation.",
+              "Observed Debian13/Linux6.18.64 x86_64,Python3.12.16,NumPy2.3.5,Torch2.15.0+cpu. This local runtime is distinct from Ubuntu24.04 hosted CI."
+            ],
+            "specialization": "Checkpoint-backed spatial inference engineer",
+            "status": "completed",
+            "technical_debt": [
+              "A037 recipe validation is deliberately duplicated in reusable inference because executable training imports are disallowed and shared-validator extraction was outside both scopes. Future changes need coordinated versioned validators/tests.",
+              "Bounded full-frame output still allocates the whole output tensor; tiling bounds model activations,not output storage. Streaming output and larger production image workloads are outside the current API.",
+              "Broader color/input formats,representative licensed datasets,quality evaluation and accelerator paths need separate explicit protocols and acceptance."
+            ],
+            "test_results": [
+              {
+                "actual_returned_optimizer_updates": 4,
+                "exit_code": 0,
+                "passed": 21,
+                "pytest_elapsed_seconds": 20.21,
+                "skipped": 0,
+                "subtests_passed": 108,
+                "suite": "final tests/test_spatial_inference.py",
+                "training_invocation_updates": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "actual_training_updates_in_those_fixtures": 0,
+                "allowed_atol": 2e-06,
+                "allowed_rtol": 2e-06,
+                "maximum_absolute_fp32_difference": 0.0,
+                "meaning": "Observed numerical equality in this runtime,not a general bit-identity guarantee.",
+                "untrained_original_nonzero_head_tile_cases": 24
+              },
+              {
+                "actual_a037_compositions": [
+                  {
+                    "actual_returned_optimizer_updates": 2,
+                    "architecture": "Plain24-R",
+                    "checkpoint_body_sha256": "45546a9b89490934428bf6d829a762c803adec8418509c65d6a2d2cfba474e8c",
+                    "maximum_absolute_fp32_tile_difference": 0.0,
+                    "output_shape": [
+                      3,
+                      34,
+                      38
+                    ],
+                    "scale": 2
+                  },
+                  {
+                    "actual_returned_optimizer_updates": 2,
+                    "architecture": "Res16x3-R",
+                    "checkpoint_body_sha256": "e14414b1af08759be56df20e5ab1079f34af6fb324a3483a7cdb90cc11f9956f",
+                    "maximum_absolute_fp32_tile_difference": 0.0,
+                    "output_shape": [
+                      3,
+                      68,
+                      76
+                    ],
+                    "scale": 4
+                  }
+                ],
+                "artifact_retention": "Private test fixtures/checkpoints/tracking directories removed by owned TemporaryDirectory cleanup.",
+                "quality_claim": null
+              },
+              "Final source/test lint and formatting passed. Root independently inspected full reusable runtime/CLI and meaningful tests and found no remaining blocker. Report/schema/render and final committed scope are recorded separately after execution.",
+              {
+                "attribution": "Separate A031 peer execution, not worker-authored execution or another assignment.",
+                "cases": [
+                  {
+                    "architecture": "Plain24-R",
+                    "complete_single_coverage": true,
+                    "full_vs_scalar_learned_path_max_abs": 1.4901161193847656e-08,
+                    "global_border_tiled_vs_full_max_abs": 0,
+                    "halo_minus_one_max_abs": 0.6122201681137085,
+                    "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                    "required_halo_lr": 4,
+                    "scale": 2,
+                    "tiled_vs_full_max_abs": 0
+                  },
+                  {
+                    "architecture": "Plain24-R",
+                    "complete_single_coverage": true,
+                    "full_vs_scalar_learned_path_max_abs": 1.1920928955078125e-07,
+                    "global_border_tiled_vs_full_max_abs": 0,
+                    "halo_minus_one_max_abs": 0.20116102695465088,
+                    "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                    "required_halo_lr": 4,
+                    "scale": 4,
+                    "tiled_vs_full_max_abs": 0
+                  },
+                  {
+                    "architecture": "Res16x3-R",
+                    "complete_single_coverage": true,
+                    "full_vs_scalar_learned_path_max_abs": 1.1920928955078125e-07,
+                    "global_border_tiled_vs_full_max_abs": 0,
+                    "halo_minus_one_max_abs": 0.0005381107330322266,
+                    "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                    "required_halo_lr": 8,
+                    "scale": 2,
+                    "tiled_vs_full_max_abs": 0
+                  },
+                  {
+                    "architecture": "Res16x3-R",
+                    "complete_single_coverage": true,
+                    "full_vs_scalar_learned_path_max_abs": 2.384185791015625e-07,
+                    "global_border_tiled_vs_full_max_abs": 0,
+                    "halo_minus_one_max_abs": 0.00025522708892822266,
+                    "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+                    "required_halo_lr": 8,
+                    "scale": 4,
+                    "tiled_vs_full_max_abs": 0
+                  }
+                ],
+                "execution_kind": "single bounded directional CPU correctness check",
+                "independent_peer": "/root/a031",
+                "optimizer_updates": 0
+              },
+              "Final report/schema/field-array/source-binding/render gates passed. Committed scope is verified after the worker SHA exists; no self-referential SHA is embedded in this report."
+            ],
+            "tests_executed": [
+              "Final focused21 tests108 subtests,no skips;4 actual A037 optimizer updates across two bounded child processes.",
+              "Actual A027 serialization/load and reference inference for both supported models at native2/4; deliberately nonzero original untrained head weights with completed_steps0.",
+              "24 full/tile comparisons over odd17x19,tiny1x1,1x7,7x1,2x3 shapes,both scales and both learned architectures; exact one-owner HR coverage,halo geometry,phase and global-edge bounds.",
+              "Additional NCHW batching/order and noncontiguous CHW cases; explicit insufficient-halo disagreement; unclipped above-one predictions and raw output hash roundtrip.",
+              "Corrupt body/header/format/truncation,whole-file versus BODY digest confusion,path replacement after snapshot,wrong model keys/shapes/dtypes,malformed rechecksummed NaN/Inf,full-config/manifest/protocol/step-count mismatch.",
+              "Unsupported device/scale/color/exposure/layout/autocast,input range/content/shape,sample identity,changed loaded weights,allocation/tile limits before copy/model call,raw corruption/header/traversal/final/intermediate symlink,JSON duplicate/nonfinite/depth/size failures.",
+              "Actual CLI subprocess reads explicit local original raw inputs/checkpoint,emits unclipped FP32 plus identity record,and explicitly rejects CUDA without a GPU probe.",
+              "Final source-bound root independent reproduction separately passed21 tests108 subtests in14.93s with4 actual returned A037 optimizer updates; this is coordinator evidence,not additional worker execution.",
+              "Existing A031 worker independently ran one four-case directional learned-path oracle at both architectures/native scales. Correct halos matched full/global-border predictions; halo-minus-one failed above 1e-5 in all four cases. This separate peer execution performed zero optimizer updates and introduced no new assignment or worker.",
+              "Final report validation: Draft202012 schema, exactly 30 fields, 23 list-array fields, 19 source/dependency/context byte bindings and exact repository-renderer Markdown parity passed."
+            ],
+            "tools_used": [
+              "functions.exec/exec_command/apply_patch for scoped local implementation, hashes, CPU commands and Git.",
+              "collaboration messages with root,A037 and the existing A031 supplementary reviewer; no worker spawned.",
+              "Ruff,pytest/unittest assertions,actual accepted A027 serializer/loader and accepted A037 training API in bounded isolated composition subprocesses.",
+              "scripts/report_assignment.py,jsonschema Draft202012Validator and scripts/validate_scope.py for report/render/scope gates."
+            ]
+          },
+          "sha256": "8119a4cabe564ac6121537a05dcbf8c3eb01fb155739724fb8ac65f8ff39d01e"
+        }
+      ],
+      "review": {
+        "evidence": [
+          "Read the complete reusable inference module, CLI and meaningful tests. Verified caller-trusted complete config, checkpoint manifest, protocol and BODY identity, snapshot decoding of the exact same bounded bytes, strict pre-load model state, and preservation of caller CPU RNG/runtime controls.",
+          "Independent final frozen-source run passed 21 tests and 108 subtests in 14.93 seconds with no skips. All three final runtime/CLI/test hashes match the reviewed bytes and the committed author tree.",
+          "Root independently reproduced four actual returned A037 optimizer updates, two for Plain24-R native2 and two for Res16x3-R native4. Their nonzero trained heads produced unseen validation shapes [3,34,38] and [3,68,76], with full/tile max absolute difference 0.0. The separate 24 original nonzero untrained-head geometry cases also observed 0.0; asserted tolerance remains 2e-6 absolute/relative.",
+          "Existing A031 independently reviewed checkpoint identity/state/RNG/geometry and executed four directional learned-path controls with actual A027 serialization, 31x37 LR inputs and 7x9 cores. Correct halos4/8 matched full inference and global borders exactly; reducing halo by one failed in every architecture/scale, with errors from 0.00025522708892822266 to 0.6122201681137085. Independent scalar-oracle maximum was 2.384185791015625e-7. This peer check performed zero optimizer updates and adds no worker or assignment.",
+          "Malformed model state is rejected before state application; rechecksummed NaN/Inf fixtures exercise loading rather than an already-rejecting save API. Source path replacement, wrong trusted identities, unsupported domains/devices, changed loaded weights, allocation limits, raw-path safety and actual CLI output are meaningfully covered.",
+          "Verified all 19 author source/dependency/original-context bindings, supplementary peer receipt hash a746eed327c8da9f247b9a913dd03782d553a67c122ab5fbc70b63fc8e4d0c61, complete report schema/list arrays, exact Markdown renderer and five-file scope against accepted dependency base4c3411d87f1876eecabde0b1ecf4b74fe44e00d6. Peer receipt is preserved separately under audits."
+        ],
+        "limitations": [
+          "Bounded CPU FP32 eager original-data plumbing only. Useful reconstruction quality, deferred Adam-L1 S1, representative data, temporal/GPU/runtime performance and production maturity remain unestablished.",
+          "Trusted expected identities are caller-supplied; hashes establish byte integrity, not authenticated provenance or legal truth. Checkpoint source ancestors and raw-input trusted root remain caller-controlled.",
+          "Observed full/tile equality is specific to this environment and cases. Mathematical receptive support and native phase are validated; cross-platform bit identity is not claimed.",
+          "Caller must serialize input/predictor mutations and global RNG use. Resource counts bound allocations/work, not blocking kernel/filesystem execution or process RSS.",
+          "Output is raw unclipped FP32 with explicit identity/domain. A crash can leave an incomplete newly created directory; no two-file atomic publication or display conversion is claimed.",
+          "A037/inference recipe validation is intentionally duplicated within current scopes and needs coordinated maintenance. Session billing, worker compute and accelerator capacity remain unknown."
+        ],
+        "recorded_at": "2026-12-02T01:47:47.326114+00:00",
+        "report_sha256": "8119a4cabe564ac6121537a05dcbf8c3eb01fb155739724fb8ac65f8ff39d01e",
+        "reviewer": "root-coordinator",
+        "source_commit": "78ca242d90ee82ef76e6e13b7c6e834ed74d7769",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         "inference/spatial.py",
         "src/repixel/inference/spatial.py",
@@ -24217,7 +26134,7 @@
         ".agents/reports/agents/038.json",
         ".agents/reports/agents/038.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Checkpoint image inference pipeline",
       "wave": 4
     },
@@ -24227,7 +26144,19 @@
         "Unequal settings and synthetic smoke training cannot support superiority claims."
       ],
       "agent_id": "039",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-02T01:47:47.677392+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-02T01:47:47.684540+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A021",
         "A022",
@@ -24260,7 +26189,7 @@
         ".agents/reports/agents/039.json",
         ".agents/reports/agents/039.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Controlled baseline and model evaluation",
       "wave": 4
     },
@@ -26553,5 +28482,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-02T01:24:52.676799+00:00"
+  "updated_at": "2026-12-02T01:47:47.684554+00:00"
 }

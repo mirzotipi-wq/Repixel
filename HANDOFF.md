@@ -2,9 +2,9 @@
 
 ## Current work
 
-The owner requested eighty distinct workers to complete A021–A100 after the original twenty accepted assignments. This continuation is active. **A001–A036 are independently accepted; A037 and A038 are running under the approved Wave 3 transition.** Read canonical state for subsequent progress. The previous twenty-assignment pause is historical and remains preserved in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md).
+The owner requested eighty distinct workers to complete A021–A100 after the original twenty accepted assignments. This continuation is active. **A001–A038 are independently accepted; A039 controlled evaluation is running under the approved Wave 3 transition.** Read canonical state for subsequent progress. The previous twenty-assignment pause is historical and remains preserved in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md).
 
-The current implementation includes source and split validation, original synthetic fixtures, exact paired degradation, aligned tensor loading, bounded real CPU optimizer updates, atomic pickle-free checkpoint recovery, and immutable local experiment history. Exact deterministic CPU resumption is tested. The selected Plain24-R and Res16x3-R architectures are also independently accepted at native 2x/4x. These capabilities establish numerical behavior and data/training plumbing; useful reconstruction quality, GPU inference and game integration remain unestablished.
+The current implementation includes source and split validation, original synthetic fixtures, exact paired degradation, aligned tensor loading, bounded real CPU optimizer updates, atomic pickle-free checkpoint recovery, and immutable local experiment history. Exact deterministic CPU resumption is tested. Checkpoint-backed full-frame and exact-halo tiled CPU inference now binds actual weights and current input identities at native 2x/4x. The selected Plain24-R and Res16x3-R architectures are also independently accepted at native 2x/4x. These capabilities establish numerical behavior and data/training plumbing; useful reconstruction quality, GPU inference and game integration remain unestablished.
 
 ## Inspect before continuing
 
@@ -29,7 +29,7 @@ Pausing, resuming, restarting, replacing state or creating a new campaign does n
 
 ## Current spatial implementation
 
-Wave 3 is closed with thirty accepted assignments. The full archive, revision71 snapshot, complete concise handoff and all A031–A040 contexts were independently reviewed by A030; the exact approval is in .agents/reports/waves/03_audit.json. Thirteen distinct continuation workers are now dispatched, including A033 reconstruction helpers, A034 interpolation baselines and A035 metrics. A031/A032 follow accepted A033 APIs; A036 optional perceptual evaluation, A037 training adapter and A038 inference complete the first eight before A039 evaluation and A040 independent acceptance.
+Wave 3 is closed with thirty accepted assignments. The full archive, revision71 snapshot, complete concise handoff and all A031–A040 contexts were independently reviewed by A030; exact approval is in .agents/reports/waves/03_audit.json. Nineteen distinct continuation workers have been dispatched. A031–A038 are accepted, and A039 controlled evaluation is running. A040 then audits the integrated workflow and next-wave transition.
 
 Preserve the selected ReplicateResidual-SDR-v1 geometry, replication padding and zero residual heads. The current engine supports MSE only; deferred S1 specifies L1 and has not run. P0 proved scalar data/training/recovery composition, with constant-LR and zero-momentum limitations. The A029 schema correction changed one report container only, preserved original raw history, and added no execution. All23 schema array fields now require lists.
 

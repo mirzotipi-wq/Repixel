@@ -1,0 +1,23 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "source_commit": "78ca242d90ee82ef76e6e13b7c6e834ed74d7769",
+  "report_sha256": "8119a4cabe564ac6121537a05dcbf8c3eb01fb155739724fb8ac65f8ff39d01e",
+  "evidence": [
+    "Read the complete reusable inference module, CLI and meaningful tests. Verified caller-trusted complete config, checkpoint manifest, protocol and BODY identity, snapshot decoding of the exact same bounded bytes, strict pre-load model state, and preservation of caller CPU RNG/runtime controls.",
+    "Independent final frozen-source run passed 21 tests and 108 subtests in 14.93 seconds with no skips. All three final runtime/CLI/test hashes match the reviewed bytes and the committed author tree.",
+    "Root independently reproduced four actual returned A037 optimizer updates, two for Plain24-R native2 and two for Res16x3-R native4. Their nonzero trained heads produced unseen validation shapes [3,34,38] and [3,68,76], with full/tile max absolute difference 0.0. The separate 24 original nonzero untrained-head geometry cases also observed 0.0; asserted tolerance remains 2e-6 absolute/relative.",
+    "Existing A031 independently reviewed checkpoint identity/state/RNG/geometry and executed four directional learned-path controls with actual A027 serialization, 31x37 LR inputs and 7x9 cores. Correct halos4/8 matched full inference and global borders exactly; reducing halo by one failed in every architecture/scale, with errors from 0.00025522708892822266 to 0.6122201681137085. Independent scalar-oracle maximum was 2.384185791015625e-7. This peer check performed zero optimizer updates and adds no worker or assignment.",
+    "Malformed model state is rejected before state application; rechecksummed NaN/Inf fixtures exercise loading rather than an already-rejecting save API. Source path replacement, wrong trusted identities, unsupported domains/devices, changed loaded weights, allocation limits, raw-path safety and actual CLI output are meaningfully covered.",
+    "Verified all 19 author source/dependency/original-context bindings, supplementary peer receipt hash a746eed327c8da9f247b9a913dd03782d553a67c122ab5fbc70b63fc8e4d0c61, complete report schema/list arrays, exact Markdown renderer and five-file scope against accepted dependency base4c3411d87f1876eecabde0b1ecf4b74fe44e00d6. Peer receipt is preserved separately under audits."
+  ],
+  "limitations": [
+    "Bounded CPU FP32 eager original-data plumbing only. Useful reconstruction quality, deferred Adam-L1 S1, representative data, temporal/GPU/runtime performance and production maturity remain unestablished.",
+    "Trusted expected identities are caller-supplied; hashes establish byte integrity, not authenticated provenance or legal truth. Checkpoint source ancestors and raw-input trusted root remain caller-controlled.",
+    "Observed full/tile equality is specific to this environment and cases. Mathematical receptive support and native phase are validated; cross-platform bit identity is not claimed.",
+    "Caller must serialize input/predictor mutations and global RNG use. Resource counts bound allocations/work, not blocking kernel/filesystem execution or process RSS.",
+    "Output is raw unclipped FP32 with explicit identity/domain. A crash can leave an incomplete newly created directory; no two-file atomic publication or display conversion is claimed.",
+    "A037/inference recipe validation is intentionally duplicated within current scopes and needs coordinated maintenance. Session billing, worker compute and accelerator capacity remain unknown."
+  ]
+}

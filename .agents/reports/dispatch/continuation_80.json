@@ -158,7 +158,7 @@
       "worker_task": "/root/a037",
       "worktree": "worktrees/a037",
       "base_commit": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40",
-      "status": "dispatched",
+      "status": "accepted",
       "evidence": "Actual collaboration.spawn_agent call after independently accepted Plain24-R implementation; residual dependency integration will be recorded separately",
       "dependency_base_history": [
         {
@@ -169,15 +169,35 @@
           "base_commit": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40",
           "reason": "Coordinator advanced detached base to independently accepted A032 before any authored commit; A037 owned files preserved"
         }
-      ]
+      ],
+      "worker_commit": "01f27893d549e5702cd9cdd185fbf188867b30fe"
     },
     {
       "assignment": "A038",
       "worker_task": "/root/a038",
       "worktree": "worktrees/a038",
-      "base_commit": "f0fd8e121e0d473e8d8fa88542fbe364dfd512db",
+      "base_commit": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6",
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call after both selected spatial models received independent acceptance",
+      "dependency_base_history": [
+        {
+          "base_commit": "f0fd8e121e0d473e8d8fa88542fbe364dfd512db",
+          "reason": "Original assignment allocation and actual worker spawn"
+        },
+        {
+          "base_commit": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6",
+          "reason": "Coordinator advanced detached base to independently accepted A037 and reviewed CNN scale correction before author commit; all A038 owned files preserved"
+        }
+      ],
+      "worker_commit": "78ca242d90ee82ef76e6e13b7c6e834ed74d7769"
+    },
+    {
+      "assignment": "A039",
+      "worker_task": "/root/a039",
+      "worktree": "worktrees/a039",
+      "base_commit": "cd02d62eb22bd41eafeb79cedf0fe8cc65618a7a",
       "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call after both selected spatial models received independent acceptance"
+      "evidence": "Actual collaboration.spawn_agent call after independently accepted A031\u2013A038 dependencies and source-bound inference peer review"
     }
   ],
   "counts_are_not_acceptance": true

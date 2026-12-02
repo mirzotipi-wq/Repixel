@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "review_kind": "auxiliary_read_only_peer_review",
+  "reviewer": "/root/a031",
+  "implementation_author": "/root/a038",
+  "status": "approved",
+  "decision": "No blockers found in the requested checkpoint identity, strict state loading, RNG preservation and tiled learned-residual geometry review scope. Final A038 assignment acceptance remains the coordinator's responsibility.",
+  "assignment_accounting": {
+    "reviewed_assignment": "A038",
+    "reviewer_original_assignment": "A031",
+    "same_worker_continuation": true,
+    "new_worker": false,
+    "new_assignment": false,
+    "new_attempt": false,
+    "additional_distinct_workers": 0,
+    "canonical_status_or_counter_change_by_reviewer": false
+  },
+  "reviewed_source": {
+    "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a038",
+    "accepted_dependency_base": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6",
+    "source_boundary": "Frozen A038 runtime, CLI and tests were hash-checked against the author's freeze before the independent execution and remained unchanged afterward. They were reviewed as scoped working-tree bytes on the recorded accepted dependency base; this receipt does not invent a final worker commit.",
+    "bindings": [
+      {
+        "path": "src/repixel/inference/spatial.py",
+        "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251",
+        "bytes": 34699
+      },
+      {
+        "path": "tests/test_spatial_inference.py",
+        "sha256": "beaec57022e71470a4a0ae9428ca2781fb5f7bae0139238b0721e6e97de5f08d",
+        "bytes": 43191
+      },
+      {
+        "path": "inference/spatial.py",
+        "sha256": "96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41",
+        "bytes": 4250
+      },
+      {
+        "path": "src/repixel/models/spatial/cnn.py",
+        "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+        "bytes": 7388
+      },
+      {
+        "path": "src/repixel/models/spatial/residual.py",
+        "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+        "bytes": 8055
+      },
+      {
+        "path": "src/repixel/models/spatial/upsampling.py",
+        "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+        "bytes": 7361
+      },
+      {
+        "path": "src/repixel/training/checkpoint.py",
+        "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4",
+        "bytes": 24038
+      }
+    ],
+    "author_freeze_confirmed": true
+  },
+  "review_scope": [
+    "Actual A027 checkpoint body identity is computed from the same byte snapshot that is subsequently decoded.",
+    "CPU FP32 model state keys, shapes, dtype, layout and finite values validate before strict load_state_dict without silent casting.",
+    "Model reconstruction preserves caller CPU RNG and does not restore training RNG or mutate runtime execution settings.",
+    "Plain24-R halo4 and Res16x3-R halo8 preserve full-image learned residuals, global replication borders and native2x/4x HR pixel phase.",
+    "Meaningful nonzero-head, path-replacement, malformed-weight and actual accepted-training composition fixture source."
+  ],
+  "findings": [
+    {
+      "area": "checkpoint identity",
+      "result": "pass",
+      "reasoning": "load_spatial_checkpoint performs one bounded regular-file read, validates format/header and trusted SHA256 over raw body bytes, then writes exactly that buffer to a private temporary snapshot for public A027 decoding. It checks the decoded full config, manifest, protocol and source mapping before constructing a predictor. Replacing the caller's original path after the read cannot change the decoded snapshot.",
+      "fixture_review": "The author fixture replaces the original checkpoint with different head weights inside the decoder callback, verifies old predictions and body identity remain bound to the snapshot, verifies snapshot cleanup, and rejects a subsequent original-hash load. Whole-file SHA is explicitly distinguished from body SHA.",
+      "independent_execution": "Four saved directional-weight checkpoints had their actual raw body digest recomputed before the public loader; output identity matched those digests and the loaded predictions matched an independent scalar learned-path oracle."
+    },
+    {
+      "area": "strict weights",
+      "result": "pass",
+      "reasoning": "_state_digest rejects key mismatch, nonordinary/dense tensor state, non-CPU or non-FP32 weights, shape mismatch and nonfinite values before model.load_state_dict(...,strict=True). No dtype conversion is used to make incompatible weights fit.",
+      "fixture_review": "Inspected missing/extra/shape/float64/float16/NumPy controls that patch load_state_dict to fail if reached before rejection. Final nonfinite fixture alters encoded FP32 bytes and recomputes the file's body/header hash, correctly exercising decode/load rejection rather than relying on A027 save to accept invalid values.",
+      "execution_boundary": "Malformed-weight negative fixtures were source-reviewed, not rerun by this peer; the author's full suite is separately attributed below."
+    },
+    {
+      "area": "caller RNG",
+      "result": "pass",
+      "reasoning": "Only architecture construction requires random initialization and it is enclosed by torch.random.fork_rng(devices=[]). Checkpoint RNG/optimizer state is decoded but never restored/applied for inference. Prediction uses eval/inference_mode and no stochastic layer.",
+      "fixture_review": "Author source captures Python, legacy NumPy and CPU Torch RNG plus thread/default dtype/default device/determinism globals across checkpoint load and tiled inference.",
+      "independent_execution": "All four directional cases independently preserved exact caller Python, NumPy and CPU Torch RNG across load/full/tiled inference."
+    },
+    {
+      "area": "tiled geometry and phase",
+      "result": "pass",
+      "reasoning": "Plain24-R has four sequential radius-one convolutions. Res16x3-R's longest branch has one stem convolution, six block convolutions and one head convolution, hence radius eight. Tile read bounds clip only to global image edges; HR crop offsets and destinations are integer LR offsets multiplied by the native scale. This preserves learned receptive support, per-layer global replication borders, bilinear half-pixel coordinates and pixel-shuffle phase.",
+      "fixture_review": "Author fixtures use deliberately nonzero untrained heads across both architectures/scales, odd and singleton grids, multiple cores and exact coverage. Their no-halo negative control rejects a baseline-only explanation. The final A037 composition helper uses actual two-step returned checkpoints with nonzero heads and unseen validation inputs.",
+      "independent_execution": "The peer's directional controls made the longest learned dependency visible with signed, phase-distinct head gains/biases. Correct halo4/8 matched full inference exactly in all four cases; reducing halo by one caused errors above1e-5 in every case."
+    }
+  ],
+  "independent_check": {
+    "execution_kind": "one bounded auxiliary CPU correctness check",
+    "command": "env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 30s /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -B - <<'PY'\nfrom copy import deepcopy\nimport hashlib\nimport importlib.util\nimport json\nfrom pathlib import Path\nimport random\nimport subprocess\nimport tempfile\nimport time\nfrom unittest import mock\nimport numpy as np\nimport torch\n\nfrom repixel.inference import spatial as inference\nfrom repixel.models.spatial.upsampling import bilinear_baseline\nfrom repixel.training.checkpoint import save_checkpoint\n\nroot=Path.cwd()\nowned_paths=[\"src/repixel/inference/spatial.py\",\"tests/test_spatial_inference.py\",\"inference/spatial.py\"]\ndependency_paths=[\"src/repixel/models/spatial/cnn.py\",\"src/repixel/models/spatial/residual.py\",\n                  \"src/repixel/models/spatial/upsampling.py\",\"src/repixel/training/checkpoint.py\"]\ndef bindings(paths):\n    return [{\"path\":p,\"sha256\":hashlib.sha256((root/p).read_bytes()).hexdigest(),\n             \"bytes\":(root/p).stat().st_size} for p in paths]\ninitial_bindings=bindings(owned_paths+dependency_paths)\nexpected_owned_hashes={\"src/repixel/inference/spatial.py\":\"2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251\",\"tests/test_spatial_inference.py\":\"beaec57022e71470a4a0ae9428ca2781fb5f7bae0139238b0721e6e97de5f08d\",\"inference/spatial.py\":\"96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41\"}\nassert all(row['sha256']==expected_owned_hashes[row['path']] for row in initial_bindings if row['path'] in expected_owned_hashes), 'source differs from author freeze'\nspec=importlib.util.spec_from_file_location(\"a038_review_fixtures\",root/\"tests/test_spatial_inference.py\")\nfixtures=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(fixtures)\ntorch.set_num_threads(1)\nstart=time.monotonic()\nresults=[]\nprivate_path=None\nwith tempfile.TemporaryDirectory(prefix=\"repixel-a038-peer-\") as private:\n    private_path=Path(private)\n    for architecture,halo in ((\"Plain24-R\",4),(\"Res16x3-R\",8)):\n        for scale in (2,4):\n            assert time.monotonic()-start<20.0,\"bounded peer-check deadline\"\n            path,_,payload,model=fixtures.original_checkpoint(\n                private_path,architecture=architecture,scale=scale)\n            with torch.no_grad():\n                for parameter in model.parameters():\n                    parameter.zero_()\n                if architecture==\"Plain24-R\":\n                    for convolution in model.trunk[::2]:\n                        convolution.weight[0,0,2,2]=1.0\n                else:\n                    model.stem.weight[0,0,2,2]=1.0\n                    for block in model.blocks:\n                        block.conv1.weight[0,0,2,2]=1.0\n                        block.conv2.weight[0,0,2,2]=1.0\n                for channel,channel_gain in enumerate((1.0,-0.5,0.25)):\n                    for a in range(scale):\n                        for b in range(scale):\n                            phase=a*scale+b\n                            index=channel*scale**2+phase\n                            model.head.conv.weight[index,0,2,2]=channel_gain*(phase+1)/(scale**2)\n                            model.head.conv.bias[index]=(phase-(scale**2-1)/2)/128\n            payload[\"model\"]=model.state_dict()\n            assert payload[\"completed_steps\"]==0\n            body_hash=save_checkpoint(path,payload)\n            raw=path.read_bytes()\n            assert hashlib.sha256(raw.split(b\"\\n\",2)[2]).hexdigest()==body_hash\n            lr,manifest=fixtures.original_input(\n                private_path,scale=scale,height=31,width=37,split=\"test\",seed=36038)\n            value=torch.from_numpy(lr)\n            py_before=random.getstate()\n            np_before=deepcopy(np.random.get_state())\n            torch_before=torch.get_rng_state().clone()\n            predictor=fixtures.load(path,body_hash,payload)\n            full,record=fixtures.predict(predictor,value,manifest)\n            tiled,tile_record=fixtures.predict(predictor,value,manifest,tile_size=(7,9))\n            assert record[\"checkpoint\"][\"body_sha256\"]==body_hash\n            assert tile_record[\"tiling\"][\"required_halo_lr\"]==halo\n            assert random.getstate()==py_before\n            np_after=np.random.get_state()\n            assert np_before[0]==np_after[0] and np.array_equal(np_before[1],np_after[1])\n            assert np_before[2:]==np_after[2:]\n            assert torch.equal(torch_before,torch.get_rng_state())\n\n            red=lr[0].astype(np.float64)\n            h,w=red.shape\n            def shifted(distance):\n                ys=np.minimum(np.arange(h)+distance,h-1)\n                xs=np.minimum(np.arange(w)+distance,w-1)\n                return red[ys[:,None],xs[None,:]]\n            if architecture==\"Plain24-R\":\n                feature=shifted(4)\n            else:\n                feature=shifted(2)+0.3*shifted(4)+0.03*shifted(6)+0.001*shifted(8)\n            residual=np.empty((3,h*scale,w*scale),dtype=np.float32)\n            for channel,channel_gain in enumerate((1.0,-0.5,0.25)):\n                for a in range(scale):\n                    for b in range(scale):\n                        phase=a*scale+b\n                        gain=channel_gain*(phase+1)/(scale**2)\n                        bias=(phase-(scale**2-1)/2)/128\n                        residual[channel,a::scale,b::scale]=gain*feature+bias\n            expected=bilinear_baseline(value.unsqueeze(0),scale)[0]+torch.from_numpy(residual)\n            torch.testing.assert_close(full,expected,atol=2e-6,rtol=2e-6)\n            torch.testing.assert_close(tiled,full,atol=2e-6,rtol=2e-6)\n            coverage=np.zeros((h*scale,w*scale),dtype=np.uint8)\n            fully_interior=0\n            for tile in tile_record[\"tiling\"][\"tiles\"]:\n                ry0,rx0,ry1,rx1=tile[\"read_lr_yxyx\"]\n                fully_interior+=int(ry0>0 and rx0>0 and ry1<h and rx1<w)\n                y0,x0,y1,x1=tile[\"write_hr_yxyx\"]\n                coverage[y0:y1,x0:x1]+=1\n            assert fully_interior>0\n            assert np.all(coverage==1)\n            with mock.patch.dict(inference._HALOS,{architecture:halo-1}):\n                insufficient,_=fixtures.predict(predictor,value,manifest,tile_size=(7,9))\n            insufficient_error=float((insufficient-full).abs().max())\n            assert insufficient_error>1e-5,(architecture,scale,insufficient_error)\n            border=torch.cat(((tiled-full)[:,0,:].reshape(-1),\n                              (tiled-full)[:,-1,:].reshape(-1),\n                              (tiled-full)[:,:,0].reshape(-1),\n                              (tiled-full)[:,:,-1].reshape(-1)))\n            results.append({\n                \"architecture\":architecture,\"scale\":scale,\"input_shape\":list(value.shape),\n                \"tile_core_lr\":[7,9],\"tile_count\":tile_record[\"tiling\"][\"tile_count\"],\n                \"fully_interior_tiles\":fully_interior,\"required_halo_lr\":halo,\n                \"full_vs_scalar_learned_path_max_abs\":float((full-expected).abs().max()),\n                \"tiled_vs_full_max_abs\":float((tiled-full).abs().max()),\n                \"global_border_tiled_vs_full_max_abs\":float(border.abs().max()),\n                \"halo_minus_one_max_abs\":insufficient_error,\n                \"complete_single_coverage\":True,\n                \"checkpoint_body_sha256\":body_hash,\n                \"python_numpy_torch_rng_preserved_for_load_and_predict\":True,\n                \"completed_steps\":payload[\"completed_steps\"],\n            })\nassert private_path is not None and not private_path.exists()\nassert bindings(owned_paths+dependency_paths)==initial_bindings,\"source changed during review execution\"\nprint(json.dumps({\n    \"review_kind\":\"single bounded auxiliary directional-path check\",\n    \"worktree_base\":subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip(),\n    \"source_bindings\":initial_bindings,\"cases\":results,\n    \"torch\":torch.__version__,\"numpy\":np.__version__,\n    \"allowed_atol\":2e-6,\"allowed_rtol\":2e-6,\n    \"halo_minus_one_required_error\":1e-5,\n    \"elapsed_seconds_after_import\":time.monotonic()-start,\n    \"optimizer_updates\":0,\"private_artifacts_cleaned\":True,\n    \"oracle\":\"Plain path S^4; residual path S^2+0.3*S^4+0.03*S^6+0.001*S^8. S advances one LR pixel down/right with independent global edge clamping. Distinct signed RGB/HR-phase gains and phase biases follow the head; bilinear baseline uses the accepted shared helper.\",\n},indent=2))\n\nPY",
+    "verification_source": "from copy import deepcopy\nimport hashlib\nimport importlib.util\nimport json\nfrom pathlib import Path\nimport random\nimport subprocess\nimport tempfile\nimport time\nfrom unittest import mock\nimport numpy as np\nimport torch\n\nfrom repixel.inference import spatial as inference\nfrom repixel.models.spatial.upsampling import bilinear_baseline\nfrom repixel.training.checkpoint import save_checkpoint\n\nroot=Path.cwd()\nowned_paths=[\"src/repixel/inference/spatial.py\",\"tests/test_spatial_inference.py\",\"inference/spatial.py\"]\ndependency_paths=[\"src/repixel/models/spatial/cnn.py\",\"src/repixel/models/spatial/residual.py\",\n                  \"src/repixel/models/spatial/upsampling.py\",\"src/repixel/training/checkpoint.py\"]\ndef bindings(paths):\n    return [{\"path\":p,\"sha256\":hashlib.sha256((root/p).read_bytes()).hexdigest(),\n             \"bytes\":(root/p).stat().st_size} for p in paths]\ninitial_bindings=bindings(owned_paths+dependency_paths)\nexpected_owned_hashes={\"src/repixel/inference/spatial.py\":\"2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251\",\"tests/test_spatial_inference.py\":\"beaec57022e71470a4a0ae9428ca2781fb5f7bae0139238b0721e6e97de5f08d\",\"inference/spatial.py\":\"96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41\"}\nassert all(row['sha256']==expected_owned_hashes[row['path']] for row in initial_bindings if row['path'] in expected_owned_hashes), 'source differs from author freeze'\nspec=importlib.util.spec_from_file_location(\"a038_review_fixtures\",root/\"tests/test_spatial_inference.py\")\nfixtures=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(fixtures)\ntorch.set_num_threads(1)\nstart=time.monotonic()\nresults=[]\nprivate_path=None\nwith tempfile.TemporaryDirectory(prefix=\"repixel-a038-peer-\") as private:\n    private_path=Path(private)\n    for architecture,halo in ((\"Plain24-R\",4),(\"Res16x3-R\",8)):\n        for scale in (2,4):\n            assert time.monotonic()-start<20.0,\"bounded peer-check deadline\"\n            path,_,payload,model=fixtures.original_checkpoint(\n                private_path,architecture=architecture,scale=scale)\n            with torch.no_grad():\n                for parameter in model.parameters():\n                    parameter.zero_()\n                if architecture==\"Plain24-R\":\n                    for convolution in model.trunk[::2]:\n                        convolution.weight[0,0,2,2]=1.0\n                else:\n                    model.stem.weight[0,0,2,2]=1.0\n                    for block in model.blocks:\n                        block.conv1.weight[0,0,2,2]=1.0\n                        block.conv2.weight[0,0,2,2]=1.0\n                for channel,channel_gain in enumerate((1.0,-0.5,0.25)):\n                    for a in range(scale):\n                        for b in range(scale):\n                            phase=a*scale+b\n                            index=channel*scale**2+phase\n                            model.head.conv.weight[index,0,2,2]=channel_gain*(phase+1)/(scale**2)\n                            model.head.conv.bias[index]=(phase-(scale**2-1)/2)/128\n            payload[\"model\"]=model.state_dict()\n            assert payload[\"completed_steps\"]==0\n            body_hash=save_checkpoint(path,payload)\n            raw=path.read_bytes()\n            assert hashlib.sha256(raw.split(b\"\\n\",2)[2]).hexdigest()==body_hash\n            lr,manifest=fixtures.original_input(\n                private_path,scale=scale,height=31,width=37,split=\"test\",seed=36038)\n            value=torch.from_numpy(lr)\n            py_before=random.getstate()\n            np_before=deepcopy(np.random.get_state())\n            torch_before=torch.get_rng_state().clone()\n            predictor=fixtures.load(path,body_hash,payload)\n            full,record=fixtures.predict(predictor,value,manifest)\n            tiled,tile_record=fixtures.predict(predictor,value,manifest,tile_size=(7,9))\n            assert record[\"checkpoint\"][\"body_sha256\"]==body_hash\n            assert tile_record[\"tiling\"][\"required_halo_lr\"]==halo\n            assert random.getstate()==py_before\n            np_after=np.random.get_state()\n            assert np_before[0]==np_after[0] and np.array_equal(np_before[1],np_after[1])\n            assert np_before[2:]==np_after[2:]\n            assert torch.equal(torch_before,torch.get_rng_state())\n\n            red=lr[0].astype(np.float64)\n            h,w=red.shape\n            def shifted(distance):\n                ys=np.minimum(np.arange(h)+distance,h-1)\n                xs=np.minimum(np.arange(w)+distance,w-1)\n                return red[ys[:,None],xs[None,:]]\n            if architecture==\"Plain24-R\":\n                feature=shifted(4)\n            else:\n                feature=shifted(2)+0.3*shifted(4)+0.03*shifted(6)+0.001*shifted(8)\n            residual=np.empty((3,h*scale,w*scale),dtype=np.float32)\n            for channel,channel_gain in enumerate((1.0,-0.5,0.25)):\n                for a in range(scale):\n                    for b in range(scale):\n                        phase=a*scale+b\n                        gain=channel_gain*(phase+1)/(scale**2)\n                        bias=(phase-(scale**2-1)/2)/128\n                        residual[channel,a::scale,b::scale]=gain*feature+bias\n            expected=bilinear_baseline(value.unsqueeze(0),scale)[0]+torch.from_numpy(residual)\n            torch.testing.assert_close(full,expected,atol=2e-6,rtol=2e-6)\n            torch.testing.assert_close(tiled,full,atol=2e-6,rtol=2e-6)\n            coverage=np.zeros((h*scale,w*scale),dtype=np.uint8)\n            fully_interior=0\n            for tile in tile_record[\"tiling\"][\"tiles\"]:\n                ry0,rx0,ry1,rx1=tile[\"read_lr_yxyx\"]\n                fully_interior+=int(ry0>0 and rx0>0 and ry1<h and rx1<w)\n                y0,x0,y1,x1=tile[\"write_hr_yxyx\"]\n                coverage[y0:y1,x0:x1]+=1\n            assert fully_interior>0\n            assert np.all(coverage==1)\n            with mock.patch.dict(inference._HALOS,{architecture:halo-1}):\n                insufficient,_=fixtures.predict(predictor,value,manifest,tile_size=(7,9))\n            insufficient_error=float((insufficient-full).abs().max())\n            assert insufficient_error>1e-5,(architecture,scale,insufficient_error)\n            border=torch.cat(((tiled-full)[:,0,:].reshape(-1),\n                              (tiled-full)[:,-1,:].reshape(-1),\n                              (tiled-full)[:,:,0].reshape(-1),\n                              (tiled-full)[:,:,-1].reshape(-1)))\n            results.append({\n                \"architecture\":architecture,\"scale\":scale,\"input_shape\":list(value.shape),\n                \"tile_core_lr\":[7,9],\"tile_count\":tile_record[\"tiling\"][\"tile_count\"],\n                \"fully_interior_tiles\":fully_interior,\"required_halo_lr\":halo,\n                \"full_vs_scalar_learned_path_max_abs\":float((full-expected).abs().max()),\n                \"tiled_vs_full_max_abs\":float((tiled-full).abs().max()),\n                \"global_border_tiled_vs_full_max_abs\":float(border.abs().max()),\n                \"halo_minus_one_max_abs\":insufficient_error,\n                \"complete_single_coverage\":True,\n                \"checkpoint_body_sha256\":body_hash,\n                \"python_numpy_torch_rng_preserved_for_load_and_predict\":True,\n                \"completed_steps\":payload[\"completed_steps\"],\n            })\nassert private_path is not None and not private_path.exists()\nassert bindings(owned_paths+dependency_paths)==initial_bindings,\"source changed during review execution\"\nprint(json.dumps({\n    \"review_kind\":\"single bounded auxiliary directional-path check\",\n    \"worktree_base\":subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip(),\n    \"source_bindings\":initial_bindings,\"cases\":results,\n    \"torch\":torch.__version__,\"numpy\":np.__version__,\n    \"allowed_atol\":2e-6,\"allowed_rtol\":2e-6,\n    \"halo_minus_one_required_error\":1e-5,\n    \"elapsed_seconds_after_import\":time.monotonic()-start,\n    \"optimizer_updates\":0,\"private_artifacts_cleaned\":True,\n    \"oracle\":\"Plain path S^4; residual path S^2+0.3*S^4+0.03*S^6+0.001*S^8. S advances one LR pixel down/right with independent global edge clamping. Distinct signed RGB/HR-phase gains and phase biases follow the head; bilinear baseline uses the accepted shared helper.\",\n},indent=2))\n",
+    "exit_code": 0,
+    "exec_wall_seconds": 4.901912971,
+    "result": {
+      "review_kind": "single bounded auxiliary directional-path check",
+      "worktree_base": "4c3411d87f1876eecabde0b1ecf4b74fe44e00d6",
+      "source_bindings": [
+        {
+          "path": "src/repixel/inference/spatial.py",
+          "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251",
+          "bytes": 34699
+        },
+        {
+          "path": "tests/test_spatial_inference.py",
+          "sha256": "beaec57022e71470a4a0ae9428ca2781fb5f7bae0139238b0721e6e97de5f08d",
+          "bytes": 43191
+        },
+        {
+          "path": "inference/spatial.py",
+          "sha256": "96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41",
+          "bytes": 4250
+        },
+        {
+          "path": "src/repixel/models/spatial/cnn.py",
+          "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+          "bytes": 7388
+        },
+        {
+          "path": "src/repixel/models/spatial/residual.py",
+          "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+          "bytes": 8055
+        },
+        {
+          "path": "src/repixel/models/spatial/upsampling.py",
+          "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+          "bytes": 7361
+        },
+        {
+          "path": "src/repixel/training/checkpoint.py",
+          "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4",
+          "bytes": 24038
+        }
+      ],
+      "cases": [
+        {
+          "architecture": "Plain24-R",
+          "scale": 2,
+          "input_shape": [
+            3,
+            31,
+            37
+          ],
+          "tile_core_lr": [
+            7,
+            9
+          ],
+          "tile_count": 25,
+          "fully_interior_tiles": 4,
+          "required_halo_lr": 4,
+          "full_vs_scalar_learned_path_max_abs": 1.4901161193847656e-08,
+          "tiled_vs_full_max_abs": 0,
+          "global_border_tiled_vs_full_max_abs": 0,
+          "halo_minus_one_max_abs": 0.6122201681137085,
+          "complete_single_coverage": true,
+          "checkpoint_body_sha256": "49ef0f7e9126412c95500c3e419c56dd9bede3eb1c52bdf2958b87d8fe44f5ec",
+          "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+          "completed_steps": 0
+        },
+        {
+          "architecture": "Plain24-R",
+          "scale": 4,
+          "input_shape": [
+            3,
+            31,
+            37
+          ],
+          "tile_core_lr": [
+            7,
+            9
+          ],
+          "tile_count": 25,
+          "fully_interior_tiles": 4,
+          "required_halo_lr": 4,
+          "full_vs_scalar_learned_path_max_abs": 1.1920928955078125e-07,
+          "tiled_vs_full_max_abs": 0,
+          "global_border_tiled_vs_full_max_abs": 0,
+          "halo_minus_one_max_abs": 0.20116102695465088,
+          "complete_single_coverage": true,
+          "checkpoint_body_sha256": "796f3d831f35f3e69263db9aabbcd34b15da10ff1188065f185f86db4f4ca75d",
+          "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+          "completed_steps": 0
+        },
+        {
+          "architecture": "Res16x3-R",
+          "scale": 2,
+          "input_shape": [
+            3,
+            31,
+            37
+          ],
+          "tile_core_lr": [
+            7,
+            9
+          ],
+          "tile_count": 25,
+          "fully_interior_tiles": 2,
+          "required_halo_lr": 8,
+          "full_vs_scalar_learned_path_max_abs": 1.1920928955078125e-07,
+          "tiled_vs_full_max_abs": 0,
+          "global_border_tiled_vs_full_max_abs": 0,
+          "halo_minus_one_max_abs": 0.0005381107330322266,
+          "complete_single_coverage": true,
+          "checkpoint_body_sha256": "475821f5407c343aa82f93c1fd317728f666af2eb8b9d04755045f7493242efe",
+          "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+          "completed_steps": 0
+        },
+        {
+          "architecture": "Res16x3-R",
+          "scale": 4,
+          "input_shape": [
+            3,
+            31,
+            37
+          ],
+          "tile_core_lr": [
+            7,
+            9
+          ],
+          "tile_count": 25,
+          "fully_interior_tiles": 2,
+          "required_halo_lr": 8,
+          "full_vs_scalar_learned_path_max_abs": 2.384185791015625e-07,
+          "tiled_vs_full_max_abs": 0,
+          "global_border_tiled_vs_full_max_abs": 0,
+          "halo_minus_one_max_abs": 0.00025522708892822266,
+          "complete_single_coverage": true,
+          "checkpoint_body_sha256": "205ee64de9c7b58bab1a65c0b5483ff3d483e0caaff9d1f51d270b1aaa0c415a",
+          "python_numpy_torch_rng_preserved_for_load_and_predict": true,
+          "completed_steps": 0
+        }
+      ],
+      "torch": "2.15.0+cpu",
+      "numpy": "2.3.5",
+      "allowed_atol": 2e-06,
+      "allowed_rtol": 2e-06,
+      "halo_minus_one_required_error": 1e-05,
+      "elapsed_seconds_after_import": 2.0507759659994917,
+      "optimizer_updates": 0,
+      "private_artifacts_cleaned": true,
+      "oracle": "Plain path S^4; residual path S^2+0.3*S^4+0.03*S^6+0.001*S^8. S advances one LR pixel down/right with independent global edge clamping. Distinct signed RGB/HR-phase gains and phase biases follow the head; bilinear baseline uses the accepted shared helper."
+    },
+    "fixture_boundary": "Original accepted A024/A023 sample generation and actual A027 serialization were reused from the inspected test helpers. The peer independently set directional convolution/head weights and derived the scalar path oracle. No optimizer was stepped; completed_steps remained zero.",
+    "numeric_interpretation": "Observed equality is specific to these CPU FP32 cases. The assertions retain2e-6 absolute/relative numerical tolerance; no cross-environment bit-equivalence claim is made."
+  },
+  "author_attestations": {
+    "attribution": "Reported by /root/a038 at the same frozen runtime/test/CLI hashes; not additional peer execution.",
+    "focused_suite": "21 tests and108 subtests passed; no skips.",
+    "nonzero_head_shape_checks": "24 original untrained-head tiled/full comparisons observed maximum absolute difference0.0.",
+    "accepted_training_composition": "Two fresh child-process cases: Plain24-R2x and Res16x3-R4x; two actual returned A037 optimizer updates each, nonzero trained heads, unseen17x19 validation input, observed full/tiled difference0.0.",
+    "interpretation": "These are bounded plumbing/correctness receipts and do not establish useful reconstruction quality."
+  },
+  "blockers": [],
+  "review_limitations": [
+    "Auxiliary review by the existing A031 worker; it does not create a new worker, assignment, attempt or A038 acceptance. Coordinator owns final scope/report/schema/integration gates.",
+    "Only the single four-case directional check was independently executed by this peer. The complete A038 suite, CLI subprocess run, malicious-input matrix and A037 training composition were source-reviewed and author-attested; the coordinator performs full independent acceptance.",
+    "This peer performed zero optimizer updates, no frozen P0 or whole-suite rerun, no GPU job, no external asset acquisition and no performance benchmark.",
+    "The directional weights are deliberately constructed original untrained test weights. Their exact scalar oracle verifies geometry, borders and phase, not useful image quality.",
+    "The geometry oracle reuses the accepted shared bilinear baseline; its independent derivation covers the learned residual path and phase placement.",
+    "Checksums bind integrity to caller-trusted identities, not authenticity or training quality. Caller serialization of concurrent tensor/predictor mutations remains the documented contract.",
+    "CPU FP32 results do not establish export, GPU, full-resolution production, real-time or cross-environment bitwise behavior."
+  ],
+  "preservation": {
+    "repository_code_report_or_state_edits_by_reviewer": [],
+    "new_branches_or_public_ref_changes": false,
+    "private_fixture_artifacts_cleaned": true,
+    "retained_review_artifact": "/workspace/scratch/6182f1039fa3/a038-peer-review.json"
+  },
+  "reviewed_at": "2026-12-02T01:38:31.003651+00:00"
+}

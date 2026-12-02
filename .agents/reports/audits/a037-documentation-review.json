@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/a037",
+  "continuation_of_assignment": "A037",
+  "new_worker": false,
+  "new_assignment": false,
+  "new_attempt": false,
+  "review_kind": "read_only_independent_documentation_review",
+  "reviewed_at": "2026-12-02T01:49:38.246512+00:00",
+  "reviewed_commits": [
+    "bfff2a47e2238738f21ceee3e4cd7bffa7af3d42",
+    "e54318bcafb7608f6ebe5b0b92d055b0eb812c53"
+  ],
+  "review_unit": "Combined frozen documentation at e54318bcafb7608f6ebe5b0b92d055b0eb812c53; both named diffs reviewed; later root edits excluded.",
+  "document_bindings": [
+    {
+      "path": "TRAINING.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 16701,
+      "sha256": "541f4084c1631cd7c3022e93f8026afec0763e4dec4004b83d2e9b323dada2c0"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 18407,
+      "sha256": "804244fc6f786e94feb7a173575ff5711ea7ff1d0231e371c822edbc9ef321a1"
+    },
+    {
+      "path": "HANDOFF.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 5921,
+      "sha256": "49fa8a69db26afbdd8a0103d2fe1212df0b98d8ab366f98970943a33c2508ecc"
+    },
+    {
+      "path": "KNOWN_ISSUES.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 4092,
+      "sha256": "d4ccc60845b58249a1d55b503476dd55d32d02f02b22c77a3173408d3bbba648"
+    },
+    {
+      "path": "TECHNICAL_DEBT.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 4729,
+      "sha256": "9a84361b97301831524744bc3f40708a8ece4d3d1645ce165a6e67d7b23c5d64"
+    },
+    {
+      "path": "README.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 9267,
+      "sha256": "4430ca90e2ab6252eb76d3f02687e862d4e7e0ce99423b57f8c13d57b2fb61f3"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 9874,
+      "sha256": "5603a02ac8d2e5d115c386a96db8d98eacf7c1cb7b1c74bd0b57656b4a385d8b"
+    },
+    {
+      "path": "NEXT_WAVE.md",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 3716,
+      "sha256": "b16d06727394c65041f9e90809869db132eed74b76102f2d8711dd0b99f41b9d"
+    }
+  ],
+  "earlier_commit_changed_document_bindings": [
+    {
+      "path": "TRAINING.md",
+      "commit": "bfff2a47e2238738f21ceee3e4cd7bffa7af3d42",
+      "bytes": 16701,
+      "sha256": "541f4084c1631cd7c3022e93f8026afec0763e4dec4004b83d2e9b323dada2c0"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "commit": "bfff2a47e2238738f21ceee3e4cd7bffa7af3d42",
+      "bytes": 18407,
+      "sha256": "804244fc6f786e94feb7a173575ff5711ea7ff1d0231e371c822edbc9ef321a1"
+    },
+    {
+      "path": "HANDOFF.md",
+      "commit": "bfff2a47e2238738f21ceee3e4cd7bffa7af3d42",
+      "bytes": 5908,
+      "sha256": "2a701ab750e6e02acf4d46036962c02d3fc8c323d276ba2c0a3c3e9224b8f16a"
+    },
+    {
+      "path": "KNOWN_ISSUES.md",
+      "commit": "bfff2a47e2238738f21ceee3e4cd7bffa7af3d42",
+      "bytes": 4092,
+      "sha256": "d4ccc60845b58249a1d55b503476dd55d32d02f02b22c77a3173408d3bbba648"
+    },
+    {
+      "path": "TECHNICAL_DEBT.md",
+      "commit": "bfff2a47e2238738f21ceee3e4cd7bffa7af3d42",
+      "bytes": 4729,
+      "sha256": "9a84361b97301831524744bc3f40708a8ece4d3d1645ce165a6e67d7b23c5d64"
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "path": "training/train_spatial.py",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 34099,
+      "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae"
+    },
+    {
+      "path": "configs/training/spatial.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 2179,
+      "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+    },
+    {
+      "path": "tests/test_spatial_training.py",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 29818,
+      "sha256": "ddcf5d3c3058e395129e4f9d97dbba07d17332507a3481eccdcf7c13b62507a1"
+    },
+    {
+      "path": ".agents/reports/agents/037.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 32453,
+      "sha256": "df8b4495e68a26f97e2c45eab582ae13d641c0d6edb04cb52ed0d68be46828f5"
+    },
+    {
+      "path": ".agents/reports/audits/review-A037-continuation.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 3100,
+      "sha256": "f7c33c168f34c8bd23b5f05a030261cc19f6858ee55f80c1ff2ec85c356266b0"
+    },
+    {
+      "path": ".agents/reports/audits/review-A009.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 918,
+      "sha256": "ccd2c01fdd1b89e76e11c7e699a3293e29a9974dbe4578e838bad7c5150af828"
+    },
+    {
+      "path": ".agents/reports/audits/review-A010.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 775,
+      "sha256": "89068e6c3e0db315aee9d7ffecff7265244149e967449c6aafc81b39bfbe84ca"
+    },
+    {
+      "path": ".agents/reports/audits/review-A006.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 487,
+      "sha256": "7b1ac1580415a4509770927fd2b335a41de1421c47c46946e635ad35f5a2febd"
+    },
+    {
+      "path": ".agents/reports/audits/review-A006-followup.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 943,
+      "sha256": "dfdba567cbd5e6cb38157cf3763aa70f4cbb48f749045596c524ac4583da3167"
+    },
+    {
+      "path": ".agents/reports/waves/01_audit.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 40885,
+      "sha256": "ce511b5dd3329918ef0cec37d6b3689b5f302ed6b0fc428904fd63e9122e5949"
+    },
+    {
+      "path": ".agents/reports/audits/continuation-hosted-ci.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 28495,
+      "sha256": "1c0627fbe9ece735dab2bfd850e5fb01abd781719be6fad113cc2b21bd6cb046"
+    },
+    {
+      "path": ".agents/reports/audits/continuation-publications.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 17393,
+      "sha256": "96287982165c5c9d851052025293b8f0402efc245ada33fc2ebf3acb9ccce630"
+    },
+    {
+      "path": ".agents/reports/dispatch/continuation_80.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 8148,
+      "sha256": "c0df02aa15a966a3ab193679839a5d7ba923684489352b28733387b0e3a6aa7f"
+    },
+    {
+      "path": ".agents/state/project_state.json",
+      "commit": "e54318bcafb7608f6ebe5b0b92d055b0eb812c53",
+      "bytes": 1777061,
+      "sha256": "d567e1ba7baea7bb34ac25d034aafc1b6c3aca9e4b9de512996169b2b72d8be6"
+    }
+  ],
+  "findings": [
+    {
+      "id": "A037-DOC-001",
+      "severity": "low",
+      "blocking": false,
+      "path": "TRAINING.md",
+      "line": 70,
+      "text": "interruption creates a new child invocation, preserving parent files.",
+      "inaccuracy": "An interruption terminalizes the current invocation; a separate explicit resume invocation creates the child. The adapter does not automatically start a child on interruption.",
+      "recommended_replacement": "resuming creates a new child invocation, preserving parent files.",
+      "evidence": [
+        "training/train_spatial.py:635 explicitly handles resume_checkpoint,701 starts the requested invocation and801 returns its result; no recursive resume.",
+        "tests/test_spatial_training.py:288 creates the interrupted parent and298 separately invokes resumed run_recipe.",
+        "The later TRAINING.md A028 paragraph already states correctly that a resumed run is a new child."
+      ]
+    }
+  ],
+  "approval": {
+    "status": "approved_with_nonblocking_correction",
+    "approved": true,
+    "blockers": [],
+    "summary": "No substantive CLI, recipe, identity, bounds, resume-state, capability, historical acceptance, count or source-bound CI discrepancy. Correct the one interruption/resume sentence."
+  },
+  "checks": [
+    {
+      "name": "Accepted A037 source binding",
+      "passed": true,
+      "evidence": "Frozen adapter/config/tests exactly match all three accepted A037 worker/root source hashes. No new training execution."
+    },
+    {
+      "name": "Spatial CLI/recipe/state contract",
+      "passed": true,
+      "evidence": "Flags, architecture/native scale allowlist, fixed Adam defaults, MSE,4 absolute steps,15s,seed19,one thread,sorted train-only data,8epochs/logical batch3,full canonical hashes,body checksum,committed cursor/RNG,immutable lineage and explicit long-run thresholds agree with accepted code/config/tests."
+    },
+    {
+      "name": "A037 evidence and capability limits",
+      "passed": true,
+      "evidence": "Stored independent review supports17tests45subtests45returnedupdates across29invocations and all four architecture/scale3vs1+2 trajectories. Deferred S1/L1,useful quality,GPU and real-time claims remain unestablished."
+    },
+    {
+      "name": "Historical A009/A010 dispositions",
+      "passed": true,
+      "evidence": "Both reviews approved; A009 records173tests221subtests plus145stdlib tests. A010 independently reproduced those results, and the later Wave1 transition is separately approved by010. K001/K002/K006 closure language retains historical source scope."
+    },
+    {
+      "name": "A006 dependency/native limits",
+      "passed": true,
+      "evidence": "A006 review supports buffer validation with zero neural/Vulkan flags. Accepted dependency follow-up records9tests and22/22 declared-pin mapping while limiting advisory scope to a point-in-time snapshot. Documentation preserves artifact/transitive limitations without exhaustive security or GPU claims."
+    },
+    {
+      "name": "Frozen counts",
+      "passed": true,
+      "source_state_revision": 87,
+      "accepted_assignments": 37,
+      "continuation_workers_dispatched": 18,
+      "continuation_workers_accepted": 17,
+      "A038_state": "running",
+      "evidence": "Frozen canonical state has A001-A037 completed,A038 running; dispatch independently shows18workers/17accepted. Subsequent A038 acceptance is excluded."
+    },
+    {
+      "name": "CI attribution",
+      "passed": true,
+      "head_sha": "8913a9eb99b71981f4a3dee32cffcfaa61a4e119",
+      "workflow_run_id": 46787103626,
+      "conclusion": "success",
+      "job_summaries": [
+        {
+          "name": "reference-and-lint",
+          "conclusion": "success",
+          "summary_lines": [
+            "380 passed, 93 skipped, 1069 subtests passed in 11.08s",
+            "134 files already formatted"
+          ],
+          "skip_reasons": []
+        },
+        {
+          "name": "governance",
+          "conclusion": "success",
+          "summary_lines": [
+            "Ran 145 tests in 8.389s"
+          ],
+          "skip_reasons": []
+        },
+        {
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "summary_lines": [
+            "472 passed, 1 skipped, 1623 subtests passed in 30.36s"
+          ],
+          "skip_reasons": [
+            "SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable"
+          ]
+        }
+      ],
+      "evidence": "Saved record supports472CPU-neural tests1623subtests with only optional JSON Schema unavailable,145governance tests and lint/format success. Publication map binds A031/A032/A036 to8913a9e. Docs correctly exclude later enum correction and A037 integration from this CI claim; no remote status lookup or new CI execution."
+    }
+  ],
+  "methods": [
+    "Read exact frozen git-show bytes and both named diffs, avoiding mutable working source.",
+    "Compared A037 code/config/test hashes and explicit lifecycle tests to the new prose.",
+    "Read stored approved foundation reviews,Wave1 transition,state/dispatch and source-bound CI/publication records.",
+    "Wrote only the requested scratch receipt."
+  ],
+  "repository_mutations_performed": false,
+  "original_A037_report_or_state_modified": false,
+  "training_runs_performed": 0,
+  "new_test_runs_performed": 0,
+  "receipt_assembly_note": "First scratch receipt assembly used a mandatory workflow_run_id lookup across heterogeneous historical records and raised KeyError before any file write; corrected to optional-key lookup. No product code or prior evidence changed.",
+  "limits": [
+    "Documentation consistency review against stored evidence; no remote measurement authentication or prior-test rerun.",
+    "Applies only to the named frozen source boundaries; later state/status changes are not evaluated."
+  ]
+}

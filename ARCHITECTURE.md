@@ -2,9 +2,9 @@
 
 ## Scope and architectural decision
 
-RePixel contains an engineering control system and an experimental data/CPU-training toolkit for future graphics reconstruction. Both are executable Python implementations. Complete learned spatial models, temporal reconstruction and GPU inference remain future work at the A021–A028 checkpoint. Architectural choices follow the [Linux-reference-first decision](.agents/intelligence/architectural_decisions/0001-linux-reference-first.md); the [ADR index](docs/adr/README.md) explains how to extend it.
+RePixel contains an engineering control system, an experimental data/CPU-training toolkit and the selected native 2x/4x spatial model implementations. A037 composes original data, actual model updates, immutable tracking and checkpoint resume. Temporal reconstruction, GPU inference and useful-quality trained models remain outside this checkpoint's evidence. Architectural choices follow the [Linux-reference-first decision](.agents/intelligence/architectural_decisions/0001-linux-reference-first.md); the [ADR index](docs/adr/README.md) explains how to extend it.
 
-The control-system contracts below originated in the recovered foundation and are independently accepted through A010. Research is accepted through A020, and the current data/training contracts through A028. Historical source-bound reports remain authoritative for their original checks. See [Project status](PROJECT_STATUS.md) for subsequent integration and capability boundaries.
+The control-system contracts below originated in the recovered foundation and are independently accepted through A010. Research is accepted through A020, data/training composition through A030, and spatial components through A037 at this checkpoint. Historical source-bound reports remain authoritative for their original checks. See [Project status](PROJECT_STATUS.md) for subsequent integration and capability boundaries.
 
 ## Source and responsibility map
 

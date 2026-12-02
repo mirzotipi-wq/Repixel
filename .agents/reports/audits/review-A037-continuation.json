@@ -1,0 +1,23 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "report_sha256": "bc601e27857a48e50c4fd2693884f436fe3f12db2ba02cbd074ae8fe22d0ce33",
+  "source_commit": "01f27893d549e5702cd9cdd185fbf188867b30fe",
+  "evidence": [
+    "Read the complete training adapter, versioned recipe and original tests. Verified full configuration/protocol/data/source identity binding, train-only deterministic batches, committed post-step cursor, strict Adam/model restoration, immutable parent linkage and separate checkpoint storage.",
+    "Independent final focused run passed 17 tests and 45 subtests in 8.80 seconds. Its receipt records 45 returned optimizer updates across 29 invocations, including a real CLI update; final three source/config/test hashes exactly match.",
+    "For both architectures at native 2x/4x, three uninterrupted updates equal one plus two resumed updates in model/Adam/global RNG/cursor/predictions. Nonzero learned head/trunk updates are asserted; parent checkpoint and event bytes remain unchanged.",
+    "Cancellation with pending accumulation, post-update missing callback, callback and optimizer faults, nonfinite post-update state, checkpoint write failure, zero budgets and malformed identities/data/weights exercise actual failure boundaries. Unknown early draft update totals remain explicitly unknown.",
+    "Coordinator interoperability findings were corrected before final verification: optional A022 schema_id is accepted, actual worktree dirtiness is recorded alongside exact code hashes, and the fixed Adam beta contract matches inference.",
+    "Final report schema/23 arrays/Markdown/scope passed against the recorded accepted dependency base. Main also carries the independently reviewed CNN integer-enum correction, whose valid-scale construction/numerics are proved unchanged in its supplementary receipt."
+  ],
+  "limitations": [
+    "Bounded CPU FP32 MSE/Adam original-fixture plumbing only; deferred S1 Adam-L1, useful quality, generalization, GPU and real-time behavior remain unmeasured.",
+    "Exact resume is limited to the tested same environment, sorted finite original identity pairs, no worker prefetch/augmentation/custom RNG and committed optimizer boundaries. Arbitrary external callback side effects are outside the guarantee.",
+    "CPU controls mutate process-global RNG/threads nontransactionally. Limits are cooperative; blocking kernels, callbacks or filesystem work require an external supervisor for hard preemption.",
+    "The adapter requires explicit local raw data and approved hashes; no acquisition or hidden generator fallback. Parent tracking uses absolute paths and is not relocatable.",
+    "Checksums bind integrity, not authenticated provenance. Source_commit denotes checkout ancestry when dirty; exact executed code is separately hashed. Session usage and run-local peak memory remain unmeasured.",
+    "Uncatchable death or tracking I/O failure may leave running metadata without an invented terminal result. Uncertain or invalid optimizer/model state produces no claimed resumable checkpoint."
+  ]
+}

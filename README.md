@@ -1,10 +1,10 @@
 # RePixel
 
-RePixel is a Linux research project building vendor-independent neural graphics reconstruction. It currently provides an auditable engineering system and an executable data/CPU-training toolkit. Ubuntu 24.04 is the CI target; local host details are recorded with each result.
+RePixel is a Linux research project building vendor-independent neural graphics reconstruction. It currently provides an auditable engineering system and executable data, CPU training and checkpoint-backed inference. Ubuntu 24.04 is the CI target; local host details are recorded with each result.
 
 ## Active continuation
 
-**36/100 assignments accepted.** Eighteen distinct continuation workers have been dispatched; sixteen are independently accepted. A031–A036 now provide both selected CPU spatial models, reconstruction layers, interpolation baselines, explicit PSNR/SSIM and a gated optional perceptual adapter. A037 and A038 are connecting genuine bounded spatial training, checkpoint recovery and image inference. A021–A030 provide the accepted original-data/CPU-training/checkpoint/lineage workflow and independently reproduced frozen P0 results. The complete Wave 3 handoff and next-wave contexts have independent transition approval. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion and independent acceptance remain different records.
+**38/100 assignments accepted.** Nineteen distinct continuation workers have been dispatched; eighteen are independently accepted. A031–A036 provide both selected CPU spatial models, reconstruction layers, interpolation baselines, explicit PSNR/SSIM and a gated optional perceptual adapter. A037 adds genuine bounded spatial training and exact checkpoint resume. A038 adds verified checkpoint-backed CPU inference with learned receptive-field tiling; A039 controlled evaluation is running. A021–A030 provide the accepted original-data/CPU-training/checkpoint/lineage workflow and independently reproduced frozen P0 results. The complete Wave 3 handoff and next-wave contexts have independent transition approval. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion and independent acceptance remain different records.
 
 `main` is the only repository branch. Each worker uses a scoped detached checkout; tested changes receive an independent report-bound review before integration. The original twenty-assignment pause and previous research/foundation evidence remain preserved in the [wave closeouts](.agents/reports/handoffs/).
 
@@ -22,11 +22,12 @@ RePixel is a Linux research project building vendor-independent neural graphics 
 | Experiment history | Immutable planned/running/terminal records, measured clock domains, actual steps and parent checkpoint lineage |
 | Selected spatial models | Native 2x/4x Plain24-R and Res16x3-R with complete configurations, exact parameter counts, original numeric references and real tiny optimizer updates |
 | Spatial reconstruction primitives | CPU FP32 residual head and exact shuffle phases, plus NumPy bilinear/Keys-cubic/Lanczos-3 with explicit numerical conventions |
+| Checkpoint image inference | Trusted complete identities, strict CPU FP32 weights, native 2x/4x full or halo-tiled output, explicit input provenance and unclipped raw artifacts |
 | Spatial metrics | Explicit linear-SDR contracts, unclipped pooled PSNR and named Gaussian-window SSIM; JSON-safe exact reconstruction and unavailable results |
 | Optional perceptual evaluation | Explicit LPIPS dependency/provenance and transfer checks; real weights remain unavailable and no perceptual score is claimed |
 | Native SDK foundation | C/C++ CPU buffer-layout validation and explicit capability flags; no native image processing yet |
 
-There is no released trained RePixel model, useful reconstruction-quality result, temporal reconstruction backend, real-time Vulkan inference, renderer, or game integration at this checkpoint. Tiny scalar CPU training establishes numerical behavior and recovery plumbing. It does not establish image quality or hardware performance.
+There is no released trained RePixel model, useful reconstruction-quality result, temporal reconstruction backend, real-time Vulkan inference, renderer, or game integration at this checkpoint. Tiny original-data CPU training establishes numerical behavior, checkpoint compatibility and recovery plumbing. It does not establish image quality or hardware performance.
 
 ## Verified checkpoints
 
@@ -37,6 +38,8 @@ The new thirty-assignment integrated local source passed **340 tests and 753 sub
 The [corrected thirty-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/b90ca21ae39b00c341839b1c46205a81fe073663) also passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46782098513): **345 CPU-neural tests and 783 subtests**, with only the optional JSON Schema validator skipped; 145 standard-library governance tests and all lint/format checks passed. This includes the five report-correction regressions. The source-bound receipt distinguishes this result from earlier checkpoints.
 
 The [spatial-primitives checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/d9ef60a009662b04d99e454f8704181327698265) passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46785808741): **413 CPU-neural tests and 1,208 subtests**, with only optional JSON Schema validation skipped; 145 governance tests and all lint/format checks passed. That source includes A033–A035, before the subsequently accepted model/perceptual components. Their focused independent results remain separately bound in the coordinator reviews.
+
+The [36-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/8913a9eb99b71981f4a3dee32cffcfaa61a4e119) passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46787103626): **472 CPU-neural tests and 1,623 subtests**, with only optional JSON Schema validation skipped; 145 governance tests and lint/format checks passed. That source precedes the separately reviewed CNN enum-scale correction and A037 training integration.
 
 ## Work with the repository
 

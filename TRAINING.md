@@ -2,14 +2,95 @@
 
 ## Available workflow
 
-A021–A028 provide provenance-checked original data, aligned CPU datasets,
-injected FP32 MSE training, pickle-free checkpoints and immutable local experiment
-records. A029 adds explicit CPU reproducibility controls and resource proposals.
-There is still no accepted useful-quality RePixel model, GPU training backend or
-real-time graphics result. Small scalar fixtures establish numeric behavior only.
-The current continuation permits bounded original-data CPU checks; see
-[the continuation contract](docs/CONTINUATION_80.md). A030 owns the separate P0
-integration and acceptance run.
+A021–A030 provide provenance-checked original data, aligned CPU datasets,
+injected FP32 MSE training, pickle-free checkpoints, immutable experiment records,
+CPU reproducibility controls and independently reproduced P0 integration. A031 and
+A032 implement the selected native 2x/4x spatial models. The accepted A037 adapter
+now composes those components into a bounded training command with exact resume.
+There is no accepted useful-quality trained model, GPU training backend or
+real-time graphics result. Original scalar and spatial fixtures establish the
+tested numerical and recovery behavior. The current continuation permits these
+bounded CPU checks; see [the continuation contract](docs/CONTINUATION_80.md).
+
+## Spatial training command
+
+The implementation is [training/train_spatial.py](training/train_spatial.py), with
+a complete default recipe in [configs/training/spatial.json](configs/training/spatial.json).
+It accepts `Plain24-R` or `Res16x3-R` at native scale 2 or 4. Model configurations
+declare the complete fixed architecture, initialization, geometry, parameter count
+and linear-SDR input contract; unsupported settings reject.
+
+The default `spatial-mse-plumbing-v1` recipe uses CPU FP32, Adam with learning rate
+0.001 and betas `[0.9, 0.999]`, MSE, batch size 1, accumulation 2, four absolute
+optimizer steps and a 15-second cooperative engine limit. It uses seed 19,
+deterministic execution and one Torch thread. The finite source order is ascending
+sample ID over the train split; eight epochs and logical input batches of three
+are declared separately from the engine microbatch size.
+
+Supply an independently reviewed full config, combined split manifest, raw-data
+root and expected hashes. This command never creates missing samples or acquires
+data. Inputs are original A024-style identity pairs with embedded source manifests,
+uncropped HR targets and exact A023 box-mean LR. Train samples must share shapes;
+validation/test records remain in the combined manifest for identity and leakage
+checks, but their arrays are not read for optimizer updates. Raw paths are opened
+component by component beneath the supplied root, rejecting links and traversal.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src \
+  python training/train_spatial.py \
+  --config configs/training/spatial.json \
+  --manifest approved-data/manifest.json --data-root approved-data \
+  --tracking-dir run-artifacts \
+  --expected-config-hash "$FULL_CONFIG_SHA" \
+  --expected-manifest-hash "$MANIFEST_SHA" \
+  --expected-protocol-hash "$PROTOCOL_SHA"
+```
+
+The three shell variables above represent the caller's reviewed identities; they
+are not optional placeholders the program fills from a checkpoint. Config and
+manifest hashes use sorted compact UTF-8 JSON, `ensure_ascii=False`,
+`allow_nan=False`, with no trailing newline. The protocol hash identifies the
+exact reviewed `research/implementation_spec.md` bytes. The complete config hash
+binds model, optimizer, seed, data order and engine settings. The tracker's separate
+seven-key engine hash has a narrower meaning; `source_hashes.run_config` binds the
+full recipe. Exact executed code hashes and observed worktree dirtiness accompany
+Git HEAD, which denotes checkout ancestry when files are uncommitted.
+
+For a bounded original-fixture example, inspect the explicitly invoked
+`original_fixture` helper and CLI test in
+[tests/test_spatial_training.py](tests/test_spatial_training.py). Those tiny
+nonconstant formulas are correctness fixtures, not a representative training set.
+
+Resume uses the same complete config and manifest plus `--resume-checkpoint PATH`
+and `--expected-checkpoint-hash BODY_SHA`. The checkpoint's body hash is distinct
+from its whole-file SHA256. Loading verifies one bounded snapshot and requires the
+exact terminal parent history. It restores validated CPU FP32 model tensors, Adam
+moments/hyperparameters, the committed sample cursor and Python/NumPy/Torch RNG.
+RNG restoration follows object construction. The absolute target remains unchanged;
+resuming creates a new child invocation, preserving parent files.
+
+Checkpoint files live under `TRACKING_ROOT/checkpoints/`; immutable event
+directories contain only tracker records. A post-step hook records a committed
+cursor even when cancellation prevents a later callback. Pending accumulation is
+discarded and replayed after resume. Unknown optimizer state, nonfinite weights or
+checkpoint-write failure cannot produce a claimed successful resumable result.
+
+Runs beyond 32 steps, 60 engine seconds or 32 epochs require the explicit
+`--allow-long-run` flag and remain subject to finite implementation ceilings and
+separate campaign authorization. The flag grants no GPU or spending permission.
+No long run was used for A037 acceptance. Limits are cooperative and do not bound
+blocking kernels, callbacks or filesystem calls; process-global runtime controls
+are not transactional, and parent history paths are not relocatable.
+
+Independent A037 verification passed 17 tests and 45 subtests with 45 returned
+optimizer updates across 29 invocations. At both architectures and scales, three
+uninterrupted updates exactly matched one interrupted plus two resumed updates in
+model, Adam state, global RNG, cursor and predictions. The checks include actual
+head/trunk changes and failure boundaries. These source-bound results are retained
+in [the author report](.agents/reports/agents/037.json) and
+[independent review](.agents/reports/audits/review-A037-continuation.json).
+This MSE recipe does not execute the deferred twelve-run Adam-L1 S1 study or establish
+useful reconstruction quality.
 
 ## Configure reproducibility before constructing the run
 
