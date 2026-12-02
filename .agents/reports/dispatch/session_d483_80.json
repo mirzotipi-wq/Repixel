@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "owner_request": "Spawn 80 agents to work on unaccepted RePixel assignments and get them accepted",
+  "baseline_public_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+  "baseline_accepted": 48,
+  "planned_total_workers": 80,
+  "planned_assignment_or_continuation_workers": 52,
+  "planned_review_and_support_workers": 28,
+  "max_concurrent_subagents": 3,
+  "created_at": "2026-12-02T03:57:29.135650+00:00",
+  "workers": [
+    {
+      "number": 1,
+      "worker_task": "/root/review01_governance",
+      "role": "Independent governance and continuation review",
+      "kind": "review_or_support",
+      "status": "completed",
+      "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+      "worktree": "worktrees/review01_governance",
+      "spawn_observed": true,
+      "evidence": ".agents/reports/audits/session_d483_governance.json",
+      "worker_commit": "35c59015b7625906e27184aa24a33596f4571838"
+    },
+    {
+      "number": 2,
+      "worker_task": "/root/support02_environment",
+      "role": "Fresh CPU test and native software-driver environment",
+      "kind": "review_or_support",
+      "status": "completed",
+      "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+      "worktree": "worktrees/support02_environment",
+      "spawn_observed": true,
+      "evidence": ".agents/reports/benchmarks/session_d483_environment.json",
+      "worker_commit": "b66095d296b02013f171b3ed552dd88080907c19"
+    },
+    {
+      "number": 3,
+      "worker_task": "/root/review03_interfaces",
+      "role": "Cross-wave temporal and native interface planning",
+      "kind": "review_or_support",
+      "status": "completed",
+      "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+      "worktree": "worktrees/review03_interfaces",
+      "spawn_observed": true,
+      "evidence": ".agents/reports/audits/session_d483_interface_plan.json",
+      "worker_commit": "34026b2"
+    },
+    {
+      "number": 4,
+      "worker_task": "/root/a049_continue",
+      "role": "A049 supplemental implementation contributor to existing active attempt",
+      "assignment": "A049",
+      "kind": "assignment_continuation",
+      "status": "running",
+      "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+      "worktree": "worktrees/a049",
+      "spawn_observed": true,
+      "evidence": "Actual collaboration.spawn_agent call; no new attempt or original start-time attribution"
+    },
+    {
+      "number": 5,
+      "worker_task": "/root/review05_baseline",
+      "role": "Independent48-assignment CPU baseline reproduction and failure diagnosis",
+      "kind": "review_or_support",
+      "status": "running",
+      "base_commit": "8ab28747dad2ebd63979dbec50a29360c95866a2",
+      "worktree": "worktrees/review05_baseline",
+      "spawn_observed": true,
+      "evidence": "Actual collaboration.spawn_agent call in this session"
+    },
+    {
+      "number": 6,
+      "worker_task": "/root/review06_comparison",
+      "role": "Independent A049 comparison and reproduction review",
+      "kind": "review_or_support",
+      "status": "running",
+      "base_commit": "feb41128da18a4311a7d7239831fb5798850b811",
+      "worktree": "worktrees/review06_comparison",
+      "spawn_observed": true,
+      "evidence": "Actual collaboration.spawn_agent call in this session"
+    }
+  ],
+  "counts_are_not_acceptance": true,
+  "limitations": [
+    "An earlier A049 attempt is active in the published ledger; this session preserves it and will reconcile actual source-bound outcomes before acceptance.",
+    "Earlier and current session external token/compute usage is unknown; dispatch count is observed independently of acceptance."
+  ]
+}

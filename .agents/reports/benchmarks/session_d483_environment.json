@@ -1,0 +1,1366 @@
+{
+  "schema_version": 1,
+  "role": "Independent environment support worker, no assignment acceptance or policy change",
+  "worker": "/root/support02_environment",
+  "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+  "completed_at_utc": "2026-12-02T03:59:24.974591+00:00",
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "distribution": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n"
+  },
+  "status": "CPU neural test environment and software Vulkan toolchain ready",
+  "python": {
+    "torch_version": "2.15.0+cpu",
+    "cuda_compiled_version": null,
+    "cuda_available": false,
+    "cpu_forward": 5.0,
+    "cpu_gradient": [
+      2.0,
+      4.0
+    ],
+    "python_packages": {
+      "typing_extensions": "4.16.0",
+      "attrs": "26.1.0",
+      "pyproject_hooks": "1.3.3",
+      "rpds-py": "2026.9.1",
+      "Jinja2": "3.1.6",
+      "pillow": "13.0.0",
+      "torch": "2.15.0+cpu",
+      "pip": "26.2.2",
+      "jsonschema": "4.26.0",
+      "ruff": "0.17.6",
+      "packaging": "26.4",
+      "build": "1.6.1",
+      "networkx": "3.7",
+      "ninja": "1.13.2",
+      "pluggy": "1.7.0",
+      "sympy": "1.14.0",
+      "pytest": "9.2.0",
+      "referencing": "0.37.0",
+      "Pygments": "2.21.0",
+      "pytest-subtests": "0.15.0",
+      "fsspec": "2026.9.0",
+      "wheel": "0.48.0",
+      "filelock": "4.2.4",
+      "iniconfig": "2.3.1",
+      "numpy": "2.3.5",
+      "cmake": "4.5.1",
+      "MarkupSafe": "3.0.3",
+      "jsonschema-specifications": "2025.9.1",
+      "setuptools": "84.2.1",
+      "mpmath": "1.3.0"
+    },
+    "packages": {
+      "typing_extensions": {
+        "version": "4.16.0",
+        "declared_license_expression": "PSF-2.0",
+        "license_classifiers": [],
+        "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+        "installed_record_sha256": "9861cb1104df8ec0ce0e5de06999ed8540a156766893cf404a41e9adb275afff",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+            "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+          }
+        ]
+      },
+      "attrs": {
+        "version": "26.1.0",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "4cd40e690f23bf37cbcad34efd6758e062df1df07c86833f7e3ce95bf1fa38cc",
+        "installed_record_sha256": "a5151f0461f45abf44fdc57c2ccdb73151bb54a0abfd22133f7ea7ad48f8dc23",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/attrs-26.1.0.dist-info/licenses/LICENSE",
+            "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+          }
+        ]
+      },
+      "pyproject_hooks": {
+        "version": "1.3.3",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "844e375bb28dcbe42a0502fbd9428d9ba4669db25028ee7a7afaa8dd7ada2e00",
+        "installed_record_sha256": "8a74ed04d98734e89e3425feae392c747a954cd3614be48349e97388e0c1da7c",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pyproject_hooks-1.3.3.dist-info/licenses/LICENSE",
+            "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154"
+          }
+        ]
+      },
+      "rpds-py": {
+        "version": "2026.9.1",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "5d72dca2e387c8d2b4180b68ee87c15b64751e059100a6db58891ec9995445c3",
+        "installed_record_sha256": "9b3568b042cbe66f9a5338c10c131e1ec45876253f3f66ec0a46da905132d72b",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/rpds_py-2026.9.1.dist-info/licenses/LICENSE",
+            "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+          }
+        ]
+      },
+      "Jinja2": {
+        "version": "3.1.6",
+        "declared_license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ],
+        "metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+        "installed_record_sha256": "da15deb8d05491bab5298a2eefddb92f0672127b29eb017f771010798716639f",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
+            "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+          }
+        ]
+      },
+      "pillow": {
+        "version": "13.0.0",
+        "declared_license_expression": "MIT-CMU",
+        "license_classifiers": [],
+        "metadata_sha256": "dba7fdfe24e302f46bae562f55d66cc367c0618abae9894a1ebec93dc8f0e511",
+        "installed_record_sha256": "8a825a0cc300e145dedf519a1506c3e13fdd8848024da884357e5494e9386353",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pillow-13.0.0.dist-info/licenses/LICENSE",
+            "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
+          }
+        ]
+      },
+      "torch": {
+        "version": "2.15.0+cpu",
+        "declared_license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+        "license_classifiers": [],
+        "metadata_sha256": "8bbf94c86c3be6cf586385861d476b78cb66d19b67fef49ece4f7d68ca428cc3",
+        "installed_record_sha256": "861912741e8b99b826111c82beed070099877ab39e55cb45a8184120356ad1ee",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/LICENSE",
+            "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/FP16/LICENSE",
+            "sha256": "17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/FXdiv/LICENSE",
+            "sha256": "7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/NNPACK/LICENSE",
+            "sha256": "ab09e33621f513ebdd1ef685b324f39c1f6bee9221d15600bafd958322df1231"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/NVTX/LICENSE.txt",
+            "sha256": "abdfd8a6738b27cd1504e091f77b682dbae928339f040b8a6f59a548245991a0"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/VulkanMemoryAllocator/LICENSE.txt",
+            "sha256": "8d70e4cf2a9941f6454da71cd60e38484dd3e34810c824760d550e982af6d97a"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/XNNPACK/LICENSE",
+            "sha256": "63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+            "sha256": "20f3b83dfda01bd18d285e0edbb9d044be6dde04cdf76a1ec18d9fc7127936bf"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/aiter/LICENSE",
+            "sha256": "0baca809927cad448401b252ce3bae12687c2987597ad7088cf3423f872d5bcd"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/composable_kernel/LICENSE",
+            "sha256": "20f3b83dfda01bd18d285e0edbb9d044be6dde04cdf76a1ec18d9fc7127936bf"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/concurrentqueue/moodycamel/LICENSE.md",
+            "sha256": "22331571e5e3dbe4c79ad715e23127bdf3beabd75052c953ddabf191ef799e14"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/cpp-httplib/LICENSE",
+            "sha256": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/cpuinfo/LICENSE",
+            "sha256": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/cpuinfo/deps/clog/LICENSE",
+            "sha256": "68a14c3e79add023eecd83d611e73f05b8bf1d16852efeb7eb4033a96736da9e"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/cudnn_frontend/LICENSE-MIT.txt",
+            "sha256": "6a1e5992580aadeeea1023b2594d415a87457a4af12162c4eb7e5e1168fd92af"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/cudnn_frontend/LICENSE.txt",
+            "sha256": "a58e7a5653d57f4907c73b6ed3bde05119cd9fb96a985bc944b4239a22d8f7ea"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/cutlass/LICENSE.txt",
+            "sha256": "ad1513ca983da737a6843364ad19e8424a56d860736c2da773b8c5be527e1475"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/fbgemm/LICENSE",
+            "sha256": "12c2370ec32e78115dcd71ba22cdcb1297320fdc4ade81f798136d42357c58b8"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/fbgemm/external/asmjit/LICENSE.md",
+            "sha256": "8fc74133788bc8a7aa94168e9913a2d0b0e3f0a6064a0e72a0f1206d5ce9189e"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/fbgemm/external/composable_kernel/LICENSE",
+            "sha256": "20f3b83dfda01bd18d285e0edbb9d044be6dde04cdf76a1ec18d9fc7127936bf"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/fbgemm/external/cpuinfo/LICENSE",
+            "sha256": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/fbgemm/external/cpuinfo/deps/clog/LICENSE",
+            "sha256": "68a14c3e79add023eecd83d611e73f05b8bf1d16852efeb7eb4033a96736da9e"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/fbgemm/external/cutlass/LICENSE.txt",
+            "sha256": "80a7a18b73d41f64dd9ca881af35938f8de88b18c728703251f4c94d1299884d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/flash-attention/LICENSE",
+            "sha256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/flash-attention/csrc/composable_kernel/LICENSE",
+            "sha256": "20f3b83dfda01bd18d285e0edbb9d044be6dde04cdf76a1ec18d9fc7127936bf"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/flash-attention/csrc/cutlass/LICENSE.txt",
+            "sha256": "80a7a18b73d41f64dd9ca881af35938f8de88b18c728703251f4c94d1299884d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/flash-attention/flash_attn/cute/LICENSE",
+            "sha256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+            "sha256": "20f3b83dfda01bd18d285e0edbb9d044be6dde04cdf76a1ec18d9fc7127936bf"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/flash-attention/third_party/aiter/LICENSE",
+            "sha256": "0baca809927cad448401b252ce3bae12687c2987597ad7088cf3423f872d5bcd"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/flatbuffers/LICENSE",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/fmt/LICENSE",
+            "sha256": "a65fcc5a1095fc33cc37e4fff69366e49d7e92f613558a2b95ed1b70e33758b4"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/gemmlowp/gemmlowp/LICENSE",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/gloo/LICENSE",
+            "sha256": "2afbc572cf7f60888159bc2ca48ba58f8adec06682ae5de820d61449d1eeea81"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/gloo/gloo/transport/uv/LICENSE.uvw",
+            "sha256": "ea786619b4d1b2ba0a188e923111122dfefea1d01c86e37f9e8c80bdbc3ea400"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/ideep/LICENSE",
+            "sha256": "a26add03107a53a605a89711b9b7dbd4f5dd668ae193a912e01a879366a23b0e"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/ideep/mkl-dnn/LICENSE",
+            "sha256": "e9fc874fc09801b9acf3411ba72394098473704d832d713404b6c4861a086318"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/ittnotify/LICENSE.BSD",
+            "sha256": "51e80f0261cdc1962e9b9a1c80f9aa6a7adf0b05f0f217caf59141f59b2ad1c1"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/opencl/LICENSE",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/kineto/LICENSE",
+            "sha256": "6f3d59b9103e72e5c977eecf61b261c2e1546a9be2995847e3ee2d31021fd39b"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/kineto/libkineto/third_party/dynolog_headers/LICENSE",
+            "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/llvm-openmp/LICENSE.txt",
+            "sha256": "68395143f21a9aa29b8232168c71892af5ec4f1ae2529571cd250a71c9e37a03"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/mimalloc/LICENSE",
+            "sha256": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/miniz-3.0.2/LICENSE",
+            "sha256": "0115478d567121238cf6cc1c0c361926cf07a49d9e4c9e66da97fac6a01646b3"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/mslk/LICENSE",
+            "sha256": "44519cbe722d7bf092cd7e0fa26558b9e3905b88fca4c0c278e2733a9f6b4cf9"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/mslk/external/composable_kernel/LICENSE",
+            "sha256": "20f3b83dfda01bd18d285e0edbb9d044be6dde04cdf76a1ec18d9fc7127936bf"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/mslk/external/cutlass/LICENSE.txt",
+            "sha256": "80a7a18b73d41f64dd9ca881af35938f8de88b18c728703251f4c94d1299884d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/mslk/mslk/attention/flash_attn/LICENSE",
+            "sha256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/nlohmann/LICENSE.MIT",
+            "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/onnx/LICENSE",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/perfetto/LICENSE",
+            "sha256": "9a682a56cffc9524dfa9b0b1c0dca9cb81a19e96d5bd0793aaf02c08a95ee7ca"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/pocketfft/LICENSE.md",
+            "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/protobuf/LICENSE",
+            "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/psimd/LICENSE",
+            "sha256": "984ce1e0b8ee89d234e28b960381f240e03a07a8031f35012f9c3256f56964e2"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/pthreadpool/LICENSE",
+            "sha256": "57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/pybind11/LICENSE",
+            "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/sleef/LICENSE.txt",
+            "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/tensorpipe/LICENSE.txt",
+            "sha256": "f4dcef0d1f0520b414d5bfaeed8df02f188e4ec05c0a17bf1c18f25f6cc66245"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/tensorpipe/third_party/libnop/LICENSE",
+            "sha256": "876e8f7432440974ee5543a2aa1344370ef1f2f7949ad98a1f3899cf722d5631"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/tensorpipe/third_party/libuv/LICENSE",
+            "sha256": "16de0c32b265cb7d46a6d3bd614f259dd4d693a5e26b3407b04aae8d73041f0c"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch-2.15.0+cpu.dist-info/licenses/third_party/tensorpipe/third_party/libuv/LICENSE-extra",
+            "sha256": "262c44bd2cdba037e6d2a82fba15f5800d292bc993a6f5d6b6ea487744d02836"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch/_vendor/packaging/LICENSE",
+            "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch/_vendor/packaging/LICENSE.APACHE",
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch/_vendor/packaging/LICENSE.BSD",
+            "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/torch/_vendor/quack/LICENSE",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          }
+        ]
+      },
+      "pip": {
+        "version": "26.2.2",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "fe157a60a970b288770fad79a124001f538a325b0a2270c594792b6a475eb798",
+        "installed_record_sha256": "b9e56c1b3fb774b7a8b9432a76d967f7caaf67afe8ba392108f40e05dafa78d9",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/AUTHORS.txt",
+            "sha256": "4eb1fb1705e2def898e81bcba19c3aac80620d27ba3569d6a6df7b4629d1b5c2"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/LICENSE.txt",
+            "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+            "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+            "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+            "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+            "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+            "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+            "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+            "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+            "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+            "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+            "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+            "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+            "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+            "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+            "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+            "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+            "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip-26.2.2.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+            "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/cachecontrol/LICENSE.txt",
+            "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/certifi/LICENSE",
+            "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/distlib/LICENSE.txt",
+            "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/distro/LICENSE",
+            "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/idna/LICENSE.md",
+            "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/msgpack/COPYING",
+            "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/packaging/LICENSE",
+            "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/packaging/LICENSE.APACHE",
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/packaging/LICENSE.BSD",
+            "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/packaging/licenses/__init__.py",
+            "sha256": "fc9c745d1883ff9f296a5b169f22eb2ee879f59a4608f20f5cb29d668f4e26f4"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
+            "sha256": "a88cbbd587190b86fc69b1e8a417c4e0b3d81a8ba4d0e573afe25672b0aa4181"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
+            "sha256": "de91cbaf04b1e40b0075a4ce5819dbddd3bc154528e8e25e5e25311f194863f2"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/packaging/licenses/_spdx.py",
+            "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/pkg_resources/LICENSE",
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/platformdirs/LICENSE",
+            "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/pygments/LICENSE",
+            "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/LICENSE",
+            "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/requests/LICENSE",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/resolvelib/LICENSE",
+            "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/rich/LICENSE",
+            "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/tomli/LICENSE",
+            "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/tomli_w/LICENSE",
+            "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/truststore/LICENSE",
+            "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pip/_vendor/urllib3/LICENSE.txt",
+            "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+          }
+        ]
+      },
+      "jsonschema": {
+        "version": "4.26.0",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "05b189866ca98a96da3934bf6b83687ced3ff85325273b77e16b705f6d8b26d2",
+        "installed_record_sha256": "bb3acc6c052bdbf2c492da56426cd464d0ebb78a050c0ed113b2dfdaed5dd01c",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/jsonschema-4.26.0.dist-info/licenses/COPYING",
+            "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+          }
+        ]
+      },
+      "ruff": {
+        "version": "0.17.6",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "1c69fd41fc379184e6a05c90249589cf7289fb6548219aba2ea5a53594bcdad8",
+        "installed_record_sha256": "a801b5268bbf2336569a47aa12dddf447b412855713ed4841d28d480c7a4853f",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/ruff-0.17.6.dist-info/licenses/LICENSE",
+            "sha256": "2597d854122b77ddc71971564ca2350a37608575ce324adc5650a2b2051c8f18"
+          }
+        ]
+      },
+      "packaging": {
+        "version": "26.4",
+        "declared_license_expression": "Apache-2.0 OR BSD-2-Clause",
+        "license_classifiers": [],
+        "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+        "installed_record_sha256": "c90aa74a1fb05371d11000432aa75ec9d1426517437ed9bcd0f0bb33f3e5ac20",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/packaging-26.4.dist-info/licenses/LICENSE",
+            "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+            "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/packaging/licenses/__init__.py",
+            "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
+            "sha256": "a72deeeb0fb576aea13d801034bdbe113ba34f9e99ed4d3be41d5486a6f65b5a"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
+            "sha256": "d65fc628f5ac0757e5d8c38949e81de80fd6165bc5c136e1acfb2e474fb6ab63"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/packaging/licenses/_spdx.py",
+            "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68"
+          }
+        ]
+      },
+      "build": {
+        "version": "1.6.1",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "f3623590844a25dcf308a71a988c73e293b7ef779a1f43acb83ad1be218d61a0",
+        "installed_record_sha256": "822480c7f405071a4f788bb26415177887ce405e49dac2967dfd0ff272e164ae",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/build-1.6.1.dist-info/licenses/LICENSE",
+            "sha256": "aaf9a29ca5907971ccf07de025375db34539a8d5eeebce20b46099805722106f"
+          }
+        ]
+      },
+      "networkx": {
+        "version": "3.7",
+        "declared_license_expression": "BSD-3-Clause",
+        "license_classifiers": [],
+        "metadata_sha256": "ffcf42a343af6ffc54ff9cc4c09cf9638cd73b131370f395abd11b630186c90c",
+        "installed_record_sha256": "cd2546457cc339d8d411f543993957dc5078c6b3595d6ed4ee14123e9e6687a8",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/networkx-3.7.dist-info/licenses/LICENSE.txt",
+            "sha256": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e"
+          }
+        ]
+      },
+      "ninja": {
+        "version": "1.13.2",
+        "declared_license_expression": "Apache-2.0",
+        "license_classifiers": [],
+        "metadata_sha256": "9628f3ee4355eb4805e7afdb4b01e20129fb76dfb76e6f8c4ce86150842d611c",
+        "installed_record_sha256": "241a7b0b59791abdcceb5706cab0e61aa63b159e69fd7c85a78dca0edede4f1e",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/ninja-1.13.2.dist-info/licenses/LICENSE_Apache_20",
+            "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+          }
+        ]
+      },
+      "pluggy": {
+        "version": "1.7.0",
+        "declared_license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ],
+        "metadata_sha256": "20ac8237e37f1d6e7e75500cd663015177ba80c1a1a595ff6bae18a539ff8a2c",
+        "installed_record_sha256": "ef945115576066a376ae3debe2ca661d8234f5d370645a32ea7698ea31004ded",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pluggy-1.7.0.dist-info/licenses/LICENSE",
+            "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606"
+          }
+        ]
+      },
+      "sympy": {
+        "version": "1.14.0",
+        "declared_license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ],
+        "metadata_sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+        "installed_record_sha256": "54d26e384749cca32a46ba8dd5cde4a4bd7de396dfc79548e94e8f9cfc57d2e4",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/sympy-1.14.0.dist-info/licenses/AUTHORS",
+            "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/sympy-1.14.0.dist-info/licenses/LICENSE",
+            "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/sympy/parsing/latex/LICENSE.txt",
+            "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1"
+          }
+        ]
+      },
+      "pytest": {
+        "version": "9.2.0",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "006823d1759e40b4546ff4296945eda3f0692e799f724bb235edd0512d42eead",
+        "installed_record_sha256": "5436421a2715418f954a327df0234c2f25976423ebec036b227dff4d4d5c54e9",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pytest-9.2.0.dist-info/licenses/LICENSE",
+            "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+          }
+        ]
+      },
+      "referencing": {
+        "version": "0.37.0",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "c93b00e6ab1524fd60848376604c189a114374776475c25a31d57be47b29de6a",
+        "installed_record_sha256": "6bb85471519901d877804e8dc05f032e6fa362b72c8a73b21b7486517e36c90e",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/referencing-0.37.0.dist-info/licenses/COPYING",
+            "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+          }
+        ]
+      },
+      "Pygments": {
+        "version": "2.21.0",
+        "declared_license_expression": "BSD-2-Clause",
+        "license_classifiers": [],
+        "metadata_sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+        "installed_record_sha256": "2026cbf8b502bfc877f4206e7a3abfea4b33c4e47dfb9b4ae398d73bbce31099",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pygments-2.21.0.dist-info/licenses/AUTHORS",
+            "sha256": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pygments-2.21.0.dist-info/licenses/LICENSE",
+            "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+          }
+        ]
+      },
+      "pytest-subtests": {
+        "version": "0.15.0",
+        "declared_license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ],
+        "metadata_sha256": "2494b3f78368d5b3f7350a645d0ccea249be96e1c74f8f5e8ccafde1a41dd757",
+        "installed_record_sha256": "a1d27521b1578417ecdeff5b637800ae97529097a86a8031c439239b938669e7",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/pytest_subtests-0.15.0.dist-info/licenses/LICENSE",
+            "sha256": "d8535fe9e223e4c3c44eb0c726555ad44502db0c40c3d483af0a3c748cd293ab"
+          }
+        ]
+      },
+      "fsspec": {
+        "version": "2026.9.0",
+        "declared_license_expression": "BSD-3-Clause",
+        "license_classifiers": [],
+        "metadata_sha256": "68f5a262767510638e9b1933b1493f2baadc9616fe1e696f62aedd59c8c0a37c",
+        "installed_record_sha256": "22f8addee02d2fc2e3004ec7a3062501b3b26bbb3e8f9314679a6a00f8cc2790",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/fsspec-2026.9.0.dist-info/licenses/LICENSE",
+            "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+          }
+        ]
+      },
+      "wheel": {
+        "version": "0.48.0",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "e702fede719fefbb8accad64c01c78efe8d7efea27a7dcef3423f83ffaadfc48",
+        "installed_record_sha256": "516e5ffe194c9dfb17acea9a011af329a9c58de475b27b6e19f8224e690f8426",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/wheel-0.48.0.dist-info/licenses/LICENSE.txt",
+            "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+          }
+        ]
+      },
+      "filelock": {
+        "version": "4.2.4",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [
+          "License :: OSI Approved :: MIT License"
+        ],
+        "metadata_sha256": "d99c0f72a7ab84c924b734018a28a5001505fe0f96280c4462b864313edddb50",
+        "installed_record_sha256": "dd7b8a7a6b9d06db3e1decc37f869b6ca144317e653f12f23349567d16f11250",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/filelock-4.2.4.dist-info/licenses/LICENSE",
+            "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
+          }
+        ]
+      },
+      "iniconfig": {
+        "version": "2.3.1",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "47c2c35d936f5c649d8074c6464719a42966a67b5cebad01e3e5784cf090cfb6",
+        "installed_record_sha256": "27ac91b228cbc597bdf33df9fc64fecae8c8e49f28fb8f9c07bdef1abf7af623",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/iniconfig-2.3.1.dist-info/licenses/LICENSE",
+            "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4"
+          }
+        ]
+      },
+      "numpy": {
+        "version": "2.3.5",
+        "declared_license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ],
+        "metadata_sha256": "6002f29765e5bc1a3be4a1b92ed56b64968a0fecba73e7f81cd536d0c40f4fa3",
+        "installed_record_sha256": "e2a55cd34eb94476658e0337e53b2d6df569d11394fc49e5963c16917b918268",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/numpy-2.3.5.dist-info/LICENSE.txt",
+            "sha256": "2046a3130e50b11c01659b3a0d963e6ae0b7436ff8e89cbcfd9e87bc6112d595"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/numpy/_core/include/numpy/random/LICENSE.txt",
+            "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/numpy/ma/LICENSE",
+            "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/numpy/random/LICENSE.md",
+            "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+          }
+        ]
+      },
+      "cmake": {
+        "version": "4.5.1",
+        "declared_license_expression": "Apache-2.0 AND BSD-3-Clause",
+        "license_classifiers": [],
+        "metadata_sha256": "7bacc6a233857f52af95e51e90077187a46cc01cc7bbdbbfe6740f2361a77aaa",
+        "installed_record_sha256": "c908f30e45239535b894472f67c3694fd39a3a8d9ce4828687065b46e6557d57",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake-4.5.1.dist-info/licenses/LICENSE_Apache_20",
+            "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake-4.5.1.dist-info/licenses/cmake-licenses/CONTRIBUTORS.rst",
+            "sha256": "6c4652ce2ed7c6d9d309468e005a8777fd48e8d7b716bc0e0b4ab2e16f701727"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake-4.5.1.dist-info/licenses/cmake-licenses/LICENSE.rst",
+            "sha256": "4382e7c1879ac90e3f101a395d23846fa4dbcaa1eed7265b43681e348754825d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/LICENSE.rst",
+            "sha256": "4382e7c1879ac90e3f101a395d23846fa4dbcaa1eed7265b43681e348754825d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmcurl/COPYING",
+            "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmlibarchive/COPYING",
+            "sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmliblzma/COPYING",
+            "sha256": "ee3b35b82f7bb0ba5fd9f13ca34ebbe757a59c05bfde5ab9d50ff4188ed33396"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmlibrhash/COPYING",
+            "sha256": "953e55838353335148c90b5a38a4894292680b1d4c37228ffddddbf18ce54bf5"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmlibuv/LICENSE",
+            "sha256": "16de0c32b265cb7d46a6d3bd614f259dd4d693a5e26b3407b04aae8d73041f0c"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmnghttp2/COPYING",
+            "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmrapidhash/LICENSE",
+            "sha256": "66bd64605a9dd4830c15ecdbef51ad0af49e467958e543fcd712c330646e7bfd"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/cmake/data/doc/cmake-4.5/cmzstd/LICENSE",
+            "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+          }
+        ]
+      },
+      "MarkupSafe": {
+        "version": "3.0.3",
+        "declared_license_expression": "BSD-3-Clause",
+        "license_classifiers": [],
+        "metadata_sha256": "12b4cc61a7fa288cf7667ee3f213786d9619db57fb33ff6f934afbcb5c12ec81",
+        "installed_record_sha256": "a345dee36882ab54ded9377af039549f16d94052609dd051a842297d328e4514",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/markupsafe-3.0.3.dist-info/licenses/LICENSE.txt",
+            "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+          }
+        ]
+      },
+      "jsonschema-specifications": {
+        "version": "2025.9.1",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "35abd41757f32b4ea24756920ded47b70173d77cbc052a5a6d3ab583b2e8d89d",
+        "installed_record_sha256": "9cc3b56b6becdd45482310d7d2ff9d98dbf8a5775e36f7ccde49a09146e389da",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING",
+            "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+          }
+        ]
+      },
+      "setuptools": {
+        "version": "84.2.1",
+        "declared_license_expression": "MIT",
+        "license_classifiers": [],
+        "metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4",
+        "installed_record_sha256": "ae67c8fb30e9cf2290cf11ac33a208175967863396855067d6c9aac9a1e2a350",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools-84.2.1.dist-info/licenses/LICENSE",
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+            "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+            "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+            "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+            "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+            "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+            "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+            "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+            "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+            "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/packaging/licenses/__init__.py",
+            "sha256": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/packaging/licenses/__pycache__/__init__.cpython-312.pyc",
+            "sha256": "3f1a614618361192230cecd49c05f826d6ee267311103ed775d0562b42990a4c"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/packaging/licenses/__pycache__/_spdx.cpython-312.pyc",
+            "sha256": "41cdadcac88ba7059dceea8cabeb94a85d74a10b21a971df67eb68bdf06004a7"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/packaging/licenses/_spdx.py",
+            "sha256": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+            "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+            "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+            "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+          },
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+            "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+          }
+        ]
+      },
+      "mpmath": {
+        "version": "1.3.0",
+        "declared_license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ],
+        "metadata_sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+        "installed_record_sha256": "631ffb63282ac4c1792216f2b0f26f6fd4f3ae58410436a6a7118eeaf62b951a",
+        "license_files": [
+          {
+            "path": "/workspace/scratch/d483d52bcaa5/tools/python/lib/python3.12/site-packages/mpmath-1.3.0.dist-info/LICENSE",
+            "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7"
+          }
+        ]
+      }
+    },
+    "torch_acquisition": {
+      "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "archive_info": {
+        "hashes": {
+          "sha256": "0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3"
+        },
+        "hash": "sha256=0955c7e3446326293f48af18fad67872fa31dee5a36a87690eb9e5be8b465be3"
+      },
+      "installer": "pip --no-cache-dir --no-deps --report; requirements/torch-cpu.txt",
+      "source_index": "https://download.pytorch.org/whl/cpu"
+    },
+    "dependency_acquisition": {
+      "direct_pins": "requirements/dev.txt, requirements/base.txt, requirements/build.txt, requirements/torch-support.txt",
+      "additional_tools": "pytest-subtests, jsonschema, cmake, ninja; exact resolved versions recorded",
+      "index": "pip configured default index; its URL was not independently retained in the initial console output",
+      "hash_scope": "Installed METADATA/RECORD/license file hashes are retained for every package; these are not wheel archive hashes for the initial dependency installation."
+    }
+  },
+  "native_preparation": {
+    "authentication": {
+      "method": "GPG verified signed InRelease with existing Debian archive keyring, then Packages.xz SHA256 and exact package SHA256/size before extraction",
+      "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+      "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+      "packages_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+      "valid_signature_fingerprints": [
+        "4CB50190207B4758A3F73A796ED0E7B82643E131",
+        "B8E5F13176D2A7A75220028078DBA3BC47EF2265",
+        "41587F7DB8C774BCCF131416762F67A0B2C39DE4"
+      ]
+    },
+    "packages": [
+      {
+        "name": "glslang-tools",
+        "version": "15.1.0+1.4.309.0-1",
+        "source": "glslang",
+        "architecture": "amd64",
+        "url": "https://deb.debian.org/debian/pool/main/g/glslang/glslang-tools_15.1.0+1.4.309.0-1_amd64.deb",
+        "sha256": "c3025c4af63244296bc9d466746763c809d3f3f126408fc2c7b07070886a7759",
+        "bytes": 2329504,
+        "depends": "libc6 (>= 2.38), libstdc++6 (>= 13.1), spirv-tools (>= 2025.1~rc1)",
+        "license_notice_path": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/share/doc/glslang-tools/copyright",
+        "license_notice_sha256": "c9b0641e1b752ec1ee888ecd1327d7b74120fcd12f3756544e7a268aeb6a3582",
+        "extraction": "dpkg-deb --extract; no maintainer scripts"
+      },
+      {
+        "name": "mesa-vulkan-drivers",
+        "version": "25.0.7-2+deb13u1",
+        "source": "mesa",
+        "architecture": "amd64",
+        "url": "https://deb.debian.org/debian/pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+        "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+        "bytes": 14185752,
+        "depends": "libvulkan1, libc6 (>= 2.39), libdrm-amdgpu1 (>= 2.4.121), libdrm2 (>= 2.4.121), libelf1t64 (>= 0.142), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.2), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11), libwayland-client0 (>= 1.23.0), libx11-xcb1, libxcb-dri3-0 (>= 1.17.0), libxcb-present0 (>= 1.17.0), libxcb-randr0 (>= 1.13), libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+        "license_notice_path": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/share/doc/mesa-vulkan-drivers/copyright",
+        "license_notice_sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038",
+        "extraction": "selected regular lavapipe files only"
+      },
+      {
+        "name": "spirv-tools",
+        "version": "2025.1~rc1-1",
+        "source": "spirv-tools",
+        "architecture": "amd64",
+        "url": "https://deb.debian.org/debian/pool/main/s/spirv-tools/spirv-tools_2025.1~rc1-1_amd64.deb",
+        "sha256": "2cc272ef1340cf0b47de6c5fcccaf91574d7a8f4061abb718d6c639463e85aab",
+        "bytes": 4260164,
+        "depends": "libc6 (>= 2.38), libstdc++6 (>= 13.1)",
+        "license_notice_path": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/share/doc/spirv-tools/copyright",
+        "license_notice_sha256": "96bf43b6c019d8a2912e2d9396511bb87a6bb950321dca1af806d3370548d457",
+        "extraction": "dpkg-deb --extract; no maintainer scripts"
+      },
+      {
+        "name": "libvulkan-dev",
+        "version": "1.4.309.0-1",
+        "source": "vulkan-loader",
+        "architecture": "amd64",
+        "url": "https://deb.debian.org/debian/pool/main/v/vulkan-loader/libvulkan-dev_1.4.309.0-1_amd64.deb",
+        "sha256": "8d329d465e16168afff58b1bd0dd6db46aac2cc3f56054a481b25a04e90b345a",
+        "bytes": 1556388,
+        "depends": "libvulkan1 (= 1.4.309.0-1), python3:any",
+        "license_notice_path": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/share/doc/libvulkan-dev/copyright",
+        "license_notice_sha256": "c579213e28f67944a7e407816b8a8e1d2d2406b3d820e420aa923807c450dc07",
+        "extraction": "dpkg-deb --extract; no maintainer scripts"
+      },
+      {
+        "name": "libvulkan1",
+        "version": "1.4.309.0-1",
+        "source": "vulkan-loader",
+        "architecture": "amd64",
+        "url": "https://deb.debian.org/debian/pool/main/v/vulkan-loader/libvulkan1_1.4.309.0-1_amd64.deb",
+        "sha256": "f47da79cd140264fe21cceb08bc87a71bc7fec05819e4a421f3f518d21101a37",
+        "bytes": 130128,
+        "depends": "libc6 (>= 2.38)",
+        "license_notice_path": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/share/doc/libvulkan1/copyright",
+        "license_notice_sha256": "c579213e28f67944a7e407816b8a8e1d2d2406b3d820e420aa923807c450dc07",
+        "extraction": "dpkg-deb --extract; no maintainer scripts"
+      },
+      {
+        "name": "vulkan-tools",
+        "version": "1.4.304.0+dfsg1-1",
+        "source": "vulkan-tools",
+        "architecture": "amd64",
+        "url": "https://deb.debian.org/debian/pool/main/v/vulkan-tools/vulkan-tools_1.4.304.0+dfsg1-1_amd64.deb",
+        "sha256": "742d1cd78c333a94b8214e21ba455d47884dc32f110016ffe6998cf88f2a2f94",
+        "bytes": 304412,
+        "depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 14), libwayland-client0 (>= 1.20.0), libx11-6, libxcb1, libvulkan1",
+        "license_notice_path": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/share/doc/vulkan-tools/copyright",
+        "license_notice_sha256": "e8033e099e38053b168ade151bd0b70e2882130976fb3707f807eedce98a65ff",
+        "extraction": "dpkg-deb --extract; no maintainer scripts"
+      }
+    ],
+    "environment": {
+      "XDG_CACHE_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/cache",
+      "XDG_DATA_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/data",
+      "XDG_CONFIG_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/config",
+      "XDG_STATE_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/state",
+      "XDG_RUNTIME_DIR": "/workspace/scratch/d483d52bcaa5/tools/native/runtime",
+      "VK_DRIVER_FILES": "/workspace/scratch/d483d52bcaa5/tools/native/icd/lavapipe.json",
+      "VK_ICD_FILENAMES": "/workspace/scratch/d483d52bcaa5/tools/native/icd/lavapipe.json",
+      "VK_LAYER_PATH": "/workspace/scratch/d483d52bcaa5/tools/native/empty-layers",
+      "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/d483d52bcaa5/tools/native/empty-layers",
+      "VK_LOADER_LAYERS_DISABLE": "*",
+      "LP_NUM_THREADS": "1",
+      "GALLIUM_DRIVER": "llvmpipe",
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LD_LIBRARY_PATH": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/lib/x86_64-linux-gnu",
+      "TMPDIR": "/workspace/scratch/d483d52bcaa5/tools/tmp",
+      "PIP_CACHE_DIR": "/workspace/scratch/d483d52bcaa5/tools/pip-cache",
+      "TORCH_HOME": "/workspace/scratch/d483d52bcaa5/tools/torch-cache",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "system_installs": 0,
+    "hardware_drivers_extracted": 0
+  },
+  "environment": {
+    "XDG_CACHE_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/cache",
+    "XDG_DATA_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/data",
+    "XDG_CONFIG_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/config",
+    "XDG_STATE_HOME": "/workspace/scratch/d483d52bcaa5/tools/native/runtime/state",
+    "XDG_RUNTIME_DIR": "/workspace/scratch/d483d52bcaa5/tools/native/runtime",
+    "VK_DRIVER_FILES": "/workspace/scratch/d483d52bcaa5/tools/native/icd/lavapipe.json",
+    "VK_ICD_FILENAMES": "/workspace/scratch/d483d52bcaa5/tools/native/icd/lavapipe.json",
+    "VK_LAYER_PATH": "/workspace/scratch/d483d52bcaa5/tools/native/empty-layers",
+    "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/d483d52bcaa5/tools/native/empty-layers",
+    "VK_LOADER_LAYERS_DISABLE": "*",
+    "LP_NUM_THREADS": "1",
+    "GALLIUM_DRIVER": "llvmpipe",
+    "MESA_SHADER_CACHE_DISABLE": "true",
+    "LD_LIBRARY_PATH": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/lib/x86_64-linux-gnu",
+    "TMPDIR": "/workspace/scratch/d483d52bcaa5/tools/tmp",
+    "PIP_CACHE_DIR": "/workspace/scratch/d483d52bcaa5/tools/pip-cache",
+    "TORCH_HOME": "/workspace/scratch/d483d52bcaa5/tools/torch-cache",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "tool_versions": {
+    "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1\n",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "glslang": "Glslang Version: 11:15.2.0\nESSL Version: OpenGL ES GLSL 3.20 glslang Khronos. 15.2.0\nGLSL Version: 4.60 glslang Khronos. 15.2.0\nSPIR-V Version 0x00010600, Revision 1\nGLSL.std.450 Version 100, Revision 1\nKhronos Tool ID 8\nSPIR-V Generator Version 11\nGL_KHR_vulkan_glsl version 100\nARB_GL_gl_spirv version 100\n",
+    "spirv_val": "SPIRV-Tools v2025.1 unknown hash, 2025-03-18T14:15:19+00:00\nTargets:\n  SPIR-V 1.0\n  SPIR-V 1.1\n  SPIR-V 1.2\n  SPIR-V 1.3\n  SPIR-V 1.4\n  SPIR-V 1.5\n  SPIR-V 1.6\n  SPIR-V 1.2 (under OpenCL 2.2 Full Profile semantics)\n  SPIR-V 1.0 (under Vulkan 1.0 semantics)\n  SPIR-V 1.3 (under Vulkan 1.1 semantics)\n  SPIR-V 1.4 (under Vulkan 1.1 semantics)\n  SPIR-V 1.5 (under Vulkan 1.2 semantics)\n  SPIR-V 1.6 (under Vulkan 1.3 semantics) SPIR-V 1.6 (under Vulkan 1.4 semantics)\n"
+  },
+  "vulkan_enumeration": {
+    "final_result": {
+      "devices": [
+        {
+          "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "device_type": 4,
+          "api_version_raw": 4210993,
+          "driver_version_raw": 1,
+          "compute_queue": true
+        }
+      ],
+      "logical_devices_created": 0,
+      "shader_dispatches": 0
+    },
+    "stderr": "",
+    "elapsed_seconds": 0.032256731999950716,
+    "process_timeout_seconds": 20,
+    "enumeration_processes_total": 2,
+    "scope": "Explicit private CPU software ICD only; no physical GPU validated"
+  },
+  "native_binary_dependencies": {
+    "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so": {
+      "sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+      "ldd": "\tlinux-vdso.so.1 (0x00007fcd75a59000)\n\tlibLLVM.so.19.1 => /lib/x86_64-linux-gnu/libLLVM.so.19.1 (0x00007fcd6d1b6000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fcd75a0e000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007fcd75944000)\n\tlibdrm.so.2 => /lib/x86_64-linux-gnu/libdrm.so.2 (0x00007fcd7592d000)\n\tlibexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x00007fcd758fd000)\n\tlibxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x00007fcd758d2000)\n\tlibxcb-randr.so.0 => /lib/x86_64-linux-gnu/libxcb-randr.so.0 (0x00007fcd758c0000)\n\tlibX11-xcb.so.1 => /lib/x86_64-linux-gnu/libX11-xcb.so.1 (0x00007fcd758bb000)\n\tlibxcb-dri3.so.0 => /lib/x86_64-linux-gnu/libxcb-dri3.so.0 (0x00007fcd758b4000)\n\tlibxcb-present.so.0 => /lib/x86_64-linux-gnu/libxcb-present.so.0 (0x00007fcd758af000)\n\tlibxcb-xfixes.so.0 => /lib/x86_64-linux-gnu/libxcb-xfixes.so.0 (0x00007fcd758a4000)\n\tlibxcb-sync.so.1 => /lib/x86_64-linux-gnu/libxcb-sync.so.1 (0x00007fcd7589b000)\n\tlibxcb-shm.so.0 => /lib/x86_64-linux-gnu/libxcb-shm.so.0 (0x00007fcd75896000)\n\tlibxshmfence.so.1 => /lib/x86_64-linux-gnu/libxshmfence.so.1 (0x00007fcd75891000)\n\tlibwayland-client.so.0 => /lib/x86_64-linux-gnu/libwayland-client.so.0 (0x00007fcd6d1a3000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fcd6cf3d000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fcd6ce4d000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fcd6ce20000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fcd6cc2c000)\n\tlibffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007fcd6cc1f000)\n\tlibedit.so.2 => /lib/x86_64-linux-gnu/libedit.so.2 (0x00007fcd6cbe4000)\n\tlibz3.so.4 => /lib/x86_64-linux-gnu/libz3.so.4 (0x00007fcd6b16b000)\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007fcd6afb3000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fcd75a5b000)\n\tlibXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x00007fcd6afae000)\n\tlibXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007fcd6afa6000)\n\tlibtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007fcd6af70000)\n\tlibbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007fcd6af58000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007fcd6af27000)\n\tlibmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x00007fcd6af18000)\n"
+    },
+    "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309": {
+      "sha256": "bbd6827e9fe418e9b9740aea57ce6d21fcea03e9876b4b17835c5a9c58f849fc",
+      "ldd": "\tlinux-vdso.so.1 (0x00007f002ce6f000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f002cbcd000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f002ce71000)\n"
+    },
+    "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/bin/glslangValidator": {
+      "sha256": "3a4fb1feabbe3f2a61a42f067d67c0d2ee6a982ea863fb02c66b7aa271f830eb",
+      "ldd": "\tlinux-vdso.so.1 (0x00007f2f15321000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f2f13f9a000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f2f15206000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f2f13da6000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f2f15323000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f2f151d9000)\n"
+    },
+    "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/bin/spirv-val": {
+      "sha256": "f386e67676bc134802b6bfec6d96fff0f9437d0f60e4c97ee0afa59ab4f1c4ea",
+      "ldd": "\tlinux-vdso.so.1 (0x00007f5f59847000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f5f593cf000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f5f591db000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f5f590eb000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f5f59849000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f5f590be000)\n"
+    }
+  },
+  "checks": [
+    {
+      "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -c 'import torch; x=torch.tensor([1.,2.],requires_grad=True); y=(x*x).sum(); y.backward(); print(y.item(), x.grad.tolist(), torch.__version__, torch.version.cuda, torch.cuda.is_available())'",
+      "result": "passed: value 5; gradient [2,4]; torch CUDA version null and CUDA unavailable",
+      "command_note": "Equivalent concise probe; the executed stdin script additionally captured installed-package versions to tools/python-validation.json."
+    },
+    {
+      "command": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python -m pip check",
+      "result": "No broken requirements found"
+    },
+    {
+      "command": "g++ -std=c++17 -O2 -I/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/include /workspace/scratch/d483d52bcaa5/tools/native/enumerate.cpp -L/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/lib/x86_64-linux-gnu -lvulkan -o /workspace/scratch/d483d52bcaa5/tools/native/enumerate",
+      "result": "compiled successfully"
+    },
+    {
+      "result": "both exit zero; bounded copy shader compiled and validated, no execution",
+      "commands": [
+        "glslangValidator -V /workspace/scratch/d483d52bcaa5/tools/native/environment.comp -o /workspace/scratch/d483d52bcaa5/tools/native/environment.spv",
+        "spirv-val /workspace/scratch/d483d52bcaa5/tools/native/environment.spv"
+      ]
+    },
+    {
+      "result": "baseline Linux C/C++ configure/build passed; native_buffer_contract and native_c_api both passed (2/2)",
+      "commands": [
+        "cmake -S . -B /workspace/scratch/d483d52bcaa5/tools/native/build-baseline -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+        "cmake --build /workspace/scratch/d483d52bcaa5/tools/native/build-baseline --parallel 2",
+        "ctest --test-dir /workspace/scratch/d483d52bcaa5/tools/native/build-baseline --output-on-failure"
+      ]
+    }
+  ],
+  "usage": {
+    "python": "/workspace/scratch/d483d52bcaa5/tools/python/bin/python",
+    "shell_setup": "source /workspace/scratch/d483d52bcaa5/tools/native/env.sh",
+    "include_directory": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/include",
+    "library_directory": "/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/lib/x86_64-linux-gnu",
+    "cmake_options": [
+      "-DVulkan_INCLUDE_DIR=/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/include",
+      "-DVulkan_LIBRARY=/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan.so",
+      "-DVulkan_GLSLANG_VALIDATOR_EXECUTABLE=/workspace/scratch/d483d52bcaa5/tools/native/rootfs/usr/bin/glslangValidator"
+    ],
+    "guidance": "source env.sh before build/test; isolated CPU-only Vulkan selection plus one-thread CPU environment; PYTHONPATH should point to the worker checkout src when not using project pytest config"
+  },
+  "files": {
+    "/workspace/scratch/d483d52bcaa5/tools/native/env.sh": "c7d3c7b0649d06add45903cd61b727c77290c5c14a1209f56ba6d6a121c344d6",
+    "/workspace/scratch/d483d52bcaa5/tools/native/environment.json": "76ccf801bae7fb35ba3835e90e2fa79a41de4be3be26e149c760bb0e0e03e84c",
+    "/workspace/scratch/d483d52bcaa5/tools/native/enumerate.cpp": "59a2bd5c35a484849d931da540b3ff8977fdc0ff0165c244a59c151c365ed520",
+    "/workspace/scratch/d483d52bcaa5/tools/native/enumerate": "8a5dc1888b32f99032991696baa22f1ba77d0e6603f5c1dd8e51e114edae46b4",
+    "/workspace/scratch/d483d52bcaa5/tools/native/environment.comp": "ef83a5f39cd5b3fa4e6e92da463f455bd02f59f680707736c1350358d880acb3",
+    "/workspace/scratch/d483d52bcaa5/tools/native/environment.spv": "bbe78d6349c6a6ce58cd892e24d35fb36265e2459954d2533139dd576776d8b9",
+    "/workspace/scratch/d483d52bcaa5/tools/native/icd/lavapipe.json": "a44c4f0ad3c78db59242117d08fdb765117553ade29a0bb8d4d6512815b31633"
+  },
+  "cleanup": {
+    "scope": "Only this worker downloaded package archives and index, individually hash verified against the retained signed-source receipt",
+    "removed": [
+      {
+        "filename": "glslang-tools_15.1.0+1.4.309.0-1_amd64.deb",
+        "sha256": "c3025c4af63244296bc9d466746763c809d3f3f126408fc2c7b07070886a7759",
+        "bytes": 2329504
+      },
+      {
+        "filename": "mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+        "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+        "bytes": 14185752
+      },
+      {
+        "filename": "spirv-tools_2025.1~rc1-1_amd64.deb",
+        "sha256": "2cc272ef1340cf0b47de6c5fcccaf91574d7a8f4061abb718d6c639463e85aab",
+        "bytes": 4260164
+      },
+      {
+        "filename": "libvulkan-dev_1.4.309.0-1_amd64.deb",
+        "sha256": "8d329d465e16168afff58b1bd0dd6db46aac2cc3f56054a481b25a04e90b345a",
+        "bytes": 1556388
+      },
+      {
+        "filename": "libvulkan1_1.4.309.0-1_amd64.deb",
+        "sha256": "f47da79cd140264fe21cceb08bc87a71bc7fec05819e4a421f3f518d21101a37",
+        "bytes": 130128
+      },
+      {
+        "filename": "vulkan-tools_1.4.304.0+dfsg1-1_amd64.deb",
+        "sha256": "742d1cd78c333a94b8214e21ba455d47884dc32f110016ffe6998cf88f2a2f94",
+        "bytes": 304412
+      },
+      {
+        "filename": "Packages.xz",
+        "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+        "bytes": 9679304
+      }
+    ],
+    "recovered_bytes": 32445652,
+    "installed_files_removed": false,
+    "other_workspaces_touched": false
+  },
+  "disk_free_bytes_after_cleanup": 1014587392,
+  "limitations": [
+    "Environment readiness is not runtime/kernel/model correctness evidence; no logical Vulkan device, GPU buffer, shader dispatch, or native neural processing has been executed.",
+    "Mesa lavapipe is software running on the CPU. It establishes no physical GPU support or performance.",
+    "Python validation is one arithmetic/autograd probe, not the complete repository suite. Root and assignment workers must run relevant tests.",
+    "Local host is Debian 13, not Ubuntu 24.04; hosted Ubuntu CI remains a separate verification requirement.",
+    "Data and model weights were not acquired; no paid API or GPU work occurred.",
+    "System packages and other conversations were not modified; shared filesystem free space remains limited.",
+    "The initial install used --no-cache-dir but did not retain per-wheel acquisition hashes except for Torch. Installed distribution metadata, RECORD and license hashes are provided rather than inventing archive hashes."
+  ]
+}

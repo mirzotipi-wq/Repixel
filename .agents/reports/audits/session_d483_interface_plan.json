@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "kind": "independent_preimplementation_interface_review",
+  "reviewer": "/root/review03_interfaces",
+  "execution_kind": "independent_agent",
+  "observed_at_utc": "2026-12-02T03:59:51.466737+00:00",
+  "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+  "status": "completed_recommendations_only",
+  "scope": "Source inspection and existing synthetic tests; no pending assignment allocated or implemented, no canonical state/policy changes.",
+  "source_bindings": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+      "bytes": 3932
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "8733ea8460d75183d92afe278a4c384b15bfeb8b8307da4f34e56a665afe954c",
+      "bytes": 7587
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "d0532cb41d4f823593fbde01560c65250bbc01ff9c1422eab54083c9929339bd",
+      "bytes": 15805
+    },
+    {
+      "path": ".agents/config/agent_registry.yaml",
+      "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+      "bytes": 165544
+    },
+    {
+      "path": ".agents/state/project_state.json",
+      "sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+      "bytes": 6065348
+    },
+    {
+      "path": "research/implementation_spec.md",
+      "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+      "bytes": 18495
+    },
+    {
+      "path": "research/temporal_reconstruction.md",
+      "sha256": "8d1df75ad9887ad794d73ebefac0631dd5987bbda2bfe6b1ea331e2c8143d13b",
+      "bytes": 18918
+    },
+    {
+      "path": "research/flow_antialiasing.md",
+      "sha256": "ce109884ef487dcdcf05405a0b36c226cb25da6e4fe082b6bfd4c7ea033267ed",
+      "bytes": 18129
+    },
+    {
+      "path": "research/hdr_depth.md",
+      "sha256": "f415774b0aae9fa60fa2da49365dd03e4b728da66f4945089b0cd3f7d6d18e17",
+      "bytes": 17938
+    },
+    {
+      "path": "configs/research/experiment_matrix.json",
+      "sha256": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+      "bytes": 33066
+    },
+    {
+      "path": "src/repixel/data/synthetic.py",
+      "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "bytes": 24889
+    },
+    {
+      "path": "tests/test_synthetic_data.py",
+      "sha256": "35f2f2fb588d4c215dca783578990d4ad44df46d08cd23c0ca4718f9279c61b1",
+      "bytes": 20142
+    },
+    {
+      "path": "src/repixel/training/checkpoint.py",
+      "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4",
+      "bytes": 24038
+    },
+    {
+      "path": "training/train_spatial.py",
+      "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae",
+      "bytes": 34099
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "9cf92aa7d79102ab142301bd0caf20ebda03c04f71993cb185ffb5c1aa7217aa",
+      "bytes": 2508
+    },
+    {
+      "path": "runtime/src/image_buffer.cpp",
+      "sha256": "c67ca42f1d82a5f9aca150051a00b6011c461b2e8bc0d2b74a0ea1e3d825a855",
+      "bytes": 2788
+    },
+    {
+      "path": "sdk/include/repixel/repixel.h",
+      "sha256": "3343b811732586424559291c3a145547ebbb50ae9be092ac9ddf1178bf8353d7",
+      "bytes": 2290
+    },
+    {
+      "path": "sdk/README.md",
+      "sha256": "ec16b0e6612df6679bd3c021a5976f80dd7915197b7ccc862c4ea9c21a580ca0",
+      "bytes": 2062
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "sha256": "b3ef05f091e8659d740b91a3f55dccc5e52da12a2f24ad2dd51525d46acd36e9",
+      "bytes": 2203
+    },
+    {
+      "path": ".github/workflows/python.yml",
+      "sha256": "71ce2a327d4402186c3d671e70b7e5afb69260e1e63e54e03c5f3ebd5a000797",
+      "bytes": 4457
+    },
+    {
+      "path": ".agents/reports/benchmarks/environment-software-vulkan.json",
+      "sha256": "ed1e6b46dc6879ee6824b034dc1208225b6aaae7483b9e1ce1e877613a589288",
+      "bytes": 18862
+    }
+  ],
+  "observed_state": {
+    "revision": 118,
+    "accepted_assignments": 48,
+    "current_wave": 5,
+    "running_assignment": "A049",
+    "pending_assignment_range": "A050-A100",
+    "note": "This is the inspected snapshot, not a statement about subsequent concurrent publication."
+  },
+  "findings": [
+    {
+      "id": "IF-01",
+      "severity": "integration_blocker",
+      "finding": "Canonical temporal motion is backward jitter-free normalized UV, not raw pixel displacement. The accepted implementation specification and generate_sequence backward_uv agree.",
+      "sources": [
+        "research/implementation_spec.md",
+        "research/temporal_reconstruction.md",
+        "src/repixel/data/synthetic.py"
+      ],
+      "action": "Freeze backward_uv at every shared interface. Support explicitly tagged pixel adapters using producer extents; do not silently replace the accepted convention."
+    },
+    {
+      "id": "IF-02",
+      "severity": "integration_blocker",
+      "finding": "Current-image reconstruction, accumulated output-history lookup, and raw previous-frame lookup require distinct jitter formulas. Temporal support must reject any nonzero-weight out-of-bounds tap; current-image interpolation replicates borders.",
+      "sources": [
+        "research/temporal_reconstruction.md"
+      ],
+      "action": "Expose separate current and history sampling APIs; test exact last centers, singleton axes, positive-weight outside taps and double-jitter errors."
+    },
+    {
+      "id": "IF-03",
+      "severity": "integration_blocker",
+      "finding": "Depth rejection must compare old history depth with current surface predicted previous-view depth, in positive axial meters. Current z cannot replace z_pred_prev_m.",
+      "sources": [
+        "research/implementation_spec.md",
+        "research/hdr_depth.md",
+        "src/repixel/data/synthetic.py"
+      ],
+      "action": "Carry z_current_m, z_pred_prev_m, surface_id and validity separately. Never interpolate geometry labels across surfaces or average depth before tap rejection."
+    },
+    {
+      "id": "IF-04",
+      "severity": "integration_blocker",
+      "finding": "Existing temporal fixtures use SyntheticTemporal-LinearSDR-v1 analytic point samples, while the spatial trainer requires ReplicateResidual-SDR-v1 exact-box-mean pairs.",
+      "sources": [
+        "src/repixel/data/synthetic.py",
+        "training/train_spatial.py"
+      ],
+      "action": "A059 needs a distinct temporal recipe and data adapter with source identity; reuse checkpoint/engine primitives only where their contracts hold. Do not relabel temporal samples to pass spatial checks."
+    },
+    {
+      "id": "IF-05",
+      "severity": "scope_coordination_required",
+      "finding": "Native runtime root CMake currently builds image_buffer.cpp only, without runtime/sdk/renderer subdirectories. A061 owns runtime/CMakeLists.txt but cannot alone make new code reachable in the existing root build.",
+      "sources": [
+        "CMakeLists.txt",
+        ".agents/config/agent_registry.yaml"
+      ],
+      "action": "Coordinator owns root CMake integration; preserve existing RePixel::runtime target, installed config and C validation tests. Add each actual native source/test explicitly and bounded optional Vulkan configuration."
+    },
+    {
+      "id": "IF-06",
+      "severity": "scope_coordination_required",
+      "finding": "A065 has shader and test scopes but no reusable compute dispatch implementation; A074-A078 have implementation files without public interface headers.",
+      "sources": [
+        ".agents/config/agent_registry.yaml"
+      ],
+      "action": "Before dispatch, approve narrowly assigned reusable headers/sources and record scope additions. Avoid Vulkan implementations that exist only in tests and .cpp inclusion as an integration strategy."
+    },
+    {
+      "id": "IF-07",
+      "severity": "compatibility_risk",
+      "finding": "Existing ABI1 header is sdk/include/repixel/repixel.h; A072 registry names sdk/include/repixel.h. Existing capability structs are returned by value and cannot safely grow while preserving ABI1.",
+      "sources": [
+        "sdk/include/repixel/repixel.h",
+        "sdk/README.md",
+        ".agents/config/agent_registry.yaml"
+      ],
+      "action": "Keep ABI1 struct layouts and symbols. Make new top-level header include the old header and introduce distinct size/version-tagged v2 create/reconstruct/capability structures, or coordinate a deliberate ABI version break. Never duplicate conflicting definitions."
+    },
+    {
+      "id": "IF-08",
+      "severity": "evidence_boundary",
+      "finding": "The inherited software Vulkan receipt covers enumeration only, with workspace-specific paths. It does not establish a logical device, buffers, shader execution, model inference, GPU acceleration or current-session readiness.",
+      "sources": [
+        "HANDOFF.md",
+        ".agents/reports/benchmarks/environment-software-vulkan.json"
+      ],
+      "action": "Use a new local environment receipt. A064/A065 require actual software-device resource/dispatch tests when available. Label device_type=CPU, software=true, and leave physical-GPU metrics unavailable."
+    },
+    {
+      "id": "IF-09",
+      "severity": "ci_gap",
+      "finding": "Native workflow does not trigger on renderer/** or examples/**; root build is current native coverage. Shader compilation occurs after native CTest and targets Vulkan1.1.",
+      "sources": [
+        ".github/workflows/native.yml"
+      ],
+      "action": "Coordinator updates relevant path filters/build options before Wave8. If dispatch tests consume SPIR-V, compile through CMake dependencies before CTest, not only in the later workflow step. Gate FP16 shader target/capability explicitly."
+    },
+    {
+      "id": "IF-10",
+      "severity": "evidence_boundary",
+      "finding": "Some assignments explicitly allow unavailable features; others require real implementations and measurements. Reporting unavailable hardware does not substitute for implemented buffers, shader compilation, CPU operators or actual training updates.",
+      "sources": [
+        ".agents/config/agent_registry.yaml"
+      ],
+      "action": "Use the per-assignment acceptance map below; keep unfulfilled assignments partial/blocked rather than reinterpret criteria."
+    }
+  ],
+  "temporal_contract": {
+    "proposal_status": "Recommended names and composition; numerical meanings preserve accepted research. Coordinator/owners must agree the concrete signatures before implementation. This report does not activate a protocol.",
+    "containers": {
+      "frame": "Existing in-memory FrameRecord-v1 from generate_sequence. Numerical primitives use unbatched CHW NumPy arrays; model boundary alone batches NCHW Torch tensors. Frame extents are (width,height), vectors and jitter are (x,y).",
+      "color": "Input lr float32 [3,H,W], finite [0,1], profile linear_srgb_d65_sdr_v1, exposure 1.0. hr reference [3,sH,sW]. Predictions/history remain finite but may exceed [0,1]; no silent clamp.",
+      "auxiliary": "backward_uv float32 [2,H,W]; z_current_m/z_pred_prev_m float32 [1,H,W]; surface_id int64 [1,H,W]; geometry_valid/correspondence_valid/photometric_compatible/reactive bool [1,H,W].",
+      "history": "HistoryState stores owned snapshots: color [3,OH,OW], valid bool [1,OH,OW], age integer [1,OH,OW] in 1..8 on valid pixels, selected z_current_m and surface_id on the output grid, plus sequence/frame/protocol/profile/render/output/viewport/projection identity. No hidden global history or shared storage across sequences.",
+      "warp_result": "HistoryWarp returns color, all-support-valid mask, minimum contributing age, gathered tap depths/IDs or their all-tap rejection result, and reason masks. Invalid entries are filled with a documented finite sentinel and validity false; numerical zero is never validity.",
+      "step_result": "TemporalResult returns prediction, owned next HistoryState, confidence/weight image, separate validity/rejection masks, reset reasons and actual protocol identity."
+    },
+    "coordinates": {
+      "output_uv": "u=(p+0.5)/O_current",
+      "current_array": "q_current=R_current*u-J_current-0.5; bilinear color with replicated taps",
+      "owner_raw_index": "k=clamp(floor(q_current+0.5),0,R_current-1); same k for all motion/depth/ID/mask fields",
+      "history_array": "q_history=O_previous*(u+backward_uv_at_k)-0.5; no additional jitter",
+      "raw_previous_array": "q_raw=R_previous*((p+0.5+J_current)/R_current+backward_uv)-J_previous-0.5",
+      "raw_pixels_adapter": "Backward jitter-free pixel motion / declared current raw extent. For unequal dimensions and raw endpoint differences, normalize endpoints separately.",
+      "raw_observed_flow_adapter": "At equal extents, d=(observed_backward_pixel_flow-J_current+J_previous)/R. Forward flow cannot be inverted by pointwise negation.",
+      "history_support": "Every nonzero-weight bilinear tap must be in bounds before access. Zero-weight out-of-bounds neighbors are not accessed. No clamp/wrap/partial-footprint renormalization. Floating-coordinate tolerance requires separate evidence and may not silently enlarge support."
+    },
+    "hard_validity": [
+      "current RGB/metadata valid; reject invalid frame without committing state",
+      "history identity compatible or reset before reuse",
+      "finite motion plus explicit geometry/correspondence/photometric masks and nonreactive current owner",
+      "all positive-weight taps in bounds, finite, valid, age>0 and same surface ID",
+      "all tap depths satisfy abs(z_history-z_pred_prev)<=max(0.001,0.01*z_pred_prev), with both finite and positive"
+    ],
+    "accumulation": "n=min(min(nonzero_tap_ages)+1,8), weight=(n-1)/n. Invalid/reactive/reset history: weight=0, age=1, output=current reconstruction. Confidence is this explicit control/diagnostic, never a calibrated probability. Store current selected depth/ID without temporal averaging.",
+    "reset_rules": [
+      "first frame",
+      "explicit reset/cut/teleport",
+      "sequence or batch-member identity change",
+      "nonconsecutive frame or missing previous transform",
+      "render/output/viewport size/origin or scale/aspect change",
+      "projection/FOV discontinuity",
+      "history format/profile/reference-scale change",
+      "device/context recreation"
+    ],
+    "nonreset_rules": [
+      "ordinary motion represented by valid correspondence",
+      "valid jitter-sequence offset changes"
+    ],
+    "hdr_boundary": "SDR fixtures require E=1. A076 may implement a distinct signed HDR adapter: I=E*L and canonical history L=I/E; no extra E_current/E_previous multiplication. Profile/reference-scale change resets; exposure-only changes under verified normalization need not reset. HDR-to-SDR neural inference remains unsupported unless separately validated.",
+    "suggested_signatures": [
+      {
+        "owner": "A051",
+        "module": "state.py",
+        "api": [
+          "validate_frame(frame) -> validated frame metadata/arrays",
+          "history_compatibility(history, frame) -> list[str] reset reasons",
+          "commit_history(frame, color, valid, age, depth, surface_id) -> owned HistoryState"
+        ],
+        "notes": "Use state.py as shared lightweight contracts owner. Do not depend on yet-unimplemented model modules. Reject invalid mutation atomically; copying into state prevents caller mutation poisoning."
+      },
+      {
+        "owner": "A051",
+        "module": "accumulation.py",
+        "api": [
+          "accumulate(current_chw, warped_history_chw, accepted_1hw, previous_min_age_1hw, *, max_age=8) -> (color, age, weight)"
+        ],
+        "notes": "Pure array operation; no sampling, motion conversion, manifest writes or model mutation."
+      },
+      {
+        "owner": "A052",
+        "module": "reprojection.py",
+        "api": [
+          "current_coordinates(render_extent, output_extent, jitter_xy) -> [2,OH,OW]",
+          "select_current_auxiliary(frame, coordinates) -> owner-aligned fields",
+          "reproject_history(history, backward_uv_output, output_extent) -> HistoryWarp",
+          "raw_previous_coordinates(backward_uv, render_extent, previous_render_extent, jitter_xy, previous_jitter_xy) -> [2,H,W]"
+        ],
+        "notes": "Keep support validity separate from depth/identity acceptance so A054 can inspect every weighted tap. Zero-weight taps never read. Helpers can be used by CPU temporal reference and metrics."
+      },
+      {
+        "owner": "A053",
+        "module": "optical_flow.py",
+        "api": [
+          "flow_availability(provider=None, weights=None) -> capability/reason",
+          "estimate_backward_flow(current, previous, *, provider, metadata) -> flow, validity, confidence diagnostics"
+        ],
+        "notes": "Provider injected; no implicit downloads. Explicit missing capability is permitted by A053. Analytic truth or a mock is an adapter test, never a measured estimator. Low confidence rejects reuse."
+      },
+      {
+        "owner": "A054",
+        "module": "rejection.py",
+        "api": [
+          "reject_history(history_taps, current_owner, *, absolute_depth_m=0.001, relative_depth=0.01) -> accepted mask, reason masks"
+        ],
+        "notes": "Must operate before interpolated depths could hide a wrong surface. Missing predicted depth is spatial fallback."
+      },
+      {
+        "owner": "A055",
+        "module": "ghosting.py",
+        "api": [
+          "clip_history(current_chw, history_chw, accepted_1hw, *, mode=\"none\"|\"minmax3x3\") -> clipped history, correction diagnostics"
+        ],
+        "notes": "Separate named optional ablation; hard rejection remains authoritative and baseline remains unclipped. Report both stale-trail reduction and legitimate-detail loss."
+      },
+      {
+        "owner": "A056",
+        "module": "jitter.py / antialiasing.py",
+        "api": [
+          "jitter_sequence(count, *, period, seed_or_index) -> bounded offsets in [-0.5,0.5)",
+          "resolve_temporal(frame, history, *, options) -> TemporalResult"
+        ],
+        "notes": "Compose A051/A052/A054 through agreed signatures or injected callables. Final integration A059 uses the same reference. Raw and output-history paths must have separate tests."
+      },
+      {
+        "owner": "A057",
+        "module": "models/temporal/reconstruction.py",
+        "api": [
+          "default_config(scale=2) -> full JSON",
+          "build_model(config) -> TemporalReconstruction",
+          "forward(current_nchw, aligned_history_nchw, accepted_n1hw, depth_current_n1hw) -> prediction"
+        ],
+        "notes": "Start explicitly 2x, CPU FP32, bounded geometry, distinct architecture/protocol, no hidden persistent state. History is already warped/validated; mask rejected history before features and gate temporal contribution at the output so invalid history cannot leak. No-history and all-rejected paths agree. Trainable paths require nonzero-weight gradient tests beyond zero-initialized head. Stateful sequence manager remains outside nn.Module."
+      },
+      {
+        "owner": "A058",
+        "module": "temporal_metrics.py / temporal_sequences.py",
+        "api": [
+          "evaluate_sequence(reference, prediction, *, oracle_motion, oracle_masks, fps, protocol) -> metrics with counts/availability",
+          "make_sequence_fixture(spec) -> frames + immutable source identity"
+        ],
+        "notes": "Whole-frame, disocclusion and fixed oracle-mask motion-compensated errors; stable control/injected flicker/trails. Never let each method choose its evaluation mask. Empty denominator => unavailable/null, not zero."
+      },
+      {
+        "owner": "A059",
+        "module": "training/train_temporal.py / inference/temporal.py",
+        "api": [
+          "run_training(config, manifest, *, data_root, expected_hashes, tracking_dir, resume_checkpoint=None, stop_requested=None) -> run receipt",
+          "TemporalPredictor.step(frame) -> TemporalResult"
+        ],
+        "notes": "Distinct temporal recipe with source-disjoint sequence splits. Reuse atomic pickle-free checkpoint/tracker. Freeze sequence/frame cursor semantics and whether history is serialized or deterministically replayed; checkpoint only committed update/frame boundaries. Demonstrate real updates and uninterrupted/resumed parameter + next-output equality. Test reset/resize/cut/invalid history through actual composition."
+      }
+    ]
+  },
+  "native_interfaces": {
+    "proposal_status": "Interface guidance only; exact declarations require coordinated scopes before owners begin.",
+    "cpu": "A061 owns namespace repixel, explicit Status/error result, bounded TensorShape(N,C,H,W), owned FP32 tensor storage and borrowing const views. Check overflow and limits before allocation. Operators: replicate-pad 3x3 cross-correlation, bias, ReLU, add/scaled residual, exact pixel shuffle, half-pixel bilinear. Support only declared stride/dilation/groups/kernel combinations; reject unknown ops rather than substitute. Caller-owned graph/weights with immutable config identity can demonstrate CPU neural execution; no acquired-weight loader is implied.",
+    "capability": "A063 owns descriptive VulkanCapabilities with loader/device/compute queue/API/features/limits/device_type/driver identity and reason codes (absent_loader, no_device, missing_required_feature, usable_compute). Availability of a physicalDevice does not mean a RePixel backend exists. Keep software CPU device and physical GPU classification explicit.",
+    "resource_ownership": "A064 owns a single move-only VulkanDeviceSession and move-only Buffer (device lifetime retained through every buffer/submission). Bound allocations, validate offsets/sizes and queue ownership; explicit host flush/invalidate for noncoherent memory. Creation failure must unwind prior resources. Do not use free-standing raw handles with unspecified destruction responsibility.",
+    "compute": "A065 should expose reusable dispatch/session APIs in added compute.hpp/compute.cpp; host/shader descriptor bindings, std430 scalar FP32 layout, push-constant shapes/strides and guard conditions must be one documented contract. Record required features and shader hash. CPU reference comparison uses nonmultiple dispatch counts and asymmetric/nonzero values.",
+    "precision": "A066 defines storage versus arithmetic precision separately, requires actual device feature bits before FP16, and retains explicit FP32 fallback reason. CPU cast/quantization error measurements are not GPU FP16 arithmetic or latency evidence.",
+    "fusion": "A067 consumes the same operator descriptors as A061/A065; fuse only whitelisted Conv+bias+activation graphs with identical padding/order. Keep unfused oracle and explicit numerical tolerance; no speed claim without matched measurement.",
+    "execution": "A068 submit returns an owned Submission token with monotonically identified sequence, completion/failure/cancel-requested state and wait(timeout). A submission owns buffers until fence completion; cancellation stops new work but does not free in-flight Vulkan resources. Bound pending count and drain during shutdown; timeout never means safe-to-reuse.",
+    "sdk": "Preserve ABI1. Add version/struct_size-tagged descriptors, explicit input/output pointer capacity/stride/format/profile, opaque context and status-returning create/reconstruct/destroy. Distinguish requested backend, effective backend, fallback reason and unsupported model. Borrowed caller buffers remain live for the documented synchronous call or until an explicit submission token completes. C++ wrapper is move-only RAII over the actual C API.",
+    "renderer": "A074 owns public render-target validation header; A075 motion/depth descriptor header; A076 public HDR header; A077 scheduling/dynamic resolution headers; A078 quality/debug header. A071 consumes them after integration or declares initially available minimal modes. Debug views must use real diagnostics or display unavailable. Headless/offscreen output can be tested independently, but interactive/display claims require an observed presentation path.",
+    "build": "Keep one runtime target plus optional Vulkan support and one install/export namespace. Root owns root CMake/CI integration; assigned runtime/sdk/renderer CMake files attach scoped sources and tests. Compile SPIR-V as a build prerequisite of dispatch tests; otherwise existing workflow order would run tests before compiling shaders."
+  },
+  "recommended_scope_additions": [
+    {
+      "owner": "coordinator",
+      "paths": [
+        "CMakeLists.txt",
+        ".github/workflows/native.yml",
+        ".github/workflows/python.yml"
+      ],
+      "reason": "Connect actual sources/tests/install surfaces and relevant CI path filters; preserve Ubuntu-only/no automatic physical-GPU jobs."
+    },
+    {
+      "owner": "A065",
+      "paths": [
+        "runtime/include/repixel/compute.hpp",
+        "runtime/src/compute.cpp"
+      ],
+      "reason": "Reusable Vulkan dispatcher consumed by runtime benchmarks/renderer instead of test-only execution."
+    },
+    {
+      "owner": "A074",
+      "paths": [
+        "renderer/include/repixel/render_targets.hpp"
+      ],
+      "reason": "Published C++ implementation interface for render-target validation; C ABI stays in assigned SDK header."
+    },
+    {
+      "owner": "A076",
+      "paths": [
+        "renderer/include/repixel/hdr.hpp"
+      ],
+      "reason": "Share explicit HDR normalization/output-domain API and tests."
+    },
+    {
+      "owner": "A077",
+      "paths": [
+        "renderer/include/repixel/frame_scheduler.hpp",
+        "renderer/include/repixel/dynamic_resolution.hpp"
+      ],
+      "reason": "Share frame ticket/completion and bounded-resolution interfaces without including .cpp files."
+    },
+    {
+      "owner": "A078",
+      "paths": [
+        "renderer/include/repixel/debug_views.hpp",
+        "renderer/include/repixel/quality_modes.hpp"
+      ],
+      "reason": "Share real diagnostic surfaces/mode contracts with demo."
+    },
+    {
+      "owner": "coordinator_or_A072",
+      "paths": [
+        "sdk/include/repixel/repixel.h",
+        "sdk/README.md"
+      ],
+      "reason": "Only if the chosen ABI migration actually requires editing existing interface; otherwise retain old ABI and add the assigned top-level wrapper."
+    }
+  ],
+  "assignment_acceptance_boundaries": [
+    {
+      "assignments": "A049-A050",
+      "minimum": "Compare measured candidates on identical split/budget/hardware; disclose mismatch, uncertainty and rejected promotion. Independent audit must see complete A049 evidence; preserving existing selected model is a valid recommendation when gains are unsupported."
+    },
+    {
+      "assignments": "A051-A052/A054-A056/A058",
+      "minimum": "Executable CPU numerical primitives, analytic controls and positive/negative/reset cases. Report deterministic temporal tradeoffs, not useful neural quality."
+    },
+    {
+      "assignments": "A053",
+      "minimum": "Optional licensed adapter with no implicit downloads; translation errors measured for an actually available estimator, otherwise explicit unavailable capability as allowed by the criterion."
+    },
+    {
+      "assignments": "A057-A059",
+      "minimum": "Actual 2x trainable forward/backward, composed state transitions, optimizer updates and checkpoint continuation. Merely writing configs, stubs or mock training cannot pass."
+    },
+    {
+      "assignments": "A060",
+      "minimum": "Independent actual motion/disocclusion/jitter/exposure-failure tests and explicit representative-scene limits."
+    },
+    {
+      "assignments": "A061",
+      "minimum": "Actual native operator numeric/ownership/error tests and Ubuntu build evidence; local Debian success alone does not prove Ubuntu."
+    },
+    {
+      "assignments": "A062",
+      "minimum": "Metadata/config/shape contract plus actual parity if ONNX dependencies are available; optional parity remains blocked otherwise. No ONNX or Vulkan backend claim from exported metadata alone."
+    },
+    {
+      "assignments": "A063",
+      "minimum": "Real capability probe plus absent-loader/no-device/missing-feature outcomes; injected negative tests separate from observed devices."
+    },
+    {
+      "assignments": "A064-A065",
+      "minimum": "Real bounded Vulkan resources/transfers and compiled shader dispatch parity on available software CPU device. Mock handles alone do not satisfy a Vulkan implementation. Explicit unsupported branch if unavailable leaves missing implementation evidence blocked."
+    },
+    {
+      "assignments": "A066",
+      "minimum": "Feature-gated FP16 paths and real CPU quantization errors; distinguish storage estimates, GPU availability and measured latency."
+    },
+    {
+      "assignments": "A067-A068",
+      "minimum": "Real fusion parity and bounded asynchronous resource lifetimes/completion tests, including failures and cancellations."
+    },
+    {
+      "assignments": "A069-A070",
+      "minimum": "Repeatable actual native/software dispatch receipts with driver/precision/warmup/synchronization/samples; physical GPU unavailable recorded honestly and operator matrix supported by code/tests."
+    },
+    {
+      "assignments": "A071-A080",
+      "minimum": "Buildable/runnable Linux demo, real versioned C/C++ client behavior and contracts. Supported headless/software paths may be bounded explicitly; interactive/visual claims require observed rendering."
+    },
+    {
+      "assignments": "A081-A088",
+      "minimum": "Controlled actual latency/CPU timing, regression and stress controls, sanitizer execution. Missing GPU counters explicitly unavailable. Shader optimizations require comparable device timing for every claimed improvement; without improvement evidence leave optimization disabled rather than claiming speedup."
+    },
+    {
+      "assignments": "A089-A090",
+      "minimum": "Immutable aggregation with source/dataset/hardware identities and independent classification; incomparable protocols never rank together."
+    },
+    {
+      "assignments": "A091-A100",
+      "minimum": "Source-bound independent audits and reproducibility, honest subsystem maturity, complete original-task classification, and 100 proposed next tasks which remain unstarted. Completion of audits does not promote implementation claims automatically."
+    }
+  ],
+  "suggested_dispatch_order": {
+    "wave6": [
+      [
+        "A051",
+        "A052",
+        "A053"
+      ],
+      [
+        "A054",
+        "A055",
+        "A058"
+      ],
+      [
+        "A056",
+        "A057"
+      ],
+      [
+        "A059"
+      ],
+      [
+        "A060"
+      ]
+    ],
+    "wave7": [
+      [
+        "A061",
+        "A063",
+        "A062"
+      ],
+      [
+        "A064",
+        "A066"
+      ],
+      [
+        "A065",
+        "A068"
+      ],
+      [
+        "A067"
+      ],
+      [
+        "A069"
+      ],
+      [
+        "A070"
+      ]
+    ],
+    "wave8": [
+      [
+        "A072",
+        "A074",
+        "A075"
+      ],
+      [
+        "A073",
+        "A076",
+        "A077"
+      ],
+      [
+        "A078",
+        "A071"
+      ],
+      [
+        "A079"
+      ],
+      [
+        "A080"
+      ]
+    ],
+    "note": "These are integration-aware suggestions within the unchanged per-wave DAG. No next-wave task may start before its own full/concise handoff, contexts and independent transition approval. Concurrency never exceeds three. No assignment is dispatched by this report."
+  },
+  "verification": [
+    {
+      "command": "PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_synthetic_data.py' -v",
+      "outcome": "passed",
+      "tests": 23,
+      "test_runner_seconds": 0.101,
+      "scope": "Existing synthetic generation/manifests only; no temporal reconstruction exists at inspected source."
+    },
+    {
+      "command": "Read registry/state and compare first-eight dependency rows for Waves 5-10 with all previous-wave tasks",
+      "outcome": "Each checked wave has eight prior-wave-gated component tasks, ninth integrating first eight, tenth auditing first nine. State revision118 has48 completed and A049 running."
+    },
+    {
+      "command": "Inspect root CMake and old/new SDK header paths",
+      "outcome": "No add_subdirectory in root CMake; old ABI header exists, planned new top-level header absent."
+    }
+  ],
+  "limitations": [
+    "No new temporal/runtime/SDK implementation or pending assignment acceptance.",
+    "Only existing 23 synthetic tests rerun; no model training, ONNX export, native build, Vulkan execution, display or hardware benchmark performed by this review.",
+    "Software Vulkan receipt is inherited evidence, not reproduced in this review.",
+    "Suggested names/scopes are proposals requiring coordinator ownership and existing evidence/review machinery; no criteria or policies are relaxed.",
+    "No representative rendered-scene quality, game integration or production claim."
+  ]
+}

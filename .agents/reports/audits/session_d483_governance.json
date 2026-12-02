@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "reviewer": "review01_governance_d483",
+  "reviewer_execution_identity": "/root/review01_governance",
+  "execution_kind": "independent_agent",
+  "role": "Independent continuation governance and evidence-integrity review; this is a support worker, not a new original campaign assignment.",
+  "reviewed_at": "2026-12-02T03:58:53.930985+00:00",
+  "base_commit": "a543125a58e2df88fd221fe88091fc9febc1ac22",
+  "status": "completed",
+  "decision": "Existing 48-assignment acceptance and Wave4-to-Wave5 context evidence pass the inspected governance checks. Continue A049 under its existing active attempt with explicit contributor attribution and remote reconciliation. A050 remains gated on A049; Wave6 remains gated on both acceptance and independent Wave5 transition review.",
+  "canonical_observation": {
+    "revision": 118,
+    "status": "running",
+    "accepted_assignments": 48,
+    "accepted_range": "A001-A048",
+    "running": "A049",
+    "pending": 51,
+    "ready_assignments": [],
+    "state_sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+    "state_unchanged_by_review": true
+  },
+  "current_gates": [
+    "A049 has one externally attested independent-agent attempt starting 2026-12-02T03:38:39.702191+00:00, no submitted report, and no local-process reservation. This record alone cannot prove whether its original worker remains alive.",
+    "A050 requires A049 acceptance. Every Wave6 assignment also depends on all Wave5 tasks. The current Wave5 handoff is blocked by missing A049/A050 reports, tests and reviews.",
+    "Source-bound Wave4 transition approval and all ten Wave5 contexts are present and valid at this source. Scheduler promotion checks prior task acceptance; it does not read the separate transition audit, so the coordinator must enforce that additional operational gate.",
+    "Accepted reports are immutable. The normal record-report CLI rejects changes to already accepted tasks. Make later corrections in separate reviewed source/evidence records; retain historical accepted snapshots."
+  ],
+  "active_attempt_support": {
+    "permitted_by_observed_contract": "No inspected state/schema rule binds an external attempt to one collaboration worker ID or prohibits additional support contributors. Numeric agent_id identifies the registered assignment, while execution_kind records actual independent versus sequential work.",
+    "required_attribution": [
+      "Record each genuine spawned support worker in a new session dispatch ledger with observed spawn time and scope.",
+      "Retain original A049 start event and attempt count; do not issue start, next --claim or import for the same active attempt.",
+      "Eventual A049 report must explicitly identify actual contributing worker identities, source commits and commands; original worker outcome stays unknown until reconciled.",
+      "Count one assignment attempt separately from the additional actual support worker. Do not assign the original start timestamp to the new contributor.",
+      "Use a reviewer independent of all contributing authors and reconcile newer remote A049 reports/source before accepting or publishing."
+    ],
+    "limits": "This permits support of the existing active attempt; it is not approval to falsely declare a stopped worker or erase/restart its history. A genuine terminated/replaced attempt needs an explicitly reviewed recovery transaction and a new counted attempt."
+  },
+  "recovery_warnings": [
+    "An already-started external attempt cannot be started again. recover-local is only for an existing local run/reservation and does not apply to A049.",
+    "The terminate CLI ends the whole campaign and subsequently prevents report ingestion; it is not a task-only recovery command.",
+    "External worker attestations have no automatic enforced timeout. Local run-local commands have actual bounded process supervision. Elapsed time alone does not authorize ownership reclamation.",
+    "Each checkout has its own state lock. Independent clones are not synchronized by flock; reconcile remote main before publication and use expected-head, non-force ref updates. Never replace newer accepted canonical state with the earlier clone."
+  ],
+  "resource_observation": {
+    "clock_started": {
+      "boot_id": "ed8d93f0-b0b7-4b1d-9455-c2a1b6567e02",
+      "monotonic_seconds": 4291.572965538,
+      "wall_seconds": 1796158816.5614464
+    },
+    "max_campaign_wall_seconds": 43200,
+    "deadline_utc": "2026-12-02T09:00:16.561446+00:00",
+    "max_owned_local_compute_seconds": 14400,
+    "max_concurrent_agents": 3,
+    "max_attempts_per_task": 2,
+    "api_and_gpu_allowances": 0,
+    "coverage": "Owned-local command ledger has zero settlements; manual/external/session work and this review are not measured by it. Zero is not zero total resource use.",
+    "migration_requirement": "Current migration implementation permits only wall/owned-command extensions and hard-caps them at 43200/14400, already reached by policy. Any further bounded extension requires a separately versioned implementation and proposal, passing tests, independent exact-source review, a paused campaign without active assignments/reservations, a current revision lease, and preserved original clock/history/accounting. The renewed user request authorizes continuation, not paid services or GPU training."
+  },
+  "recommended_assignment_sequence": [
+    "Synchronize remote main and inspect current status/audit before allocation. Preserve remote accepted work. Use detached scoped worktrees only.",
+    "For a genuinely pending dependency-ready assignment: python3 .agents/orchestration/orchestrator.py next --state-dir .agents/state --claim --task-id A0NN; spawn actual worker; then python3 .agents/orchestration/orchestrator.py start --state-dir .agents/state --task-id A0NN --execution-kind independent_agent. A direct start can also claim; do not execute both after start.",
+    "Validate scope against actual worker base/head with python3 scripts/validate_scope.py A0NN BASE_SHA WORKER_SHA. Validate report schema, exact renderer output, acceptance criteria and targeted tests independently. Record non-timing and timing evidence separately.",
+    "Bind review to orchestrator.digest(report), exact implementation/test/config source hashes and actual independent commands. Include status=approved/rejected, distinct reviewer, evidence strings and tests_passed. Findings and capability limits remain explicit.",
+    "For existing running A049, record the real report without import: python3 .agents/orchestration/orchestrator.py record-report --state-dir .agents/state --task-id A049 --report .agents/reports/agents/049.json --review-file .agents/reports/audits/REVIEW_FILE.json. Other newly allocated tasks use their own identifiers.",
+    "After an authored-completed report is already recorded, independent review can be ingested with record-report --task-id A0NN --review-file PATH. No additional report submission is needed if its exact bytes are unchanged.",
+    "Run orchestrator audit, export current derived views with export-state --output-dir .agents/state, and integrate reviewed scoped commits into local main. Before publishing, recheck remote head, preserve concurrent work, and bind exact Git tree/public commit to the source-specific review. Do not silently reattribute old tests to new code."
+  ],
+  "recommended_wave_sequence": [
+    "Wait for ten evidenced independent acceptances. Call wave_manager.require_wave_complete(root,wave) and stop if it reports blockers; write_handoff only prepares evidence, never approves the next wave.",
+    "Archive the exact canonical state as wave_NN_state.json, retain full wave_NN.json/md, and create a complete concise wave_NN_context.json/md with hashes to the full archive, source state, contracts, limits, evidence and next tasks.",
+    "Use context_builder.build_context(root,task,files=[\"AGENTS.md\"],prior_handoff=\".agents/reports/handoffs/wave_NN_context.json\") for all ten next-wave assignments. Preserve 32768-byte/8000-estimated-token caps and require complete AGENTS/prior handoff without truncation.",
+    "Have an independent reviewer validate the source state, all report/review hashes, archive bindings, complete contexts, actual build/tests and unresolved limits. Commit that source-bound wave transition approval before next-wave dispatch.",
+    "Acceptance, wave readiness, transition approval, actual agent spawning and maturity are separate counts/states. Keep all distinct in status and dispatch records."
+  ],
+  "commands_executed": [
+    {
+      "command": "python3 -B -S -m unittest discover -s .agents/tests -q",
+      "exit_code": 0,
+      "result": "145 tests passed in 9.444 seconds"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tests -p test_continuation_policy.py -q",
+      "exit_code": 0,
+      "result": "5 tests passed in 0.054 seconds"
+    },
+    {
+      "command": "python3 -B -S scripts/validate_repository.py all",
+      "exit_code": 0,
+      "result": "passed=true, errors=[]"
+    },
+    {
+      "command": "python3 -B .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+      "exit_code": 0,
+      "result": "ok=true, issues=[], revision118, 48 accepted"
+    },
+    {
+      "command": "python3 -B .agents/orchestration/orchestrator.py next --state-dir .agents/state",
+      "exit_code": 0,
+      "result": "assignments=[], claimed=false, executed_agents=0"
+    },
+    {
+      "command": "git ls-remote origin refs/heads/main",
+      "exit_code": 0,
+      "result": "a543125a58e2df88fd221fe88091fc9febc1ac22"
+    },
+    {
+      "command": "python3 -B - with inline independent schema/snapshot/rendering/context/transition integrity verifier",
+      "exit_code": 0,
+      "result": "48 accepted reports match JSON Schema, current files, embedded snapshots, review digests and rendered Markdown; ten Wave5 contexts reproduce exactly with no required-content truncation; six Wave4 transition file bindings match hashes/lengths; canonical state unchanged."
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+      "bytes": 3932
+    },
+    {
+      "path": ".agents/state/project_state.json",
+      "sha256": "fdde5573690d44f45ad543e662a90635a2f8df86e4b29a29d6af3482a50e0daa",
+      "bytes": 6065348
+    },
+    {
+      "path": ".agents/config/agent_registry.yaml",
+      "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+      "bytes": 165544
+    },
+    {
+      "path": ".agents/config/system.yaml",
+      "sha256": "69984935884b08d33b7cf12fe19891b46e0c291ab44f5fdba735a7584d4a0d99",
+      "bytes": 3871
+    },
+    {
+      "path": ".agents/orchestration/orchestrator.py",
+      "sha256": "f87ea72b2d210149f0037018fb0312019e1dd37dc8deb03874fb8c2a0961f12a",
+      "bytes": 36513
+    },
+    {
+      "path": ".agents/orchestration/state_store.py",
+      "sha256": "b11e85e43cafc6f6f70a0aa506d6ee897b7ab105110682a01b3fa4c56c2cfbca",
+      "bytes": 9247
+    },
+    {
+      "path": ".agents/orchestration/wave_manager.py",
+      "sha256": "a47d684e19c5bf07e8894af4174f96aa20f4cb84563d5bd64d2f88fbee52b832",
+      "bytes": 17233
+    },
+    {
+      "path": ".agents/orchestration/context_builder.py",
+      "sha256": "608177878d3801850b9760209acc6300c23738a349bcf43ba0b69f87ea19b31a",
+      "bytes": 9452
+    },
+    {
+      "path": ".agents/orchestration/budget_manager.py",
+      "sha256": "6a530da38bc82e085ecc4f8dbaef409351ad8badf32a2a2c78c7c9caabb3a8a8",
+      "bytes": 23937
+    },
+    {
+      "path": ".agents/orchestration/execution_adapter.py",
+      "sha256": "b589516d75b3b8134e52f8ae2e60ac34c0f65ca336a3916c92227c1ab9274130",
+      "bytes": 16789
+    },
+    {
+      "path": "scripts/migrate_continuation_policy.py",
+      "sha256": "6f2820b6ba3681b225ea5b1924ad0d502ce943e9b4202d320165a8a89cf8a2a0",
+      "bytes": 5634
+    },
+    {
+      "path": "scripts/report_assignment.py",
+      "sha256": "c41a9719b841acd8d414780b4ea76d03ea0fcf01e0fcfdfec5f9593ade05b9ac",
+      "bytes": 2536
+    },
+    {
+      "path": "scripts/validate_scope.py",
+      "sha256": "8bbb631751012c79aa5ca703c564e69fd777ac04e09271c964a296493d117f12",
+      "bytes": 3066
+    },
+    {
+      "path": ".agents/schemas/report.schema.json",
+      "sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027",
+      "bytes": 8949
+    },
+    {
+      "path": ".agents/reports/waves/04_audit.json",
+      "sha256": "71396d2aa366cb80917dadc86d84d210b9d34d1d6715c6739ae4c2362d282b7d",
+      "bytes": 17585
+    }
+  ],
+  "limitations": [
+    "This is governance and evidence-integrity review, not fresh neural-model, training, renderer, GPU or quality evaluation.",
+    "Historical report integrity does not independently prove every historical command ran. Review identities and external execution attestations are not cryptographically authenticated.",
+    "Remote observation is a point-in-time read. Another session may advance main after it.",
+    "No source code, policy, canonical state, assignment acceptance or existing accepted report was modified."
+  ]
+}
