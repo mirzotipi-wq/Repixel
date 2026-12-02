@@ -2,9 +2,9 @@
 
 ## Active continuation
 
-**49/100 assignments accepted.** A001–A049 have independent report-bound acceptance. The matched architecture comparison is now accepted after a separate reviewer reproduced all 28 trial rows and closed five receipt-validation gaps. A050 is auditing the complete Wave 5 evidence before the temporal wave can begin.
+**50/100 assignments accepted.** A001–A050 have independent report-bound acceptance. Wave 5 is complete at the assignment level. Its architecture audit reproduced retained numerical evidence and classified all seven candidates without promoting a model. The source-bound handoff and independent transition review govern the start of temporal reconstruction.
 
-This renewed request starts from 48 accepted assignments and plans **80 actual workers**: 52 assignment or continuation contributors and 28 review/support workers. Ten workers have actually been spawned so far. Dispatch, authored completion, independent acceptance and model promotion remain separate. The [current dispatch ledger](.agents/reports/dispatch/session_d483_80.json) records this session; earlier dispatch files retain their historical checkpoints.
+This renewed request starts from 48 accepted assignments and plans **80 actual workers**: 52 assignment or continuation contributors and 28 review/support workers. Twelve workers have actually been spawned so far. Dispatch, authored completion, independent acceptance and model promotion remain separate. The [current dispatch ledger](.agents/reports/dispatch/session_d483_80.json) records this session; earlier dispatch files retain their historical checkpoints.
 
 | Wave | State at this checkpoint | Scope |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ This renewed request starts from 48 accepted assignments and plans **80 actual w
 | 2: A011–A020 | Accepted, transition reviewed | Numerical, architecture, temporal and provenance research |
 | 3: A021–A030 | Ten accepted; transition independently approved | Data, CPU training, recovery and evidence |
 | 4: A031–A040 | Ten accepted; transition approved | Spatial models, interpolation and evaluation |
-| 5: A041–A050 | Nine accepted, A050 audit active | Advanced spatial candidates, objectives and evidence audit |
+| 5: A041–A050 | Ten accepted; transition review pending | Advanced spatial candidates, objectives and evidence audit |
 | 6–10: A051–A100 | Pending | Temporal models, runtime, renderer/SDK, robustness and final audits |
 
 ## Current capability
@@ -28,6 +28,8 @@ Checkpoint-backed inference validates the exact body snapshot, full model/run co
 A separate [private software Vulkan preparation](.agents/reports/benchmarks/environment-software-vulkan.json) successfully enumerated the Mesa lavapipe CPU device, reported as llvmpipe with LLVM 19.1.7, and a compute-capable queue family. No logical device, shader dispatch, model execution or physical GPU was tested. This is environment readiness for later bounded software-driver checks, with no GPU correctness or performance claim.
 
 ## Verification and evidence
+
+The [A050 audit](research/architecture_audit.json) independently checked the retained architecture receipts, all seven candidate classifications, numerical metrics, saved outputs and explicit promotion blocks. Root repeated its zero-update verifier successfully in 3.123 seconds after imports and accepted the exact report. The [acceptance record](.agents/reports/audits/session_d483_review_A050.json) separates this run from the author and support-worker checks. No selected architecture, weights or quality claim changed.
 
 The [fresh clean CPU baseline](.agents/reports/audits/session_d483_baseline48.json) passed **680 tests and 3,110 subtests**, with one explicit AF_UNIX tensor-sharing skip. Its source precedes A049. The [published preparation checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/09a96a3dabd19c10f57255dd704c02253e0dd884) also passed all three [Ubuntu CI jobs](https://github.com/mirzotipi-wq/Repixel/actions/runs/46806825920).
 
@@ -72,9 +74,9 @@ The [36-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/89
 
 ## Current gate and limits
 
-The independently approved Wave4 transition permits bounded Wave5 work. A041–A044 are accepted experimental candidates and A045 is an accepted corrected diagnostic loss study; the selected A037/A038 model factories remain unchanged. A046–A049 are accepted; A050 is performing the independent architecture audit. The following wave still requires its own complete source-bound handoff, contexts and independent transition approval.
+The independently approved Wave4 transition permits bounded Wave5 work. A041–A044 are accepted experimental candidates and A045 is an accepted corrected diagnostic loss study; the selected A037/A038 model factories remain unchanged. A046–A050 are accepted. The following wave still requires its complete source-bound handoff, contexts and independent transition approval.
 
-The existing continuation preserves the original clock and **43,200 total wall seconds**, **14,400 owned-local command seconds**, three-worker concurrency and unchanged context caps. API/GPU allowances remain zero. External/session usage is unknown; zero owned-local ledger entries do not mean zero session resource use. Experimental acceptance is separate from model promotion and production readiness.
+The independently reviewed renewal preserves the original clock and allows **86,400 total wall seconds**, **28,800 cumulative owned-local command seconds**, three-worker concurrency and unchanged context caps. The [exact proposal review](.agents/reports/audits/session_d483_continuation_final_review.json) binds activation to the paused 50-assignment boundary; canonical migration records preserve the prior policy and usage. API/GPU allowances remain zero. External/session usage is unknown; zero owned-local ledger entries do not mean zero session resource use. Experimental acceptance is separate from model promotion and production readiness.
 
 ## Maturity definitions
 

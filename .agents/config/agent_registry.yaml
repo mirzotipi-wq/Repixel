@@ -1261,7 +1261,9 @@
         "shaders/tensor_ops.comp",
         "runtime/tests/test_compute_fp32.cpp",
         ".agents/reports/agents/065.json",
-        ".agents/reports/agents/065.md"
+        ".agents/reports/agents/065.md",
+        "runtime/include/repixel/compute.hpp",
+        "runtime/src/compute.cpp"
       ],
       "measurable_objectives": [
         "Shaders compile and available-device outputs meet declared tolerances.",
@@ -1433,7 +1435,8 @@
         "renderer/src/render_targets.cpp",
         "sdk/tests/test_render_targets.cpp",
         ".agents/reports/agents/074.json",
-        ".agents/reports/agents/074.md"
+        ".agents/reports/agents/074.md",
+        "renderer/include/repixel/render_targets.hpp"
       ],
       "measurable_objectives": [
         "Tests reject incompatible formats, sizes and invalid handles.",
@@ -1471,7 +1474,8 @@
         "sdk/tests/test_hdr_contract.cpp",
         "docs/integration/hdr.md",
         ".agents/reports/agents/076.json",
-        ".agents/reports/agents/076.md"
+        ".agents/reports/agents/076.md",
+        "renderer/include/repixel/hdr.hpp"
       ],
       "measurable_objectives": [
         "Tests cover exposure changes, highlights, finite output and tone-mapping order.",
@@ -1490,7 +1494,9 @@
         "renderer/src/dynamic_resolution.cpp",
         "renderer/tests/test_frame_scheduler.cpp",
         ".agents/reports/agents/077.json",
-        ".agents/reports/agents/077.md"
+        ".agents/reports/agents/077.md",
+        "renderer/include/repixel/frame_scheduler.hpp",
+        "renderer/include/repixel/dynamic_resolution.hpp"
       ],
       "measurable_objectives": [
         "Tests cover inflight limits, resize, cuts and invalidation.",
@@ -1510,7 +1516,9 @@
         "configs/renderer/quality_modes.json",
         "renderer/tests/test_quality_modes.cpp",
         ".agents/reports/agents/078.json",
-        ".agents/reports/agents/078.md"
+        ".agents/reports/agents/078.md",
+        "renderer/include/repixel/debug_views.hpp",
+        "renderer/include/repixel/quality_modes.hpp"
       ],
       "measurable_objectives": [
         "Views identify motion, depth, history rejection, backend and unavailable inputs.",
@@ -4041,7 +4049,9 @@
         "shaders/tensor_ops.comp",
         "runtime/tests/test_compute_fp32.cpp",
         ".agents/reports/agents/065.json",
-        ".agents/reports/agents/065.md"
+        ".agents/reports/agents/065.md",
+        "runtime/include/repixel/compute.hpp",
+        "runtime/src/compute.cpp"
       ],
       "acceptance_criteria": [
         "Shaders compile and available-device outputs meet declared tolerances.",
@@ -4347,7 +4357,8 @@
         "renderer/src/render_targets.cpp",
         "sdk/tests/test_render_targets.cpp",
         ".agents/reports/agents/074.json",
-        ".agents/reports/agents/074.md"
+        ".agents/reports/agents/074.md",
+        "renderer/include/repixel/render_targets.hpp"
       ],
       "acceptance_criteria": [
         "Tests reject incompatible formats, sizes and invalid handles.",
@@ -4411,7 +4422,8 @@
         "sdk/tests/test_hdr_contract.cpp",
         "docs/integration/hdr.md",
         ".agents/reports/agents/076.json",
-        ".agents/reports/agents/076.md"
+        ".agents/reports/agents/076.md",
+        "renderer/include/repixel/hdr.hpp"
       ],
       "acceptance_criteria": [
         "Tests cover exposure changes, highlights, finite output and tone-mapping order.",
@@ -4443,7 +4455,9 @@
         "renderer/src/dynamic_resolution.cpp",
         "renderer/tests/test_frame_scheduler.cpp",
         ".agents/reports/agents/077.json",
-        ".agents/reports/agents/077.md"
+        ".agents/reports/agents/077.md",
+        "renderer/include/repixel/frame_scheduler.hpp",
+        "renderer/include/repixel/dynamic_resolution.hpp"
       ],
       "acceptance_criteria": [
         "Tests cover inflight limits, resize, cuts and invalidation.",
@@ -4476,7 +4490,9 @@
         "configs/renderer/quality_modes.json",
         "renderer/tests/test_quality_modes.cpp",
         ".agents/reports/agents/078.json",
-        ".agents/reports/agents/078.md"
+        ".agents/reports/agents/078.md",
+        "renderer/include/repixel/debug_views.hpp",
+        "renderer/include/repixel/quality_modes.hpp"
       ],
       "acceptance_criteria": [
         "Views identify motion, depth, history rejection, backend and unavailable inputs.",

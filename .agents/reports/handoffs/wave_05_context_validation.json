@@ -1,0 +1,146 @@
+{
+  "wave": 5,
+  "contexts": [
+    {
+      "task_id": "A051",
+      "path": ".agents/reports/contexts/A051.json",
+      "sha256": "22ffb9b2a6ac88dd7a972bf3da5b5385ab665a2bcbb7286d816a6963b9abddd6",
+      "bytes": 26489,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26488,
+        "content_bytes": 23570,
+        "estimated_tokens": 6622,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A052",
+      "path": ".agents/reports/contexts/A052.json",
+      "sha256": "4c550a0a06ddfe303529a5146c255e334d1b23cc4916dff269b2f89450dfb965",
+      "bytes": 26431,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26430,
+        "content_bytes": 23570,
+        "estimated_tokens": 6608,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A053",
+      "path": ".agents/reports/contexts/A053.json",
+      "sha256": "e8e841178a371754228ef34f4a80b36d5ed9e1cea3f5ad2db0025c1442fc6d18",
+      "bytes": 26495,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26494,
+        "content_bytes": 23570,
+        "estimated_tokens": 6624,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A054",
+      "path": ".agents/reports/contexts/A054.json",
+      "sha256": "7684192aee46b421643dbbf730ff6a74594980316865ec0474f3436e2958672a",
+      "bytes": 26423,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26422,
+        "content_bytes": 23570,
+        "estimated_tokens": 6606,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A055",
+      "path": ".agents/reports/contexts/A055.json",
+      "sha256": "dfc07594ebf00994013a1090cc2f3247433a99125a65ff9f895107fc30f7accb",
+      "bytes": 26426,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26425,
+        "content_bytes": 23570,
+        "estimated_tokens": 6607,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A056",
+      "path": ".agents/reports/contexts/A056.json",
+      "sha256": "2a8928b46fe95c5f2a9a418ced0cac17581b0c80399f1dc12101c3c11deabfd4",
+      "bytes": 26489,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26488,
+        "content_bytes": 23570,
+        "estimated_tokens": 6622,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A057",
+      "path": ".agents/reports/contexts/A057.json",
+      "sha256": "b4dcaf1577036e4b3a99c09c19dc9f1164f2a4ecb290a9df6512a33c20237de2",
+      "bytes": 26499,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26498,
+        "content_bytes": 23570,
+        "estimated_tokens": 6625,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A058",
+      "path": ".agents/reports/contexts/A058.json",
+      "sha256": "4354cd652b9d1ebe859a8f11b5a82a822adcaa4f88126864966eda1574ade043",
+      "bytes": 26488,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26487,
+        "content_bytes": 23570,
+        "estimated_tokens": 6622,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A059",
+      "path": ".agents/reports/contexts/A059.json",
+      "sha256": "ed9cf6d5845ba4cb0f5c678d482f4c48e197425dcd5399c88bec837e1c9badeb",
+      "bytes": 26528,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26527,
+        "content_bytes": 23570,
+        "estimated_tokens": 6632,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    },
+    {
+      "task_id": "A060",
+      "path": ".agents/reports/contexts/A060.json",
+      "sha256": "d24de3126942e1eb7daaaadeafd75b75a538c869b478097c44ea5a1459ac95a4",
+      "bytes": 26564,
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 26563,
+        "content_bytes": 23570,
+        "estimated_tokens": 6641,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      }
+    }
+  ],
+  "required_content_complete": true
+}

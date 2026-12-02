@@ -1,8 +1,8 @@
 # Active continuation handoff
 
-**49/100 assignments accepted.** A001–A049 have independent report-bound acceptance. The matched architecture comparison is now accepted after a separate reviewer reproduced all 28 trial rows and closed five receipt-validation gaps. A050 is auditing the complete Wave 5 evidence before the temporal wave can begin.
+**50/100 assignments accepted.** A001–A050 have independent report-bound acceptance. Wave 5 is complete at the assignment level. Its architecture audit reproduced retained numerical evidence and classified all seven candidates without promoting a model. The source-bound handoff and independent transition review govern the start of temporal reconstruction.
 
-This renewed request starts from 48 accepted assignments and plans **80 actual workers**: 52 assignment or continuation contributors and 28 review/support workers. Ten workers have actually been spawned so far. Dispatch, authored completion, independent acceptance and model promotion remain separate. The [current dispatch ledger](.agents/reports/dispatch/session_d483_80.json) records this session; earlier dispatch files retain their historical checkpoints.
+This renewed request starts from 48 accepted assignments and plans **80 actual workers**: 52 assignment or continuation contributors and 28 review/support workers. Twelve workers have actually been spawned so far. Dispatch, authored completion, independent acceptance and model promotion remain separate. The [current dispatch ledger](.agents/reports/dispatch/session_d483_80.json) records this session; earlier dispatch files retain their historical checkpoints.
 
 ## Start here
 
@@ -37,6 +37,6 @@ The original A040 receipt and all prior wave/checkpoint evidence remain unchange
 
 ## Resources and publication
 
-The original campaign clock is **2026-12-01 21:00:16.561446 UTC**. The reviewed allowance is43,200 total wall seconds (ending2026-12-02 09:00:16.561446 UTC),14,400 owned-local command seconds and three concurrent assignment workers. No pause, restart, new worker or acceptance renews it. Paid API/GPU allowances remain zero; long training and external data/weights require their separate authorization. External/session tokens, billing and worker compute remain unknown.
+The original campaign clock is **2026-12-01 21:00:16.561446 UTC**. The reviewed renewal allows 86,400 total wall seconds (ending 2026-12-02 21:00:16.561446 UTC), 28,800 cumulative owned-local command seconds and three concurrent assignment workers. No pause, restart, new worker or acceptance renews it. Paid API/GPU allowances remain zero; long training and external data/weights require their separate authorization. External/session tokens, billing and worker compute remain unknown.
 
 `main` is the only branch. Root reviews/tests scoped detached commits, then publishes through the connected GitHub Git Data API and verifies exact Git-tree equality before synchronizing local main. Checkpoint regularly; local workspace durability is not assumed. Preserve source-specific local/hosted evidence and the publication map, and check remote main before publishing to avoid overwriting concurrent work.

@@ -1,7 +1,7 @@
 {
   "campaign_id": "repixel-campaign-001",
   "created_at": "2026-12-01T20:03:06.097869+00:00",
-  "current_wave": 5,
+  "current_wave": 6,
   "events": [
     {
       "action": "campaign_initialized",
@@ -1684,6 +1684,76 @@
       "sequence": 202,
       "task_id": "A050",
       "timestamp": "2026-12-02T04:14:14.087950+00:00"
+    },
+    {
+      "action": "report_recorded",
+      "imported": false,
+      "report_status": "completed",
+      "sequence": 203,
+      "sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03",
+      "task_id": "A050",
+      "timestamp": "2026-12-02T04:34:51.286281+00:00"
+    },
+    {
+      "action": "review_recorded",
+      "review_status": "approved",
+      "reviewer": "root-d483-coordinator",
+      "sequence": 204,
+      "task_id": "A050",
+      "timestamp": "2026-12-02T04:34:51.312302+00:00"
+    },
+    {
+      "action": "campaign_paused",
+      "local_cancellation_requests": 0,
+      "note": "Owned local runners poll cancellation; external workers require their owner",
+      "reason": "Reviewed wave boundary: preserve accepted history while applying the owner-requested bounded continuation and scoped native coordination",
+      "sequence": 205,
+      "timestamp": "2026-12-02T04:34:52.436063+00:00"
+    },
+    {
+      "action": "reviewed_scope_additions_applied",
+      "additions": {
+        "A065": [
+          "runtime/include/repixel/compute.hpp",
+          "runtime/src/compute.cpp"
+        ],
+        "A074": [
+          "renderer/include/repixel/render_targets.hpp"
+        ],
+        "A076": [
+          "renderer/include/repixel/hdr.hpp"
+        ],
+        "A077": [
+          "renderer/include/repixel/frame_scheduler.hpp",
+          "renderer/include/repixel/dynamic_resolution.hpp"
+        ],
+        "A078": [
+          "renderer/include/repixel/debug_views.hpp",
+          "renderer/include/repixel/quality_modes.hpp"
+        ]
+      },
+      "new_registry_current_sha256": "d196ab84d2512a2280ec16cebc24dcec9c8da7e4bbe45c92022d2eba7697a2ec",
+      "previous_registry_current_sha256": "e638da9d0faa7ed44b55868f009a615341182f3ff8393b2e1351fe0f0fedbb7f",
+      "proposal": ".agents/config/session_d483_scope_additions.json",
+      "proposal_sha256": "c3e70ba331d97a97dda6af607a2ebc9b9ef27c4291e71e2c36105a248c584637",
+      "review": ".agents/reports/audits/session_d483_scope_review.json",
+      "review_sha256": "be84b595a785cecb0f2b44ebfd8c46f390ffb417d0a39891a39f31ae4b2f23c0",
+      "sequence": 206,
+      "timestamp": "2026-12-02T04:38:29.810454+00:00"
+    },
+    {
+      "action": "continuation_policy_migrated",
+      "migration_id": "owner-renewal-d483-80",
+      "new_policy_sha256": "1692aaa9c9fdabe83295f04e250b8c4b73123cd8d56d2e519cff382f8f48d62a",
+      "previous_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+      "sequence": 207,
+      "timestamp": "2026-12-02T04:43:40.609638+00:00"
+    },
+    {
+      "action": "campaign_resumed",
+      "reason": "Activate independently reviewed owner-requested bounded continuation; Wave6 still awaits its transition approval",
+      "sequence": 208,
+      "timestamp": "2026-12-02T04:43:41.191317+00:00"
     }
   ],
   "local_execution_budget": {
@@ -1771,27 +1841,384 @@
         "tests_sha256": "ccae59c910f262e0d3f25f687fbc75e59115fc179b6134a1c6a479b6f71fa82d"
       },
       "source_revision": 44
+    },
+    {
+      "allowance_ceiling": {
+        "owned_local_command_seconds": 28800,
+        "total_wall_seconds": 86400
+      },
+      "clock_and_accounting_preserved": true,
+      "implementation_sha256": "95a48d3a768d82ef1396f8361fa1853637e9f6a5d53e1c2c41b05f9f7bd6a4d6",
+      "migration_id": "owner-renewal-d483-80",
+      "new_policy": {
+        "agent_timeout_seconds": 1800,
+        "max_attempts_per_task": 2,
+        "max_campaign_api_cost_usd": 0,
+        "max_campaign_compute_seconds": 28800,
+        "max_campaign_gpu_cost_usd": 0,
+        "max_campaign_gpu_seconds": 0,
+        "max_campaign_tasks": 100,
+        "max_campaign_tokens": 200000,
+        "max_campaign_wall_seconds": 86400,
+        "max_command_output_bytes": 65536,
+        "max_concurrent_agents": 3,
+        "schema_version": 1
+      },
+      "new_policy_sha256": "1692aaa9c9fdabe83295f04e250b8c4b73123cd8d56d2e519cff382f8f48d62a",
+      "owner_authorization": "Latest user request for mirzotipi-wq/Repixel: \"spawn 80 agents to work on those ones that arent acccepted yet to get them accepted\". This explicitly renews work on the unfinished original campaign. The coordinator interprets it as authorization for necessary bounded CPU continuation, not paid APIs, GPU work, external assets or long training.",
+      "previous_policy": {
+        "agent_timeout_seconds": 1800,
+        "max_attempts_per_task": 2,
+        "max_campaign_api_cost_usd": 0,
+        "max_campaign_compute_seconds": 14400,
+        "max_campaign_gpu_cost_usd": 0,
+        "max_campaign_gpu_seconds": 0,
+        "max_campaign_tasks": 100,
+        "max_campaign_tokens": 200000,
+        "max_campaign_wall_seconds": 43200,
+        "max_command_output_bytes": 65536,
+        "max_concurrent_agents": 3,
+        "schema_version": 1
+      },
+      "previous_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+      "proposal_sha256": "97da2fbf0c4929106053d6d63836b76b816e5aae0f1c5887bbb0de6ce3c7f491",
+      "proposal_type": "renewed-owner-continuation-v2",
+      "renewed_owner_request_id": "repixel-d483-80-agent-continuation",
+      "review": {
+        "activation_requirements": [
+          "Commit and integrate this exact review before invoking the explicit migration command with the exact proposal and implementation hashes above.",
+          "Use the current authoritative paused revision124 only. If its revision, proposal bytes, implementation bytes or relevant trusted dependencies change, stop and obtain a refreshed exact review; do not overwrite a newer snapshot.",
+          "After activation, preserve the appended migration receipt/event and re-audit/export the state. This reviewer has not activated the policy or resumed work.",
+          "Wave6 allocation still requires its own complete handoff/contexts and independent transition approval; this is a continuation-policy approval only."
+        ],
+        "approved_limits": {
+          "latest_deadline_utc": "2026-12-02T21:00:16.561446+00:00",
+          "max_campaign_compute_seconds": 28800,
+          "max_campaign_wall_seconds": 86400,
+          "measurement": "Wall allowance is total time from the unchanged original clock. Compute allowance is cumulative summed elapsed time of owned local commands including cleanup, not CPU core-seconds or total session use.",
+          "original_clock_utc": "2026-12-01T21:00:16.561446+00:00",
+          "unchanged_context_caps": {
+            "max_context_bytes": 32768,
+            "max_context_estimated_tokens": 8000,
+            "max_file_snippet_bytes": 8192,
+            "max_handoff_source_bytes": 1048576
+          },
+          "unchanged_policy_fields": {
+            "agent_timeout_seconds": 1800,
+            "max_attempts_per_task": 2,
+            "max_campaign_api_cost_usd": 0,
+            "max_campaign_gpu_cost_usd": 0,
+            "max_campaign_gpu_seconds": 0,
+            "max_campaign_tasks": 100,
+            "max_campaign_tokens": 200000,
+            "max_command_output_bytes": 65536,
+            "max_concurrent_agents": 3,
+            "schema_version": 1
+          }
+        },
+        "authorization_basis": "The owner repeated the request to spawn80agents to work on unaccepted RePixel assignments. This is the same original campaign and the same bounded CPU continuation reviewed in preparation, with zero API/GPU allowances and all other policy/context gates unchanged.",
+        "decision": "Approve this exact committed proposal for one explicit migration against paused canonical revision124. Approval is bound to the listed proposal and implementation bytes and does not renew the original clock, clear accounting, start tasks, or approve a wave transition. The reviewer performed no canonical activation.",
+        "evidence": [
+          "Verified a clean detached checkout and byte-for-byte integration of the earlier worker8 implementation/scope reviews before moving to exact committed source ecfa6325b19dc588d58388f2548cf80ba9b7bb58.",
+          "The migration implementation, focused tests, budget/state/orchestrator dependencies and resource/system config hashes are unchanged from the prior independent implementation review. The final proposal differs from the inactive draft only in proposed status, expected_revision124 and the explicit final activation-gate text; its previous-policy hash matches the live policy.",
+          "Canonical audit reports no issues at paused revision124 with50 independently accepted assignments, no active task, no reservation and no active local-execution flag. A050 report/review bindings pass the unchanged orchestrator acceptance logic during independent reconstruction.",
+          "No full pre-scope revision123 snapshot was retained. Independently reconstructed123 from committed parent revision121 by replaying the actual A050 report and independently authored acceptance review through record_report, then the actual pause operation, injecting only timestamps recorded in committed124. This is explicitly reconstructed evidence, not a claim of directly reading a retained123 snapshot.",
+          "Removing the exact eight approved scope tails from124, its single appended scope event, the current registry digest update and normal revision/updated_at metadata reproduces reconstructed123 in every field. Replaying the same scoped transaction from reconstructed123 with the recorded event timestamp reproduces committed124 byte-for-byte.",
+          "The registry diff is exactly the five task scope and five agent permitted_scope appends specified by the prior approval. Canonical task diffs match the same additions. All five owners were pending, unattempted and unreported in reconstructed123; all50accepted task records, every criterion/dependency, original registry identity, policy, clock, accounting and prior migrations/events are preserved.",
+          "The scope application receipt matches exact proposal/review hashes, old/new registry file hashes and old/new canonical registry digests. The prior historical A006 runtime overlap remains disclosed; no accepted scope is reassigned.",
+          "Reran14focused continuation tests successfully. Added seven independent final-proposal/scope tests with31subtests, all passing. Broad orchestration suites were not rerun because their relevant dependency hashes are unchanged and the concrete remaining risks were covered by these focused tests plus the canonical audit.",
+          "A disposable-state transaction using the exact final proposal succeeds from124 to125, remains paused and changes only the two approved allowances, policy hashes, appended policy/event records and ordinary revision/time metadata. Original tasks, all accepted evidence, clocks, usage, reservations, breaches and prior migrations remain identical.",
+          "Against the exact final proposal, wrong proposal/implementation hashes, same-author review, stale revision, active work and reservations each reject with temporary stored state bytes unchanged. No canonical migration command was run."
+        ],
+        "execution_kind": "independent_agent",
+        "implementation_sha256": "95a48d3a768d82ef1396f8361fa1853637e9f6a5d53e1c2c41b05f9f7bd6a4d6",
+        "independent_probe": {
+          "checks": [
+            "Exact final proposal and unchanged reviewed implementation dependencies",
+            "Paused124/50accepted/noactive/reservations and preserved history",
+            "Independent123 reconstruction equals inverse scope transaction",
+            "Registry and application receipt exact append-only changes",
+            "Scope replay reproduces124 state bytes",
+            "Exact proposal disposable-state success and preservation",
+            "Six atomic rejection cases: proposal hash, implementation hash, self-review, stale revision, active work, reservation"
+          ],
+          "replay": "The focused command and exact task-local verifier hash are recorded above. The reconstruction method, committed inputs and invariant checks are specified in scope_application_verification and evidence; no previous implementation probe is re-embedded.",
+          "source_sha256": "9d47bf508da1fed52dacd50ae1837a95cba889c4a4cedd000f9be7741db3892d"
+        },
+        "kind": "independent_exact_continuation_proposal_review",
+        "limitations": [
+          "Revision123 is reconstructed from committed121 and actual recorded acceptance/pause data. Coordinator CLI summaries are retained as supporting observations and are not represented as full snapshots.",
+          "Owner/reviewer identity strings remain attestations, not cryptographic authentication. External worker/session compute, tokens and billing remain unknown; zero local ledger usage is not zero total use.",
+          "Successful migration execution here occurred only in disposable state fixtures. The actual repository remains at paused124 with the original43200wall/14400owned-command policy until coordinator activation.",
+          "This review does not reproduce neural-quality experiments, native/Vulkan execution, hosted Ubuntu CI or a wave transition; earlier source-bound evidence remains separate."
+        ],
+        "observed_canonical_state": {
+          "accepted_assignments": 50,
+          "accepted_range": "A001-A050",
+          "active_local_execution_flags": 0,
+          "awaiting_review_assignments": 0,
+          "campaign_id": "repixel-campaign-001",
+          "clock_and_accounting_unchanged": true,
+          "local_reservations": 0,
+          "original_clock": {
+            "boot_id": "ed8d93f0-b0b7-4b1d-9455-c2a1b6567e02",
+            "monotonic_seconds": 4291.572965538,
+            "wall_seconds": 1796158816.5614464
+          },
+          "pending_assignments": 50,
+          "prior_migrations_preserved": true,
+          "registry_unchanged_by_review": true,
+          "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+          "revision": 124,
+          "running_assignments": 0,
+          "source_state_sha256": "4a9118c6b4c26df57cd807405d1a4a6b217302d01042c682b46b05425defba29",
+          "state_unchanged_by_review": true,
+          "status": "paused"
+        },
+        "prior_review_reference": ".agents/reports/audits/session_d483_continuation_implementation_review.json retains the full implementation review and original adversarial probe source. Its exact hash is bound above; this same-worker follow-up records only final proposal/application verification.",
+        "proposal_sha256": "97da2fbf0c4929106053d6d63836b76b816e5aae0f1c5887bbb0de6ce3c7f491",
+        "reviewed_at_utc": "2026-12-02T04:42:31.803644+00:00",
+        "reviewer": "/root/review08_continuation",
+        "reviewer_execution_identity": "/root/review08_continuation",
+        "same_worker_followup": true,
+        "schema_version": 1,
+        "scope_application_verification": {
+          "application_receipt_sha256": "fc9c250fa195c9f4f24a51932de32e1e4a16ca3ae985cb8b7e08bfe12da609cc",
+          "coordinator_application_source": {
+            "kind": "Inspected coordinator-provided scratch source; not executed by reviewer and not treated as a state snapshot",
+            "name": "apply_scopes.py",
+            "sha256": "50d90ba9d35b5d6e45f2c86e4feef8e440b25d0f7d1c299b9a44cc7caab9f357"
+          },
+          "coordinator_retained_cli_responses": [
+            {
+              "bytes": 136,
+              "kind": "coordinator-retained CLI response; not a full state snapshot",
+              "name": "accept-A050.json",
+              "observed_summary": {
+                "report_sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03",
+                "status": "completed",
+                "task_id": "A050"
+              },
+              "sha256": "2f6ee864600a6db97de0d08284f932cc62490b87822220c92aba1c9cffacc1a6"
+            },
+            {
+              "bytes": 1990,
+              "kind": "coordinator-retained CLI response; not a full state snapshot",
+              "name": "pause-50.json",
+              "observed_summary": {
+                "accepted_assignments": 50,
+                "revision": 123,
+                "status": "paused"
+              },
+              "sha256": "9d9ab6b441499109acca9dab7351bd76ffa8a4c2937280d6bd72b0d86cbd6b00"
+            },
+            {
+              "bytes": 1494,
+              "kind": "coordinator-retained CLI response; not a full state snapshot",
+              "name": "audit-50.json",
+              "observed_summary": {
+                "accepted_assignments": 50,
+                "ok": true,
+                "revision": 122,
+                "status": "running"
+              },
+              "sha256": "e4074da92bed371cf5ca602918b238c14feb17231a3edbfb2cc20b54fb9a01db"
+            },
+            {
+              "bytes": 1493,
+              "kind": "coordinator-retained CLI response; not a full state snapshot",
+              "name": "scope-audit.json",
+              "observed_summary": {
+                "accepted_assignments": 50,
+                "ok": true,
+                "revision": 124,
+                "status": "paused"
+              },
+              "sha256": "8de3d2ddad8431a7b5a06e54bb3f97b18ac83572c37b1c63001cf9558b4ad827"
+            }
+          ],
+          "criteria_dependencies_and_all_accepted_records_preserved": true,
+          "exact_result_bytes_reproduced": true,
+          "normal_metadata_changes": [
+            "revision",
+            "updated_at",
+            "one appended event",
+            "registry_current_sha256"
+          ],
+          "observed_parent_commit": "0204bd735b5501922824d8f5b4124b06fbc87841",
+          "observed_parent_revision": 121,
+          "parent_registry_file_sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+          "parent_state_file_sha256": "fbbfe0af10586b90c59fb3d6ffe554affcdabf6d5fe036f5f123ed2112946b02",
+          "reconstructed_source_revision": 123,
+          "reconstructed_state123_sha256": "e932ca2eb97c6b832a00489d96eb43a81647336b1a21b7216744ad8a8a356ea0",
+          "reconstruction_method": "Run unchanged record_report with committed A050 report/review and recorded receipt/event timestamps in a disposable StateStore at121; then request_local_cancellation/pause using committed pause reason/timestamp. No full retained123 snapshot was available.",
+          "result_revision": 124,
+          "result_state_sha256": "4a9118c6b4c26df57cd807405d1a4a6b217302d01042c682b46b05425defba29",
+          "status": "approved",
+          "task_changes": {
+            "A065": [
+              "runtime/include/repixel/compute.hpp",
+              "runtime/src/compute.cpp"
+            ],
+            "A074": [
+              "renderer/include/repixel/render_targets.hpp"
+            ],
+            "A076": [
+              "renderer/include/repixel/hdr.hpp"
+            ],
+            "A077": [
+              "renderer/include/repixel/frame_scheduler.hpp",
+              "renderer/include/repixel/dynamic_resolution.hpp"
+            ],
+            "A078": [
+              "renderer/include/repixel/debug_views.hpp",
+              "renderer/include/repixel/quality_modes.hpp"
+            ]
+          }
+        },
+        "session_worker_number": 8,
+        "source_bindings": [
+          {
+            "bytes": 1953,
+            "path": ".agents/config/session_d483_continuation.json",
+            "sha256": "97da2fbf0c4929106053d6d63836b76b816e5aae0f1c5887bbb0de6ce3c7f491"
+          },
+          {
+            "bytes": 7291,
+            "path": "scripts/migrate_continuation_policy.py",
+            "sha256": "95a48d3a768d82ef1396f8361fa1853637e9f6a5d53e1c2c41b05f9f7bd6a4d6"
+          },
+          {
+            "bytes": 11609,
+            "path": "tests/test_continuation_policy.py",
+            "sha256": "078686d54ecd97831f1b833a5b09799aff720401d668744bf8bf724c9d8a381e"
+          },
+          {
+            "bytes": 6194445,
+            "path": ".agents/state/project_state.json",
+            "sha256": "4a9118c6b4c26df57cd807405d1a4a6b217302d01042c682b46b05425defba29"
+          },
+          {
+            "bytes": 166348,
+            "path": ".agents/config/agent_registry.yaml",
+            "sha256": "534fe51ce8a64dda3cc1995926b0742df56e745457331f1d8d825f6f792dbb81"
+          },
+          {
+            "bytes": 2185,
+            "path": ".agents/config/session_d483_continuation_template.json",
+            "sha256": "264c30a0b34463fa3c47aa11e50990f6d06942db747a93f3ec40eb1ecf70359c"
+          },
+          {
+            "bytes": 1432,
+            "path": ".agents/config/session_d483_scope_additions.json",
+            "sha256": "c3e70ba331d97a97dda6af607a2ebc9b9ef27c4291e71e2c36105a248c584637"
+          },
+          {
+            "bytes": 8505,
+            "path": ".agents/reports/audits/session_d483_scope_review.json",
+            "sha256": "be84b595a785cecb0f2b44ebfd8c46f390ffb417d0a39891a39f31ae4b2f23c0"
+          },
+          {
+            "bytes": 2198,
+            "path": ".agents/reports/audits/session_d483_scope_application.json",
+            "sha256": "fc9c250fa195c9f4f24a51932de32e1e4a16ca3ae985cb8b7e08bfe12da609cc"
+          },
+          {
+            "bytes": 32753,
+            "path": ".agents/reports/audits/session_d483_continuation_implementation_review.json",
+            "sha256": "8ba9ab7e2764b971fbe4d0a11c1fadb571af55521fab7108e14151a27566d28c"
+          },
+          {
+            "bytes": 10762,
+            "path": ".agents/reports/agents/050.json",
+            "sha256": "53ce8bbd091db9a0bc359c69cf77d8c140d2b945c98052bbe0a6b4a1f9e3fd73"
+          },
+          {
+            "bytes": 3565,
+            "path": ".agents/reports/audits/session_d483_review_A050.json",
+            "sha256": "d0b9b78681d1d5a38ccb8f3082c1763488243988362a87f9c3a1c217113cc0ad"
+          },
+          {
+            "bytes": 36513,
+            "path": ".agents/orchestration/orchestrator.py",
+            "sha256": "f87ea72b2d210149f0037018fb0312019e1dd37dc8deb03874fb8c2a0961f12a"
+          },
+          {
+            "bytes": 9247,
+            "path": ".agents/orchestration/state_store.py",
+            "sha256": "b11e85e43cafc6f6f70a0aa506d6ee897b7ab105110682a01b3fa4c56c2cfbca"
+          },
+          {
+            "bytes": 23937,
+            "path": ".agents/orchestration/budget_manager.py",
+            "sha256": "6a530da38bc82e085ecc4f8dbaef409351ad8badf32a2a2c78c7c9caabb3a8a8"
+          },
+          {
+            "bytes": 16789,
+            "path": ".agents/orchestration/execution_adapter.py",
+            "sha256": "b589516d75b3b8134e52f8ae2e60ac34c0f65ca336a3916c92227c1ab9274130"
+          },
+          {
+            "bytes": 834,
+            "path": ".agents/config/resource_limits.yaml",
+            "sha256": "e6bd49512fd2538af0e1808d33eddd085097bca0514b991a4a3e11b25beaa4de"
+          },
+          {
+            "bytes": 3871,
+            "path": ".agents/config/system.yaml",
+            "sha256": "69984935884b08d33b7cf12fe19891b46e0c291ab44f5fdba735a7584d4a0d99"
+          }
+        ],
+        "source_commit": "ecfa6325b19dc588d58388f2548cf80ba9b7bb58",
+        "status": "approved",
+        "tests_passed": true,
+        "verification": [
+          {
+            "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S -m unittest discover -s tests -p test_continuation_policy.py -v",
+            "outcome": "passed",
+            "runner_seconds": 0.518,
+            "tests": 14
+          },
+          {
+            "accepted_assignments": 50,
+            "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+            "issues": [],
+            "outcome": "passed",
+            "revision": 124
+          },
+          {
+            "canonical_state_unchanged": true,
+            "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S /workspace/scratch/d483d52bcaa5/review08_final_checks.py",
+            "outcome": "passed",
+            "registry_unchanged": true,
+            "runner_seconds": 3.291,
+            "subtests": 31,
+            "tests": 7
+          }
+        ]
+      },
+      "source_revision": 124
     }
   ],
-  "registry_current_sha256": "e638da9d0faa7ed44b55868f009a615341182f3ff8393b2e1351fe0f0fedbb7f",
+  "registry_current_sha256": "d196ab84d2512a2280ec16cebc24dcec9c8da7e4bbe45c92022d2eba7697a2ec",
   "registry_sha256": "f4cea2626ea9d855408e84771e483535b6dc8b27dc32a9781cb48c45b4fc8c9d",
   "resource_accounting_coverage": "Owned local commands after policy adoption; earlier and external usage is unmeasured",
   "resource_policy": {
     "agent_timeout_seconds": 1800,
     "max_attempts_per_task": 2,
     "max_campaign_api_cost_usd": 0,
-    "max_campaign_compute_seconds": 14400,
+    "max_campaign_compute_seconds": 28800,
     "max_campaign_gpu_cost_usd": 0,
     "max_campaign_gpu_seconds": 0,
     "max_campaign_tasks": 100,
     "max_campaign_tokens": 200000,
-    "max_campaign_wall_seconds": 43200,
+    "max_campaign_wall_seconds": 86400,
     "max_command_output_bytes": 65536,
     "max_concurrent_agents": 3,
     "schema_version": 1
   },
-  "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
-  "revision": 121,
+  "resource_policy_sha256": "1692aaa9c9fdabe83295f04e250b8c4b73123cd8d56d2e519cff382f8f48d62a",
+  "revision": 126,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -104864,14 +105291,72 @@
       "attempts": [
         {
           "allocated_at": "2026-12-02T04:13:51.158735+00:00",
-          "execution_evidence": "human_start_attestation",
+          "execution_evidence": "human_report",
           "execution_kind": "independent_agent",
           "execution_started": true,
+          "finished_at": "2026-12-02T04:34:51.286132+00:00",
           "number": 1,
-          "reports": [],
-          "reviews": [],
+          "reports": [
+            "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03"
+          ],
+          "reviews": [
+            {
+              "capture_sha256": "b7527a93a5a3fc8700b64939047c376a36f06d4557b6fac5ed04088ab0c35615",
+              "commands": [
+                {
+                  "command": "python3 scripts/validate_scope.py A050 64de30abacec29cc3396d347c78dcd81b7d9202c fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6",
+                  "exit_code": 0
+                },
+                {
+                  "command": "Inline root JSON Schema/render/evidence/program-hash and seven-candidate classification verifier",
+                  "exit_code": 0
+                },
+                {
+                  "command": "mkdir -p task-local root-review50; timeout60s env with absolute PYTHONPATH, single CPU thread and empty CUDA_VISIBLE_DEVICES python retained audit_check.py clean-final-author-source actual-A049-artifacts root-review50",
+                  "exit_code": 0,
+                  "optimizer_updates": 0
+                }
+              ],
+              "evidence": [
+                "Root inspected the complete audit classifications and scope: seven candidates, five unmeasured ablation studies, objectives/artifact/search evidence, rejected unsupported gains and explicit next prerequisites. Bilinear has zero updates and selected configurations remain unchanged.",
+                "Root independently validated the exact four-file scope, full report schema and Markdown rendering, both completion artifact hashes and all four embedded verifier program hashes. All six neural 2x deltas are negative and all4x deltas are below0.001dB; every candidate promotion is blocked.",
+                "Root reran the retained auditor program against the clean final author checkout and actual A049 raw artifacts under a60-second supervisor and one CPU thread. It passed in3.123152141seconds after imports with zero optimizer updates, verifying nine prior reports, source/receipt identities, independent numeric metrics and transforms, saved-state outputs, mismatch refusals and promotion blocks.",
+                "The rerun is root execution of the already-inspected auditor program; its hardcoded output identity remains /root/a050 and is not used to attribute this additional execution to the author. Root owns this acceptance decision."
+              ],
+              "limitations": [
+                "This audit acceptance is not model promotion, representative quality, GPU performance, production readiness or Wave6 dispatch approval.",
+                "Earlier metrics, benchmark timings and independent commands remain source-bound; this acceptance does not relabel them as executions on later code.",
+                "Raw generated artifacts are task-local; the retained recipe can regenerate them under a separately admitted48-update run."
+              ],
+              "recorded_at": "2026-12-02T04:34:51.312247+00:00",
+              "report_sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03",
+              "reviewer": "root-d483-coordinator",
+              "setup_issue": "First root invocation omitted creation of its scratch parent and stopped at historical snapshot extraction with FileNotFoundError. Created the task-owned directory and reran successfully without source changes; both invocations performed zero optimizer work.",
+              "source_bindings": [
+                {
+                  "path": "research/architecture_audit.json",
+                  "sha256": "48baa479c6c491a021de53878df35e1468ee26c60b67dbcdfc320e81a0da8d81"
+                },
+                {
+                  "path": ".agents/reports/audits/wave_05_architectures.md",
+                  "sha256": "816dff5135cce4ae19313ebf89fb79e268d5fd7ba984be136e0de162b40c0f4e"
+                },
+                {
+                  "path": ".agents/reports/agents/050.json",
+                  "sha256": "53ce8bbd091db9a0bc359c69cf77d8c140d2b945c98052bbe0a6b4a1f9e3fd73"
+                },
+                {
+                  "path": ".agents/reports/agents/050.md",
+                  "sha256": "998f007fd6b1f81fe70c4f9775ce35741bd0740be1def75bedc0b94ff2ff957c"
+                }
+              ],
+              "source_commit": "fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6",
+              "status": "approved",
+              "tests_passed": true
+            }
+          ],
           "started_at": "2026-12-02T04:14:14.087921+00:00",
-          "status": "running"
+          "status": "accepted"
         }
       ],
       "dependencies": [
@@ -104897,16 +105382,366 @@
       ],
       "id": "A050",
       "objective": "Independently review architecture claims and evidence-supported recommendations.",
-      "report": null,
-      "reports": [],
-      "review": null,
+      "report": {
+        "agent_id": "050",
+        "alternatives_considered": [
+          "Full training reruns unnecessary given unchanged source and accepted independent reproductions; targeted checks add direct arithmetic/replay evidence.",
+          "Rejected ranking tiny PSNR/timing changes, calling fixed filters perceptual, inheriting CNNtiling, or treating metadata-only gates as measurements.",
+          "Retain full verifier sources inside scoped audit JSON rather than add out-of-scope runtime/tests."
+        ],
+        "benchmark_methodology": [
+          "No new training or latency study; all new operations are read-only receipt/array checks or zero-update probes.",
+          "Independent scalar acquisition/errors and direct-window SSIM; current-source safe-state replay; historical hashes/config/data preserved.",
+          "Prior author/reviewer training counts stay separately attributed, not counted as A050."
+        ],
+        "benchmark_results": [
+          "All six trained 2xdefaults worsen bilinear held-out PSNR;4xdeltas0.000181266685–0.000611863709 dB support no ranking/promotion.",
+          "All corrected A0454xtrained objectives worsen initial held-out distortion;fixed proxy has no learned perceptual meaning.",
+          "Edge improvements coexist with more false edges/variation/excursions;artifact mitigation retains four destructive cases.",
+          "Exact per-family/study values are in machine audit;no cross-study aggregate score."
+        ],
+        "commands_executed": [
+          "timeout 60s env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/a050/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python /workspace/scratch/d483d52bcaa5/a050-evidence/audit_check.py /workspace/scratch/d483d52bcaa5/worktrees/a050 /workspace/scratch/d483d52bcaa5/worktrees/a049/.a049-final-02 /workspace/scratch/d483d52bcaa5/a050-evidence > /workspace/scratch/d483d52bcaa5/a050-evidence/audit_check-v2.log 2>&1",
+          "python3 -B .agents/orchestration/orchestrator.py status --state-dir .agents/state",
+          "python3 -B .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+          "Support ran exact retained capability_probe.py via timeout45s CPU one-thread Python stdin; two separate archived-timing arithmetic stdin checks did not rerun timings.",
+          "/workspace/scratch/d483d52bcaa5/tools/python/bin/python scripts/report_assignment.py .agents/reports/agents/050.json"
+        ],
+        "commit_references": [
+          "Audit detached base 64de30abacec29cc3396d347c78dcd81b7d9202c.",
+          "A049 historical executable bf633354653cb59a79017236d3fc0475d90b0008;author report6dfc9c9e50434ee953e0cb16db24cf87f351e70e.",
+          "A049accessible public 1181f6173a70ec466d49fdaf46f4fd8cb68b329b;coordinator records A050 integration separately."
+        ],
+        "completion_evidence": [
+          {
+            "path": "research/architecture_audit.json",
+            "sha256": "48baa479c6c491a021de53878df35e1468ee26c60b67dbcdfc320e81a0da8d81"
+          },
+          {
+            "path": ".agents/reports/audits/wave_05_architectures.md",
+            "sha256": "816dff5135cce4ae19313ebf89fb79e268d5fd7ba984be136e0de162b40c0f4e"
+          },
+          "Independent targeted numerical/source verification and separately attributed support cover original criteria without activation/policy weakening."
+        ],
+        "context_received": [
+          "AGENTS,PROJECT_STATUS,HANDOFF,A050 context/registry, latest concise Wave 4handoff/approved transition.",
+          "Accepted A041-A049 sources/reports/independent reviews and original scopes/resources.",
+          "Parent mandates independent targeted audit with no state, policy, model-promotion or costly repeat-study change."
+        ],
+        "decisions": [
+          "Keep all model promotion blocked; classify measured/unmeasured/rejected/recommended at explicit scope.",
+          "Preserve current selected models, MSE engine, factory interfaces, source histories and distinct experiments.",
+          "Require separate A050 acceptance and Wave 5transition review; original criteria/policy unchanged."
+        ],
+        "execution_kind": "independent_agent",
+        "failed_approaches": [
+          "Initial own verification stopped before numerical work on overstrict report-length assertion;zero optimizer updates,no candidate defect or policy relaxation.",
+          "Exploratory read-only JSON lookups required adapting to retained schema shapes;these were inspection failures,not trials."
+        ],
+        "files_created": [
+          ".agents/reports/audits/wave_05_architectures.md",
+          "research/architecture_audit.json",
+          ".agents/reports/agents/050.json",
+          ".agents/reports/agents/050.md"
+        ],
+        "files_modified": [],
+        "handoff_instructions": [
+          "Read both audit artifacts and verify retained programs/source bindings at historical base.",
+          "Use accessible A049 public 1181f6173a70ec466d49fdaf46f4fd8cb68b329b;historical executable bf633354 remains distinct. Root publication map is embedded with attribution.",
+          "Do not merge A048 initial/final or A045 v1/v2 or incompatible timing boundaries;retain failures/harms.",
+          "Coordinator records final worker/integration SHA separately;no state/publication/model activation by this worker."
+        ],
+        "implementation_details": [
+          "Machine audit includes complete classifications, source index, exact results, four executed programs, prerequisites and root-attributed public source map.",
+          "Readable audit explains fair comparison, architecture limits, diagnostic improvements/harms and actionable handoff.",
+          "No runtime/tests/accepted reports/state/policy/selected config/weight edits."
+        ],
+        "initial_repository_state": {
+          "accepted_assignments": 49,
+          "actual_worker_number": 9,
+          "base_commit": "64de30abacec29cc3396d347c78dcd81b7d9202c",
+          "canonical_revision": 120,
+          "clean_during_numerical_checks": true,
+          "execution_identity": "/root/a050",
+          "task": "A050 allocated; coordinator owns start attestation/acceptance"
+        },
+        "limitations": [
+          "CPU original fixtures only;no representative/perceptual/GPU/Vulkan-model/temporal/export/mixed-precision/deployment evidence.",
+          "Raw A049 arrays/states temporary;durable recipe regenerates a separately counted48-update study when admitted.",
+          "No new full-suite/hosted CI/training run;previous source/executor results remain separately attributed.",
+          "Audit authored complete requires independent acceptance/transition;hash integrity is not authenticated execution.",
+          "External/session resource totals unknown;original campaign clock/limits unchanged."
+        ],
+        "next_acceptance_criteria": [
+          "Candidates are classified as measured, unmeasured, rejected or recommended with reasons.",
+          "Unsupported gains remain blocked and missing hardware/data prerequisites are explicit.",
+          "Independent root verifies schema/rendering/scope/source evidence and unchanged selection/state.",
+          "Separate complete-handoff transition approval and live remaining-budget admission."
+        ],
+        "next_tasks": [
+          "Root independently accepts original A050 criteria/four-file scope.",
+          "Prepare complete Wave 5archive/concise handoff/state/tencontexts and independent transition review.",
+          "Preserve selected models/deferred S1/A1/O1;admit later work under remaining original resources."
+        ],
+        "objective": "Independently review architecture claims and evidence-supported recommendations.",
+        "problems_encountered": [
+          "Narrative status lags canonical count by one;no out-of-scope refresh.",
+          "Initial auditor script overrestricted old reports to exactly30keys;schema permits extras. Corrected required-field/schema check passed."
+        ],
+        "problems_investigated": [
+          "Applicable evidence for every Wave 5 default/ablation/objective/artifact/search claim.",
+          "Data/selection/budget fairness, source-history identity and practical capability limits.",
+          "Unsupported gains and missing data/weights/hardware/integration prerequisites."
+        ],
+        "reasoning": "Bounded tiny CPU studies establish plumbing and reproducibility. Source-bound independent arithmetic makes their limits reviewable without confusing them with representative quality, deployment or promotion.",
+        "research_conducted": [
+          "Local primary source/report/receipt audit; no external claims/assets acquired.",
+          "Independent finalA049/bothA048receipt decoding, source checks and targeted zero-update numerical verification.",
+          "Read-only support worker /root/a050/capability_crosscheck verified18 configs, global dependence and archived timing arithmetic."
+        ],
+        "specialization": "Independent model research auditor",
+        "status": "completed",
+        "technical_debt": [
+          "Representative preregistered quality/latency data/studies and approved learned artifacts.",
+          "Experimental safe checkpoint/selected-factory integration and architecture-specific learned tiling proofs.",
+          "Actual deployment memory/timing/device correctness and exact-source Ubuntu24.04CI."
+        ],
+        "test_results": [
+          "Main verifier passed3.491486206s after imports,34 existing source hashes/twohistorical snapshots,zero updates.",
+          "A049540532-byte receipt/17 runtime hashes match.20 input hashes/5760 scalar means/56 independent PSNR+SSIM images/168 channels/8bilinear controls/16 experimental output replays pass.",
+          "Maximum SSE5.684341886080802e-14;SSIM3.3306690738754696e-16;bilinear5.960464477539063e-08. Shared artifact verifier checks20 inputs/56 outputs/24 states.",
+          "A045 non-timing corrected reproduction/fourfixture hashes/1152 means/new fixed-feature arithmetic pass;learned availability false/null.",
+          "A04632 arrays/16 signed-Sobel+pixel output metrics;A04730 images/20 MSEs/10 transforms pass, retaining4 improvements/2 unchanged/4 harms.",
+          "Both A0488-trial receipts/exact repeats/source snapshots reconstruct;datasets distinct,768 means pass,both gates reject.",
+          "Support18 configs/four refusals pass;global-attention remote delta0.08540880680084229 vs0 control;80 retained timing samples reconcile.",
+          "Canonical audit:49 accepted,revision120,noissues;state unchanged. Full report schema/23 arrayfields/renderer checked before commit."
+        ],
+        "tests_executed": [
+          "A050 source/receipt/numerical zero-update verifier; exact program/results in architecture_audit.json.",
+          "Six actual comparison mismatch rejections and blocked A049/A048 promotion calls.",
+          "Support18 configs/four selected-factory refusals/nonzero remote-dependence counterexample/80archived timing samples.",
+          "Nine prior reports:full schema/render/canonical accepted snapshot/review hashes; read-only state audit."
+        ],
+        "tools_used": [
+          "exec_command/apply_patch; Git; repository read-only status/audit.",
+          "Python3.12 CPU Torch/NumPy/jsonschema plus stdlib hashes/base64/zlib/AST and patch --fuzz=0.",
+          "Collaboration support /root/a050/capability_crosscheck, actual worker 10, zero updates."
+        ]
+      },
+      "reports": [
+        {
+          "attempt": 1,
+          "received_at": "2026-12-02T04:34:51.286132+00:00",
+          "report": {
+            "agent_id": "050",
+            "alternatives_considered": [
+              "Full training reruns unnecessary given unchanged source and accepted independent reproductions; targeted checks add direct arithmetic/replay evidence.",
+              "Rejected ranking tiny PSNR/timing changes, calling fixed filters perceptual, inheriting CNNtiling, or treating metadata-only gates as measurements.",
+              "Retain full verifier sources inside scoped audit JSON rather than add out-of-scope runtime/tests."
+            ],
+            "benchmark_methodology": [
+              "No new training or latency study; all new operations are read-only receipt/array checks or zero-update probes.",
+              "Independent scalar acquisition/errors and direct-window SSIM; current-source safe-state replay; historical hashes/config/data preserved.",
+              "Prior author/reviewer training counts stay separately attributed, not counted as A050."
+            ],
+            "benchmark_results": [
+              "All six trained 2xdefaults worsen bilinear held-out PSNR;4xdeltas0.000181266685–0.000611863709 dB support no ranking/promotion.",
+              "All corrected A0454xtrained objectives worsen initial held-out distortion;fixed proxy has no learned perceptual meaning.",
+              "Edge improvements coexist with more false edges/variation/excursions;artifact mitigation retains four destructive cases.",
+              "Exact per-family/study values are in machine audit;no cross-study aggregate score."
+            ],
+            "commands_executed": [
+              "timeout 60s env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/a050/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python /workspace/scratch/d483d52bcaa5/a050-evidence/audit_check.py /workspace/scratch/d483d52bcaa5/worktrees/a050 /workspace/scratch/d483d52bcaa5/worktrees/a049/.a049-final-02 /workspace/scratch/d483d52bcaa5/a050-evidence > /workspace/scratch/d483d52bcaa5/a050-evidence/audit_check-v2.log 2>&1",
+              "python3 -B .agents/orchestration/orchestrator.py status --state-dir .agents/state",
+              "python3 -B .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+              "Support ran exact retained capability_probe.py via timeout45s CPU one-thread Python stdin; two separate archived-timing arithmetic stdin checks did not rerun timings.",
+              "/workspace/scratch/d483d52bcaa5/tools/python/bin/python scripts/report_assignment.py .agents/reports/agents/050.json"
+            ],
+            "commit_references": [
+              "Audit detached base 64de30abacec29cc3396d347c78dcd81b7d9202c.",
+              "A049 historical executable bf633354653cb59a79017236d3fc0475d90b0008;author report6dfc9c9e50434ee953e0cb16db24cf87f351e70e.",
+              "A049accessible public 1181f6173a70ec466d49fdaf46f4fd8cb68b329b;coordinator records A050 integration separately."
+            ],
+            "completion_evidence": [
+              {
+                "path": "research/architecture_audit.json",
+                "sha256": "48baa479c6c491a021de53878df35e1468ee26c60b67dbcdfc320e81a0da8d81"
+              },
+              {
+                "path": ".agents/reports/audits/wave_05_architectures.md",
+                "sha256": "816dff5135cce4ae19313ebf89fb79e268d5fd7ba984be136e0de162b40c0f4e"
+              },
+              "Independent targeted numerical/source verification and separately attributed support cover original criteria without activation/policy weakening."
+            ],
+            "context_received": [
+              "AGENTS,PROJECT_STATUS,HANDOFF,A050 context/registry, latest concise Wave 4handoff/approved transition.",
+              "Accepted A041-A049 sources/reports/independent reviews and original scopes/resources.",
+              "Parent mandates independent targeted audit with no state, policy, model-promotion or costly repeat-study change."
+            ],
+            "decisions": [
+              "Keep all model promotion blocked; classify measured/unmeasured/rejected/recommended at explicit scope.",
+              "Preserve current selected models, MSE engine, factory interfaces, source histories and distinct experiments.",
+              "Require separate A050 acceptance and Wave 5transition review; original criteria/policy unchanged."
+            ],
+            "execution_kind": "independent_agent",
+            "failed_approaches": [
+              "Initial own verification stopped before numerical work on overstrict report-length assertion;zero optimizer updates,no candidate defect or policy relaxation.",
+              "Exploratory read-only JSON lookups required adapting to retained schema shapes;these were inspection failures,not trials."
+            ],
+            "files_created": [
+              ".agents/reports/audits/wave_05_architectures.md",
+              "research/architecture_audit.json",
+              ".agents/reports/agents/050.json",
+              ".agents/reports/agents/050.md"
+            ],
+            "files_modified": [],
+            "handoff_instructions": [
+              "Read both audit artifacts and verify retained programs/source bindings at historical base.",
+              "Use accessible A049 public 1181f6173a70ec466d49fdaf46f4fd8cb68b329b;historical executable bf633354 remains distinct. Root publication map is embedded with attribution.",
+              "Do not merge A048 initial/final or A045 v1/v2 or incompatible timing boundaries;retain failures/harms.",
+              "Coordinator records final worker/integration SHA separately;no state/publication/model activation by this worker."
+            ],
+            "implementation_details": [
+              "Machine audit includes complete classifications, source index, exact results, four executed programs, prerequisites and root-attributed public source map.",
+              "Readable audit explains fair comparison, architecture limits, diagnostic improvements/harms and actionable handoff.",
+              "No runtime/tests/accepted reports/state/policy/selected config/weight edits."
+            ],
+            "initial_repository_state": {
+              "accepted_assignments": 49,
+              "actual_worker_number": 9,
+              "base_commit": "64de30abacec29cc3396d347c78dcd81b7d9202c",
+              "canonical_revision": 120,
+              "clean_during_numerical_checks": true,
+              "execution_identity": "/root/a050",
+              "task": "A050 allocated; coordinator owns start attestation/acceptance"
+            },
+            "limitations": [
+              "CPU original fixtures only;no representative/perceptual/GPU/Vulkan-model/temporal/export/mixed-precision/deployment evidence.",
+              "Raw A049 arrays/states temporary;durable recipe regenerates a separately counted48-update study when admitted.",
+              "No new full-suite/hosted CI/training run;previous source/executor results remain separately attributed.",
+              "Audit authored complete requires independent acceptance/transition;hash integrity is not authenticated execution.",
+              "External/session resource totals unknown;original campaign clock/limits unchanged."
+            ],
+            "next_acceptance_criteria": [
+              "Candidates are classified as measured, unmeasured, rejected or recommended with reasons.",
+              "Unsupported gains remain blocked and missing hardware/data prerequisites are explicit.",
+              "Independent root verifies schema/rendering/scope/source evidence and unchanged selection/state.",
+              "Separate complete-handoff transition approval and live remaining-budget admission."
+            ],
+            "next_tasks": [
+              "Root independently accepts original A050 criteria/four-file scope.",
+              "Prepare complete Wave 5archive/concise handoff/state/tencontexts and independent transition review.",
+              "Preserve selected models/deferred S1/A1/O1;admit later work under remaining original resources."
+            ],
+            "objective": "Independently review architecture claims and evidence-supported recommendations.",
+            "problems_encountered": [
+              "Narrative status lags canonical count by one;no out-of-scope refresh.",
+              "Initial auditor script overrestricted old reports to exactly30keys;schema permits extras. Corrected required-field/schema check passed."
+            ],
+            "problems_investigated": [
+              "Applicable evidence for every Wave 5 default/ablation/objective/artifact/search claim.",
+              "Data/selection/budget fairness, source-history identity and practical capability limits.",
+              "Unsupported gains and missing data/weights/hardware/integration prerequisites."
+            ],
+            "reasoning": "Bounded tiny CPU studies establish plumbing and reproducibility. Source-bound independent arithmetic makes their limits reviewable without confusing them with representative quality, deployment or promotion.",
+            "research_conducted": [
+              "Local primary source/report/receipt audit; no external claims/assets acquired.",
+              "Independent finalA049/bothA048receipt decoding, source checks and targeted zero-update numerical verification.",
+              "Read-only support worker /root/a050/capability_crosscheck verified18 configs, global dependence and archived timing arithmetic."
+            ],
+            "specialization": "Independent model research auditor",
+            "status": "completed",
+            "technical_debt": [
+              "Representative preregistered quality/latency data/studies and approved learned artifacts.",
+              "Experimental safe checkpoint/selected-factory integration and architecture-specific learned tiling proofs.",
+              "Actual deployment memory/timing/device correctness and exact-source Ubuntu24.04CI."
+            ],
+            "test_results": [
+              "Main verifier passed3.491486206s after imports,34 existing source hashes/twohistorical snapshots,zero updates.",
+              "A049540532-byte receipt/17 runtime hashes match.20 input hashes/5760 scalar means/56 independent PSNR+SSIM images/168 channels/8bilinear controls/16 experimental output replays pass.",
+              "Maximum SSE5.684341886080802e-14;SSIM3.3306690738754696e-16;bilinear5.960464477539063e-08. Shared artifact verifier checks20 inputs/56 outputs/24 states.",
+              "A045 non-timing corrected reproduction/fourfixture hashes/1152 means/new fixed-feature arithmetic pass;learned availability false/null.",
+              "A04632 arrays/16 signed-Sobel+pixel output metrics;A04730 images/20 MSEs/10 transforms pass, retaining4 improvements/2 unchanged/4 harms.",
+              "Both A0488-trial receipts/exact repeats/source snapshots reconstruct;datasets distinct,768 means pass,both gates reject.",
+              "Support18 configs/four refusals pass;global-attention remote delta0.08540880680084229 vs0 control;80 retained timing samples reconcile.",
+              "Canonical audit:49 accepted,revision120,noissues;state unchanged. Full report schema/23 arrayfields/renderer checked before commit."
+            ],
+            "tests_executed": [
+              "A050 source/receipt/numerical zero-update verifier; exact program/results in architecture_audit.json.",
+              "Six actual comparison mismatch rejections and blocked A049/A048 promotion calls.",
+              "Support18 configs/four selected-factory refusals/nonzero remote-dependence counterexample/80archived timing samples.",
+              "Nine prior reports:full schema/render/canonical accepted snapshot/review hashes; read-only state audit."
+            ],
+            "tools_used": [
+              "exec_command/apply_patch; Git; repository read-only status/audit.",
+              "Python3.12 CPU Torch/NumPy/jsonschema plus stdlib hashes/base64/zlib/AST and patch --fuzz=0.",
+              "Collaboration support /root/a050/capability_crosscheck, actual worker 10, zero updates."
+            ]
+          },
+          "sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03"
+        }
+      ],
+      "review": {
+        "capture_sha256": "b7527a93a5a3fc8700b64939047c376a36f06d4557b6fac5ed04088ab0c35615",
+        "commands": [
+          {
+            "command": "python3 scripts/validate_scope.py A050 64de30abacec29cc3396d347c78dcd81b7d9202c fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6",
+            "exit_code": 0
+          },
+          {
+            "command": "Inline root JSON Schema/render/evidence/program-hash and seven-candidate classification verifier",
+            "exit_code": 0
+          },
+          {
+            "command": "mkdir -p task-local root-review50; timeout60s env with absolute PYTHONPATH, single CPU thread and empty CUDA_VISIBLE_DEVICES python retained audit_check.py clean-final-author-source actual-A049-artifacts root-review50",
+            "exit_code": 0,
+            "optimizer_updates": 0
+          }
+        ],
+        "evidence": [
+          "Root inspected the complete audit classifications and scope: seven candidates, five unmeasured ablation studies, objectives/artifact/search evidence, rejected unsupported gains and explicit next prerequisites. Bilinear has zero updates and selected configurations remain unchanged.",
+          "Root independently validated the exact four-file scope, full report schema and Markdown rendering, both completion artifact hashes and all four embedded verifier program hashes. All six neural 2x deltas are negative and all4x deltas are below0.001dB; every candidate promotion is blocked.",
+          "Root reran the retained auditor program against the clean final author checkout and actual A049 raw artifacts under a60-second supervisor and one CPU thread. It passed in3.123152141seconds after imports with zero optimizer updates, verifying nine prior reports, source/receipt identities, independent numeric metrics and transforms, saved-state outputs, mismatch refusals and promotion blocks.",
+          "The rerun is root execution of the already-inspected auditor program; its hardcoded output identity remains /root/a050 and is not used to attribute this additional execution to the author. Root owns this acceptance decision."
+        ],
+        "limitations": [
+          "This audit acceptance is not model promotion, representative quality, GPU performance, production readiness or Wave6 dispatch approval.",
+          "Earlier metrics, benchmark timings and independent commands remain source-bound; this acceptance does not relabel them as executions on later code.",
+          "Raw generated artifacts are task-local; the retained recipe can regenerate them under a separately admitted48-update run."
+        ],
+        "recorded_at": "2026-12-02T04:34:51.312247+00:00",
+        "report_sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03",
+        "reviewer": "root-d483-coordinator",
+        "setup_issue": "First root invocation omitted creation of its scratch parent and stopped at historical snapshot extraction with FileNotFoundError. Created the task-owned directory and reran successfully without source changes; both invocations performed zero optimizer work.",
+        "source_bindings": [
+          {
+            "path": "research/architecture_audit.json",
+            "sha256": "48baa479c6c491a021de53878df35e1468ee26c60b67dbcdfc320e81a0da8d81"
+          },
+          {
+            "path": ".agents/reports/audits/wave_05_architectures.md",
+            "sha256": "816dff5135cce4ae19313ebf89fb79e268d5fd7ba984be136e0de162b40c0f4e"
+          },
+          {
+            "path": ".agents/reports/agents/050.json",
+            "sha256": "53ce8bbd091db9a0bc359c69cf77d8c140d2b945c98052bbe0a6b4a1f9e3fd73"
+          },
+          {
+            "path": ".agents/reports/agents/050.md",
+            "sha256": "998f007fd6b1f81fe70c4f9775ce35741bd0740be1def75bedc0b94ff2ff957c"
+          }
+        ],
+        "source_commit": "fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6",
+        "status": "approved",
+        "tests_passed": true
+      },
       "scope": [
         ".agents/reports/audits/wave_05_architectures.md",
         "research/architecture_audit.json",
         ".agents/reports/agents/050.json",
         ".agents/reports/agents/050.md"
       ],
-      "status": "running",
+      "status": "completed",
       "title": "Advanced architecture evidence audit",
       "wave": 5
     },
@@ -105443,7 +106278,9 @@
         "shaders/tensor_ops.comp",
         "runtime/tests/test_compute_fp32.cpp",
         ".agents/reports/agents/065.json",
-        ".agents/reports/agents/065.md"
+        ".agents/reports/agents/065.md",
+        "runtime/include/repixel/compute.hpp",
+        "runtime/src/compute.cpp"
       ],
       "status": "pending",
       "title": "FP32 convolution and tensor compute",
@@ -105776,7 +106613,8 @@
         "renderer/src/render_targets.cpp",
         "sdk/tests/test_render_targets.cpp",
         ".agents/reports/agents/074.json",
-        ".agents/reports/agents/074.md"
+        ".agents/reports/agents/074.md",
+        "renderer/include/repixel/render_targets.hpp"
       ],
       "status": "pending",
       "title": "Image and render-target contracts",
@@ -105846,7 +106684,8 @@
         "sdk/tests/test_hdr_contract.cpp",
         "docs/integration/hdr.md",
         ".agents/reports/agents/076.json",
-        ".agents/reports/agents/076.md"
+        ".agents/reports/agents/076.md",
+        "renderer/include/repixel/hdr.hpp"
       ],
       "status": "pending",
       "title": "Exposure and HDR rendering",
@@ -105881,7 +106720,9 @@
         "renderer/src/dynamic_resolution.cpp",
         "renderer/tests/test_frame_scheduler.cpp",
         ".agents/reports/agents/077.json",
-        ".agents/reports/agents/077.md"
+        ".agents/reports/agents/077.md",
+        "renderer/include/repixel/frame_scheduler.hpp",
+        "renderer/include/repixel/dynamic_resolution.hpp"
       ],
       "status": "pending",
       "title": "Frame synchronization and dynamic resolution",
@@ -105917,7 +106758,9 @@
         "configs/renderer/quality_modes.json",
         "renderer/tests/test_quality_modes.cpp",
         ".agents/reports/agents/078.json",
-        ".agents/reports/agents/078.md"
+        ".agents/reports/agents/078.md",
+        "renderer/include/repixel/debug_views.hpp",
+        "renderer/include/repixel/quality_modes.hpp"
       ],
       "status": "pending",
       "title": "Debug overlays and quality modes",
@@ -106790,5 +107633,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-02T04:14:14.087950+00:00"
+  "updated_at": "2026-12-02T04:43:41.191317+00:00"
 }

@@ -1,0 +1,1762 @@
+{
+  "schema_version": 1,
+  "assignment": "A050",
+  "authored_at_utc": "2026-12-02T04:32:16.920803+00:00",
+  "auditor_identity": "/root/a050",
+  "execution_kind": "independent_agent",
+  "role": "Actual worker 9, original A050; independent of all Wave 5 authors. Root independently accepts this audit.",
+  "reviewed_base_commit": "64de30abacec29cc3396d347c78dcd81b7d9202c",
+  "canonical_revision": 120,
+  "accepted_prior_assignments": 49,
+  "original_acceptance_criteria": [
+    "Candidates are classified as measured, unmeasured, rejected or recommended with reasons.",
+    "Unsupported gains remain blocked and missing hardware/data prerequisites are explicit."
+  ],
+  "decision": "Authored audit complete: retain experimental diagnostics, reject unsupported gains and model promotion; independent acceptance/transition still required.",
+  "promotion": {
+    "status": "blocked",
+    "activated": false,
+    "selected_model_changed": false
+  },
+  "classification_semantics": {
+    "measured": "Bound operation/study executed under stated conditions, without a representative-utility claim.",
+    "unmeasured": "Stated comparison/capability lacks applicable measurements; structural tests may exist.",
+    "rejected": "Claim, promotion or nonconforming evidence is unsupported; not a request to delete code.",
+    "recommended": "Bounded use or next action supported by evidence; not implicit activation."
+  },
+  "model_candidates": [
+    {
+      "family": "bilinear",
+      "classification": "recommended",
+      "scope": "A049 original-data CPU default comparison at native 2x/4x, two seeds; two updates per neural trial and zero for bilinear",
+      "measurements": {
+        "2": {
+          "parameters": 0,
+          "psnr_range_db": [
+            16.842123081663548,
+            16.842123081663548
+          ],
+          "delta_from_bilinear_range_db": [
+            0.0,
+            0.0
+          ],
+          "median_forward_seconds_range": [
+            3.9407e-05,
+            4.8364e-05
+          ]
+        },
+        "4": {
+          "parameters": 0,
+          "psnr_range_db": [
+            16.80599935825199,
+            16.80599935825199
+          ],
+          "delta_from_bilinear_range_db": [
+            0.0,
+            0.0
+          ],
+          "median_forward_seconds_range": [
+            6.6398e-05,
+            6.7367e-05
+          ]
+        }
+      },
+      "disposition_and_limits": [
+        "Recommended shared parameter-free control only; no recovered-detail claim."
+      ],
+      "promotion": "blocked"
+    },
+    {
+      "family": "cnn",
+      "classification": "measured",
+      "scope": "A049 original-data CPU default comparison at native 2x/4x, two seeds; two updates per neural trial and zero for bilinear",
+      "measurements": {
+        "2": {
+          "parameters": 13692,
+          "psnr_range_db": [
+            16.829416112087753,
+            16.836383349024697
+          ],
+          "delta_from_bilinear_range_db": [
+            -0.012706969575795313,
+            -0.0057397326388510805
+          ],
+          "median_forward_seconds_range": [
+            0.000290369,
+            0.000312817
+          ]
+        },
+        "4": {
+          "parameters": 21504,
+          "psnr_range_db": [
+            16.80618090328889,
+            16.806387860755216
+          ],
+          "delta_from_bilinear_range_db": [
+            0.0001815450368987115,
+            0.0003885025032239753
+          ],
+          "median_forward_seconds_range": [
+            0.000557352,
+            0.002976573
+          ]
+        }
+      },
+      "disposition_and_limits": [
+        "Preserve existing selected CPU training/safe-checkpoint/full and halo4 inference path; no new superiority."
+      ],
+      "promotion": "blocked"
+    },
+    {
+      "family": "residual",
+      "classification": "measured",
+      "scope": "A049 original-data CPU default comparison at native 2x/4x, two seeds; two updates per neural trial and zero for bilinear",
+      "measurements": {
+        "2": {
+          "parameters": 16108,
+          "psnr_range_db": [
+            16.831764337450107,
+            16.836323360489796
+          ],
+          "delta_from_bilinear_range_db": [
+            -0.010358744213441184,
+            -0.005799721173751493
+          ],
+          "median_forward_seconds_range": [
+            0.000409824,
+            0.000422975
+          ]
+        },
+        "4": {
+          "parameters": 21328,
+          "psnr_range_db": [
+            16.80618062493722,
+            16.80631540354472
+          ],
+          "delta_from_bilinear_range_db": [
+            0.00018126668522810974,
+            0.00031604529272755144
+          ],
+          "median_forward_seconds_range": [
+            0.000438217,
+            0.000542983
+          ]
+        }
+      },
+      "disposition_and_limits": [
+        "Preserve existing selected CPU training/safe-checkpoint/full and halo8 inference path; no new superiority."
+      ],
+      "promotion": "blocked"
+    },
+    {
+      "family": "residual_dense",
+      "classification": "measured",
+      "scope": "A049 original-data CPU default comparison at native 2x/4x, two seeds; two updates per neural trial and zero for bilinear",
+      "measurements": {
+        "2": {
+          "parameters": 16764,
+          "psnr_range_db": [
+            16.830904165748358,
+            16.83557228468398
+          ],
+          "delta_from_bilinear_range_db": [
+            -0.011218915915190308,
+            -0.006550796979567508
+          ],
+          "median_forward_seconds_range": [
+            0.000598245,
+            0.000641815
+          ]
+        },
+        "4": {
+          "parameters": 21984,
+          "psnr_range_db": [
+            16.80620213844494,
+            16.806341178213078
+          ],
+          "delta_from_bilinear_range_db": [
+            0.00020278019295005834,
+            0.0003418199610862871
+          ],
+          "median_forward_seconds_range": [
+            0.000810291,
+            0.000883446
+          ]
+        }
+      },
+      "disposition_and_limits": [
+        "Retain unpromoted experimental default; no_dense changes both connectivity and capacity.",
+        "Actual A027 safe checkpoint/next-update tests exist, but selected training/inference dispatch remains unchanged.",
+        "Input/parameter caps are enforced in model;32-update/60s training bounds require caller enforcement."
+      ],
+      "promotion": "blocked"
+    },
+    {
+      "family": "attention",
+      "classification": "measured",
+      "scope": "A049 original-data CPU default comparison at native 2x/4x, two seeds; two updates per neural trial and zero for bilinear",
+      "measurements": {
+        "2": {
+          "parameters": 16552,
+          "psnr_range_db": [
+            16.831764337450107,
+            16.836323360489796
+          ],
+          "delta_from_bilinear_range_db": [
+            -0.010358744213441184,
+            -0.005799721173751493
+          ],
+          "median_forward_seconds_range": [
+            0.00056827,
+            0.000577084
+          ]
+        },
+        "4": {
+          "parameters": 21772,
+          "psnr_range_db": [
+            16.80618062493722,
+            16.80631540354472
+          ],
+          "delta_from_bilinear_range_db": [
+            0.00018126668522810974,
+            0.00031604529272755144
+          ],
+          "median_forward_seconds_range": [
+            0.000548643,
+            0.000869067
+          ]
+        }
+      },
+      "disposition_and_limits": [
+        "Retain unpromoted experimental default; three gates add444 parameters.",
+        "Global means invalidate ordinary independent tiling; constructed remote edit changes distant output0.08540880680084229, versus0 control.",
+        "A042 initialized CPU overhead is measured; MAC/logical tensor bytes are not measured peak memory.",
+        "All eight A049 paired attention/residual output hashes coincide; no isolated learned attention benefit.",
+        "Focused checkpoint evidence is in-memory state_dict, not selected safe-file/inference integration."
+      ],
+      "promotion": "blocked"
+    },
+    {
+      "family": "window_transformer",
+      "classification": "measured",
+      "scope": "A049 original-data CPU default comparison at native 2x/4x, two seeds; two updates per neural trial and zero for bilinear",
+      "measurements": {
+        "2": {
+          "parameters": 9152,
+          "psnr_range_db": [
+            16.822712878413917,
+            16.8319049632559
+          ],
+          "delta_from_bilinear_range_db": [
+            -0.019410203249631053,
+            -0.010218118407646415
+          ],
+          "median_forward_seconds_range": [
+            0.000976678,
+            0.001098645
+          ]
+        },
+        "4": {
+          "parameters": 14372,
+          "psnr_range_db": [
+            16.806338253883844,
+            16.806611221961298
+          ],
+          "delta_from_bilinear_range_db": [
+            0.00033889563185240945,
+            0.0006118637093059931
+          ],
+          "median_forward_seconds_range": [
+            0.000887995,
+            0.001179978
+          ]
+        }
+      },
+      "disposition_and_limits": [
+        "Retain bounded unpromoted native 2x/4x candidate with unshifted4x4 masked windows and full-image origin.",
+        "Convolutions mix across windows; attention itself does not exchange cross-window tokens.",
+        "Score-tensor bounds exclude total concurrent buffers/autograd/workspace; parameter count does not predict latency.",
+        "Tiling needs window-phase/context/border proof; in-memory weights_only serialization is not selected checkpoint integration."
+      ],
+      "promotion": "blocked"
+    },
+    {
+      "family": "multiscale",
+      "classification": "measured",
+      "scope": "A049 original-data CPU default comparison at native 2x/4x, two seeds; two updates per neural trial and zero for bilinear",
+      "measurements": {
+        "2": {
+          "parameters": 16892,
+          "psnr_range_db": [
+            16.83126805275922,
+            16.83486823680068
+          ],
+          "delta_from_bilinear_range_db": [
+            -0.010855028904327213,
+            -0.007254844862867316
+          ],
+          "median_forward_seconds_range": [
+            0.000527703,
+            0.000570084
+          ]
+        },
+        "4": {
+          "parameters": 22112,
+          "psnr_range_db": [
+            16.80622594260498,
+            16.80633076701499
+          ],
+          "delta_from_bilinear_range_db": [
+            0.00022658435298694712,
+            0.0003314087629995299
+          ],
+          "median_forward_seconds_range": [
+            0.000602377,
+            0.000709203
+          ]
+        }
+      },
+      "disposition_and_limits": [
+        "Retain unpromoted aligned-fusion default; fixed box lattice, integer expansion and crop preserve declared odd-size alignment.",
+        "Disabled branches remain allocated but skip execution; equal parameters do not equalize work.",
+        "Safe checkpoint recovery exists, but full config identity must distinguish same-shaped branch variants.",
+        "Future tiling must preserve factor-four global origin; selected interfaces remain unchanged."
+      ],
+      "promotion": "blocked"
+    }
+  ],
+  "unmeasured_ablation_comparisons": [
+    {
+      "candidate": "residual_dense/no_dense",
+      "classification": "unmeasured",
+      "scope": "Matched trained quality/latency comparison",
+      "parameters_2x_4x": [
+        10492,
+        15712
+      ],
+      "reason": "Structural/gradient/safe-checkpoint tests exist, but not a retained matched trained comparison. Capacity differs from dense."
+    },
+    {
+      "candidate": "attention/disabled",
+      "classification": "unmeasured",
+      "scope": "Explicit paired trained attention-ablation quality study",
+      "parameters_2x_4x": [
+        16108,
+        21328
+      ],
+      "reason": "A042 initialized timing and gradient/state tests are measured; they do not establish a trained quality benefit."
+    },
+    {
+      "candidate": "multiscale/no_fine",
+      "classification": "unmeasured",
+      "scope": "Matched trained branch-removal quality/latency comparison",
+      "parameters_2x_4x": [
+        16892,
+        22112
+      ],
+      "reason": "Alignment/branch/gradient tests exist. A049 measures full only; disabled branches retain allocated parameters but skip work."
+    },
+    {
+      "candidate": "multiscale/no_half",
+      "classification": "unmeasured",
+      "scope": "Matched trained branch-removal quality/latency comparison",
+      "parameters_2x_4x": [
+        16892,
+        22112
+      ],
+      "reason": "Alignment/branch/gradient tests exist. A049 measures full only; disabled branches retain allocated parameters but skip work."
+    },
+    {
+      "candidate": "multiscale/no_quarter",
+      "classification": "unmeasured",
+      "scope": "Matched trained branch-removal quality/latency comparison",
+      "parameters_2x_4x": [
+        16892,
+        22112
+      ],
+      "reason": "Alignment/branch/gradient tests exist. A049 measures full only; disabled branches retain allocated parameters but skip work."
+    }
+  ],
+  "objectives_tools_studies": [
+    {
+      "id": "A045_corrected_v2",
+      "classification": "measured",
+      "recorded_updates": 144,
+      "reason": "Corrected FP64 acquisition/current fixtures and every non-timing field match prior independent reproduction; all 4x variants worsen held-out MSE.",
+      "disposition": "Recommend fixed-filter diagnostics only; no learned perceptual or representative quality claim."
+    },
+    {
+      "id": "A045_original_v1",
+      "classification": "rejected",
+      "reason": "Original stored-FP32 HR reduction used FP32, violating pinned FP64 acquisition; preserve labeled historical result, never pool with v2."
+    },
+    {
+      "id": "learned_perceptual",
+      "classification": "unmeasured",
+      "available": false,
+      "value": null,
+      "reason": "Empty approved manifest allowlist; actual availability returns approved_weights_missing. Fixed proxy is not LPIPS."
+    },
+    {
+      "id": "A046_edge",
+      "classification": "measured",
+      "recorded_updates": 96,
+      "reason": "Two objectives train one sharpening scalar on same-resolution original patterns. Held-out pixel/edge improvements coexist with false edges, variation, excursions and train distortion costs.",
+      "disposition": "Recommend signed edge diagnostics with pixel/artifact costs; reject blanket loss adoption or architecture gain claims."
+    },
+    {
+      "id": "A047_artifacts",
+      "classification": "measured",
+      "recorded_updates": 0,
+      "reason": "Ten cases retain30 images and20 metrics:4 MSE improvements,2 unchanged,4 harms; all images/transforms independently decode.",
+      "disposition": "Recommend bounded reference-aware screens; reject blind automatic median/phase-balance/unsharp deployment."
+    },
+    {
+      "id": "A048_search",
+      "classification": "measured",
+      "recorded_updates": {
+        "initial": 16,
+        "final": 16
+      },
+      "reason": "Both8-trial receipts and historical source snapshots reconstruct;4 exact repeat pairs each,88reservedCPU seconds each. Source/datasets differ and cannot be merged.",
+      "disposition": "Recommend bounded plumbing search; both real studies fail advisory promotion. Metadata-only positive gate fixtures are not measured representative evidence."
+    },
+    {
+      "id": "A049_comparison",
+      "classification": "measured",
+      "recorded_updates": 48,
+      "trials": 28,
+      "reason": "Corrected source/current17 runtime hashes/final retained receipt agree with independent review. Same data/seeds/updates, unequal parameters and compute.",
+      "disposition": "Recommend reproducible diagnostic comparison; read-only promotion remains blocked."
+    }
+  ],
+  "claim_dispositions": [
+    {
+      "claim": "Useful-quality/model-promotion superiority",
+      "classification": "rejected",
+      "reason": "Every trained 2x default worsens held-out PSNR;4x deltas are below0.001 dB. Two seeds/two updates/two test families cannot establish superiority."
+    },
+    {
+      "claim": "Fixed feature proxy is learned perceptual evidence",
+      "classification": "rejected",
+      "reason": "Analytic filters have no learned/human-calibrated meaning; approved weights remain unavailable."
+    },
+    {
+      "claim": "Artifact mitigation or edge improvements guarantee better reconstruction",
+      "classification": "rejected",
+      "reason": "Retained experiments show destroyed genuine detail and increased false edges/range excursions."
+    },
+    {
+      "claim": "Smaller parameter count proves lower latency/peak memory",
+      "classification": "rejected",
+      "reason": "Five sequential tiny forward samples and theoretical allocation counts do not establish deployment performance."
+    },
+    {
+      "claim": "Experimental identities inherit selected tiling/checkpoint/inference integration",
+      "classification": "rejected",
+      "reason": "Selected factories remain two-family; global pooling/window/coarse-grid origins and different checkpoint coverage require explicit adapters/proofs."
+    },
+    {
+      "claim": "GPU/Vulkan/native renderer, temporal, export, mixed-precision or real-time gains",
+      "classification": "unmeasured",
+      "reason": "CPU eager spatial evidence only. Software Vulkan enumeration is preparation, without logical device/shader/model execution."
+    },
+    {
+      "claim": "S1/A1/O1 completed by Wave 5 diagnostics",
+      "classification": "rejected",
+      "reason": "Separate deferred proposals retain distinct data/seeds/budgets/approval; A049 is its own protocol."
+    },
+    {
+      "claim": "Preserve current selection, controls, failures, source boundaries and uncertainty",
+      "classification": "recommended",
+      "reason": "Supported by actual diagnostics, without activation or policy widening."
+    }
+  ],
+  "prerequisites": [
+    {
+      "for": "Quality/model selection",
+      "requires": [
+        "Separate reviewed preregistration with source-disjoint representative original or individually approved/licensed data, acquisition/color/exposure contract and fixed terminal selection.",
+        "Sufficient independently reproduced seeds/training, per-family/border/phase/artifact reporting, uncertainty and exact source/config/data identities.",
+        "Independent quality-and-latency review and explicit authorized promotion; no tool may silently select or activate."
+      ]
+    },
+    {
+      "for": "Learned perceptual scores/objectives",
+      "requires": [
+        "Asset-specific rights/version/hash approval before acquisition; reviewed allowlist, complete local weights/provider/runtime identities and normalization/numeric references.",
+        "Calibrated interpretation with distortion/artifact costs; never substitute fixed filters for learned quality."
+      ]
+    },
+    {
+      "for": "Practical inference",
+      "requires": [
+        "Architecture-specific learned-output tiling/border/context and safe checkpoint/factory integration.",
+        "Representative input sizes, full deployment timing boundaries, sufficient repeats, actual memory peaks and intended-device correctness.",
+        "Separate export/mixed-precision/native/Vulkan/physical-hardware tests when authorized; Ubuntu24.04 CI for exact integrated source."
+      ]
+    },
+    {
+      "for": "Wave 6 dispatch",
+      "requires": [
+        "Independent report-bound A050 acceptance and complete Wave 5 archive/concise handoff/state snapshot/ten next-wave contexts.",
+        "Separate independent transition review and live remaining-resource admission under original clock; no automatic future-task completion."
+      ]
+    }
+  ],
+  "independent_verification": {
+    "identity": "/root/a050",
+    "base_commit": "64de30abacec29cc3396d347c78dcd81b7d9202c",
+    "checkout_clean_at_execution": true,
+    "canonical_state_sha256": "b74242c4685dbd5a78f4102396c1ee5695f889ef7994c637536a59b8255a8ac9",
+    "accepted_prior_assignments": 49,
+    "verified_wave5_report_schema_render_and_acceptance_bindings": 9,
+    "verified_source_bindings": {
+      "benchmarks/architecture_comparison.py": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+      "benchmarks/protocols/spatial.json": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+      "benchmarks/spatial.py": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+      "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+      "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+      "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c",
+      "src/repixel/data/degradation.py": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+      "src/repixel/data/manifests.py": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+      "src/repixel/data/synthetic.py": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "src/repixel/evaluation/spatial_metrics.py": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+      "src/repixel/models/experimental/attention.py": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+      "src/repixel/models/experimental/multiscale.py": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+      "src/repixel/models/experimental/residual_dense.py": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+      "src/repixel/models/experimental/window_transformer.py": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+      "src/repixel/models/spatial/cnn.py": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+      "src/repixel/models/spatial/residual.py": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+      "src/repixel/models/spatial/upsampling.py": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+      "src/repixel/training/losses/perceptual.py": "bc8c60d7ca733d47cae7442b03ef92552f5f67d6f985dbc995c9c20bef0337a2",
+      "configs/experiments/loss_ablation.json": "4036855ba8d6da4b6cffe29bea48edb85f92a5b8e7a056212cc569deb3a661ee",
+      "tests/test_perceptual_loss.py": "0d834df91b6591e9903325cd2c6d37ef33489003fc13101b656346880a56d7e3",
+      "src/repixel/evaluation/perceptual.py": "d206324d6c6ab00c7d3ec2dddf165d929531f08a6e5d7733241baa34bf5c0e69",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      ".agents/reports/contexts/A045.json": "87e454a086cc8b4cb1cbc2ff3c024a9d49b13cc181b390f0bac4ae30bc51532a",
+      ".agents/reports/waves/04_audit.json": "71396d2aa366cb80917dadc86d84d210b9d34d1d6715c6739ae4c2362d282b7d",
+      "research/implementation_spec.md": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+      "evaluation/edge_preservation.py": "996b729232edf3b7d25a4145d736cfe9ec02ed31ba2cbffc26f11fcf62d1846e",
+      "src/repixel/training/losses/edge.py": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87",
+      "src/repixel/evaluation/artifacts.py": "486e69811ae737349722ff7b9f73c4ef86cf3c5a1724902799065406299aaf07",
+      "configs/experiments/artifact_suppression.json": "4861364033bd1f08410e64ae7fdf35701592132e8e1e0c423eb61ec6b0c67dae",
+      "tests/test_artifacts.py": "c44c45fbf6fb995bd08ecf61784807cde9c316f0a2769a205f70a79cb35f36a1",
+      ".agents/reports/contexts/A047.json": "cf27d9db7233bbfb98b33e6d895bb62e5f033c978717f60bb033f052e30c853f",
+      ".agents/reports/handoffs/wave_04_context.json": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+      ".agents/schemas/report.schema.json": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027",
+      "scripts/report_assignment.py": "c41a9719b841acd8d414780b4ea76d03ea0fcf01e0fcfdfec5f9593ade05b9ac"
+    },
+    "a049": {
+      "receipt_file_bytes": 540532,
+      "receipt_file_sha256": "b64ef9a3b2281bd1d201428c3e4c943020a2952303586759994b2e5716e0dd35",
+      "receipt_canonical_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+      "current_and_reviewer_runtime_source_bindings_equal": true,
+      "runtime_source_count": 17,
+      "shared_artifact_verifier": {
+        "verified_inputs": 20,
+        "verified_outputs": 56,
+        "verified_model_states": 24,
+        "optimizer_updates_performed": 0
+      },
+      "independent_raw_input_hashes": 20,
+      "independent_scalar_box_mean_pixels": 5760,
+      "independent_metric_images": 56,
+      "independent_ssim_channel_values": 168,
+      "independent_bilinear_outputs": 8,
+      "current_source_experimental_state_output_replays": 16,
+      "maximum_oracle_errors": {
+        "sse_absolute": 5.684341886080802e-14,
+        "ssim_absolute": 3.3306690738754696e-16,
+        "ssim_channel_absolute": 3.3306690738754696e-16,
+        "bilinear_absolute": 5.960464477539063e-08
+      },
+      "matched_neural_vs_baseline_pairs": 24,
+      "incompatibility_rejections": {
+        "dataset_sha256": "incomparable evidence: dataset_sha256",
+        "source_sha256": "incomparable evidence: source_sha256",
+        "seed": "incomparable evidence: seed",
+        "environment_sha256": "incomparable evidence: environment_sha256",
+        "completed_updates": "incomplete or unequal optimizer budget",
+        "heldout_ids": "incomparable evidence: heldout_ids"
+      },
+      "attention_residual_equal_prediction_hash_pairs": 8,
+      "split_identities": {
+        "2": {
+          "manifest_sha256": "c47ee494f5175bac75628c3e6f872e284f42e8e8ff479d41cad7342402655f29",
+          "splits": {
+            "train": [
+              "a039-s2-0",
+              "a039-s2-1"
+            ],
+            "validation": [
+              "a039-s2-2"
+            ],
+            "test": [
+              "a039-s2-3",
+              "a039-s2-4"
+            ]
+          }
+        },
+        "4": {
+          "manifest_sha256": "53b18ad7ef8b217f30a248f3a5754d54d86609e1d33b580df9580bb0f3cdce54",
+          "splits": {
+            "train": [
+              "a039-s4-0",
+              "a039-s4-1"
+            ],
+            "validation": [
+              "a039-s4-2"
+            ],
+            "test": [
+              "a039-s4-3",
+              "a039-s4-4"
+            ]
+          }
+        }
+      },
+      "family_summary": [
+        {
+          "family": "bilinear",
+          "scales": {
+            "2": {
+              "parameters": 0,
+              "psnr_range_db": [
+                16.842123081663548,
+                16.842123081663548
+              ],
+              "delta_from_bilinear_range_db": [
+                0.0,
+                0.0
+              ],
+              "median_forward_seconds_range": [
+                3.9407e-05,
+                4.8364e-05
+              ]
+            },
+            "4": {
+              "parameters": 0,
+              "psnr_range_db": [
+                16.80599935825199,
+                16.80599935825199
+              ],
+              "delta_from_bilinear_range_db": [
+                0.0,
+                0.0
+              ],
+              "median_forward_seconds_range": [
+                6.6398e-05,
+                6.7367e-05
+              ]
+            }
+          }
+        },
+        {
+          "family": "cnn",
+          "scales": {
+            "2": {
+              "parameters": 13692,
+              "psnr_range_db": [
+                16.829416112087753,
+                16.836383349024697
+              ],
+              "delta_from_bilinear_range_db": [
+                -0.012706969575795313,
+                -0.0057397326388510805
+              ],
+              "median_forward_seconds_range": [
+                0.000290369,
+                0.000312817
+              ]
+            },
+            "4": {
+              "parameters": 21504,
+              "psnr_range_db": [
+                16.80618090328889,
+                16.806387860755216
+              ],
+              "delta_from_bilinear_range_db": [
+                0.0001815450368987115,
+                0.0003885025032239753
+              ],
+              "median_forward_seconds_range": [
+                0.000557352,
+                0.002976573
+              ]
+            }
+          }
+        },
+        {
+          "family": "residual",
+          "scales": {
+            "2": {
+              "parameters": 16108,
+              "psnr_range_db": [
+                16.831764337450107,
+                16.836323360489796
+              ],
+              "delta_from_bilinear_range_db": [
+                -0.010358744213441184,
+                -0.005799721173751493
+              ],
+              "median_forward_seconds_range": [
+                0.000409824,
+                0.000422975
+              ]
+            },
+            "4": {
+              "parameters": 21328,
+              "psnr_range_db": [
+                16.80618062493722,
+                16.80631540354472
+              ],
+              "delta_from_bilinear_range_db": [
+                0.00018126668522810974,
+                0.00031604529272755144
+              ],
+              "median_forward_seconds_range": [
+                0.000438217,
+                0.000542983
+              ]
+            }
+          }
+        },
+        {
+          "family": "residual_dense",
+          "scales": {
+            "2": {
+              "parameters": 16764,
+              "psnr_range_db": [
+                16.830904165748358,
+                16.83557228468398
+              ],
+              "delta_from_bilinear_range_db": [
+                -0.011218915915190308,
+                -0.006550796979567508
+              ],
+              "median_forward_seconds_range": [
+                0.000598245,
+                0.000641815
+              ]
+            },
+            "4": {
+              "parameters": 21984,
+              "psnr_range_db": [
+                16.80620213844494,
+                16.806341178213078
+              ],
+              "delta_from_bilinear_range_db": [
+                0.00020278019295005834,
+                0.0003418199610862871
+              ],
+              "median_forward_seconds_range": [
+                0.000810291,
+                0.000883446
+              ]
+            }
+          }
+        },
+        {
+          "family": "attention",
+          "scales": {
+            "2": {
+              "parameters": 16552,
+              "psnr_range_db": [
+                16.831764337450107,
+                16.836323360489796
+              ],
+              "delta_from_bilinear_range_db": [
+                -0.010358744213441184,
+                -0.005799721173751493
+              ],
+              "median_forward_seconds_range": [
+                0.00056827,
+                0.000577084
+              ]
+            },
+            "4": {
+              "parameters": 21772,
+              "psnr_range_db": [
+                16.80618062493722,
+                16.80631540354472
+              ],
+              "delta_from_bilinear_range_db": [
+                0.00018126668522810974,
+                0.00031604529272755144
+              ],
+              "median_forward_seconds_range": [
+                0.000548643,
+                0.000869067
+              ]
+            }
+          }
+        },
+        {
+          "family": "window_transformer",
+          "scales": {
+            "2": {
+              "parameters": 9152,
+              "psnr_range_db": [
+                16.822712878413917,
+                16.8319049632559
+              ],
+              "delta_from_bilinear_range_db": [
+                -0.019410203249631053,
+                -0.010218118407646415
+              ],
+              "median_forward_seconds_range": [
+                0.000976678,
+                0.001098645
+              ]
+            },
+            "4": {
+              "parameters": 14372,
+              "psnr_range_db": [
+                16.806338253883844,
+                16.806611221961298
+              ],
+              "delta_from_bilinear_range_db": [
+                0.00033889563185240945,
+                0.0006118637093059931
+              ],
+              "median_forward_seconds_range": [
+                0.000887995,
+                0.001179978
+              ]
+            }
+          }
+        },
+        {
+          "family": "multiscale",
+          "scales": {
+            "2": {
+              "parameters": 16892,
+              "psnr_range_db": [
+                16.83126805275922,
+                16.83486823680068
+              ],
+              "delta_from_bilinear_range_db": [
+                -0.010855028904327213,
+                -0.007254844862867316
+              ],
+              "median_forward_seconds_range": [
+                0.000527703,
+                0.000570084
+              ]
+            },
+            "4": {
+              "parameters": 22112,
+              "psnr_range_db": [
+                16.80622594260498,
+                16.80633076701499
+              ],
+              "delta_from_bilinear_range_db": [
+                0.00022658435298694712,
+                0.0003314087629995299
+              ],
+              "median_forward_seconds_range": [
+                0.000602377,
+                0.000709203
+              ]
+            }
+          }
+        }
+      ],
+      "promotion": {
+        "status": "blocked",
+        "activated": false,
+        "evidence_sha256": "4c85f6ae99671e35098732ea2792677b54e8e54788e06d836f6ec2d18c2389c0",
+        "preserved_selected_configs": {
+          "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+          "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+          "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+        },
+        "reasons": [
+          "Frozen protocol measures original-fixture plumbing only, not representative quality.",
+          "Two seeds and two held-out images per scale do not establish statistical superiority.",
+          "Five forward timings exclude deployment costs and do not prove real-time performance.",
+          "A separately preregistered representative study and independent review are required."
+        ]
+      }
+    },
+    "a045": {
+      "corrected_receipt_canonical_sha256": "e0e3ec8aeda08d87ea5afdcc5c7bcd47fd2623d6f42780636603df43a529d2f1",
+      "corrected_vs_independent_reproduction_nontiming_fields_equal": true,
+      "current_source_fixture_identities": 4,
+      "independent_scalar_box_mean_pixels": 1152,
+      "new_fixed_feature_arithmetic_probe": "pass",
+      "heldout_aggregates": [
+        {
+          "scale": 2,
+          "variant": "mse",
+          "heldout_mse_before": 0.0029791254950161795,
+          "heldout_mse_after": 0.0029663884221282646
+        },
+        {
+          "scale": 2,
+          "variant": "mixed",
+          "heldout_mse_before": 0.0029791254950161795,
+          "heldout_mse_after": 0.002965957689239451
+        },
+        {
+          "scale": 2,
+          "variant": "proxy_only",
+          "heldout_mse_before": 0.0029791254950161795,
+          "heldout_mse_after": 0.0029690764658258277
+        },
+        {
+          "scale": 4,
+          "variant": "mse",
+          "heldout_mse_before": 0.003908502453066153,
+          "heldout_mse_after": 0.004289910334776556
+        },
+        {
+          "scale": 4,
+          "variant": "mixed",
+          "heldout_mse_before": 0.003908502453066153,
+          "heldout_mse_after": 0.0043200292215898675
+        },
+        {
+          "scale": 4,
+          "variant": "proxy_only",
+          "heldout_mse_before": 0.003908502453066153,
+          "heldout_mse_after": 0.003993950983669187
+        }
+      ],
+      "learned_perceptual_available": false,
+      "learned_perceptual_value": null,
+      "learned_perceptual_reason": "approved_weights_missing",
+      "approved_weight_manifest_count": 0
+    },
+    "a046": {
+      "receipt_file_sha256": "6eae8133ce0e3246e60f9ba5b01423bc1bf911f50965455a4971a9bac9fde93b",
+      "decoded_array_hashes": 32,
+      "independent_output_pixel_and_signed_sobel_metrics": 16,
+      "maximum_component_mse_absolute_error": 0.0,
+      "heldout_changes_mixed_relative_to_mse": {
+        "mse": {
+          "before": 0.00954127634596923,
+          "after": 0.009292752685080554,
+          "relative_percent": -2.6047213378707523
+        },
+        "component_mse": {
+          "before": 0.002104569678393361,
+          "after": 0.001940353066133452,
+          "relative_percent": -7.802859365781279
+        },
+        "false_edge_magnitude": {
+          "before": 0.027562747554199702,
+          "after": 0.029220024403701167,
+          "relative_percent": 6.012741822064638
+        },
+        "residual_neighbor_variation": {
+          "before": 0.04724928226053203,
+          "after": 0.049490162939588175,
+          "relative_percent": 4.7426766542186805
+        },
+        "excursion_mean": {
+          "before": 1.4088271528736288e-05,
+          "after": 0.0020402278503213354,
+          "relative_percent": 14381.74707706207
+        }
+      }
+    },
+    "a047": {
+      "retained_image_hashes": 30,
+      "independent_scalar_mse_values": 20,
+      "independent_pixelwise_transforms": 10,
+      "results": [
+        {
+          "case": "ringing_step",
+          "mse_before": 0.001953125,
+          "mse_after": 0.0,
+          "outcome": "lower"
+        },
+        {
+          "case": "clean_step_median",
+          "mse_before": 0.0,
+          "mse_after": 0.0,
+          "outcome": "unchanged"
+        },
+        {
+          "case": "clean_thin_line",
+          "mse_before": 0.0,
+          "mse_after": 0.015625,
+          "outcome": "higher"
+        },
+        {
+          "case": "checkerboard2_error",
+          "mse_before": 0.015625,
+          "mse_after": 0.0,
+          "outcome": "lower"
+        },
+        {
+          "case": "checkerboard4_error",
+          "mse_before": 0.015625,
+          "mse_after": 0.0,
+          "outcome": "lower"
+        },
+        {
+          "case": "genuine_checkerboard2",
+          "mse_before": 0.0,
+          "mse_after": 0.015625,
+          "outcome": "higher"
+        },
+        {
+          "case": "genuine_checkerboard4",
+          "mse_before": 0.0,
+          "mse_after": 0.015625,
+          "outcome": "higher"
+        },
+        {
+          "case": "axis_stripe_error",
+          "mse_before": 0.015625,
+          "mse_after": 0.015625,
+          "outcome": "unchanged"
+        },
+        {
+          "case": "blurred_step",
+          "mse_before": 0.0078125,
+          "mse_after": 0.006103515625,
+          "outcome": "lower"
+        },
+        {
+          "case": "clean_step_unsharp",
+          "mse_before": 0.0,
+          "mse_after": 0.001953125,
+          "outcome": "higher"
+        }
+      ]
+    },
+    "a048": {
+      "current_runner_sha256": "c9e1498620fb58b5eb6fb294e5bee3fe2df688993cee0b13073db3cac97bc396",
+      "historical_snapshots_reconstructed_without_fuzz": 2,
+      "postmeasurement_changed_function_names": [
+        "_verify_measurements",
+        "gate_promotion"
+      ],
+      "studies": [
+        {
+          "study": "initial",
+          "receipt_file_sha256": "c920cbbc5d853d2e2099d1b482724acce64b3394ebfe7fe68122ff7a0090dd44",
+          "runtime_source_sha256": "b0a7ae2df8ab19c98ee28e96897ff67aa9d9ba890e35ebd2441a28fdb30ba5a2",
+          "dataset_sha256": "7c346c0290640a548908ce768662d01f511999cc8d6fbc47150438e0ad576839",
+          "trials": 8,
+          "recorded_updates": 16,
+          "gate": {
+            "eligible_for_review": false,
+            "reasons": [
+              "original-fixture plumbing evidence cannot establish promotion"
+            ],
+            "activation_performed": false
+          },
+          "four_exact_repeat_pairs": true
+        },
+        {
+          "study": "final",
+          "receipt_file_sha256": "827e072d9d3699a244fb794f12c223730dae02c50ad0fc80576229391485f540",
+          "runtime_source_sha256": "e7a7ef29ddc9158eab84b2646d938eb1c4b8745007d2706f54f3ba91ca6d0857",
+          "dataset_sha256": "c29e950454f7b793b85422496ca7ae5900b90be0ec81fe2aa46f3ea8b23f7bbd",
+          "trials": 8,
+          "recorded_updates": 16,
+          "gate": {
+            "eligible_for_review": false,
+            "reasons": [
+              "original-fixture plumbing evidence cannot establish promotion"
+            ],
+            "activation_performed": false
+          },
+          "four_exact_repeat_pairs": true
+        }
+      ],
+      "current_source_fixture_manifest_matches_final_study": true,
+      "independent_scalar_box_mean_pixels": 768
+    },
+    "execution": {
+      "optimizer_updates": 0,
+      "new_training_studies": 0,
+      "downloads": 0,
+      "physical_gpu_used": false,
+      "torch": "2.15.0+cpu",
+      "numpy": "2.3.5",
+      "intraop_threads": 1,
+      "interop_threads": 1,
+      "wall_seconds": 3.4914862059995357
+    }
+  },
+  "support": {
+    "identity": "/root/a050/capability_crosscheck",
+    "role": "Actual worker 10, read-only support; no Wave 5 authorship or A050 acceptance",
+    "source_commit": "64de30abacec29cc3396d347c78dcd81b7d9202c",
+    "optimizer_updates": 0,
+    "checkout_changes": [],
+    "model_configurations_checked": 18,
+    "initial_odd5x7_outputs_equal_bilinear": true,
+    "four_selected_training_rejections": true,
+    "selected_inference_halos": {
+      "Plain24-R": 4,
+      "Res16x3-R": 8
+    },
+    "constructed_remote_edit_deltas": {
+      "attention": 0.08540880680084229,
+      "no_attention": 0.0
+    },
+    "probe_meaning": "Constructed nonzero weights expose global dependence; not trained-quality or timing evidence.",
+    "reported_command_wall_seconds": 3.799,
+    "archived_timing_arithmetic": {
+      "samples": 80,
+      "medians": 4,
+      "p95": 4,
+      "paired_deltas": 40,
+      "median_deltas": 2,
+      "ratios": 2,
+      "new_timing_runs": 0
+    }
+  },
+  "prior_independent_evidence_not_reexecuted": [
+    {
+      "path": ".agents/reports/audits/session_d483_review_A049.json",
+      "runtime_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+      "report_commit": "6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+      "evidence": "Corrected13 tests/246 subtests/96 updates plus independent28-trial48-update final study;28numeric rows match author."
+    },
+    {
+      "path": ".agents/reports/audits/reproduction-A045-corrected.json",
+      "evidence": "Prior144-update corrected study; A050 only compares non-timing fields/fixtures."
+    },
+    {
+      "path": ".agents/reports/audits/review06-loss-evidence.json",
+      "evidence": "Prior full96-transition scalar reconstruction; A050 separately checks32 arrays/16 output metrics."
+    },
+    {
+      "path": ".agents/reports/audits/wave05-model-crosschecks.json",
+      "evidence": "Prior460probes/focused tests; support's18initialization cases are separately attributed."
+    }
+  ],
+  "budget_selection": {
+    "original_clock_start_utc": "2026-12-01T21:00:16.561446+00:00",
+    "original_clock_end_utc": "2026-12-02T09:00:16.561446+00:00",
+    "policy": {
+      "agent_timeout_seconds": 1800,
+      "max_attempts_per_task": 2,
+      "max_campaign_api_cost_usd": 0,
+      "max_campaign_compute_seconds": 14400,
+      "max_campaign_gpu_cost_usd": 0,
+      "max_campaign_gpu_seconds": 0,
+      "max_campaign_tasks": 100,
+      "max_campaign_tokens": 200000,
+      "max_campaign_wall_seconds": 43200,
+      "max_command_output_bytes": 65536,
+      "max_concurrent_agents": 3,
+      "schema_version": 1
+    },
+    "policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+    "canonical_state_unchanged": true,
+    "selected_configs": {
+      "configs/models/spatial_cnn.json": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+      "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+      "configs/training/spatial.json": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c"
+    },
+    "equal_examples_updates_not_compute_parameters": true,
+    "new_optimizer_updates": 0,
+    "new_training_studies": 0,
+    "physical_gpu_used": false,
+    "accounting_limit": "Zero owned-local ledger entries are not zero session usage; external/session compute/tokens/billing remain unknown."
+  },
+  "source_bindings": [
+    {
+      "path": ".agents/config/agent_registry.yaml",
+      "sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+      "bytes": 165544
+    },
+    {
+      "path": ".agents/reports/agents/041.json",
+      "sha256": "d61e7b521e809f30074d38daf36be1c24d5b7900afb530f52b4d373684029b86",
+      "bytes": 13248
+    },
+    {
+      "path": ".agents/reports/agents/041.md",
+      "sha256": "9590293e041763ec9f64dacc8a5770521156e85c40066ffc0f981f156d9c07e8",
+      "bytes": 12784
+    },
+    {
+      "path": ".agents/reports/agents/042.json",
+      "sha256": "d7405cbaa6d378d8d5026e94eb923ac8ab4ae620b144ea8290c4f7e3a6939884",
+      "bytes": 32700
+    },
+    {
+      "path": ".agents/reports/agents/042.md",
+      "sha256": "312727d759c317c50d3b994f1315f4250e0227f35021aa10584a3328c846e1df",
+      "bytes": 27749
+    },
+    {
+      "path": ".agents/reports/agents/043.json",
+      "sha256": "fed8f3a4e3b95f38b85c1c70188b97deb2c393342088efe9ef39742360bab476",
+      "bytes": 19586
+    },
+    {
+      "path": ".agents/reports/agents/043.md",
+      "sha256": "09e18190448867b944405c889b6aea8d13f6b8d5973de6d27dae8eebf6e6d147",
+      "bytes": 18034
+    },
+    {
+      "path": ".agents/reports/agents/044.json",
+      "sha256": "31f334749a0ab627740e298f81d757ed94d41d3a94d726ad0bd34b3becca6eef",
+      "bytes": 16783
+    },
+    {
+      "path": ".agents/reports/agents/044.md",
+      "sha256": "6a05e96ddb6221071e70a86ed6018d22b6d469196c79d7905a0488c68ebe078b",
+      "bytes": 15988
+    },
+    {
+      "path": ".agents/reports/agents/045.json",
+      "sha256": "636f691f52ec799d3ab6ee8fdcf694cbc9c94c9304adefc1174263a7ba6e701d",
+      "bytes": 113911
+    },
+    {
+      "path": ".agents/reports/agents/045.md",
+      "sha256": "153219dec68c5c353ef11fb6af79a7bdb3330bc14ac6314fab046b1c9aa2d3de",
+      "bytes": 82518
+    },
+    {
+      "path": ".agents/reports/agents/046.json",
+      "sha256": "317c9ef5878cdb771a15087681242ee11015208a0c75dee88ee170112b57c705",
+      "bytes": 183015
+    },
+    {
+      "path": ".agents/reports/agents/046.md",
+      "sha256": "649be5b6ccc0b322718cde4081fca4d4d43bb97b1dfbac12a307411e395620cd",
+      "bytes": 115709
+    },
+    {
+      "path": ".agents/reports/agents/047.json",
+      "sha256": "6679844197c4cecb37b9d87c291269da609a51e317073d71b9ed44edebc81cfa",
+      "bytes": 352005
+    },
+    {
+      "path": ".agents/reports/agents/047.md",
+      "sha256": "f04785aedeb3f4cd7971afbc528a40602cab6a58caa398292432bff78a21966d",
+      "bytes": 231558
+    },
+    {
+      "path": ".agents/reports/agents/048.json",
+      "sha256": "d75025841b05a438122234093d31049a13f0220b677b1885da247928559fa014",
+      "bytes": 255956
+    },
+    {
+      "path": ".agents/reports/agents/048.md",
+      "sha256": "4c809e2f34ff81c9ae78de303edc3cff02b55cd072994e79da91de1c06e58b7a",
+      "bytes": 141179
+    },
+    {
+      "path": ".agents/reports/agents/049.json",
+      "sha256": "66d4342c82729aa376a8cd2c0876b77258f19344f5af5943cbc6320ca91bd030",
+      "bytes": 11551
+    },
+    {
+      "path": ".agents/reports/agents/049.md",
+      "sha256": "fc60b07a0fc792b6b2103cd4dec4b421c77b55473b26f5a1270358f749c0c76b",
+      "bytes": 11118
+    },
+    {
+      "path": ".agents/reports/audits/reproduction-A045-corrected.json",
+      "sha256": "52d1c5673c647287f718e0480354a39536d38e4e6afd85deabab5ee6e84e821f",
+      "bytes": 23786
+    },
+    {
+      "path": ".agents/reports/audits/reproduction-A047-integrity.json",
+      "sha256": "6f18d82270ef615097a20e177eba24e903ca045055faf70265a08671b59a966c",
+      "bytes": 6334
+    },
+    {
+      "path": ".agents/reports/audits/reproduction-A048-integrity.json",
+      "sha256": "636997d4a02a55ebed52a63747fdf36f1f665b52d4d9d4442dbf304d18fdd914",
+      "bytes": 7536
+    },
+    {
+      "path": ".agents/reports/audits/review-A041-continuation.json",
+      "sha256": "e4a756e9dcab20d09eeee839c574a3b3fbc042d1a3021e88e0f2ecb466b5868c",
+      "bytes": 2809
+    },
+    {
+      "path": ".agents/reports/audits/review-A042-continuation.json",
+      "sha256": "4f231d345db9961875154cab35a173143f452c9223728552e4592396ae2c6c51",
+      "bytes": 2940
+    },
+    {
+      "path": ".agents/reports/audits/review-A043-continuation.json",
+      "sha256": "997cdf4d7e860785159f5ea681ea97b790ed7db70acc9c8a5bedddffeabc35dd",
+      "bytes": 2904
+    },
+    {
+      "path": ".agents/reports/audits/review-A044-continuation.json",
+      "sha256": "236cc4872979e05533665e570b84f78cf3e8972d7a58efdce76ac3f192822266",
+      "bytes": 1885
+    },
+    {
+      "path": ".agents/reports/audits/review-A045-continuation.json",
+      "sha256": "16198335e4f86a9c55053c639d2cad97562e0f3a36f960b09f618ac502f62df8",
+      "bytes": 2201
+    },
+    {
+      "path": ".agents/reports/audits/review-A046-continuation.json",
+      "sha256": "056a109647b34f9d1293060bdf6e074eb1bfdf1aba0c29fe5975a74d78c1168a",
+      "bytes": 2153
+    },
+    {
+      "path": ".agents/reports/audits/review-A047-continuation.json",
+      "sha256": "8f9d3aaafe1514ffa7d0973b2b49d9da9e29b7a7e86bf5dab0a793a6dc4336b2",
+      "bytes": 2279
+    },
+    {
+      "path": ".agents/reports/audits/review-A048-continuation.json",
+      "sha256": "0f4af760f8b0a74d4990af8f615987b09ce17d51d20f1e00346a894be5834e59",
+      "bytes": 2603
+    },
+    {
+      "path": ".agents/reports/audits/review06-loss-evidence.json",
+      "sha256": "7eff3e35465b481a54e1cc052a03288204a6afd1604157ae5f45158f9f13b916",
+      "bytes": 55334
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_review_A049.json",
+      "sha256": "c6ad0e0291fa6c1465acb7e4327e8a1b6cebfbe67f1ea111afddd634bc68af9e",
+      "bytes": 30298
+    },
+    {
+      "path": ".agents/reports/audits/wave05-model-crosschecks.json",
+      "sha256": "d8be24921827a3d686117104dfe4250a2f643ebbc42508cb576579ff2a8ba3d3",
+      "bytes": 26126
+    },
+    {
+      "path": ".agents/reports/benchmarks/environment-software-vulkan.json",
+      "sha256": "ed1e6b46dc6879ee6824b034dc1208225b6aaae7483b9e1ce1e877613a589288",
+      "bytes": 18862
+    },
+    {
+      "path": ".agents/reports/benchmarks/session_d483_environment.json",
+      "sha256": "49627c024d79909e3bc02e0279886b074df4831e678c2b5c0a48d68909ffc759",
+      "bytes": 83820
+    },
+    {
+      "path": ".agents/reports/contexts/A045.json",
+      "sha256": "87e454a086cc8b4cb1cbc2ff3c024a9d49b13cc181b390f0bac4ae30bc51532a",
+      "bytes": 29692
+    },
+    {
+      "path": ".agents/reports/contexts/A047.json",
+      "sha256": "cf27d9db7233bbfb98b33e6d895bb62e5f033c978717f60bb033f052e30c853f",
+      "bytes": 29698
+    },
+    {
+      "path": ".agents/reports/contexts/A050.json",
+      "sha256": "285dcc18de637c62036dd3eba631d59149cd174c630f45d052833026e9da380d",
+      "bytes": 29784
+    },
+    {
+      "path": ".agents/reports/handoffs/wave_04_context.json",
+      "sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+      "bytes": 23232
+    },
+    {
+      "path": ".agents/reports/waves/04_audit.json",
+      "sha256": "71396d2aa366cb80917dadc86d84d210b9d34d1d6715c6739ae4c2362d282b7d",
+      "bytes": 17585
+    },
+    {
+      "path": ".agents/schemas/report.schema.json",
+      "sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027",
+      "bytes": 8949
+    },
+    {
+      "path": ".agents/state/project_state.json",
+      "sha256": "b74242c4685dbd5a78f4102396c1ee5695f889ef7994c637536a59b8255a8ac9",
+      "bytes": 6159127
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+      "bytes": 3932
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "8733ea8460d75183d92afe278a4c384b15bfeb8b8307da4f34e56a665afe954c",
+      "bytes": 7587
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "d0532cb41d4f823593fbde01560c65250bbc01ff9c1422eab54083c9929339bd",
+      "bytes": 15805
+    },
+    {
+      "path": "benchmarks/architecture_comparison.py",
+      "sha256": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+      "bytes": 38380
+    },
+    {
+      "path": "benchmarks/protocols/spatial.json",
+      "sha256": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+      "bytes": 2956
+    },
+    {
+      "path": "benchmarks/spatial.py",
+      "sha256": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+      "bytes": 33179
+    },
+    {
+      "path": "configs/experiments/artifact_suppression.json",
+      "sha256": "4861364033bd1f08410e64ae7fdf35701592132e8e1e0c423eb61ec6b0c67dae",
+      "bytes": 2369
+    },
+    {
+      "path": "configs/experiments/attention.json",
+      "sha256": "ca5387fa3782d6d44624c090dd0f6a7fcca3875a13de3a7542fc13c0f35f8697",
+      "bytes": 11742
+    },
+    {
+      "path": "configs/experiments/loss_ablation.json",
+      "sha256": "4036855ba8d6da4b6cffe29bea48edb85f92a5b8e7a056212cc569deb3a661ee",
+      "bytes": 8003
+    },
+    {
+      "path": "configs/experiments/multiscale.json",
+      "sha256": "37853dce7cc0af80be6de7088db7455701ee8021d21fc17259e7f64981382998",
+      "bytes": 29067
+    },
+    {
+      "path": "configs/experiments/residual_dense.json",
+      "sha256": "b3a44ed79142580677393c1474597629eac5029f23113dcfee71fda9943e4135",
+      "bytes": 12684
+    },
+    {
+      "path": "configs/experiments/search_space.json",
+      "sha256": "ad0eac1279370713b7b80e017d4b97ed037e315dc8cf533b48eca0136bd49e9a",
+      "bytes": 12925
+    },
+    {
+      "path": "configs/experiments/window_transformer.json",
+      "sha256": "719fd33cfb08e255dda0628b910acc8c6da6ff2223e87fc26f8f2d0a49c9b03b",
+      "bytes": 8457
+    },
+    {
+      "path": "configs/models/spatial_cnn.json",
+      "sha256": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+      "bytes": 1204
+    },
+    {
+      "path": "configs/models/spatial_residual.json",
+      "sha256": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+      "bytes": 1448
+    },
+    {
+      "path": "configs/research/experiment_matrix.json",
+      "sha256": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+      "bytes": 33066
+    },
+    {
+      "path": "configs/training/spatial.json",
+      "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c",
+      "bytes": 2179
+    },
+    {
+      "path": "evaluation/architecture_promotion.md",
+      "sha256": "5288fcc771e4e5b670afef60a7f77c1eccf190f1f96dbf22ead893f23077a1fd",
+      "bytes": 87105
+    },
+    {
+      "path": "evaluation/edge_preservation.py",
+      "sha256": "996b729232edf3b7d25a4145d736cfe9ec02ed31ba2cbffc26f11fcf62d1846e",
+      "bytes": 18329
+    },
+    {
+      "path": "inference/spatial.py",
+      "sha256": "96d599c346f5bda105649e851fa35934a33c86fc8f7c0ce3c64dca792aab3e41",
+      "bytes": 4250
+    },
+    {
+      "path": "research/architecture_search.py",
+      "sha256": "c9e1498620fb58b5eb6fb294e5bee3fe2df688993cee0b13073db3cac97bc396",
+      "bytes": 38409
+    },
+    {
+      "path": "research/implementation_spec.md",
+      "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+      "bytes": 18495
+    },
+    {
+      "path": "research/license_register.json",
+      "sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+      "bytes": 86210
+    },
+    {
+      "path": "scripts/report_assignment.py",
+      "sha256": "c41a9719b841acd8d414780b4ea76d03ea0fcf01e0fcfdfec5f9593ade05b9ac",
+      "bytes": 2536
+    },
+    {
+      "path": "src/repixel/data/degradation.py",
+      "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+      "bytes": 5392
+    },
+    {
+      "path": "src/repixel/data/manifests.py",
+      "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+      "bytes": 20582
+    },
+    {
+      "path": "src/repixel/data/synthetic.py",
+      "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "bytes": 24889
+    },
+    {
+      "path": "src/repixel/evaluation/artifacts.py",
+      "sha256": "486e69811ae737349722ff7b9f73c4ef86cf3c5a1724902799065406299aaf07",
+      "bytes": 22800
+    },
+    {
+      "path": "src/repixel/evaluation/perceptual.py",
+      "sha256": "d206324d6c6ab00c7d3ec2dddf165d929531f08a6e5d7733241baa34bf5c0e69",
+      "bytes": 19642
+    },
+    {
+      "path": "src/repixel/evaluation/spatial_metrics.py",
+      "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+      "bytes": 13067
+    },
+    {
+      "path": "src/repixel/inference/spatial.py",
+      "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251",
+      "bytes": 34699
+    },
+    {
+      "path": "src/repixel/models/experimental/attention.py",
+      "sha256": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+      "bytes": 12595
+    },
+    {
+      "path": "src/repixel/models/experimental/multiscale.py",
+      "sha256": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+      "bytes": 12034
+    },
+    {
+      "path": "src/repixel/models/experimental/residual_dense.py",
+      "sha256": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+      "bytes": 10615
+    },
+    {
+      "path": "src/repixel/models/experimental/window_transformer.py",
+      "sha256": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+      "bytes": 14186
+    },
+    {
+      "path": "src/repixel/models/spatial/cnn.py",
+      "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+      "bytes": 7388
+    },
+    {
+      "path": "src/repixel/models/spatial/residual.py",
+      "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+      "bytes": 8055
+    },
+    {
+      "path": "src/repixel/models/spatial/upsampling.py",
+      "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+      "bytes": 7361
+    },
+    {
+      "path": "src/repixel/training/losses/edge.py",
+      "sha256": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87",
+      "bytes": 4530
+    },
+    {
+      "path": "src/repixel/training/losses/perceptual.py",
+      "sha256": "bc8c60d7ca733d47cae7442b03ef92552f5f67d6f985dbc995c9c20bef0337a2",
+      "bytes": 21033
+    },
+    {
+      "path": "tests/test_architecture_comparison.py",
+      "sha256": "5d74d558e75240008e3d650cca86d52a3b2f4a6827eaa5ed500c8ed57ba5f509",
+      "bytes": 14751
+    },
+    {
+      "path": "tests/test_artifacts.py",
+      "sha256": "c44c45fbf6fb995bd08ecf61784807cde9c316f0a2769a205f70a79cb35f36a1",
+      "bytes": 29614
+    },
+    {
+      "path": "tests/test_perceptual_loss.py",
+      "sha256": "0d834df91b6591e9903325cd2c6d37ef33489003fc13101b656346880a56d7e3",
+      "bytes": 18414
+    },
+    {
+      "path": "training/train_spatial.py",
+      "sha256": "80ad47f1d9e2a570deaf563d58325678ccae7f981482b75f20fecc27419523ae",
+      "bytes": 34099
+    }
+  ],
+  "a049_public_source_mapping": {
+    "public_commit": "1181f6173a70ec466d49fdaf46f4fd8cb68b329b",
+    "record_path": ".agents/reports/audits/session_d483_publication_A049.json",
+    "record_sha256": "9552fb42d5b0004e9b80c62e4eaad45b5acb688110c5b8ca76eda50fe3c9a024",
+    "observer": "root-d483",
+    "a050_check": "Read coordinator publication map and independently matched its17 runtime SHA256s to this audited source; did not rerun remote publication verification or measurements.",
+    "record": {
+      "schema_version": 1,
+      "observer": "root-d483",
+      "public_commit": "1181f6173a70ec466d49fdaf46f4fd8cb68b329b",
+      "public_tree": "28dfb9caf1aa969415678d8a7be4595ab7e0861c",
+      "local_executable_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+      "local_author_report_commit": "6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+      "assignment": "A049",
+      "verified_runtime_bindings": [
+        {
+          "path": "benchmarks/architecture_comparison.py",
+          "sha256": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+          "blob_sha": "734f286b57a6928bf802f2f1d8176506f05487da"
+        },
+        {
+          "path": "benchmarks/protocols/spatial.json",
+          "sha256": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+          "blob_sha": "3ca1139559923cd6c85aacd9cc97700c1a1c3b3f"
+        },
+        {
+          "path": "benchmarks/spatial.py",
+          "sha256": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+          "blob_sha": "b63bd568cfa500b1d8388336a7a04f0a15550be9"
+        },
+        {
+          "path": "configs/models/spatial_cnn.json",
+          "sha256": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+          "blob_sha": "62f9d082327949049e0cd3896075d4e7214d9d93"
+        },
+        {
+          "path": "configs/models/spatial_residual.json",
+          "sha256": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+          "blob_sha": "18ac906266bdc5614eeb88eeca1558280133a22e"
+        },
+        {
+          "path": "configs/training/spatial.json",
+          "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c",
+          "blob_sha": "b5d9ea38a2d9899ca9a9ea43315d23989dd57836"
+        },
+        {
+          "path": "src/repixel/data/degradation.py",
+          "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+          "blob_sha": "2c6f6834c769d66fb186e28e7c5f5351206b8999"
+        },
+        {
+          "path": "src/repixel/data/manifests.py",
+          "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+          "blob_sha": "0d0daafe672919e5fb962059ad85feeef1c26be4"
+        },
+        {
+          "path": "src/repixel/data/synthetic.py",
+          "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+          "blob_sha": "0547012966555a691a40535e3be7e3cd8bbaa056"
+        },
+        {
+          "path": "src/repixel/evaluation/spatial_metrics.py",
+          "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+          "blob_sha": "852182a4b22c8bac0f896be525fd2864a9222304"
+        },
+        {
+          "path": "src/repixel/models/experimental/attention.py",
+          "sha256": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+          "blob_sha": "19086047236e613c0ab6cff260bd162220104096"
+        },
+        {
+          "path": "src/repixel/models/experimental/multiscale.py",
+          "sha256": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+          "blob_sha": "e9ac8525842cc30caf4d7200af756126652dff08"
+        },
+        {
+          "path": "src/repixel/models/experimental/residual_dense.py",
+          "sha256": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+          "blob_sha": "2a64d851f23e9712ec69a9b4571a5df1d1584e79"
+        },
+        {
+          "path": "src/repixel/models/experimental/window_transformer.py",
+          "sha256": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+          "blob_sha": "10ba56eaac26f33f2f5431cc11dbc9589a4a9ec2"
+        },
+        {
+          "path": "src/repixel/models/spatial/cnn.py",
+          "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+          "blob_sha": "5da4b9948b82c5ce1325ee5d1c27dfbc867e20ca"
+        },
+        {
+          "path": "src/repixel/models/spatial/residual.py",
+          "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+          "blob_sha": "bc83e419d9d359cdce5d03925e43e93a06220cc4"
+        },
+        {
+          "path": "src/repixel/models/spatial/upsampling.py",
+          "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+          "blob_sha": "30a2596e2ad321ad7eec3dd2869abf7c21f12a31"
+        }
+      ],
+      "reproduction_instruction": "A fresh clone can check out the public_commit above; its seventeen exact runtime files match the source-bound executed A049 study. Original local commit identities remain historical, not assumed public Git objects.",
+      "limitations": [
+        "This verifies source equality and publication, not a new experiment execution.",
+        "Historical timings remain bound to their original recorded environment."
+      ]
+    }
+  },
+  "reproduction": {
+    "programs": [
+      {
+        "name": "audit_check.py",
+        "sha256": "bd9dda25a85f823c90e51f374ba082f0f14fa620cef2c17bf0f650bcd4262c9d",
+        "python_source": "\"\"\"A050 independent source/receipt/numerical audit. No optimizer work.\"\"\"\nimport argparse\nimport ast\nimport base64\nimport copy\nimport hashlib\nimport importlib\nimport importlib.util\nimport json\nimport math\nfrom pathlib import Path\nimport re\nimport runpy\nimport statistics\nimport subprocess\nimport sys\nimport time\nimport zlib\n\nimport jsonschema\nimport numpy as np\nimport torch\n\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\n\ndef canonical(value):\n    return sha(json.dumps(value, sort_keys=True, separators=(\",\", \":\"),\n                          ensure_ascii=False, allow_nan=False).encode())\n\n\ndef array_hash(array, *, dtype_string=False):\n    meta = {\"dtype\": str(array.dtype) if dtype_string else array.dtype.str,\n            \"shape\": list(array.shape)}\n    return sha(json.dumps(meta, sort_keys=True, separators=(\",\", \":\")).encode()\n               + b\"\\n\" + array.tobytes(order=\"C\"))\n\n\ndef load_module(path, name):\n    spec = importlib.util.spec_from_file_location(name, path)\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    return module\n\n\ndef scalar_sse(left, right):\n    return math.fsum((float(x) - float(y)) ** 2\n                     for x, y in zip(left.flat, right.flat, strict=True))\n\n\ndef independent_ssim(reference, prediction):\n    \"\"\"Direct Gaussian-window centered moments, without production metric calls.\"\"\"\n    coord = np.arange(-5, 6, dtype=np.float64)\n    gaussian = np.exp(-(coord * coord) / (2 * 1.5 ** 2))\n    gaussian /= math.fsum(gaussian)\n    weights = gaussian[:, None] * gaussian[None, :]\n    ref = np.lib.stride_tricks.sliding_window_view(\n        reference.astype(np.float64), (11, 11), axis=(-2, -1))\n    pred = np.lib.stride_tricks.sliding_window_view(\n        prediction.astype(np.float64), (11, 11), axis=(-2, -1))\n    mu_r = np.sum(ref * weights, axis=(-2, -1))\n    mu_p = np.sum(pred * weights, axis=(-2, -1))\n    centered_r = ref - mu_r[..., None, None]\n    centered_p = pred - mu_p[..., None, None]\n    var_r = np.sum(centered_r ** 2 * weights, axis=(-2, -1))\n    var_p = np.sum(centered_p ** 2 * weights, axis=(-2, -1))\n    covariance = np.sum(centered_r * centered_p * weights, axis=(-2, -1))\n    values = ((2 * mu_r * mu_p + 0.01 ** 2) * (2 * covariance + 0.03 ** 2)\n              / ((mu_r ** 2 + mu_p ** 2 + 0.01 ** 2)\n                 * (var_r + var_p + 0.03 ** 2)))\n    return float(values.mean()), values.mean(axis=(-2, -1))\n\n\ndef independent_bilinear(array, scale):\n    channels, height, width = array.shape\n    result = np.empty((channels, height * scale, width * scale), dtype=\"<f4\")\n    for oy in range(height * scale):\n        y = (oy + .5) / scale - .5\n        iy = math.floor(y)\n        fy = y - iy\n        for ox in range(width * scale):\n            x = (ox + .5) / scale - .5\n            ix = math.floor(x)\n            fx = x - ix\n            for c in range(channels):\n                result[c, oy, ox] = math.fsum(\n                    float(array[c, min(height - 1, max(0, iy + dy)),\n                                min(width - 1, max(0, ix + dx))])\n                    * (fy if dy else 1 - fy) * (fx if dx else 1 - fx)\n                    for dy in (0, 1) for dx in (0, 1))\n    return result\n\n\ndef strip_timing(value):\n    if isinstance(value, dict):\n        return {k: strip_timing(v) for k, v in value.items()\n                if k not in {\"study_wall_seconds\", \"train_wall_seconds\",\n                             \"train_cpu_seconds\"}}\n    if isinstance(value, list):\n        return [strip_timing(v) for v in value]\n    return value\n\n\ndef scalar_box_check(lr, hr, scale):\n    original_shape = lr.shape\n    lr = lr.reshape(-1, *lr.shape[-2:])\n    hr = hr.reshape(-1, *hr.shape[-2:])\n    count = 0\n    for c, y, x in np.ndindex(lr.shape):\n        mean = math.fsum(float(hr[c, y * scale + dy, x * scale + dx])\n                         for dy in range(scale) for dx in range(scale)) / (scale ** 2)\n        assert lr[c, y, x] == np.float32(mean), (original_shape, c, y, x)\n        count += 1\n    return count\n\n\ndef reconstruct_patch(source, record, destination):\n    destination.mkdir()\n    target = destination / \"research/architecture_search.py\"\n    target.parent.mkdir()\n    target.write_bytes(source)\n    patch = record.get(\"patch_from_submitted_source\", record.get(\"patch_from_final_source\"))\n    assert all(line[4:].strip() == \"research/architecture_search.py\"\n               for line in patch.splitlines() if line.startswith((\"--- \", \"+++ \")))\n    result = subprocess.run([\"patch\", \"--batch\", \"--fuzz=0\", \"-p0\"], input=patch,\n                            text=True, cwd=destination, capture_output=True, check=True)\n    assert \"fuzz\" not in result.stdout.lower() and \"offset\" not in result.stdout.lower()\n    raw = target.read_bytes()\n    assert sha(raw) == record[\"sha256\"]\n    return raw\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"checkout\", type=Path)\n    parser.add_argument(\"author_artifacts\", type=Path)\n    parser.add_argument(\"scratch\", type=Path)\n    args = parser.parse_args()\n    root = args.checkout.resolve()\n    scratch = args.scratch.resolve()\n    sys.path.insert(0, str(root / \"src\"))\n    started = time.perf_counter()\n    torch.set_num_threads(1)\n    torch.set_num_interop_threads(1)\n    torch.use_deterministic_algorithms(True)\n    read = lambda p: json.loads((root / p).read_text())\n    file_sha = lambda p: sha((root / p).read_bytes())\n    head = subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], cwd=root, text=True).strip()\n    clean = subprocess.check_output([\"git\", \"status\", \"--porcelain\"], cwd=root, text=True) == \"\"\n    assert clean\n    state_before = file_sha(\".agents/state/project_state.json\")\n    state = read(\".agents/state/project_state.json\")\n    assert sum(any(a[\"status\"] == \"accepted\" for a in t[\"attempts\"])\n               for t in state[\"tasks\"].values()) == 49\n    assert state[\"tasks\"][\"A050\"][\"attempts\"][-1][\"status\"] == \"allocated\"\n    schema = read(\".agents/schemas/report.schema.json\")\n    renderer = runpy.run_path(str(root / \"scripts/report_assignment.py\"))[\"render\"]\n    reports = {}\n    for number in range(41, 50):\n        report = read(f\".agents/reports/agents/{number:03}.json\")\n        jsonschema.Draft202012Validator(schema).validate(report)\n        assert set(schema[\"required\"]).issubset(report)\n        assert renderer(report) == (root / f\".agents/reports/agents/{number:03}.md\").read_text()\n        task = state[\"tasks\"][f\"A{number:03}\"]\n        assert task[\"report\"] == report\n        assert task[\"reports\"][-1][\"sha256\"] == canonical(report)\n        assert task[\"review\"][\"status\"] == \"approved\"\n        assert task[\"review\"][\"report_sha256\"] == canonical(report)\n        reports[number] = report\n    source_checks = {}\n\n    def bind(path, expected):\n        actual = file_sha(path)\n        assert actual == expected, (path, actual, expected)\n        source_checks[path] = actual\n\n    comparison = load_module(root / \"benchmarks/architecture_comparison.py\", \"a050_comparison\")\n    markdown = (root / \"evaluation/architecture_promotion.md\").read_text()\n    fence = chr(96) * 3\n    encoded = re.search(r\"<!-- A049-RECEIPT-BEGIN -->\\s*\" + fence + r\"text\\s*(.*?)\\s*\" + fence,\n                        markdown, re.S).group(1)\n    raw = zlib.decompress(base64.b64decode(\"\".join(encoded.split()), validate=True))\n    receipt = json.loads(raw)\n    review49 = read(\".agents/reports/audits/session_d483_review_A049.json\")\n    integrity49 = review49[\"report_integrity\"]\n    assert len(raw) == integrity49[\"retained_receipt_bytes\"] == 540532\n    assert sha(raw) == integrity49[\"retained_receipt_file_sha256\"]\n    assert canonical(receipt) == integrity49[\"retained_receipt_sha256\"]\n    assert raw == (args.author_artifacts / \"result.json\").read_bytes()\n    assert receipt[\"sources\"] == comparison.source_bindings()\n    assert receipt[\"sources\"] == review49[\"final_independent_reproduction\"][\"source_bindings\"]\n    for path, digest in receipt[\"sources\"].items():\n        bind(path, digest)\n    assert comparison.validate_receipt(receipt, expected_receipt_hash=canonical(receipt),\n                                       expected_source_bindings=receipt[\"sources\"])\n    shared_artifact_result = comparison.verify_artifacts(\n        args.author_artifacts, expected_receipt_hash=canonical(receipt),\n        expected_source_bindings=receipt[\"sources\"])\n    arrays = {}\n    box_count = 0\n    input_count = 0\n    split_identities = {}\n    for scale_text, dataset in receipt[\"datasets\"].items():\n        scale = int(scale_text)\n        manifest = dataset[\"manifest\"]\n        split_identities[scale_text] = {\"manifest_sha256\": canonical(manifest), \"splits\": {}}\n        for row in manifest[\"records\"]:\n            split_identities[scale_text][\"splits\"].setdefault(row[\"split\"], []).append(row[\"sample_id\"])\n            for kind in (\"lr\", \"hr\"):\n                descriptor = row[kind]\n                data = (args.author_artifacts / dataset[\"directory\"] / descriptor[\"path\"]).read_bytes()\n                array = np.frombuffer(data, dtype=descriptor[\"dtype\"]).reshape(descriptor[\"shape\"])\n                assert array_hash(array) == descriptor[\"sha256\"]\n                arrays[(scale, row[\"sample_id\"], kind)] = array\n                input_count += 1\n            box_count += scalar_box_check(arrays[(scale, row[\"sample_id\"], \"lr\")],\n                                         arrays[(scale, row[\"sample_id\"], \"hr\")], scale)\n        assert split_identities[scale_text] == review49[\"fixture_manifest_identities\"][scale_text]\n    metrics_count = 0\n    metric_max = {\"sse_absolute\": 0., \"ssim_absolute\": 0., \"ssim_channel_absolute\": 0.,\n                  \"bilinear_absolute\": 0.}\n    experimental_replays = 0\n    bilinear_count = 0\n    comparisons = 0\n    lookup = {(r[\"scale\"], r[\"seed\"], r[\"family\"]): r for r in receipt[\"rows\"]}\n    for row in receipt[\"rows\"]:\n        scale = row[\"scale\"]\n        independent_errors = []\n        independent_elements = []\n        model = None\n        if row[\"seed\"] == 49 and row[\"family\"] in {\n                \"residual_dense\", \"attention\", \"window_transformer\", \"multiscale\"}:\n            factory = importlib.import_module(comparison.FAMILIES[row[\"family\"]])\n            model = factory.build_model(row[\"config\"])\n            with np.load(args.author_artifacts / row[\"state_file\"], allow_pickle=False) as archive:\n                model.load_state_dict({key: torch.from_numpy(archive[key].copy())\n                                       for key in archive.files}, strict=True)\n            model.eval()\n        for index, sample_id in enumerate(row[\"heldout_ids\"]):\n            descriptor = row[\"predictions\"][index]\n            prediction = np.fromfile(args.author_artifacts / descriptor[\"path\"],\n                                     dtype=descriptor[\"dtype\"]).reshape(descriptor[\"shape\"])\n            target = arrays[(scale, sample_id, \"hr\")]\n            lr = arrays[(scale, sample_id, \"lr\")]\n            assert array_hash(prediction) == descriptor[\"sha256\"]\n            observed = row[\"quality\"][\"per_image\"][index][\"metrics\"]\n            sse = scalar_sse(prediction, target)\n            expected_psnr = -10 * math.log10(sse / prediction.size)\n            assert math.isclose(sse, observed[\"psnr\"][\"squared_error_sum\"], abs_tol=1e-12, rel_tol=1e-14)\n            assert math.isclose(expected_psnr, observed[\"psnr\"][\"value\"], abs_tol=1e-12)\n            ssim, channels = independent_ssim(target, prediction)\n            assert math.isclose(ssim, observed[\"ssim\"][\"value\"], abs_tol=2e-12)\n            assert np.max(np.abs(channels - observed[\"ssim\"][\"per_channel\"])) < 2e-12\n            metric_max[\"sse_absolute\"] = max(metric_max[\"sse_absolute\"],\n                abs(sse - observed[\"psnr\"][\"squared_error_sum\"]))\n            metric_max[\"ssim_absolute\"] = max(metric_max[\"ssim_absolute\"],\n                abs(ssim - observed[\"ssim\"][\"value\"]))\n            metric_max[\"ssim_channel_absolute\"] = max(metric_max[\"ssim_channel_absolute\"],\n                float(np.max(np.abs(channels - observed[\"ssim\"][\"per_channel\"]))))\n            if row[\"family\"] == \"bilinear\":\n                error = float(np.max(np.abs(independent_bilinear(lr, scale) - prediction)))\n                assert error < 2e-7\n                metric_max[\"bilinear_absolute\"] = max(metric_max[\"bilinear_absolute\"], error)\n                bilinear_count += 1\n            if model is not None:\n                with torch.inference_mode():\n                    output = model(torch.from_numpy(lr.copy()).unsqueeze(0)).numpy()[0]\n                assert np.array_equal(output, prediction)\n                experimental_replays += 1\n            independent_errors.append(sse)\n            independent_elements.append(prediction.size)\n            metrics_count += 1\n        pooled = math.fsum(independent_errors) / sum(independent_elements)\n        assert math.isclose(pooled, row[\"quality\"][\"pooled_mse\"], rel_tol=1e-14)\n        assert statistics.median(row[\"latency\"][\"samples_seconds\"]) == row[\"latency\"][\"median_seconds\"]\n        assert max(row[\"latency\"][\"samples_seconds\"]) == row[\"latency\"][\"p95_seconds\"]\n        if row[\"family\"] != \"bilinear\":\n            comparison_result = comparison.compare_rows(row, lookup[(scale, row[\"seed\"], \"bilinear\")])\n            assert comparison_result[\"equal_examples_and_neural_updates\"]\n            assert not comparison_result[\"equal_compute_or_parameter_budget\"]\n            comparisons += 1\n    family_summary = []\n    for family in receipt[\"plan\"][\"families\"]:\n        by_scale = {}\n        for scale in (2, 4):\n            rows = [lookup[(scale, seed, family)] for seed in receipt[\"plan\"][\"seeds\"]]\n            psnr = [r[\"quality\"][\"pooled_psnr_db\"] for r in rows]\n            delta = [r[\"quality\"][\"pooled_psnr_db\"] -\n                     lookup[(scale, r[\"seed\"], \"bilinear\")][\"quality\"][\"pooled_psnr_db\"] for r in rows]\n            by_scale[str(scale)] = {\"parameters\": rows[0][\"parameters\"],\n                                    \"psnr_range_db\": [min(psnr), max(psnr)],\n                                    \"delta_from_bilinear_range_db\": [min(delta), max(delta)],\n                                    \"median_forward_seconds_range\": [\n                                        min(r[\"latency\"][\"median_seconds\"] for r in rows),\n                                        max(r[\"latency\"][\"median_seconds\"] for r in rows)]}\n            if family != \"bilinear\":\n                assert max(delta) < 0 if scale == 2 else max(abs(x) for x in delta) < .001\n        family_summary.append({\"family\": family, \"scales\": by_scale})\n    attention_equal_pairs = sum(\n        a[\"sha256\"] == b[\"sha256\"]\n        for scale in (2, 4) for seed in (49, 97)\n        for a, b in zip(lookup[(scale, seed, \"attention\")][\"predictions\"],\n                        lookup[(scale, seed, \"residual\")][\"predictions\"], strict=True))\n    mutation_rejections = {}\n    original = lookup[(2, 49, \"residual_dense\")]\n    for key, value in ((\"dataset_sha256\", \"0\" * 64), (\"source_sha256\", \"1\" * 64),\n                       (\"seed\", 99), (\"environment_sha256\", \"2\" * 64),\n                       (\"completed_updates\", 1), (\"heldout_ids\", [])):\n        changed = copy.deepcopy(original)\n        changed[key] = value\n        try:\n            comparison.compare_rows(changed, original)\n        except ValueError as error:\n            mutation_rejections[key] = str(error)\n        else:\n            raise AssertionError((\"mutation accepted\", key))\n    promotion = comparison.promotion_decision(\n        receipt, expected_receipt_hash=canonical(receipt), expected_source_bindings=receipt[\"sources\"])\n    assert promotion[\"status\"] == \"blocked\" and promotion[\"activated\"] is False\n\n    loss = importlib.import_module(\"repixel.training.losses.perceptual\")\n    corrected = reports[45][\"benchmark_results\"][0][\"receipt\"]\n    reproduced = read(\".agents/reports/audits/reproduction-A045-corrected.json\")[\"root_receipt\"]\n    assert strip_timing(corrected) == strip_timing(reproduced)\n    for item in reports[45][\"benchmark_methodology\"]:\n        for bound in item.get(\"source_bindings\", []) if isinstance(item, dict) else []:\n            bind(bound[\"path\"], bound[\"sha256\"])\n    loss_fixture_pixels = 0\n    cfg45 = read(\"configs/experiments/loss_ablation.json\")\n    assert cfg45 == loss.default_ablation_config()\n    assert canonical(cfg45) == corrected[\"config_sha256\"]\n    for row in corrected[\"fixtures\"]:\n        phases = cfg45[\"fixtures\"][\"train_phases\" if row[\"split\"] == \"train\" else \"heldout_phases\"]\n        lr, hr = loss._fixtures(row[\"scale\"], phases)\n        digest = hashlib.sha256()\n        for name, tensor in sorted({\"lr\": lr, \"hr\": hr}.items()):\n            digest.update(json.dumps([name, list(tensor.shape), str(tensor.dtype)]).encode())\n            digest.update(tensor.numpy().tobytes())\n        assert digest.hexdigest() == row[\"sha256\"]\n        loss_fixture_pixels += scalar_box_check(lr.numpy(), hr.numpy(), row[\"scale\"])\n    loss_aggregates = []\n    for scale in (2, 4):\n        for variant in (\"mse\", \"mixed\", \"proxy_only\"):\n            rows = [r for r in corrected[\"trials\"] if r[\"scale\"] == scale and r[\"variant\"] == variant]\n            assert len(rows) == 2 and all(r[\"actual_updates\"] == 12 for r in rows)\n            for row in rows:\n                for phase in (\"before\", \"after\"):\n                    for split in (\"train\", \"heldout_analytic\"):\n                        metric = row[phase][split]\n                        assert math.isclose(metric[\"psnr_db\"], -10 * math.log10(metric[\"mse\"]), abs_tol=1e-12)\n            before = statistics.mean(r[\"before\"][\"heldout_analytic\"][\"mse\"] for r in rows)\n            after = statistics.mean(r[\"after\"][\"heldout_analytic\"][\"mse\"] for r in rows)\n            if scale == 4:\n                assert after > before\n            loss_aggregates.append({\"scale\": scale, \"variant\": variant,\n                                    \"heldout_mse_before\": before, \"heldout_mse_after\": after})\n    # Alternate fixed-feature arithmetic on a new original FP64 input, zero updates.\n    target = np.linspace(.1, .8, 105, dtype=np.float64).reshape(1, 3, 5, 7)\n    prediction = target + np.cos(np.arange(105)).reshape(target.shape) * .1\n    error = prediction - target\n    boxes = []\n    for width in (3, 5):\n        padded = np.pad(error, ((0, 0), (0, 0), (width // 2, width // 2),\n                               (width // 2, width // 2)), mode=\"edge\")\n        windows = np.lib.stride_tricks.sliding_window_view(padded, (width, width), axis=(-2, -1))\n        boxes.append(windows.mean(axis=(-2, -1), dtype=np.float64))\n    expected_proxy = .5 * np.mean(boxes[0] ** 2) + .375 * np.mean(boxes[1] ** 2) + .125 * np.mean((error - boxes[0]) ** 2)\n    parts = loss.FixedFeatureProxyLoss().components(torch.from_numpy(prediction), torch.from_numpy(target))\n    assert math.isclose(float(parts[\"proxy\"]), expected_proxy, abs_tol=1e-15)\n    perceptual = importlib.import_module(\"repixel.evaluation.perceptual\")\n    available = perceptual.perceptual_availability()\n    assert not available[\"available\"] and available[\"value\"] is None\n    assert len(perceptual._APPROVED_MANIFEST_SHA256) == 0\n\n    edge_receipt = reports[46][\"benchmark_results\"][1][\"experiment\"]\n    edge_raw = (json.dumps(edge_receipt, indent=2, allow_nan=False) + \"\\n\").encode()\n    assert sha(edge_raw) == reports[46][\"benchmark_results\"][1][\"original_receipt_json_sha256\"]\n    for bound in edge_receipt[\"source_bindings\"]:\n        bind(bound[\"path\"], bound[\"sha256\"])\n    edge_inputs = {}\n    edge_array_count = 0\n    def edge_array(desc):\n        nonlocal edge_array_count\n        raw_array = zlib.decompress(base64.b64decode(desc[\"payload\"]))\n        result = np.frombuffer(raw_array, dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n        assert array_hash(result) == desc[\"sha256\"]\n        edge_array_count += 1\n        return result\n    for sample in edge_receipt[\"samples\"]:\n        edge_inputs[sample[\"id\"]] = {key: edge_array(sample[key]) for key in (\"reference\", \"input\")}\n    sobel_x = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], dtype=np.float64) / 8\n    def sobel(image):\n        padded = np.pad(image.astype(np.float64), ((0, 0), (1, 1), (1, 1)), mode=\"edge\")\n        patches = np.lib.stride_tricks.sliding_window_view(padded, (3, 3), axis=(-2, -1))\n        return np.sum(patches * sobel_x, axis=(-2, -1)), np.sum(patches * sobel_x.T, axis=(-2, -1))\n    edge_metric_max = 0.\n    for trial in edge_receipt[\"trials\"]:\n        for output in trial[\"outputs\"]:\n            image = edge_array(output[\"prediction\"])\n            reference = edge_inputs[output[\"id\"]][\"reference\"]\n            gx, gy = sobel(image)\n            rx, ry = sobel(reference)\n            value = float(((gx - rx) ** 2 + (gy - ry) ** 2).mean() / 2)\n            observed = output[\"evaluation\"][\"metrics\"]\n            assert math.isclose(value, observed[\"component_mse\"], abs_tol=1e-14)\n            mse = scalar_sse(image, reference) / image.size\n            assert math.isclose(mse, observed[\"mse\"], abs_tol=1e-14)\n            edge_metric_max = max(edge_metric_max, abs(value - observed[\"component_mse\"]))\n    edge_summary = reports[46][\"benchmark_results\"][0][\"train_and_heldout_means\"]\n    e0, e1 = (edge_summary[name][\"heldout\"] for name in (\"mse\", \"mse_plus_edge\"))\n    edge_changes = {}\n    for section, key in ((\"metrics\", \"mse\"), (\"metrics\", \"component_mse\"),\n                         (\"artifact_costs\", \"false_edge_magnitude\"),\n                         (\"artifact_costs\", \"residual_neighbor_variation\"),\n                         (\"artifact_costs\", \"excursion_mean\")):\n        edge_changes[key] = {\"before\": e0[section][key], \"after\": e1[section][key],\n                             \"relative_percent\": 100 * (e1[section][key] / e0[section][key] - 1)}\n\n    artifacts = reports[47][\"benchmark_results\"][-1][\"retained_complete_study\"]\n    method47 = reports[47][\"benchmark_methodology\"][-1]\n    for bound in method47[\"source_bindings\"]:\n        bind(bound[\"path\"], bound[\"sha256\"])\n    assert file_sha(\"src/repixel/evaluation/artifacts.py\") == artifacts[\"implementation_sha256\"]\n    assert canonical(artifacts[\"config\"]) == artifacts[\"config_sha256\"]\n    artifact_results = []\n    artifact_image_count = 0\n    for row in artifacts[\"rows\"]:\n        decoded = {}\n        for name, desc in row[\"images\"].items():\n            data = base64.b64decode(desc[\"data_base64\"], validate=True)\n            assert len(data) == desc[\"byte_count\"]\n            array = np.frombuffer(data, dtype=desc[\"dtype\"]).reshape(desc[\"shape\"])\n            assert array_hash(array) == desc[\"content_sha256\"]\n            decoded[name] = array\n            artifact_image_count += 1\n        reference = decoded[\"reference\"]\n        original = decoded[\"original_prediction\"]\n        modified = decoded[\"modified_prediction\"]\n        before = scalar_sse(original, reference) / original.size\n        after = scalar_sse(modified, reference) / modified.size\n        assert before == row[\"before\"][\"metrics\"][\"psnr\"][\"mse\"]\n        assert after == row[\"after\"][\"metrics\"][\"psnr\"][\"mse\"]\n        assert row[\"distortion_change\"][\"mse_after_minus_before\"] == after - before\n        work = original.astype(np.float64)\n        method = row[\"case\"][\"method\"]\n        if method in (\"median3\", \"unsharp3\"):\n            padded = np.pad(work, ((0, 0), (1, 1), (1, 1)), mode=\"edge\")\n            windows = np.lib.stride_tricks.sliding_window_view(padded, (3, 3), axis=(-2, -1))\n            if method == \"median3\":\n                independent = np.sort(windows.reshape(*work.shape, 9), axis=-1)[..., 4]\n            else:\n                weights = np.array([[1, 2, 1], [2, 4, 2], [1, 2, 1]], dtype=np.float64) / 16\n                independent = work + .5 * (work - np.sum(windows * weights, axis=(-2, -1)))\n        else:\n            period = row[\"case\"][\"phase_period\"]\n            height, width = work.shape[1:]\n            balanced = work[:, :height // period * period, :width // period * period]\n            means = np.empty((3, period, period), dtype=np.float64)\n            for c, y, x in np.ndindex(means.shape):\n                values = balanced[c, y::period, x::period]\n                means[c, y, x] = math.fsum(values.flat) / values.size\n            interaction = (means - means.mean(axis=1, keepdims=True)\n                           - means.mean(axis=2, keepdims=True) + means.mean(axis=(1, 2), keepdims=True))\n            independent = work - interaction[:, np.arange(height)[:, None] % period,\n                                             np.arange(width)[None, :] % period]\n        assert np.array_equal(independent.astype(\"<f4\"), modified)\n        artifact_results.append({\"case\": row[\"case\"][\"id\"], \"mse_before\": before, \"mse_after\": after,\n                                 \"outcome\": \"lower\" if after < before else \"higher\" if after > before else \"unchanged\"})\n    assert {kind: sum(r[\"outcome\"] == kind for r in artifact_results)\n            for kind in (\"lower\", \"unchanged\", \"higher\")} == {\"lower\": 4, \"unchanged\": 2, \"higher\": 4}\n\n    search = load_module(root / \"research/architecture_search.py\", \"a050_search\")\n    spec = read(\"configs/experiments/search_space.json\")\n    assert search.validate_search_spec(spec) == spec\n    current_search = (root / \"research/architecture_search.py\").read_bytes()\n    snapshots = {}\n    for method in reports[48][\"benchmark_methodology\"]:\n        if not isinstance(method, dict):\n            continue\n        for key in (\"historical_runner\", \"measured_final_source\"):\n            if key in method:\n                snapshots[key] = reconstruct_patch(current_search, method[key], scratch / key)\n    def definitions(raw_source):\n        return {node.name: ast.dump(node, include_attributes=False)\n                for node in ast.parse(raw_source).body\n                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}\n    current_defs = definitions(current_search)\n    measured_defs = definitions(snapshots[\"measured_final_source\"])\n    assert current_defs.keys() == measured_defs.keys()\n    changed_defs = sorted(key for key in current_defs if current_defs[key] != measured_defs[key])\n    assert changed_defs == [\"_verify_measurements\", \"gate_promotion\"]\n    configs = {entry[\"config_sha256\"]: entry[\"config\"] for entry in spec[\"candidates\"]}\n    studies = []\n    for encoded in reports[48][\"benchmark_results\"]:\n        restored = copy.deepcopy(encoded[\"report\"])\n        restored[\"spec\"] = copy.deepcopy(spec)\n        assert file_sha(encoded[\"spec_path\"]) == encoded[\"spec_file_sha256\"]\n        for trial in restored[\"trials\"]:\n            trial[\"config\"] = copy.deepcopy(configs[trial[\"config_sha256\"]])\n            trial[\"protocol\"] = copy.deepcopy(spec[\"protocol\"])\n            trial.update(copy.deepcopy(encoded[\"common_trial_fields\"]))\n        raw_restored = (json.dumps(restored, indent=2, sort_keys=True, allow_nan=False) + \"\\n\").encode()\n        assert sha(raw_restored) == encoded[\"raw_report_sha256\"]\n        assert canonical(restored[\"source_bindings\"]) == restored[\"source_sha256\"]\n        for path, digest in restored[\"source_bindings\"].items():\n            if path == \"research/architecture_search.py\":\n                source = snapshots[\"historical_runner\" if encoded[\"study\"] == \"initial\" else \"measured_final_source\"]\n                assert sha(source) == digest\n            else:\n                bind(path, digest)\n        assert restored[\"selected_configs_before\"] == restored[\"selected_configs_after\"]\n        assert restored[\"selected_configs_unchanged\"] and not restored[\"activation_performed\"]\n        for path, digest in restored[\"selected_configs_before\"].items():\n            bind(path, digest)\n        assert len(restored[\"trials\"]) == 8\n        assert sum(t[\"progress\"][\"completed_updates\"] for t in restored[\"trials\"]) == 16\n        assert restored[\"accounting\"][\"reserved_cpu_seconds\"] == 88\n        for family in search.FAMILIES:\n            trials = [trial for trial in restored[\"trials\"] if trial[\"family\"] == family]\n            assert len(trials) == 2 and {t[\"repetition\"] for t in trials} == {0, 1}\n            for key in (\"state_sha256\", \"prediction_sha256\", \"quality\", \"losses\"):\n                assert trials[0][key] == trials[1][key]\n            for trial in trials:\n                assert canonical(trial[\"fixture_manifest\"]) == trial[\"dataset_sha256\"]\n                search._verify_measurements(trial, trial[\"protocol\"])\n                metric_rows = trial[\"quality\"][\"per_image\"]\n                pooled = math.fsum(r[\"record\"][\"metrics\"][\"psnr\"][\"squared_error_sum\"]\n                                  for r in metric_rows) / sum(\n                                      r[\"record\"][\"metrics\"][\"psnr\"][\"element_count\"] for r in metric_rows)\n                assert math.isclose(pooled, trial[\"quality\"][\"pooled_mse\"], abs_tol=1e-15)\n                assert math.isclose(-10 * math.log10(pooled), trial[\"quality\"][\"pooled_psnr_db\"], abs_tol=1e-12)\n        gate = search.gate_promotion(restored[\"trials\"][:2], restored[\"trials\"][2:4],\n                                    {\"min_psnr_gain_db\": 0, \"max_latency_ratio\": 100})\n        assert not gate[\"eligible_for_review\"] and not gate[\"activation_performed\"]\n        studies.append({\"study\": encoded[\"study\"], \"receipt_file_sha256\": sha(raw_restored),\n                        \"runtime_source_sha256\": restored[\"source_sha256\"],\n                        \"dataset_sha256\": restored[\"trials\"][0][\"dataset_sha256\"],\n                        \"trials\": len(restored[\"trials\"]), \"recorded_updates\": 16,\n                        \"gate\": gate, \"four_exact_repeat_pairs\": True})\n    assert studies[0][\"dataset_sha256\"] != studies[1][\"dataset_sha256\"]\n    assert studies[0][\"runtime_source_sha256\"] != studies[1][\"runtime_source_sha256\"]\n    final_fixtures, final_manifest = search._fixtures(spec[\"protocol\"])\n    assert canonical(final_manifest) == studies[1][\"dataset_sha256\"]\n    search_box_count = sum(scalar_box_check(lr, hr, spec[\"protocol\"][\"scale\"])\n                           for entries in final_fixtures.values() for lr, hr in entries)\n    assert file_sha(\".agents/state/project_state.json\") == state_before\n    for path, digest in source_checks.items():\n        assert file_sha(path) == digest\n    result = {\n        \"identity\": \"/root/a050\",\n        \"base_commit\": head,\n        \"checkout_clean_at_execution\": clean,\n        \"canonical_state_sha256\": state_before,\n        \"accepted_prior_assignments\": 49,\n        \"verified_wave5_report_schema_render_and_acceptance_bindings\": 9,\n        \"verified_source_bindings\": source_checks,\n        \"a049\": {\"receipt_file_bytes\": len(raw), \"receipt_file_sha256\": sha(raw),\n                 \"receipt_canonical_sha256\": canonical(receipt),\n                 \"current_and_reviewer_runtime_source_bindings_equal\": True,\n                 \"runtime_source_count\": len(receipt[\"sources\"]),\n                 \"shared_artifact_verifier\": shared_artifact_result,\n                 \"independent_raw_input_hashes\": input_count,\n                 \"independent_scalar_box_mean_pixels\": box_count,\n                 \"independent_metric_images\": metrics_count,\n                 \"independent_ssim_channel_values\": metrics_count * 3,\n                 \"independent_bilinear_outputs\": bilinear_count,\n                 \"current_source_experimental_state_output_replays\": experimental_replays,\n                 \"maximum_oracle_errors\": metric_max,\n                 \"matched_neural_vs_baseline_pairs\": comparisons,\n                 \"incompatibility_rejections\": mutation_rejections,\n                 \"attention_residual_equal_prediction_hash_pairs\": attention_equal_pairs,\n                 \"split_identities\": split_identities,\n                 \"family_summary\": family_summary, \"promotion\": promotion},\n        \"a045\": {\"corrected_receipt_canonical_sha256\": canonical(corrected),\n                 \"corrected_vs_independent_reproduction_nontiming_fields_equal\": True,\n                 \"current_source_fixture_identities\": 4,\n                 \"independent_scalar_box_mean_pixels\": loss_fixture_pixels,\n                 \"new_fixed_feature_arithmetic_probe\": \"pass\",\n                 \"heldout_aggregates\": loss_aggregates,\n                 \"learned_perceptual_available\": available[\"available\"],\n                 \"learned_perceptual_value\": available[\"value\"],\n                 \"learned_perceptual_reason\": available[\"reason\"],\n                 \"approved_weight_manifest_count\": len(perceptual._APPROVED_MANIFEST_SHA256)},\n        \"a046\": {\"receipt_file_sha256\": sha(edge_raw), \"decoded_array_hashes\": edge_array_count,\n                 \"independent_output_pixel_and_signed_sobel_metrics\": 16,\n                 \"maximum_component_mse_absolute_error\": edge_metric_max,\n                 \"heldout_changes_mixed_relative_to_mse\": edge_changes},\n        \"a047\": {\"retained_image_hashes\": artifact_image_count,\n                 \"independent_scalar_mse_values\": 20, \"independent_pixelwise_transforms\": 10,\n                 \"results\": artifact_results},\n        \"a048\": {\"current_runner_sha256\": sha(current_search),\n                 \"historical_snapshots_reconstructed_without_fuzz\": len(snapshots),\n                 \"postmeasurement_changed_function_names\": changed_defs,\n                 \"studies\": studies,\n                 \"current_source_fixture_manifest_matches_final_study\": True,\n                 \"independent_scalar_box_mean_pixels\": search_box_count},\n        \"execution\": {\"optimizer_updates\": 0, \"new_training_studies\": 0, \"downloads\": 0,\n                      \"physical_gpu_used\": False, \"torch\": torch.__version__,\n                      \"numpy\": np.__version__, \"intraop_threads\": torch.get_num_threads(),\n                      \"interop_threads\": torch.get_num_interop_threads(),\n                      \"wall_seconds\": time.perf_counter() - started}\n    }\n    (scratch / \"audit_check_result.json\").write_text(json.dumps(result, indent=2, allow_nan=False) + \"\\n\")\n    print(json.dumps({k: v for k, v in result.items()\n                      if k in (\"identity\", \"base_commit\", \"verified_wave5_report_schema_render_and_acceptance_bindings\", \"execution\")},\n                     indent=2))\n    print(\"PASS: source bindings, retained receipts, independent metrics/transforms, budgets and promotion blocks\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "executor": "/root/a050"
+      },
+      {
+        "name": "capability_probe.py",
+        "sha256": "40cfe8934423c8528b5b5757c6f08232cb7c302ed6309b0106c30beb4c466e8d",
+        "python_source": "import importlib, importlib.util, json, torch\nfrom repixel.models.spatial.upsampling import bilinear_baseline\nfrom repixel.models.experimental import attention, window_transformer\nfrom pathlib import Path\ntorch.set_num_threads(1);torch.set_num_interop_threads(1);torch.use_deterministic_algorithms(True)\nconfigs=[];inputs=torch.linspace(0,1,3*5*7).reshape(1,3,5,7)\nfor family, variants in [('residual_dense',['dense','no_dense']),('attention',[True,False]),('window_transformer',[None]),('multiscale',['full','no_fine','no_half','no_quarter'])]:\n module=importlib.import_module('repixel.models.experimental.'+family)\n for scale in [2,4]:\n  for variant in variants:\n   c=module.default_config(scale,**({'attention':variant} if family=='attention' else {'variant':variant} if variant is not None else {}));torch.manual_seed(50);m=module.build_model(c)\n   with torch.inference_mode(): y=m(inputs)\n   count=sum(p.numel() for p in m.parameters());assert count==c['parameter_count'];assert y.shape==(1,3,5*scale,7*scale);assert torch.equal(y,bilinear_baseline(inputs,scale))\n   assert m.to_config()==c\n   configs.append({'family':family,'scale':scale,'variant':variant,'parameters':count,'zero_head_equals_bilinear':True})\n# Preserve all convolutions outside a center identity route; a far-right edit cannot reach the observed pixel locally.\nfar_results=[]\nfor enabled in [False,True]:\n m=attention.LightweightAttentionSR(2,attention=enabled)\n with torch.no_grad():\n  for p in m.parameters():p.zero_()\n  for c in range(16):m.stem.weight[c,c%3,1,1]=1.0\n  for c in range(12):m.head.conv.weight[c,:,1,1]=1/16\n  if enabled:\n   for gate in m.gates:gate.reduce.weight.fill_(1/16);gate.expand.weight.fill_(1/4)\n  x=torch.full((1,3,32,32),0.25);z=x.clone();z[:,:,:,24:]=0.75\n  before=m(x);after=m(z);delta=(before[:,:,32,16]-after[:,:,32,16]).abs().max().item()\n far_results.append({'attention':enabled,'remote_region_edit_local_output_delta':delta})\nassert far_results[0]['remote_region_edit_local_output_delta']==0\nassert far_results[1]['remote_region_edit_local_output_delta']>0\nspec=importlib.util.spec_from_file_location('selected_train',Path('training/train_spatial.py'));train=importlib.util.module_from_spec(spec);spec.loader.exec_module(train)\nrejections=[]\nfor architecture in sorted({c['architecture'] for family in ['residual_dense','attention','window_transformer','multiscale'] for c in [importlib.import_module('repixel.models.experimental.'+family).default_config(2)]}):\n try:train.default_config(2,architecture)\n except ValueError as exc:rejections.append({'architecture':architecture,'reason':str(exc)})\n else:raise AssertionError('experimental selected-trainer acceptance')\nfrom repixel.inference import spatial\nassert set(train.MODEL_MODULES)==set(spatial._HALOS)=={'Plain24-R','Res16x3-R'}\nprint(json.dumps({'models':configs,'remote_dependency_probe':far_results,'experimental_selected_training_rejections':rejections,'selected_training_architectures':list(train.MODEL_MODULES),'selected_inference_halos':spatial._HALOS,'attention_5x7_cost':attention.estimate_cost(attention.default_config(2),batch=1,height=5,width=7),'window_5x7_allocation':window_transformer.allocation_plan(1,5,7,2),'optimizer_updates':0},indent=2))\n",
+        "executor": "/root/a050/capability_crosscheck"
+      },
+      {
+        "name": "attention_timing_summaries.py",
+        "sha256": "6026f8fbccaa95fb11a0bc74d28e819b5f9a7625c4eeb1824c8e40925a309de1",
+        "python_source": "import hashlib,json,math,statistics\nfrom pathlib import Path\nd=json.loads(Path('.agents/reports/agents/042.json').read_text())\nr=d['benchmark_results'][0]\nfor row in r['rows']:\n print('ROWKEYS',list(row)); by={v['attention']:v for v in row['variants']}\n for v in row['variants']:\n  xs=v['samples_ms'];assert len(xs)==v['sample_count']==20;assert statistics.median(xs)==v['median_ms'];assert sorted(xs)[math.ceil(.95*len(xs))-1]==v['nearest_rank_p95_ms'];print({'scale':row['scale'],'attention':v['attention'],'median_ms':v['median_ms'],'p95_ms':v['nearest_rank_p95_ms']})\n print('other-fields',{k:v for k,v in row.items() if k not in ['variants']})\nprint('report_sha256',hashlib.sha256(Path('.agents/reports/agents/042.json').read_bytes()).hexdigest())\n",
+        "executor": "/root/a050/capability_crosscheck"
+      },
+      {
+        "name": "attention_timing_pairs.py",
+        "sha256": "d02ca0c89cd55307ecf72c12ea2925bfbc76c3681cd4047fd7cc9d9a9ed7ac16",
+        "python_source": "import json,statistics\nfrom pathlib import Path\nr=json.loads(Path('.agents/reports/agents/042.json').read_text())['benchmark_results'][0]\nfor row in r['rows']:\n by={v['attention']:v for v in row['variants']};d=[a-b for a,b in zip(by[True]['samples_ms'],by[False]['samples_ms'],strict=True)]\n assert d==row['paired_deltas_attention_minus_none_ms'];assert statistics.median(d)==row['median_paired_delta_ms'];assert by[True]['median_ms']/by[False]['median_ms']==row['ratio_of_medians_attention_over_none']\nprint('verified 80 archived timing samples,4 medians,4 nearest-rank p95s,40 paired deltas,2 median deltas,2 ratios;no timing execution')\n",
+        "executor": "/root/a050/capability_crosscheck"
+      }
+    ],
+    "executed_audit_command": "timeout 60s env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/a050/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /workspace/scratch/d483d52bcaa5/tools/python/bin/python /workspace/scratch/d483d52bcaa5/a050-evidence/audit_check.py /workspace/scratch/d483d52bcaa5/worktrees/a050 /workspace/scratch/d483d52bcaa5/worktrees/a049/.a049-final-02 /workspace/scratch/d483d52bcaa5/a050-evidence > /workspace/scratch/d483d52bcaa5/a050-evidence/audit_check-v2.log 2>&1",
+    "success_log_sha256": "084aac9fd61e517c33c340a5e180600f5843503fd71b9509a20e931206a5f841",
+    "result_sha256": "d60631e23df7025996d292d769605abb06ae8b945cae85ea02539b0c2d61ca99",
+    "audit_checkout": "Use clean detached reviewed_base_commit for the audit script; its historical state49/allocated check intentionally binds this source.",
+    "public_runtime": "Use public A049commit for accessible runtime reproduction. Historical local bf633354/6dfc9c9 identities are not presumed public Git objects.",
+    "scratch": "Pass a new scratch directory; source snapshot patch destinations are exclusive.",
+    "raw_artifacts": "/workspace/scratch/d483d52bcaa5/worktrees/a049/.a049-final-02",
+    "retention": "A049 raw buffers were inspected but are temporary. Durable receipt is in evaluation/architecture_promotion.md; other retained studies/images stay in accepted reports.",
+    "after_raw_loss": "Frozen A049runner regenerates a new raw set with48 additional updates, requiring current admission/accounting. Compare deterministic fields, not timings or full receipt bytes.",
+    "limits": [
+      "Hashes prove identity, not authenticated execution.",
+      "No new full suite/hosted CI/training/hardware benchmark."
+    ]
+  },
+  "nonblocking_observations": [
+    "PROJECT_STATUS/HANDOFF prose lag at48; immutable canonical revision120 establishes49. Coordinator refresh is outside audit scope.",
+    "Initial auditor script incorrectly required exactly30keys in older reports; schema permits extra fields. It stopped before numerical work; corrected check enforces all30 required fields/schema. No source or policy change."
+  ],
+  "new_correctness_findings": [],
+  "handoff": [
+    "Root independently accepts scoped audit/report.",
+    "Prepare complete Wave 5 transition artifacts and independent transition review.",
+    "Preserve original resources, selected models and historical study boundaries."
+  ]
+}

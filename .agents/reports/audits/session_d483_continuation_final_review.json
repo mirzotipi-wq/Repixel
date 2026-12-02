@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "kind": "independent_exact_continuation_proposal_review",
+  "reviewer": "/root/review08_continuation",
+  "reviewer_execution_identity": "/root/review08_continuation",
+  "execution_kind": "independent_agent",
+  "session_worker_number": 8,
+  "same_worker_followup": true,
+  "reviewed_at_utc": "2026-12-02T04:42:31.803644+00:00",
+  "status": "approved",
+  "tests_passed": true,
+  "source_commit": "ecfa6325b19dc588d58388f2548cf80ba9b7bb58",
+  "proposal_sha256": "97da2fbf0c4929106053d6d63836b76b816e5aae0f1c5887bbb0de6ce3c7f491",
+  "implementation_sha256": "95a48d3a768d82ef1396f8361fa1853637e9f6a5d53e1c2c41b05f9f7bd6a4d6",
+  "decision": "Approve this exact committed proposal for one explicit migration against paused canonical revision124. Approval is bound to the listed proposal and implementation bytes and does not renew the original clock, clear accounting, start tasks, or approve a wave transition. The reviewer performed no canonical activation.",
+  "authorization_basis": "The owner repeated the request to spawn80agents to work on unaccepted RePixel assignments. This is the same original campaign and the same bounded CPU continuation reviewed in preparation, with zero API/GPU allowances and all other policy/context gates unchanged.",
+  "source_bindings": [
+    {
+      "path": ".agents/config/session_d483_continuation.json",
+      "sha256": "97da2fbf0c4929106053d6d63836b76b816e5aae0f1c5887bbb0de6ce3c7f491",
+      "bytes": 1953
+    },
+    {
+      "path": "scripts/migrate_continuation_policy.py",
+      "sha256": "95a48d3a768d82ef1396f8361fa1853637e9f6a5d53e1c2c41b05f9f7bd6a4d6",
+      "bytes": 7291
+    },
+    {
+      "path": "tests/test_continuation_policy.py",
+      "sha256": "078686d54ecd97831f1b833a5b09799aff720401d668744bf8bf724c9d8a381e",
+      "bytes": 11609
+    },
+    {
+      "path": ".agents/state/project_state.json",
+      "sha256": "4a9118c6b4c26df57cd807405d1a4a6b217302d01042c682b46b05425defba29",
+      "bytes": 6194445
+    },
+    {
+      "path": ".agents/config/agent_registry.yaml",
+      "sha256": "534fe51ce8a64dda3cc1995926b0742df56e745457331f1d8d825f6f792dbb81",
+      "bytes": 166348
+    },
+    {
+      "path": ".agents/config/session_d483_continuation_template.json",
+      "sha256": "264c30a0b34463fa3c47aa11e50990f6d06942db747a93f3ec40eb1ecf70359c",
+      "bytes": 2185
+    },
+    {
+      "path": ".agents/config/session_d483_scope_additions.json",
+      "sha256": "c3e70ba331d97a97dda6af607a2ebc9b9ef27c4291e71e2c36105a248c584637",
+      "bytes": 1432
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_scope_review.json",
+      "sha256": "be84b595a785cecb0f2b44ebfd8c46f390ffb417d0a39891a39f31ae4b2f23c0",
+      "bytes": 8505
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_scope_application.json",
+      "sha256": "fc9c250fa195c9f4f24a51932de32e1e4a16ca3ae985cb8b7e08bfe12da609cc",
+      "bytes": 2198
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_continuation_implementation_review.json",
+      "sha256": "8ba9ab7e2764b971fbe4d0a11c1fadb571af55521fab7108e14151a27566d28c",
+      "bytes": 32753
+    },
+    {
+      "path": ".agents/reports/agents/050.json",
+      "sha256": "53ce8bbd091db9a0bc359c69cf77d8c140d2b945c98052bbe0a6b4a1f9e3fd73",
+      "bytes": 10762
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_review_A050.json",
+      "sha256": "d0b9b78681d1d5a38ccb8f3082c1763488243988362a87f9c3a1c217113cc0ad",
+      "bytes": 3565
+    },
+    {
+      "path": ".agents/orchestration/orchestrator.py",
+      "sha256": "f87ea72b2d210149f0037018fb0312019e1dd37dc8deb03874fb8c2a0961f12a",
+      "bytes": 36513
+    },
+    {
+      "path": ".agents/orchestration/state_store.py",
+      "sha256": "b11e85e43cafc6f6f70a0aa506d6ee897b7ab105110682a01b3fa4c56c2cfbca",
+      "bytes": 9247
+    },
+    {
+      "path": ".agents/orchestration/budget_manager.py",
+      "sha256": "6a530da38bc82e085ecc4f8dbaef409351ad8badf32a2a2c78c7c9caabb3a8a8",
+      "bytes": 23937
+    },
+    {
+      "path": ".agents/orchestration/execution_adapter.py",
+      "sha256": "b589516d75b3b8134e52f8ae2e60ac34c0f65ca336a3916c92227c1ab9274130",
+      "bytes": 16789
+    },
+    {
+      "path": ".agents/config/resource_limits.yaml",
+      "sha256": "e6bd49512fd2538af0e1808d33eddd085097bca0514b991a4a3e11b25beaa4de",
+      "bytes": 834
+    },
+    {
+      "path": ".agents/config/system.yaml",
+      "sha256": "69984935884b08d33b7cf12fe19891b46e0c291ab44f5fdba735a7584d4a0d99",
+      "bytes": 3871
+    }
+  ],
+  "observed_canonical_state": {
+    "revision": 124,
+    "status": "paused",
+    "campaign_id": "repixel-campaign-001",
+    "accepted_assignments": 50,
+    "accepted_range": "A001-A050",
+    "pending_assignments": 50,
+    "running_assignments": 0,
+    "awaiting_review_assignments": 0,
+    "local_reservations": 0,
+    "active_local_execution_flags": 0,
+    "source_state_sha256": "4a9118c6b4c26df57cd807405d1a4a6b217302d01042c682b46b05425defba29",
+    "original_clock": {
+      "boot_id": "ed8d93f0-b0b7-4b1d-9455-c2a1b6567e02",
+      "monotonic_seconds": 4291.572965538,
+      "wall_seconds": 1796158816.5614464
+    },
+    "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
+    "prior_migrations_preserved": true,
+    "clock_and_accounting_unchanged": true,
+    "state_unchanged_by_review": true,
+    "registry_unchanged_by_review": true
+  },
+  "approved_limits": {
+    "max_campaign_wall_seconds": 86400,
+    "max_campaign_compute_seconds": 28800,
+    "original_clock_utc": "2026-12-01T21:00:16.561446+00:00",
+    "latest_deadline_utc": "2026-12-02T21:00:16.561446+00:00",
+    "measurement": "Wall allowance is total time from the unchanged original clock. Compute allowance is cumulative summed elapsed time of owned local commands including cleanup, not CPU core-seconds or total session use.",
+    "unchanged_policy_fields": {
+      "agent_timeout_seconds": 1800,
+      "max_attempts_per_task": 2,
+      "max_campaign_api_cost_usd": 0,
+      "max_campaign_gpu_cost_usd": 0,
+      "max_campaign_gpu_seconds": 0,
+      "max_campaign_tasks": 100,
+      "max_campaign_tokens": 200000,
+      "max_command_output_bytes": 65536,
+      "max_concurrent_agents": 3,
+      "schema_version": 1
+    },
+    "unchanged_context_caps": {
+      "max_context_bytes": 32768,
+      "max_context_estimated_tokens": 8000,
+      "max_file_snippet_bytes": 8192,
+      "max_handoff_source_bytes": 1048576
+    }
+  },
+  "evidence": [
+    "Verified a clean detached checkout and byte-for-byte integration of the earlier worker8 implementation/scope reviews before moving to exact committed source ecfa6325b19dc588d58388f2548cf80ba9b7bb58.",
+    "The migration implementation, focused tests, budget/state/orchestrator dependencies and resource/system config hashes are unchanged from the prior independent implementation review. The final proposal differs from the inactive draft only in proposed status, expected_revision124 and the explicit final activation-gate text; its previous-policy hash matches the live policy.",
+    "Canonical audit reports no issues at paused revision124 with50 independently accepted assignments, no active task, no reservation and no active local-execution flag. A050 report/review bindings pass the unchanged orchestrator acceptance logic during independent reconstruction.",
+    "No full pre-scope revision123 snapshot was retained. Independently reconstructed123 from committed parent revision121 by replaying the actual A050 report and independently authored acceptance review through record_report, then the actual pause operation, injecting only timestamps recorded in committed124. This is explicitly reconstructed evidence, not a claim of directly reading a retained123 snapshot.",
+    "Removing the exact eight approved scope tails from124, its single appended scope event, the current registry digest update and normal revision/updated_at metadata reproduces reconstructed123 in every field. Replaying the same scoped transaction from reconstructed123 with the recorded event timestamp reproduces committed124 byte-for-byte.",
+    "The registry diff is exactly the five task scope and five agent permitted_scope appends specified by the prior approval. Canonical task diffs match the same additions. All five owners were pending, unattempted and unreported in reconstructed123; all50accepted task records, every criterion/dependency, original registry identity, policy, clock, accounting and prior migrations/events are preserved.",
+    "The scope application receipt matches exact proposal/review hashes, old/new registry file hashes and old/new canonical registry digests. The prior historical A006 runtime overlap remains disclosed; no accepted scope is reassigned.",
+    "Reran14focused continuation tests successfully. Added seven independent final-proposal/scope tests with31subtests, all passing. Broad orchestration suites were not rerun because their relevant dependency hashes are unchanged and the concrete remaining risks were covered by these focused tests plus the canonical audit.",
+    "A disposable-state transaction using the exact final proposal succeeds from124 to125, remains paused and changes only the two approved allowances, policy hashes, appended policy/event records and ordinary revision/time metadata. Original tasks, all accepted evidence, clocks, usage, reservations, breaches and prior migrations remain identical.",
+    "Against the exact final proposal, wrong proposal/implementation hashes, same-author review, stale revision, active work and reservations each reject with temporary stored state bytes unchanged. No canonical migration command was run."
+  ],
+  "verification": [
+    {
+      "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S -m unittest discover -s tests -p test_continuation_policy.py -v",
+      "outcome": "passed",
+      "tests": 14,
+      "runner_seconds": 0.518
+    },
+    {
+      "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+      "outcome": "passed",
+      "issues": [],
+      "revision": 124,
+      "accepted_assignments": 50
+    },
+    {
+      "command": "PYTHONPATH=/workspace/scratch/d483d52bcaa5/worktrees/review08_continuation/src /workspace/scratch/d483d52bcaa5/tools/python/bin/python -B -S /workspace/scratch/d483d52bcaa5/review08_final_checks.py",
+      "outcome": "passed",
+      "tests": 7,
+      "subtests": 31,
+      "runner_seconds": 3.291,
+      "canonical_state_unchanged": true,
+      "registry_unchanged": true
+    }
+  ],
+  "scope_application_verification": {
+    "status": "approved",
+    "application_receipt_sha256": "fc9c250fa195c9f4f24a51932de32e1e4a16ca3ae985cb8b7e08bfe12da609cc",
+    "observed_parent_commit": "0204bd735b5501922824d8f5b4124b06fbc87841",
+    "observed_parent_revision": 121,
+    "parent_state_file_sha256": "fbbfe0af10586b90c59fb3d6ffe554affcdabf6d5fe036f5f123ed2112946b02",
+    "parent_registry_file_sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+    "reconstructed_source_revision": 123,
+    "reconstructed_state123_sha256": "e932ca2eb97c6b832a00489d96eb43a81647336b1a21b7216744ad8a8a356ea0",
+    "reconstruction_method": "Run unchanged record_report with committed A050 report/review and recorded receipt/event timestamps in a disposable StateStore at121; then request_local_cancellation/pause using committed pause reason/timestamp. No full retained123 snapshot was available.",
+    "result_revision": 124,
+    "result_state_sha256": "4a9118c6b4c26df57cd807405d1a4a6b217302d01042c682b46b05425defba29",
+    "exact_result_bytes_reproduced": true,
+    "normal_metadata_changes": [
+      "revision",
+      "updated_at",
+      "one appended event",
+      "registry_current_sha256"
+    ],
+    "task_changes": {
+      "A065": [
+        "runtime/include/repixel/compute.hpp",
+        "runtime/src/compute.cpp"
+      ],
+      "A074": [
+        "renderer/include/repixel/render_targets.hpp"
+      ],
+      "A076": [
+        "renderer/include/repixel/hdr.hpp"
+      ],
+      "A077": [
+        "renderer/include/repixel/frame_scheduler.hpp",
+        "renderer/include/repixel/dynamic_resolution.hpp"
+      ],
+      "A078": [
+        "renderer/include/repixel/debug_views.hpp",
+        "renderer/include/repixel/quality_modes.hpp"
+      ]
+    },
+    "criteria_dependencies_and_all_accepted_records_preserved": true,
+    "coordinator_application_source": {
+      "name": "apply_scopes.py",
+      "sha256": "50d90ba9d35b5d6e45f2c86e4feef8e440b25d0f7d1c299b9a44cc7caab9f357",
+      "kind": "Inspected coordinator-provided scratch source; not executed by reviewer and not treated as a state snapshot"
+    },
+    "coordinator_retained_cli_responses": [
+      {
+        "name": "accept-A050.json",
+        "sha256": "2f6ee864600a6db97de0d08284f932cc62490b87822220c92aba1c9cffacc1a6",
+        "bytes": 136,
+        "kind": "coordinator-retained CLI response; not a full state snapshot",
+        "observed_summary": {
+          "report_sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03",
+          "status": "completed",
+          "task_id": "A050"
+        }
+      },
+      {
+        "name": "pause-50.json",
+        "sha256": "9d9ab6b441499109acca9dab7351bd76ffa8a4c2937280d6bd72b0d86cbd6b00",
+        "bytes": 1990,
+        "kind": "coordinator-retained CLI response; not a full state snapshot",
+        "observed_summary": {
+          "revision": 123,
+          "status": "paused",
+          "accepted_assignments": 50
+        }
+      },
+      {
+        "name": "audit-50.json",
+        "sha256": "e4074da92bed371cf5ca602918b238c14feb17231a3edbfb2cc20b54fb9a01db",
+        "bytes": 1494,
+        "kind": "coordinator-retained CLI response; not a full state snapshot",
+        "observed_summary": {
+          "revision": 122,
+          "status": "running",
+          "accepted_assignments": 50,
+          "ok": true
+        }
+      },
+      {
+        "name": "scope-audit.json",
+        "sha256": "8de3d2ddad8431a7b5a06e54bb3f97b18ac83572c37b1c63001cf9558b4ad827",
+        "bytes": 1493,
+        "kind": "coordinator-retained CLI response; not a full state snapshot",
+        "observed_summary": {
+          "revision": 124,
+          "status": "paused",
+          "accepted_assignments": 50,
+          "ok": true
+        }
+      }
+    ]
+  },
+  "independent_probe": {
+    "source_sha256": "9d47bf508da1fed52dacd50ae1837a95cba889c4a4cedd000f9be7741db3892d",
+    "replay": "The focused command and exact task-local verifier hash are recorded above. The reconstruction method, committed inputs and invariant checks are specified in scope_application_verification and evidence; no previous implementation probe is re-embedded.",
+    "checks": [
+      "Exact final proposal and unchanged reviewed implementation dependencies",
+      "Paused124/50accepted/noactive/reservations and preserved history",
+      "Independent123 reconstruction equals inverse scope transaction",
+      "Registry and application receipt exact append-only changes",
+      "Scope replay reproduces124 state bytes",
+      "Exact proposal disposable-state success and preservation",
+      "Six atomic rejection cases: proposal hash, implementation hash, self-review, stale revision, active work, reservation"
+    ]
+  },
+  "activation_requirements": [
+    "Commit and integrate this exact review before invoking the explicit migration command with the exact proposal and implementation hashes above.",
+    "Use the current authoritative paused revision124 only. If its revision, proposal bytes, implementation bytes or relevant trusted dependencies change, stop and obtain a refreshed exact review; do not overwrite a newer snapshot.",
+    "After activation, preserve the appended migration receipt/event and re-audit/export the state. This reviewer has not activated the policy or resumed work.",
+    "Wave6 allocation still requires its own complete handoff/contexts and independent transition approval; this is a continuation-policy approval only."
+  ],
+  "limitations": [
+    "Revision123 is reconstructed from committed121 and actual recorded acceptance/pause data. Coordinator CLI summaries are retained as supporting observations and are not represented as full snapshots.",
+    "Owner/reviewer identity strings remain attestations, not cryptographic authentication. External worker/session compute, tokens and billing remain unknown; zero local ledger usage is not zero total use.",
+    "Successful migration execution here occurred only in disposable state fixtures. The actual repository remains at paused124 with the original43200wall/14400owned-command policy until coordinator activation.",
+    "This review does not reproduce neural-quality experiments, native/Vulkan execution, hosted Ubuntu CI or a wave transition; earlier source-bound evidence remains separate."
+  ],
+  "prior_review_reference": ".agents/reports/audits/session_d483_continuation_implementation_review.json retains the full implementation review and original adversarial probe source. Its exact hash is bound above; this same-worker follow-up records only final proposal/application verification."
+}

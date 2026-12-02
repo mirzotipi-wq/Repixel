@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "observer": "root-d483",
+  "public_commit": "1181f6173a70ec466d49fdaf46f4fd8cb68b329b",
+  "public_tree": "28dfb9caf1aa969415678d8a7be4595ab7e0861c",
+  "local_executable_commit": "bf633354653cb59a79017236d3fc0475d90b0008",
+  "local_author_report_commit": "6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+  "assignment": "A049",
+  "verified_runtime_bindings": [
+    {
+      "path": "benchmarks/architecture_comparison.py",
+      "sha256": "6389cd9ec3cb6ef77976170dafb4351107f5b14009029978fe83afeace66ba5a",
+      "blob_sha": "734f286b57a6928bf802f2f1d8176506f05487da"
+    },
+    {
+      "path": "benchmarks/protocols/spatial.json",
+      "sha256": "6cb247dd220d63b1c82f1a93b907a832cde7a96e0d986417a4746a3eba59ab58",
+      "blob_sha": "3ca1139559923cd6c85aacd9cc97700c1a1c3b3f"
+    },
+    {
+      "path": "benchmarks/spatial.py",
+      "sha256": "ff77dd8026cc85f564caad306be12e1ff0b270e094a8c1bdcc1f06c920cbc459",
+      "blob_sha": "b63bd568cfa500b1d8388336a7a04f0a15550be9"
+    },
+    {
+      "path": "configs/models/spatial_cnn.json",
+      "sha256": "beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f",
+      "blob_sha": "62f9d082327949049e0cd3896075d4e7214d9d93"
+    },
+    {
+      "path": "configs/models/spatial_residual.json",
+      "sha256": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+      "blob_sha": "18ac906266bdc5614eeb88eeca1558280133a22e"
+    },
+    {
+      "path": "configs/training/spatial.json",
+      "sha256": "5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c",
+      "blob_sha": "b5d9ea38a2d9899ca9a9ea43315d23989dd57836"
+    },
+    {
+      "path": "src/repixel/data/degradation.py",
+      "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+      "blob_sha": "2c6f6834c769d66fb186e28e7c5f5351206b8999"
+    },
+    {
+      "path": "src/repixel/data/manifests.py",
+      "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+      "blob_sha": "0d0daafe672919e5fb962059ad85feeef1c26be4"
+    },
+    {
+      "path": "src/repixel/data/synthetic.py",
+      "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "blob_sha": "0547012966555a691a40535e3be7e3cd8bbaa056"
+    },
+    {
+      "path": "src/repixel/evaluation/spatial_metrics.py",
+      "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+      "blob_sha": "852182a4b22c8bac0f896be525fd2864a9222304"
+    },
+    {
+      "path": "src/repixel/models/experimental/attention.py",
+      "sha256": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+      "blob_sha": "19086047236e613c0ab6cff260bd162220104096"
+    },
+    {
+      "path": "src/repixel/models/experimental/multiscale.py",
+      "sha256": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a",
+      "blob_sha": "e9ac8525842cc30caf4d7200af756126652dff08"
+    },
+    {
+      "path": "src/repixel/models/experimental/residual_dense.py",
+      "sha256": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+      "blob_sha": "2a64d851f23e9712ec69a9b4571a5df1d1584e79"
+    },
+    {
+      "path": "src/repixel/models/experimental/window_transformer.py",
+      "sha256": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+      "blob_sha": "10ba56eaac26f33f2f5431cc11dbc9589a4a9ec2"
+    },
+    {
+      "path": "src/repixel/models/spatial/cnn.py",
+      "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e",
+      "blob_sha": "5da4b9948b82c5ce1325ee5d1c27dfbc867e20ca"
+    },
+    {
+      "path": "src/repixel/models/spatial/residual.py",
+      "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+      "blob_sha": "bc83e419d9d359cdce5d03925e43e93a06220cc4"
+    },
+    {
+      "path": "src/repixel/models/spatial/upsampling.py",
+      "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1",
+      "blob_sha": "30a2596e2ad321ad7eec3dd2869abf7c21f12a31"
+    }
+  ],
+  "reproduction_instruction": "A fresh clone can check out the public_commit above; its seventeen exact runtime files match the source-bound executed A049 study. Original local commit identities remain historical, not assumed public Git objects.",
+  "limitations": [
+    "This verifies source equality and publication, not a new experiment execution.",
+    "Historical timings remain bound to their original recorded environment."
+  ]
+}

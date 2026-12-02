@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "coordinator": "root-d483",
+  "status": "applied",
+  "proposal_sha256": "c3e70ba331d97a97dda6af607a2ebc9b9ef27c4291e71e2c36105a248c584637",
+  "review_sha256": "be84b595a785cecb0f2b44ebfd8c46f390ffb417d0a39891a39f31ae4b2f23c0",
+  "source_revision": 123,
+  "result_revision": 124,
+  "original_registry_sha256": "f4cea2626ea9d855408e84771e483535b6dc8b27dc32a9781cb48c45b4fc8c9d",
+  "previous_registry_current_sha256": "e638da9d0faa7ed44b55868f009a615341182f3ff8393b2e1351fe0f0fedbb7f",
+  "new_registry_current_sha256": "d196ab84d2512a2280ec16cebc24dcec9c8da7e4bbe45c92022d2eba7697a2ec",
+  "previous_registry_file_sha256": "4f2a100684813708fd802346956b8887ba6b51d5ddb9608cb3483967b977e276",
+  "new_registry_file_sha256": "534fe51ce8a64dda3cc1995926b0742df56e745457331f1d8d825f6f792dbb81",
+  "additions": {
+    "A065": [
+      "runtime/include/repixel/compute.hpp",
+      "runtime/src/compute.cpp"
+    ],
+    "A074": [
+      "renderer/include/repixel/render_targets.hpp"
+    ],
+    "A076": [
+      "renderer/include/repixel/hdr.hpp"
+    ],
+    "A077": [
+      "renderer/include/repixel/frame_scheduler.hpp",
+      "renderer/include/repixel/dynamic_resolution.hpp"
+    ],
+    "A078": [
+      "renderer/include/repixel/debug_views.hpp",
+      "renderer/include/repixel/quality_modes.hpp"
+    ]
+  },
+  "accepted_assignments_preserved": 50,
+  "checks": [
+    "Paused revision lease matched 123; zero active assignments and reservations.",
+    "Exact independently reviewed proposal and original registry byte hashes matched.",
+    "All five affected owners remained pending, unattempted and unreported.",
+    "Removing exactly eight appended paths reproduced every original registry and canonical task field.",
+    "Original registry identity, policy, clock, usage, migrations and all 50 accepted records remained identical.",
+    "One source-bound coordination event was appended; no criteria or dependency was changed."
+  ],
+  "limitations": [
+    "A065 paths overlap accepted historical A006 runtime-directory scope as already disclosed in the independent review.",
+    "This records scope coordination only; native implementation and task acceptance are still pending."
+  ]
+}

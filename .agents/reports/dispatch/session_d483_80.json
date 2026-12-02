@@ -31,7 +31,18 @@
       "worktree": "worktrees/support02_environment",
       "spawn_observed": true,
       "evidence": ".agents/reports/benchmarks/session_d483_environment.json",
-      "worker_commit": "b66095d296b02013f171b3ed552dd88080907c19"
+      "worker_commit": "b66095d296b02013f171b3ed552dd88080907c19",
+      "followups": [
+        {
+          "role": "Prepare declared optional ONNX CPU export dependencies and tiny original parity probe",
+          "status": "completed",
+          "new_worker": false,
+          "base_commit": "1181f6173a70ec466d49fdaf46f4fd8cb68b329b",
+          "worktree": "worktrees/support02_environment",
+          "worker_commit": "c37a943c358e15c515410f350dcf473d9ff72076",
+          "evidence": ".agents/reports/benchmarks/session_d483_export_environment.json"
+        }
+      ]
     },
     {
       "number": 3,
@@ -111,32 +122,46 @@
       "recorded_at": "2026-12-02T04:10:02.689862+00:00",
       "evidence": ".agents/reports/audits/session_d483_continuation_implementation_review.json",
       "worker_commit": "61fa3b605627be7baf6ce86b0f35a78a329c206a",
-      "completed_recorded_at": "2026-12-02T04:15:52.795387+00:00"
+      "completed_recorded_at": "2026-12-02T04:15:52.795387+00:00",
+      "followups": [
+        {
+          "kind": "exact_final_proposal_review",
+          "status": "completed",
+          "source_commit": "ecfa6325b19dc588d58388f2548cf80ba9b7bb58",
+          "worker_commit": "763ba4a8733a14684035574cdfdfc733e129d00d",
+          "evidence": ".agents/reports/audits/session_d483_continuation_final_review.json",
+          "adds_worker_count": 0
+        }
+      ]
     },
     {
       "number": 9,
       "worker_task": "/root/a050",
       "role": "Independent Wave5 architecture evidence audit",
       "kind": "assignment",
-      "status": "running",
+      "status": "accepted",
       "base_commit": "64de30abacec29cc3396d347c78dcd81b7d9202c",
       "worktree": "worktrees/a050",
       "spawn_observed": true,
       "recorded_at": "2026-12-02T04:14:14.413909+00:00",
-      "evidence": "Actual collaboration.spawn_agent call observed before this ledger entry",
-      "assignment": "A050"
+      "evidence": ".agents/reports/audits/session_d483_review_A050.json",
+      "assignment": "A050",
+      "worker_commit": "fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6",
+      "completed_recorded_at": "2026-12-02T04:34:52.786119+00:00"
     },
     {
       "number": 10,
       "worker_task": "/root/a050/capability_crosscheck",
       "role": "Independent model capability and tiling crosscheck supporting A050",
       "kind": "review_or_support",
-      "status": "running",
+      "status": "completed",
       "base_commit": "64de30abacec29cc3396d347c78dcd81b7d9202c",
       "worktree": "worktrees/a050",
       "spawn_observed": true,
       "recorded_at": "2026-12-02T04:15:34.674443+00:00",
-      "evidence": "Actual child spawn reported by /root/a050 and confirmed by collaboration.list_agents in this session"
+      "evidence": "research/architecture_audit.json",
+      "worker_commit": "fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6",
+      "completed_recorded_at": "2026-12-02T04:34:52.836080+00:00"
     },
     {
       "number": 11,
@@ -148,6 +173,18 @@
       "worktree": "worktrees/review11_transition05",
       "spawn_observed": true,
       "recorded_at": "2026-12-02T04:16:24.843750+00:00",
+      "evidence": "Actual collaboration.spawn_agent call observed before this ledger entry"
+    },
+    {
+      "number": 12,
+      "worker_task": "/root/review12_temporal_geometry",
+      "role": "Independent temporal geometry and state adversarial review",
+      "kind": "review_or_support",
+      "status": "running",
+      "base_commit": "ecfa6325b19dc588d58388f2548cf80ba9b7bb58",
+      "worktree": "worktrees/review12_temporal_geometry",
+      "spawn_observed": true,
+      "recorded_at": "2026-12-02T04:39:38.657913+00:00",
       "evidence": "Actual collaboration.spawn_agent call observed before this ledger entry"
     }
   ],
