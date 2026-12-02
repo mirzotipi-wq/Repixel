@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "owner_request": "Spawn 80 agents to complete unaccepted assignments",
+  "baseline_public_commit": "b0f0ea64ae87bea5784ff8782885c3eec5eabcce",
+  "baseline_accepted": 40,
+  "planned_new_assignment_workers": 60,
+  "planned_new_review_and_support_workers": 20,
+  "max_concurrent_subagents": 3,
+  "workers": [
+    {
+      "assignment": "A041",
+      "worker_task": "/root/a041",
+      "worktree": "worktrees/a041",
+      "base_commit": "e1ac3ace873dda341295bba59928400fba31c0bc",
+      "status": "running",
+      "spawn_observed_at": "2026-12-02T02:48:47.631585+00:00",
+      "evidence": "Actual collaboration.spawn_agent call in this session"
+    },
+    {
+      "assignment": "A042",
+      "worker_task": "/root/a042",
+      "worktree": "worktrees/a042",
+      "base_commit": "e1ac3ace873dda341295bba59928400fba31c0bc",
+      "status": "running",
+      "spawn_observed_at": "2026-12-02T02:48:47.999011+00:00",
+      "evidence": "Actual collaboration.spawn_agent call in this session"
+    },
+    {
+      "assignment": "A043",
+      "worker_task": "/root/a043",
+      "worktree": "worktrees/a043",
+      "base_commit": "e1ac3ace873dda341295bba59928400fba31c0bc",
+      "status": "running",
+      "spawn_observed_at": "2026-12-02T02:50:57.059040+00:00",
+      "evidence": "Actual collaboration.spawn_agent call in this session"
+    }
+  ],
+  "reviewers": [
+    {
+      "worker_task": "/root/review01_transition04",
+      "role": "Wave4 transition independent review",
+      "status": "completed",
+      "worker_commit": "e8ce4c2edeeb75b8b88b01e3f3290ff81bfa56bd",
+      "evidence": ".agents/reports/waves/04_audit.json"
+    },
+    {
+      "worker_task": "/root/review02_remaining_plan",
+      "role": "Remaining dependencies and feasibility review",
+      "status": "completed",
+      "evidence": "Read-only source audit; scratch remaining_plan.json; findings communicated to coordinator"
+    },
+    {
+      "worker_task": "/root/review03_baseline40",
+      "role": "Fresh accepted-source CPU reproduction",
+      "status": "completed",
+      "worker_commit": "600c1933b65a0dfb44eccd53e5972ad3231d9f64",
+      "evidence": ".agents/reports/audits/continuation-refresh-40-checks.json"
+    },
+    {
+      "worker_task": "/root/support04_native_environment",
+      "role": "Prepare and inspect private native/software Vulkan environment",
+      "status": "completed",
+      "evidence": ".agents/reports/benchmarks/environment-native-refresh.json",
+      "limitations": "CPU software-device enumeration only; zero logical devices or shader dispatches."
+    }
+  ],
+  "counts_are_not_acceptance": true,
+  "evidence": "Each worker listed corresponds to an actual collaboration.spawn_agent call in this session; planned totals are not dispatch claims"
+}

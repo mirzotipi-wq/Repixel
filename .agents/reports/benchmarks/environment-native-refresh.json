@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "worker": "/root/support04_native_environment",
+  "started_at_utc": "2026-12-02T02:47:54.529728+00:00",
+  "scope": "Private CPU-only toolchain preparation and physical software-device enumeration; no logical devices or dispatch",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/gpg",
+        "--homedir",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/gnupg",
+        "--batch",
+        "--no-auto-key-retrieve",
+        "--no-default-keyring",
+        "--keyring",
+        "/usr/share/keyrings/debian-archive-keyring.gpg",
+        "--status-fd",
+        "1",
+        "--verify",
+        "/workspace/scratch/20cc09e585fc/toolchain/debian/InRelease"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.011866785996971885,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/verify_release.log",
+      "log_sha256": "3dfbd3f31e74ff8752eb8bc7c69a002af37b432735cb6e3bdf9c58cdd3c83749"
+    },
+    {
+      "argv": [
+        "/usr/bin/dpkg-deb",
+        "--extract",
+        "/workspace/scratch/20cc09e585fc/toolchain/debian/glslang-tools_15.1.0+1.4.309.0-1_amd64.deb",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.15503336999972817,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/extract_glslang-tools.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/dpkg-deb",
+        "--extract",
+        "/workspace/scratch/20cc09e585fc/toolchain/debian/spirv-tools_2025.1~rc1-1_amd64.deb",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.4559058939994429,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/extract_spirv-tools.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/dpkg-deb",
+        "--extract",
+        "/workspace/scratch/20cc09e585fc/toolchain/debian/libvulkan-dev_1.4.309.0-1_amd64.deb",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.5502709960019274,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/extract_libvulkan-dev.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/dpkg-deb",
+        "--extract",
+        "/workspace/scratch/20cc09e585fc/toolchain/debian/libvulkan1_1.4.309.0-1_amd64.deb",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.014717688998644007,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/extract_libvulkan1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/dpkg-deb",
+        "--extract",
+        "/workspace/scratch/20cc09e585fc/toolchain/debian/vulkan-tools_1.4.304.0+dfsg1-1_amd64.deb",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.029337051000766223,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/extract_vulkan-tools.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/bin/glslangValidator",
+        "--version"
+      ],
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "elapsed_seconds": 0.023048574999847915,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/glslang.log",
+      "log_sha256": "625bd352de44f83029feed47d4d6f2049af695d789c8d8cb6def79d2ced2a6ca"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/bin/spirv-val",
+        "--version"
+      ],
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "elapsed_seconds": 0.004860781002207659,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/spirv_val.log",
+      "log_sha256": "9141086275bff165ecd8e42834953c065be94a551a9304fb228489db06ae4450"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan.so.1"
+      ],
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "elapsed_seconds": 0.018098118001944385,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/ldd_libvulkan.so.1.log",
+      "log_sha256": "0fe2b104fce7f8c3bb102dc6001af518c5edf5c5428327dc0093f6291058209d"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so"
+      ],
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "elapsed_seconds": 0.012608477001776919,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/ldd_libvulkan_lvp.so.log",
+      "log_sha256": "0190350ecbc652f8813bbcccd196a1aa52f9fd7d381a14628d31005f11c521c2"
+    },
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/include",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/enumerate.cpp",
+        "-L/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu",
+        "-Wl,-rpath,/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu",
+        "-lvulkan",
+        "-o",
+        "/workspace/scratch/20cc09e585fc/toolchain/native/enumerate"
+      ],
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "elapsed_seconds": 0.9508482110031764,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/compile_enumeration.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/20cc09e585fc/toolchain/native/enumerate"
+      ],
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "elapsed_seconds": 0.08915816300213919,
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/enumeration.log",
+      "log_sha256": "b89bbba412a8410cbdddc7d692db219d9623eb85c4bc6cfa5390035d32a47fff"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/20cc09e585fc/toolchain/native/enumerate"
+      ],
+      "timeout_seconds": 20,
+      "exit_code": 0,
+      "elapsed_seconds": 0.049595509000937454,
+      "environment": {
+        "XDG_DATA_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/data",
+        "XDG_CONFIG_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/config",
+        "XDG_CACHE_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/cache",
+        "XDG_STATE_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/state",
+        "XDG_RUNTIME_DIR": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime",
+        "VK_DRIVER_FILES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+        "VK_ICD_FILENAMES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+        "VK_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+        "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+        "VK_LOADER_LAYERS_DISABLE": "*",
+        "LP_NUM_THREADS": "1",
+        "GALLIUM_DRIVER": "llvmpipe",
+        "MESA_SHADER_CACHE_DISABLE": "true",
+        "LD_LIBRARY_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu"
+      },
+      "log": "/workspace/scratch/20cc09e585fc/toolchain/logs/enumeration_corrected_private_xdg.log",
+      "log_sha256": "b89bbba412a8410cbdddc7d692db219d9623eb85c4bc6cfa5390035d32a47fff"
+    }
+  ],
+  "packages": [
+    {
+      "name": "glslang-tools",
+      "version": "15.1.0+1.4.309.0-1",
+      "architecture": "amd64",
+      "url": "https://deb.debian.org/debian/pool/main/g/glslang/glslang-tools_15.1.0+1.4.309.0-1_amd64.deb",
+      "size": 2329504,
+      "sha256": "c3025c4af63244296bc9d466746763c809d3f3f126408fc2c7b07070886a7759",
+      "depends": "libc6 (>= 2.38), libstdc++6 (>= 13.1), spirv-tools (>= 2025.1~rc1)",
+      "extraction": {
+        "method": "dpkg-deb --extract; no maintainer scripts executed"
+      },
+      "copyright": {
+        "path": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/share/doc/glslang-tools/copyright",
+        "sha256": "c9b0641e1b752ec1ee888ecd1327d7b74120fcd12f3756544e7a268aeb6a3582"
+      }
+    },
+    {
+      "name": "mesa-vulkan-drivers",
+      "version": "25.0.7-2+deb13u1",
+      "architecture": "amd64",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+      "size": 14185752,
+      "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5",
+      "depends": "libvulkan1, libc6 (>= 2.39), libdrm-amdgpu1 (>= 2.4.121), libdrm2 (>= 2.4.121), libelf1t64 (>= 0.142), libexpat1 (>= 2.0.1), libgcc-s1 (>= 4.2), libllvm19 (>= 1:19.1.0), libstdc++6 (>= 11), libwayland-client0 (>= 1.23.0), libx11-xcb1, libxcb-dri3-0 (>= 1.17.0), libxcb-present0 (>= 1.17.0), libxcb-randr0 (>= 1.13), libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+      "extraction": {
+        "method": "dpkg-deb --fsys-tarfile, only selected regular software-driver/ICD/license/changelog files",
+        "files": [
+          "./usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+          "./usr/share/doc/mesa-vulkan-drivers/changelog.Debian.gz",
+          "./usr/share/doc/mesa-vulkan-drivers/changelog.gz",
+          "./usr/share/doc/mesa-vulkan-drivers/copyright",
+          "./usr/share/vulkan/icd.d/lvp_icd.json"
+        ]
+      },
+      "copyright": {
+        "path": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/share/doc/mesa-vulkan-drivers/copyright",
+        "sha256": "55268f06fbc193ee1a4fe694045a9cec58ba727d74bb17b5b1d54de36873a038"
+      }
+    },
+    {
+      "name": "spirv-tools",
+      "version": "2025.1~rc1-1",
+      "architecture": "amd64",
+      "url": "https://deb.debian.org/debian/pool/main/s/spirv-tools/spirv-tools_2025.1~rc1-1_amd64.deb",
+      "size": 4260164,
+      "sha256": "2cc272ef1340cf0b47de6c5fcccaf91574d7a8f4061abb718d6c639463e85aab",
+      "depends": "libc6 (>= 2.38), libstdc++6 (>= 13.1)",
+      "extraction": {
+        "method": "dpkg-deb --extract; no maintainer scripts executed"
+      },
+      "copyright": {
+        "path": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/share/doc/spirv-tools/copyright",
+        "sha256": "96bf43b6c019d8a2912e2d9396511bb87a6bb950321dca1af806d3370548d457"
+      }
+    },
+    {
+      "name": "libvulkan-dev",
+      "version": "1.4.309.0-1",
+      "architecture": "amd64",
+      "url": "https://deb.debian.org/debian/pool/main/v/vulkan-loader/libvulkan-dev_1.4.309.0-1_amd64.deb",
+      "size": 1556388,
+      "sha256": "8d329d465e16168afff58b1bd0dd6db46aac2cc3f56054a481b25a04e90b345a",
+      "depends": "libvulkan1 (= 1.4.309.0-1), python3:any",
+      "extraction": {
+        "method": "dpkg-deb --extract; no maintainer scripts executed"
+      },
+      "copyright": {
+        "path": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/share/doc/libvulkan-dev/copyright",
+        "sha256": "c579213e28f67944a7e407816b8a8e1d2d2406b3d820e420aa923807c450dc07"
+      }
+    },
+    {
+      "name": "libvulkan1",
+      "version": "1.4.309.0-1",
+      "architecture": "amd64",
+      "url": "https://deb.debian.org/debian/pool/main/v/vulkan-loader/libvulkan1_1.4.309.0-1_amd64.deb",
+      "size": 130128,
+      "sha256": "f47da79cd140264fe21cceb08bc87a71bc7fec05819e4a421f3f518d21101a37",
+      "depends": "libc6 (>= 2.38)",
+      "extraction": {
+        "method": "dpkg-deb --extract; no maintainer scripts executed"
+      },
+      "copyright": {
+        "path": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/share/doc/libvulkan1/copyright",
+        "sha256": "c579213e28f67944a7e407816b8a8e1d2d2406b3d820e420aa923807c450dc07"
+      }
+    },
+    {
+      "name": "vulkan-tools",
+      "version": "1.4.304.0+dfsg1-1",
+      "architecture": "amd64",
+      "url": "https://deb.debian.org/debian/pool/main/v/vulkan-tools/vulkan-tools_1.4.304.0+dfsg1-1_amd64.deb",
+      "size": 304412,
+      "sha256": "742d1cd78c333a94b8214e21ba455d47884dc32f110016ffe6998cf88f2a2f94",
+      "depends": "libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 14), libwayland-client0 (>= 1.20.0), libx11-6, libxcb1, libvulkan1",
+      "extraction": {
+        "method": "dpkg-deb --extract; no maintainer scripts executed"
+      },
+      "copyright": {
+        "path": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/share/doc/vulkan-tools/copyright",
+        "sha256": "e8033e099e38053b168ade151bd0b70e2882130976fb3707f807eedce98a65ff"
+      }
+    }
+  ],
+  "limitations": [
+    "No logical Vulkan device was created; no command buffers, shader dispatch, pixel reconstruction or model execution ran.",
+    "No physical GPU or hardware ICD was selected or tested; observed device is Mesa lavapipe llvmpipe CPU software Vulkan.",
+    "Glslang package version is15.1.0+1.4.309.0-1 while the installed binary reports Glslang Version11:15.2.0; both exact identities are preserved.",
+    "Vulkan-tools package is prepared but vulkaninfo was deliberately not executed because the narrowly bounded enumerator fully handles authorized enumeration without invoking additional device workflows.",
+    "Runtime dependencies are pre-existing host files. ldd found no missing dependencies; exact Debian candidate package dependencies are not assertions of installed host package versions.",
+    "One initial scratch metadata-reader attempt failed parsing the PGP footer as an integer. The reader was corrected to restrict numeric size rows; no extraction or executable load preceded that correction."
+  ],
+  "authentication": {
+    "method": "Fresh GPG verification with existing Debian archive keyring; exact signed SHA256/size for Packages.xz; exact package SHA256/size from authenticated index before extraction",
+    "keyring": "/usr/share/keyrings/debian-archive-keyring.gpg",
+    "keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+    "valid_signature_fingerprints": [
+      "4CB50190207B4758A3F73A796ED0E7B82643E131",
+      "B8E5F13176D2A7A75220028078DBA3BC47EF2265",
+      "41587F7DB8C774BCCF131416762F67A0B2C39DE4"
+    ],
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "packages_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+    "keyring_unchanged": true,
+    "note": "Private trust database; no key retrieval, import or ownertrust changes. Signature verification does not assert freshness beyond the signed release date."
+  },
+  "private_environment": {
+    "XDG_DATA_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/data",
+    "XDG_CONFIG_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/config",
+    "XDG_CACHE_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/cache",
+    "XDG_STATE_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/state",
+    "XDG_RUNTIME_DIR": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime",
+    "VK_DRIVER_FILES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+    "VK_ICD_FILENAMES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+    "VK_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+    "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+    "VK_LOADER_LAYERS_DISABLE": "*",
+    "LP_NUM_THREADS": "1",
+    "GALLIUM_DRIVER": "llvmpipe",
+    "MESA_SHADER_CACHE_DISABLE": "true",
+    "LD_LIBRARY_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu"
+  },
+  "private_prefix": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs",
+  "selected_icd": {
+    "path": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+    "sha256": "1596e8846a5555adfd8edae3e679ccdeb9bedc19b82b57f56c95f137572227ac",
+    "original_sha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+    "only_change": "ICD.library_path resolved to the new private lavapipe library"
+  },
+  "tool_versions": {
+    "glslang": "Glslang Version: 11:15.2.0\nESSL Version: OpenGL ES GLSL 3.20 glslang Khronos. 15.2.0\nGLSL Version: 4.60 glslang Khronos. 15.2.0\nSPIR-V Version 0x00010600, Revision 1\nGLSL.std.450 Version 100, Revision 1\nKhronos Tool ID 8\nSPIR-V Generator Version 11\nGL_KHR_vulkan_glsl version 100\nARB_GL_gl_spirv version 100\n",
+    "spirv_val": "SPIRV-Tools v2025.1 unknown hash, 2025-03-18T14:15:19+00:00\nTargets:\n  SPIR-V 1.0\n  SPIR-V 1.1\n  SPIR-V 1.2\n  SPIR-V 1.3\n  SPIR-V 1.4\n  SPIR-V 1.5\n  SPIR-V 1.6\n  SPIR-V 1.2 (under OpenCL 2.2 Full Profile semantics)\n  SPIR-V 1.0 (under Vulkan 1.0 semantics)\n  SPIR-V 1.3 (under Vulkan 1.1 semantics)\n  SPIR-V 1.4 (under Vulkan 1.1 semantics)\n  SPIR-V 1.5 (under Vulkan 1.2 semantics)\n  SPIR-V 1.6 (under Vulkan 1.3 semantics) SPIR-V 1.6 (under Vulkan 1.4 semantics)\n"
+  },
+  "download_payload_bytes": 22766348,
+  "system_installs": 0,
+  "physical_gpu_icds_extracted": 0,
+  "status": "success_private_cpu_vulkan_tools_and_enumeration",
+  "enumeration": {
+    "devices": [
+      {
+        "name": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "device_type": "CPU",
+        "api_version_raw": 4210993,
+        "driver_version_raw": 1,
+        "queue_family_count": 1,
+        "compute_queue_available": true
+      }
+    ],
+    "logical_devices_created": 0,
+    "shader_dispatches": 0
+  },
+  "enumeration_limits": {
+    "wall_timeout_seconds": 20,
+    "cpu_rlimit_seconds": 10,
+    "address_space_rlimit_bytes": 2147483648
+  },
+  "source_and_binary": {
+    "/workspace/scratch/20cc09e585fc/toolchain/native/enumerate.cpp": "c86a25d1af261fcac10a1416095d9cd5cd50a1f812c7b07e3eafb6a6021f322d",
+    "/workspace/scratch/20cc09e585fc/toolchain/native/enumerate": "b7c93c8b603a1c8c35cc5e91741b8cf874a2fe1b420b97c8d8171301e78a1414",
+    "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
+    "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan.so.1.4.309": "bbd6827e9fe418e9b9740aea57ce6d21fcea03e9876b4b17835c5a9c58f849fc",
+    "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/bin/glslangValidator": "3a4fb1feabbe3f2a61a42f067d67c0d2ee6a982ea863fb02c66b7aa271f830eb",
+    "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/bin/spirv-val": "f386e67676bc134802b6bfec6d96fff0f9437d0f60e4c97ee0afa59ab4f1c4ea"
+  },
+  "completed_at_utc": "2026-12-02T02:50:17.672106+00:00",
+  "elapsed_preparation_seconds": 143.142378,
+  "usage": {
+    "python": "/workspace/scratch/20cc09e585fc/.venv/bin/python",
+    "cmake": "/workspace/scratch/20cc09e585fc/.venv/bin/cmake",
+    "ninja": "/workspace/scratch/20cc09e585fc/.venv/bin/ninja",
+    "glslangValidator": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/bin/glslangValidator",
+    "spirv_val": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/bin/spirv-val",
+    "include_directory": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/include",
+    "library_directory": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu",
+    "cmake_options": [
+      "-DVulkan_INCLUDE_DIR=/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/include",
+      "-DVulkan_LIBRARY=/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu/libvulkan.so",
+      "-DVulkan_GLSLANG_VALIDATOR_EXECUTABLE=/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/bin/glslangValidator"
+    ],
+    "environment_json": "/workspace/scratch/20cc09e585fc/toolchain/native/environment.json",
+    "environment_script": "/workspace/scratch/20cc09e585fc/toolchain/native/env.sh",
+    "environment_script_sha256": "b107299624cbcce7eae132b16d9222f858bf8992451e26ef6df39bb0938de200",
+    "environment_json_sha256": "8fa73e1ac3cd6c5d37bb284f773c263c21cccf5f602f7e3ada95f33010f1e8e3"
+  },
+  "environment_correction": {
+    "reason": "Final review found inherited XDG_DATA_HOME and XDG_STATE_HOME paths outside task. Both replaced with task-private directories before final revalidation.",
+    "prior_enumeration_environment": {
+      "XDG_DATA_HOME": "/home/agent/.local/share",
+      "XDG_CONFIG_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/config",
+      "XDG_CACHE_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/cache",
+      "XDG_STATE_HOME": "/home/agent/.local/state",
+      "XDG_RUNTIME_DIR": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime",
+      "VK_DRIVER_FILES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+      "VK_ICD_FILENAMES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+      "VK_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+      "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+      "VK_LOADER_LAYERS_DISABLE": "*",
+      "LP_NUM_THREADS": "1",
+      "GALLIUM_DRIVER": "llvmpipe",
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LD_LIBRARY_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu"
+    },
+    "new_environment": {
+      "XDG_DATA_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/data",
+      "XDG_CONFIG_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/config",
+      "XDG_CACHE_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/cache",
+      "XDG_STATE_HOME": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime/state",
+      "XDG_RUNTIME_DIR": "/workspace/scratch/20cc09e585fc/toolchain/native/runtime",
+      "VK_DRIVER_FILES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+      "VK_ICD_FILENAMES": "/workspace/scratch/20cc09e585fc/toolchain/native/icd/lavapipe-private.json",
+      "VK_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+      "VK_IMPLICIT_LAYER_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/empty-layers",
+      "VK_LOADER_LAYERS_DISABLE": "*",
+      "LP_NUM_THREADS": "1",
+      "GALLIUM_DRIVER": "llvmpipe",
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LD_LIBRARY_PATH": "/workspace/scratch/20cc09e585fc/toolchain/native/rootfs/usr/lib/x86_64-linux-gnu"
+    },
+    "outside_artifacts_observed": false,
+    "outside_paths_deleted": false,
+    "qualification": "No external path inventory was performed; enumeration code requested no files there, driver caching was disabled, and implicit layers were disabled."
+  },
+  "logical_devices_created_total": 0,
+  "shader_dispatches_total": 0,
+  "enumeration_processes_total": 2
+}

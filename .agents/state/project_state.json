@@ -1381,6 +1381,51 @@
       "sequence": 164,
       "task_id": "A040",
       "timestamp": "2026-12-02T02:26:16.571966+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 165,
+      "task_id": "A041",
+      "timestamp": "2026-12-02T02:48:11.879114+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 166,
+      "task_id": "A042",
+      "timestamp": "2026-12-02T02:48:12.598028+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 167,
+      "task_id": "A041",
+      "timestamp": "2026-12-02T02:48:47.465870+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 168,
+      "task_id": "A042",
+      "timestamp": "2026-12-02T02:48:47.851674+00:00"
+    },
+    {
+      "action": "assignment_allocated",
+      "attempt": 1,
+      "execution_started": false,
+      "sequence": 169,
+      "task_id": "A043",
+      "timestamp": "2026-12-02T02:50:35.081082+00:00"
+    },
+    {
+      "action": "execution_attested",
+      "execution_kind": "independent_agent",
+      "sequence": 170,
+      "task_id": "A043",
+      "timestamp": "2026-12-02T02:50:56.897436+00:00"
     }
   ],
   "local_execution_budget": {
@@ -1488,7 +1533,7 @@
     "schema_version": 1
   },
   "resource_policy_sha256": "4503ad12ee8ad394fc581d892780b576536d403301a15918ccae26c79090bd8c",
-  "revision": 92,
+  "revision": 98,
   "schema_version": 1,
   "status": "running",
   "tasks": {
@@ -63139,7 +63184,19 @@
         "Experiments declare parameter and training budgets before comparison."
       ],
       "agent_id": "041",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-02T02:48:11.878928+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-02T02:48:47.465836+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A031",
         "A032",
@@ -63164,7 +63221,7 @@
         ".agents/reports/agents/041.json",
         ".agents/reports/agents/041.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Residual dense SR candidate",
       "wave": 5
     },
@@ -63174,7 +63231,19 @@
         "Measured overhead is distinct from theoretical operation estimates."
       ],
       "agent_id": "042",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-02T02:48:12.597993+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-02T02:48:47.851647+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A031",
         "A032",
@@ -63199,7 +63268,7 @@
         ".agents/reports/agents/042.json",
         ".agents/reports/agents/042.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Lightweight attention candidate",
       "wave": 5
     },
@@ -63209,7 +63278,19 @@
         "Promotion requires comparative evidence under fixed training and parameter budgets."
       ],
       "agent_id": "043",
-      "attempts": [],
+      "attempts": [
+        {
+          "allocated_at": "2026-12-02T02:50:35.081050+00:00",
+          "execution_evidence": "human_start_attestation",
+          "execution_kind": "independent_agent",
+          "execution_started": true,
+          "number": 1,
+          "reports": [],
+          "reviews": [],
+          "started_at": "2026-12-02T02:50:56.897411+00:00",
+          "status": "running"
+        }
+      ],
       "dependencies": [
         "A031",
         "A032",
@@ -63234,7 +63315,7 @@
         ".agents/reports/agents/043.json",
         ".agents/reports/agents/043.md"
       ],
-      "status": "pending",
+      "status": "running",
       "title": "Windowed transformer candidate",
       "wave": 5
     },
@@ -65379,5 +65460,5 @@
       "verification": ".agents/reports/audits/report-schema-compatibility.json"
     }
   ],
-  "updated_at": "2026-12-02T02:26:16.571966+00:00"
+  "updated_at": "2026-12-02T02:50:56.897436+00:00"
 }
