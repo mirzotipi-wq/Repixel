@@ -1,0 +1,36 @@
+{
+  "evidence": [
+    "Read complete attention implementation, configuration and relevant tests. Common layers allocate before gate RNG consumption; the ablation changes only identity-versus-channel gates and matches the selected Res16x3-R with equal weights.",
+    "Independent focused execution passed17 tests and194 subtests in4.25s, with one external anyio deprecation warning, no skips; Ruff check passed and the worker checkout remained clean.",
+    "Tests independently calculate the gate formula, parameter/MAC costs, strict preallocation rejection and both native scales. Twelve tiny SGD updates in this rerun establish nonzero trunk and gate gradients plus state-dict roundtrip.",
+    "Recalculated all raw worker timing medians, nearest-rank p95s, paired deltas and ratios; verified timing source hashes. The timing study was inspected, not rerun by root; initialized32x32 CPU observations remain noisy measurements and no peak-memory or trained-quality claim follows.",
+    "Global pooling invalidates independent-tile equivalence after learning; that limitation and lack of selected factory integration remain explicit.",
+    "Verified exact five-file scope, complete current report schema, all23 array fields, rendered Markdown equality and final source SHA256 bindings."
+  ],
+  "independent_verification": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 timeout180 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_attention_model.py",
+    "environment": "Local Linux, Python3.12.16, CPU Torch2.15.0+cpu",
+    "exit_code": 0,
+    "lint_exit_code": 0,
+    "pytest_seconds": 4.25,
+    "scope": "Focused exact worker checkout; later integrated/hosted checks remain separate.",
+    "subtests_passed": 194,
+    "tests_passed": 17
+  },
+  "limitations": [
+    "CPU original-fixture numerical and gradient evidence only; no useful-quality, GPU, real-time, export or promotion claim.",
+    "Declared experimental training budgets must be enforced by the future bounded runner; existing selected-model factories remain unchanged."
+  ],
+  "report_sha256": "145b61902ad507604f4ad85f33d3112283bb89fbb80892977566ed6975347983",
+  "reviewer": "root-coordinator-20261202",
+  "source_commit": "a1c42af27d2e19b05f9afe7b9e51582c3152d826",
+  "source_sha256": {
+    ".agents/reports/agents/042.json": "d7405cbaa6d378d8d5026e94eb923ac8ab4ae620b144ea8290c4f7e3a6939884",
+    ".agents/reports/agents/042.md": "312727d759c317c50d3b994f1315f4250e0227f35021aa10584a3328c846e1df",
+    "configs/experiments/attention.json": "ca5387fa3782d6d44624c090dd0f6a7fcca3875a13de3a7542fc13c0f35f8697",
+    "src/repixel/models/experimental/attention.py": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48",
+    "tests/test_attention_model.py": "b50e1ea58e413744a4d024cbb677fe5e1c0b2d4593ab62d8f22d5a7b276cb8dd"
+  },
+  "status": "approved",
+  "tests_passed": true
+}

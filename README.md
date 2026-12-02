@@ -4,7 +4,9 @@ RePixel is a Linux research project building vendor-independent neural graphics 
 
 ## Active continuation
 
-**40/100 assignments accepted.** Twenty distinct continuation workers have been dispatched, and all twenty are independently accepted. A021–A030 provide the original-data/CPU-training/checkpoint/lineage workflow and independently reproduced frozen P0 results. All ten Wave 4 assignments, A031–A040, are accepted: both selected spatial models, reconstruction layers, interpolation baselines, metrics, bounded training, verified checkpoint inference and controlled original-image evaluation. A040 independently validated their bounded end-to-end composition. The full Wave 4 handoff is being prepared; **Wave 5 remains pending an independently approved transition**. The future approval must be recorded in `.agents/reports/waves/04_audit.json`. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion, assignment acceptance and transition approval remain distinct.
+**43/100 assignments accepted.** A001–A040 retain their accepted source-bound history. A041–A043 now add independently verified residual-dense, channel-attention and bounded window-transformer candidates at native 2x/4x. A044–A046 are actively implementing multiscale fusion, fixed-feature perceptual diagnostics and edge-aware objectives. A047–A050 remain pending their dependency gates. The [Wave 4 transition](.agents/reports/waves/04_audit.json) is independently approved. Canonical state is authoritative; dispatch, authored completion and acceptance remain distinct.
+
+The renewed eighty-agent request starts from forty accepted assignments: sixty new assignment workers and twenty independent review/support workers are planned. Six new assignment workers and four review/support workers have actually been spawned at this checkpoint. Three new assignment workers are accepted; three are running. The [session dispatch record](.agents/reports/dispatch/session_20261202_80.json) distinguishes planned totals from actual execution.
 
 `main` is the only repository branch. Each worker uses a scoped detached checkout; tested changes receive an independent report-bound review before integration. The original twenty-assignment pause and previous research/foundation evidence remain preserved in the [wave closeouts](.agents/reports/handoffs/).
 
@@ -21,6 +23,7 @@ RePixel is a Linux research project building vendor-independent neural graphics 
 | Checkpoint recovery | Bounded pickle-free atomic files with model/optimizer/scheduler/RNG/cursor and source/config/manifest identities; exact CPU resume tests |
 | Experiment history | Immutable planned/running/terminal records, measured clock domains, actual steps and parent checkpoint lineage |
 | Selected spatial models | Native 2x/4x Plain24-R and Res16x3-R with complete configurations, exact parameter counts, original numeric references and real tiny optimizer updates |
+| Advanced spatial candidates | Residual-dense with connectivity ablation, channel attention with matched common weights, and bounded 4x4 window attention; strict native2x/4x configs and original CPU verification |
 | Spatial reconstruction primitives | CPU FP32 residual head and exact shuffle phases, plus NumPy bilinear/Keys-cubic/Lanczos-3 with explicit numerical conventions |
 | Checkpoint image inference | Trusted complete identities, strict CPU FP32 weights, native 2x/4x full or halo-tiled output, explicit input provenance and unclipped raw artifacts |
 | Spatial metrics | Explicit linear-SDR contracts, unclipped pooled PSNR and named Gaussian-window SSIM; JSON-safe exact reconstruction and unavailable results |
@@ -29,11 +32,15 @@ RePixel is a Linux research project building vendor-independent neural graphics 
 | CPU software Vulkan preparation | A private Mesa lavapipe driver enumerated one CPU software device and a compute-capable queue family; logical-device creation and shader dispatch remain untested |
 | Native SDK foundation | C/C++ CPU buffer-layout validation and explicit capability flags; no native image processing yet |
 
-The [software Vulkan preparation receipt](.agents/reports/benchmarks/environment-software-vulkan.json) records private CPU-driver enumeration only. It provides no physical-GPU, shader-correctness or acceleration evidence.
+The [fresh private native preparation receipt](.agents/reports/benchmarks/environment-native-refresh.json) records authenticated compiler/validator/header/loader setup and CPU-driver enumeration only. It provides no physical-GPU, shader-correctness or acceleration evidence.
 
 There is no released trained RePixel model, useful reconstruction-quality result, temporal reconstruction backend, real-time Vulkan inference, renderer, or game integration at this checkpoint. Tiny original-data CPU training establishes numerical behavior, checkpoint compatibility and recovery plumbing. It does not establish image quality or hardware performance.
 
 ## Verified checkpoints
+
+The [43-assignment integrated checks](.agents/reports/audits/continuation-43-checks.json) passed **584 tests and 2,515 subtests** at local executable source `bb9d528`, with one explicit AF_UNIX tensor-sharing capability skip and one external dependency deprecation warning. Ruff lint, formatting across **155 files**, and standard-library repository gates passed. These results include independent nonzero-path arithmetic, checkpoint/gradient checks, ablation isolation and attention-padding tests; they do not establish useful trained quality or GPU performance.
+
+The refreshed public forty-assignment source `b0f0ea6` also passed a fresh [local CPU reproduction](.agents/reports/audits/continuation-refresh-40-checks.json) and [Ubuntu CI run46795756735](https://github.com/mirzotipi-wq/Repixel/actions/runs/46795756735). Its earlier538-test/2081-subtest evidence remains separately source-bound.
 
 The integrated local source `278e4f80fd981b723a2739fa2da565ff194345c4` passed **538 tests and 2,081 subtests**, with one explicit AF_UNIX tensor-transport skip because the sandbox denies the required Unix sockets. The same source passed **145 standard-library governance tests**, repository gates and Ruff checks, including formatting checks across **145 files**. The [40-assignment checks](.agents/reports/audits/continuation-40-checks.json) bind the exact commands, source and Debian 13 environment.
 

@@ -1,10 +1,6 @@
-# Next implementation wave
+# Active Wave5 and next dependency gates
 
-## Entry gate
-
-**40/100 assignments are independently accepted**, including all ten Wave 4 assignments. The twenty distinct A021–A040 continuation workers are all accepted. A041–A050 remain pending while the full Wave 4 handoff and its next-wave contexts are prepared and independently reviewed. Read [Handoff](HANDOFF.md), canonical state and the [continuation record](docs/CONTINUATION_80.md).
-
-Wave 5 requires the accepted A031–A040 dependencies, a full source-bound Wave 4 archive and state snapshot, a complete concise handoff, verified A041–A050 context packages under unchanged limits, and remaining authorized resources. The future `.agents/reports/waves/04_audit.json` must record independent approval bound to that evidence. No Wave 4 transition approval is asserted here; this plan does not start assignments.
+The Wave4 transition is independently approved in `.agents/reports/waves/04_audit.json`. A041–A043 are accepted; A044–A046 are running. A047/A048 may follow within capacity, A049 requires A041–A048 accepted, and A050 requires A041–A049 accepted. Canonical state supersedes this checkpoint prose. Wave6 remains gated on a separately prepared and reviewed complete Wave5 handoff.
 
 ## A041–A050: advanced spatial candidates and evidence
 

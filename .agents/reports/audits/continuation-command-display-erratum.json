@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "command_display_erratum",
+  "reviewer": "root-coordinator-20261202",
+  "reason": "Missing space in a human-readable timeout command string in the original root review receipts. Actual tool commands used timeout 180.",
+  "rows": [
+    {
+      "assignment": "A041",
+      "review_path": ".agents/reports/audits/review-A041-continuation.json",
+      "canonical_report_sha256": "f08b9b40615910cbf2d0381d099503da6c830af232137dd4a6c0969e064e142b",
+      "incorrect_display": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 timeout180 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_residual_dense.py",
+      "correct_command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 timeout 180 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_residual_dense.py"
+    },
+    {
+      "assignment": "A042",
+      "review_path": ".agents/reports/audits/review-A042-continuation.json",
+      "canonical_report_sha256": "145b61902ad507604f4ad85f33d3112283bb89fbb80892977566ed6975347983",
+      "incorrect_display": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 timeout180 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_attention_model.py",
+      "correct_command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 timeout 180 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_attention_model.py"
+    }
+  ],
+  "state_history_preserved": true,
+  "no_new_execution": true,
+  "no_acceptance_or_policy_change": true,
+  "limitations": "The immutable accepted canonical review snapshots retain the original display typo; this separate addendum supplies the accurate command. An attempted review replacement was refused by the immutability gate; no state mutation occurred."
+}

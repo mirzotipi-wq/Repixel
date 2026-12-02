@@ -1,0 +1,143 @@
+{
+  "agent_id": "041",
+  "specialization": "Bounded experimental residual-dense super-resolution",
+  "objective": "Implement and verify native 2x/4x residual-dense candidates under the common experiment contract, with predeclared budgets and safe checkpoint evidence.",
+  "initial_repository_state": {
+    "base_commit": "e1ac3ace873dda341295bba59928400fba31c0bc",
+    "checkout": "detached /workspace/scratch/20cc09e585fc/worktrees/a041; initially clean",
+    "accepted_source": "A001-A040; Wave 4 transition approved in .agents/reports/waves/04_audit.json",
+    "scope": "Five assigned new files only; no shared factories, state, branches or policy changes"
+  },
+  "context_received": [
+    "AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, .agents/reports/contexts/A041.json and complete embedded Wave 4 concise handoff; assigned registry entry and approved Wave 4 transition.",
+    "Parent dispatch /root/a041: independent worker, CPU original fixtures only, no external data/weights/GPU/paid calls; commands <=180 seconds and worker <=1800 seconds.",
+    "Accepted spatial residual and upsampling source/tests, A027 checkpoint source/tests, A037 original manifested fixture pattern, report renderer and complete JSON Schema."
+  ],
+  "problems_investigated": [
+    "Dense concatenation and residual/fusion geometry must remain native 2x/4x and add the baseline exactly once.",
+    "Zero-head initialization initially blocks trunk gradients; useful gradient verification requires a real first head update.",
+    "Config identity, parameter counts, eager input resource limits and actual pickle-free model/optimizer recovery must be independently observable."
+  ],
+  "research_conducted": [
+    "Repository-local inspection of accepted ReplicateResidual-SDR-v1 helpers and checkpoint payload/identity contract. No external literature search, acquisitions or pretrained artifacts."
+  ],
+  "decisions": [
+    "Distinct RD16-G8-L3-B2-R identity: 16 features, growth8, three growth convolutions per block, two blocks, local/global residual scales0.1.",
+    "Explicit dense and no_dense variants; the no_dense variant chains growth layers and fuses input plus final growth only. Its lower parameter count is disclosed, not parameter matched.",
+    "Reuse shared 3x3 replication-padded convolutions and zero residual reconstruction head; linear 1x1 fusion has Normal(0,sqrt(2/Cin)) weights and zero bias.",
+    "Predeclare <=24000 parameters, batch<=4, each LR side<=64, summed LR pixels<=4096 and output pixels<=65536. Reject input limits before convolutions and value scans.",
+    "Declare caller-enforced training ceilings32 updates/60 seconds per candidate. Stateless model forward cannot enforce optimizer or wall accounting. Comparison remains not_run_no_promotion."
+  ],
+  "alternatives_considered": [
+    "Unbounded configurable width/depth rejected in favor of two fixed fully serialized variants.",
+    "Shared selected-factory registration deferred to independently reviewed adapters; this assignment does not broaden accepted A037/A038 model allowlists.",
+    "Large architecture, pretrained weights and visual-quality claims excluded from the bounded original CPU task."
+  ],
+  "tools_used": [
+    "exec_command, apply_patch, Git detached checkout, Python3.12.16, CPU Torch2.15.0+cpu, NumPy, pytest9.2.0, Ruff0.17.6, JSON Schema4.26.0, scripts/report_assignment.py"
+  ],
+  "files_created": [
+    "src/repixel/models/experimental/residual_dense.py",
+    "configs/experiments/residual_dense.json",
+    "tests/test_residual_dense.py",
+    ".agents/reports/agents/041.json",
+    ".agents/reports/agents/041.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "API: ResidualDenseSR(scale, variant=\"dense\"), default_config(scale, variant=\"dense\"), build_model(config), model.to_config(). Each config is fresh complete JSON; unknown/missing/changed fields, scalar type coercions, bool and enum scales reject before allocation.",
+    "Parameter counts including biases: dense2x=16764/dense4x=21984; no_dense2x=10492/no_dense4x=15712. Runtime construction checks actual count against declared identity.",
+    "Both variants concatenate the two block outputs for global1x1 fusion then3x3 refinement, add0.1 refinement to the linear stem, and call the accepted shared native shuffle/baseline head once.",
+    "Input NCHW FP32 RGB finite[0,1]; no casts, color conversions or output clamp. CPU FP32 initialization survives changed global defaults. Caller-provided color/exposure cannot be inferred from values.",
+    "Experiment file contains all four complete candidate configs and budgets before testing, original-ramp correctness protocol, comparison prerequisites and explicit unpromoted status.",
+    "Checkpoint tests generate original A024 ramp data with exact A023 downsampling and actual manifest/raw files, perform Adam updates, and save/load through the real A027 pickle-free API."
+  ],
+  "reasoning": "A small fixed residual-dense network exposes the intended dense connectivity without requiring costly research runs. Independent NumPy arithmetic, actual learned gradients, complete config identity and real checkpoint recovery establish bounded numerical behavior. No validation/test quality study or architecture promotion follows from these correctness fixtures.",
+  "commands_executed": [
+    "Read-only repository/status/contract inspections with pwd, git status --short, git rev-parse HEAD, cat, rg, sed and bounded Python JSON extraction.",
+    {
+      "command": "timeout 120s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -",
+      "purpose": "Generate predeclared experiments JSON from default_config for both native scales and variants; printed all four declared parameter counts."
+    },
+    "timeout 120s /workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format src/repixel/models/experimental/residual_dense.py tests/test_residual_dense.py",
+    "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q -s tests/test_residual_dense.py",
+    "timeout 180s env TMPDIR=/workspace/scratch/20cc09e585fc/worktrees/a041/.cache/a041/tmp PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q -s tests/test_residual_dense.py tests/test_upsampling.py tests/test_checkpoint.py",
+    "timeout 120s /workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff check src/repixel/models/experimental/residual_dense.py tests/test_residual_dense.py",
+    "timeout 120s /workspace/scratch/20cc09e585fc/.venv/bin/python -m ruff format --check src/repixel/models/experimental/residual_dense.py tests/test_residual_dense.py",
+    "git diff --check",
+    "timeout 120s /workspace/scratch/20cc09e585fc/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/041.json",
+    {
+      "command": "timeout 120s /workspace/scratch/20cc09e585fc/.venv/bin/python -",
+      "purpose": "Validate complete report with jsonschema.Draft202012Validator and renderer; assert all23 array fields are lists."
+    }
+  ],
+  "tests_executed": [
+    {
+      "command": "timeout 180s env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q -s tests/test_residual_dense.py",
+      "result": "12 passed,175 subtests passed,1 dependency deprecation warning;3.39 seconds; no skips."
+    },
+    {
+      "command": "timeout 180s env TMPDIR=/workspace/scratch/20cc09e585fc/worktrees/a041/.cache/a041/tmp PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES='' /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q -s tests/test_residual_dense.py tests/test_upsampling.py tests/test_checkpoint.py",
+      "result": "56 passed,374 subtests passed,1 dependency deprecation warning;4.40 seconds; no skips."
+    },
+    "Ruff check passed; Ruff format --check:2 files already formatted; git diff --check passed.",
+    "Complete report JSON Schema and renderer validation, including all23 list-valued schema array fields."
+  ],
+  "test_results": [
+    "Every scale/variant meets declared parameter counts and storage independence; initial predictions exactly equal shared bilinear at singleton/odd/noncontiguous inputs.",
+    "Nonzero learned-head results agree with independent FP64 NumPy convolution, dense/ablated fusion, clamped half-pixel interpolation and phase placement: rtol3e-5/atol2e-6 at1x3 and3x5 for all four candidates.",
+    "First backward has zero trunk gradients as designed. After first Adam head update, every parameter tensor has finite nonzero gradient and changes; input gradients also finite/nonzero.",
+    "Four actual A027 checkpoint roundtrips per suite preserve exact learned predictions and next Adam update; BODY digest, complete config/manifest binding, cross-scale state rejection and corrupted checksum rejection verified.",
+    "A041 segment executes16 actual optimizer updates per invocation:2 before checkpoint plus1 original and1 restored update, across four candidates. Two executed invocations=32 A041 updates total. Extra existing checkpoint tests are outside this segment count.",
+    "Malformed types/layouts/dtypes/scales/ranges/nonfinite/meta/sparse tensors, changed configs and oversize inputs reject; exact maximum pixel/batch boundary runs. Outputs remain unclipped.",
+    {
+      "environment": "Linux6.18.64-x86_64/glibc2.41, Python3.12.16, Torch2.15.0+cpu; thread caps1, PYTHONHASHSEED0, CUDA_VISIBLE_DEVICES empty",
+      "scope": "Local source and CPU eager execution only; no new hosted Ubuntu CI claim."
+    }
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "Initial file inventory rg reported configs/experiments missing; it is a new assigned directory, subsequently created. No implementation test failed.",
+    "Both pytest invocations emit the existing anyio plugin CallSpec2 deprecation warning; all checks pass.",
+    "Initial focused test used default task-prefixed temporary directories; final expanded run used checkout-local .cache/a041/tmp and all fixture TemporaryDirectories clean up."
+  ],
+  "failed_approaches": [],
+  "limitations": [
+    "No quality, latency, throughput, memory benchmark, real-image, GPU, export, tiled inference, deferred S1 or promotion evidence. Original tiny fixtures establish correctness/plumbing only.",
+    "Training/update/wall ceilings are declared caller obligations; the standalone model enforces parameter/input bounds only.",
+    "no_dense has a smaller parameter count; it is an explicit connectivity ablation, not a matched-parameter quality control.",
+    "Selected A037 training and A038 inference factories intentionally do not accept this experimental identity.",
+    "Authored implementation is complete; independent coordinator review and main integration remain required before assignment acceptance."
+  ],
+  "technical_debt": [
+    "A separately reviewed experimental runner must enforce declared update/wall budgets and bind actual data/run/checkpoint identities before comparisons."
+  ],
+  "next_tasks": [
+    "A048/A049 may consume complete experiment configs only under remaining campaign limits and matching manifested data/protocol identities.",
+    "A050 should classify this candidate as correctness measured and quality/latency unmeasured unless new source-bound evidence is independently accepted."
+  ],
+  "handoff_instructions": [
+    "Review and cherry-pick only the five scoped files from the detached worker commit; do not broaden selected factories implicitly.",
+    "Rerun focused candidate/helper/checkpoint tests with CPU thread caps; preserve variant+scale+full config hash in any checkpoint caller.",
+    "Coordinator records final worker/integration SHA separately; this report references only its base commit to avoid self-reference."
+  ],
+  "next_acceptance_criteria": [
+    "Independent reviewer confirms exact scope, predeclared limits/counts, both native scales/variants gradients, complete strict configs and actual A027 safe recovery.",
+    "Any future comparison/promotion requires matching source splits, budgets, seeds, raw outputs/checkpoints and separately measured quality/latency; absent evidence remains unpromoted."
+  ],
+  "commit_references": [
+    {
+      "base_commit": "e1ac3ace873dda341295bba59928400fba31c0bc",
+      "kind": "detached implementation base"
+    }
+  ],
+  "completion_evidence": [
+    "tests/test_residual_dense.py:12 passing tests/175 passing subtests; four native scale/variant parameter identities and real checkpoint paths.",
+    "Expanded candidate+shared operator+checkpoint suite:56 tests/374 subtests pass; no skips.",
+    "Predeclared configs/experiments/residual_dense.json and complete strict architecture API; all code lint/format checks pass.",
+    "All30 report fields and23 schema array fields are present and validated; execution identity /root/a041 is a genuinely spawned independent worker."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}

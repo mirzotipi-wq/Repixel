@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "experiment_id": "A042-channel-gate-plumbing-v1",
+  "status": "experimental_not_promoted",
+  "protocol": "ReplicateResidual-SDR-v1",
+  "models": [
+    {
+      "schema_version": 1,
+      "architecture": "Attn16x3-None-R",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 2,
+      "attention": false,
+      "parameter_count": 16108,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "block_count": 3,
+        "residual_scaling": 0.1,
+        "block": {
+          "convolutions": 2,
+          "activation": "relu",
+          "activation_after_convolution": 1,
+          "post_add_activation": null,
+          "shared_weights": false
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "stride": 1,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "gate": {
+          "kind": "identity",
+          "position": "after_each_residual_block",
+          "pool": null,
+          "hidden_channels": 0,
+          "activation": null,
+          "output": null,
+          "bias": false,
+          "shared_weights": false
+        },
+        "initialization": {
+          "trunk_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "gate_reduce_weights": null,
+          "gate_expand_weights": null,
+          "biases": 0.0,
+          "head_weights": 0.0
+        },
+        "reconstruction": {
+          "head_channels": 12,
+          "pixel_shuffle_scale": 2,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "limits": {
+          "max_batch_lr_pixels": 262144,
+          "max_batch_output_pixels": 1048576
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      }
+    },
+    {
+      "schema_version": 1,
+      "architecture": "Attn16x3-SE-R",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 2,
+      "attention": true,
+      "parameter_count": 16552,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "block_count": 3,
+        "residual_scaling": 0.1,
+        "block": {
+          "convolutions": 2,
+          "activation": "relu",
+          "activation_after_convolution": 1,
+          "post_add_activation": null,
+          "shared_weights": false
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "stride": 1,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "gate": {
+          "kind": "channel_mean_mlp",
+          "position": "after_each_residual_block",
+          "pool": "mean_unpadded_height_width",
+          "hidden_channels": 4,
+          "activation": "relu",
+          "output": "2*sigmoid",
+          "bias": true,
+          "shared_weights": false
+        },
+        "initialization": {
+          "trunk_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "gate_reduce_weights": "normal(0,sqrt(2/Cin))",
+          "gate_expand_weights": 0.0,
+          "biases": 0.0,
+          "head_weights": 0.0
+        },
+        "reconstruction": {
+          "head_channels": 12,
+          "pixel_shuffle_scale": 2,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "limits": {
+          "max_batch_lr_pixels": 262144,
+          "max_batch_output_pixels": 1048576
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      }
+    },
+    {
+      "schema_version": 1,
+      "architecture": "Attn16x3-None-R",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 4,
+      "attention": false,
+      "parameter_count": 21328,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "block_count": 3,
+        "residual_scaling": 0.1,
+        "block": {
+          "convolutions": 2,
+          "activation": "relu",
+          "activation_after_convolution": 1,
+          "post_add_activation": null,
+          "shared_weights": false
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "stride": 1,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "gate": {
+          "kind": "identity",
+          "position": "after_each_residual_block",
+          "pool": null,
+          "hidden_channels": 0,
+          "activation": null,
+          "output": null,
+          "bias": false,
+          "shared_weights": false
+        },
+        "initialization": {
+          "trunk_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "gate_reduce_weights": null,
+          "gate_expand_weights": null,
+          "biases": 0.0,
+          "head_weights": 0.0
+        },
+        "reconstruction": {
+          "head_channels": 48,
+          "pixel_shuffle_scale": 4,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "limits": {
+          "max_batch_lr_pixels": 262144,
+          "max_batch_output_pixels": 1048576
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      }
+    },
+    {
+      "schema_version": 1,
+      "architecture": "Attn16x3-SE-R",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 4,
+      "attention": true,
+      "parameter_count": 21772,
+      "settings": {
+        "input_channels": 3,
+        "output_channels": 3,
+        "feature_channels": 16,
+        "stem_activation": null,
+        "block_count": 3,
+        "residual_scaling": 0.1,
+        "block": {
+          "convolutions": 2,
+          "activation": "relu",
+          "activation_after_convolution": 1,
+          "post_add_activation": null,
+          "shared_weights": false
+        },
+        "convolution": {
+          "kernel_size": 3,
+          "stride": 1,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "gate": {
+          "kind": "channel_mean_mlp",
+          "position": "after_each_residual_block",
+          "pool": "mean_unpadded_height_width",
+          "hidden_channels": 4,
+          "activation": "relu",
+          "output": "2*sigmoid",
+          "bias": true,
+          "shared_weights": false
+        },
+        "initialization": {
+          "trunk_weights": "normal(0,sqrt(2/(9*Cin)))",
+          "gate_reduce_weights": "normal(0,sqrt(2/Cin))",
+          "gate_expand_weights": 0.0,
+          "biases": 0.0,
+          "head_weights": 0.0
+        },
+        "reconstruction": {
+          "head_channels": 48,
+          "pixel_shuffle_scale": 4,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "limits": {
+          "max_batch_lr_pixels": 262144,
+          "max_batch_output_pixels": 1048576
+        },
+        "output_clamp": false,
+        "normalization": null,
+        "dropout": false
+      }
+    }
+  ],
+  "ablation": "Only the three gates change; common trunk/head shapes, initialization, input limits, baseline and scale remain identical. Common layers allocate before gate RNG use.",
+  "bounds": {
+    "max_parameters": 21772,
+    "max_batch_lr_pixels": 262144,
+    "max_batch_output_pixels": 1048576,
+    "worker_wall_seconds": 1800,
+    "owned_command_wall_seconds": 180,
+    "paid_api_budget": 0,
+    "gpu_budget": 0,
+    "external_assets": false
+  },
+  "correctness_protocol": {
+    "scales": [
+      2,
+      4
+    ],
+    "variants": [
+      "none",
+      "channel"
+    ],
+    "seed": 42,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 1,
+    "gradient_fixture_nchw": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "steps_per_variant_scale": 3,
+    "maximum_actual_updates": 12,
+    "purpose": "Numerical gradient and state-dict plumbing; no reconstruction quality comparison"
+  },
+  "measurement_protocol": {
+    "input_nchw": [
+      1,
+      3,
+      32,
+      32
+    ],
+    "input_formula": "torch.linspace(0,1,3072,dtype=float32).reshape(1,3,32,32)",
+    "scales": [
+      2,
+      4
+    ],
+    "seed": 42,
+    "device": "cpu",
+    "dtype": "float32",
+    "intraop_threads": 1,
+    "interop_threads": 1,
+    "inference_mode": true,
+    "warmups_per_variant": 5,
+    "timed_iterations_per_variant": 20,
+    "order": "Alternate none/channel and channel/none on successive iterations",
+    "cell_wall_cap_seconds": 5,
+    "total_wall_cap_seconds": 30,
+    "timing": "perf_counter_ns around full model call including eager validation and reconstruction",
+    "statistics": [
+      "all samples milliseconds",
+      "median milliseconds",
+      "nearest-rank p95 milliseconds",
+      "paired attention-minus-none milliseconds",
+      "ratio of medians"
+    ],
+    "input_and_model_creation_timed": false,
+    "runtime_memory_measured": false,
+    "claims": "Tiny original CPU overhead diagnostic only; no real-world speed, visual quality, promotion or memory-peak claim"
+  },
+  "theoretical_costs": {
+    "api": "estimate_cost(config, batch=..., height=..., width=...)",
+    "per_gate_parameters": 148,
+    "total_extra_parameters": 444,
+    "one_gate_dense_macs_per_sample": 128,
+    "gate_pool_additions_per_gate_sample": "16*(H*W-1)",
+    "gate_feature_multiplies_per_gate_sample": "16*H*W",
+    "gate_dense_macs_exclude": "Pooling, sigmoid, scaling, feature multiplies and biases are separately counted or explicitly excluded",
+    "memory": "Individual logical FP32 tensors only; excludes allocator/kernel workspace, liveness overlap, autograd, gradients, optimizer; not measured peak"
+  },
+  "training_quality_run": "not_executed",
+  "limitations": [
+    "Global channel pooling prevents exact independent-tile equivalence after learned gating.",
+    "No selected factory, engine, inference CLI, checkpoint dispatcher or promotion policy integration.",
+    "No pretrained weights, external data, GPU, quality ranking or deferred A1/S1 execution.",
+    "Pixel limits bound admitted tensor geometry, not peak process RSS."
+  ]
+}

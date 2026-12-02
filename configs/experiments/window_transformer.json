@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "experiment_id": "window16x2-w4-r-candidate-v1",
+  "status": "implemented_uncompared",
+  "models": {
+    "2": {
+      "schema_version": 1,
+      "architecture": "Window16x2-W4-R",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 2,
+      "parameter_count": 9152,
+      "settings": {
+        "feature_channels": 16,
+        "block_count": 2,
+        "window_size": 4,
+        "attention_heads": 2,
+        "head_channels": 8,
+        "qkv_bias": true,
+        "attention_scale": "1/sqrt(8)",
+        "relative_position_bias": {
+          "entries_per_head": 49,
+          "initial_value": 0.0
+        },
+        "window_shift": 0,
+        "window_anchor": "full_image_top_left",
+        "window_padding": "replicate_bottom_right_to_multiple_of_4",
+        "mask": {
+          "true_means": "original_unpadded_token",
+          "invalid_key_logits": "negative_infinity",
+          "invalid_query_output": 0.0,
+          "all_invalid_window": "reject"
+        },
+        "normalization": "pre_layer_norm_per_token",
+        "layer_norm_eps": 1e-05,
+        "mlp_expansion": 2,
+        "activation": "gelu_exact",
+        "residual_scaling": 0.1,
+        "dropout": false,
+        "convolution": {
+          "stem": [
+            3,
+            16
+          ],
+          "fusion": [
+            16,
+            16
+          ],
+          "kernel_size": 3,
+          "stride": 1,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_convolutions": "normal(0,sqrt(2/(9*Cin)))",
+          "linear_weights": "normal(0,1/sqrt(Cin))",
+          "bias": 0.0,
+          "layer_norm_weight": 1.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0
+        },
+        "reconstruction": {
+          "head_channels": 12,
+          "pixel_shuffle_scale": 2,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "limits": {
+          "max_batch": 4,
+          "max_input_side": 256,
+          "max_input_pixels": 16384,
+          "max_padded_pixels": 16384,
+          "max_score_elements_per_block": 524288,
+          "max_score_bytes_per_tensor": 2097152,
+          "max_output_elements": 786432
+        },
+        "memory_accounting": "named_tensor_bounds_exclude_autograd_workspace_and_process_rss"
+      }
+    },
+    "4": {
+      "schema_version": 1,
+      "architecture": "Window16x2-W4-R",
+      "protocol": "ReplicateResidual-SDR-v1",
+      "scale": 4,
+      "parameter_count": 14372,
+      "settings": {
+        "feature_channels": 16,
+        "block_count": 2,
+        "window_size": 4,
+        "attention_heads": 2,
+        "head_channels": 8,
+        "qkv_bias": true,
+        "attention_scale": "1/sqrt(8)",
+        "relative_position_bias": {
+          "entries_per_head": 49,
+          "initial_value": 0.0
+        },
+        "window_shift": 0,
+        "window_anchor": "full_image_top_left",
+        "window_padding": "replicate_bottom_right_to_multiple_of_4",
+        "mask": {
+          "true_means": "original_unpadded_token",
+          "invalid_key_logits": "negative_infinity",
+          "invalid_query_output": 0.0,
+          "all_invalid_window": "reject"
+        },
+        "normalization": "pre_layer_norm_per_token",
+        "layer_norm_eps": 1e-05,
+        "mlp_expansion": 2,
+        "activation": "gelu_exact",
+        "residual_scaling": 0.1,
+        "dropout": false,
+        "convolution": {
+          "stem": [
+            3,
+            16
+          ],
+          "fusion": [
+            16,
+            16
+          ],
+          "kernel_size": 3,
+          "stride": 1,
+          "padding": 1,
+          "padding_mode": "replicate",
+          "dilation": 1,
+          "groups": 1,
+          "bias": true
+        },
+        "initialization": {
+          "non_head_convolutions": "normal(0,sqrt(2/(9*Cin)))",
+          "linear_weights": "normal(0,1/sqrt(Cin))",
+          "bias": 0.0,
+          "layer_norm_weight": 1.0,
+          "head_weights": 0.0,
+          "head_bias": 0.0
+        },
+        "reconstruction": {
+          "head_channels": 48,
+          "pixel_shuffle_scale": 4,
+          "pixel_shuffle_stages": 1,
+          "baseline": "bilinear_half_pixel_edge_clamp",
+          "align_corners": false,
+          "antialias": false,
+          "baseline_additions": 1
+        },
+        "input": {
+          "layout": "NCHW",
+          "dtype": "float32",
+          "color_profile": "linear_srgb_d65_sdr_v1",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "exposure": 1.0
+        },
+        "output_clamp": false,
+        "limits": {
+          "max_batch": 4,
+          "max_input_side": 256,
+          "max_input_pixels": 16384,
+          "max_padded_pixels": 16384,
+          "max_score_elements_per_block": 524288,
+          "max_score_bytes_per_tensor": 2097152,
+          "max_output_elements": 786432
+        },
+        "memory_accounting": "named_tensor_bounds_exclude_autograd_workspace_and_process_rss"
+      }
+    }
+  },
+  "comparison_budget": {
+    "protocol_id": "window-candidate-budget-v1",
+    "status": "predeclared_not_executed",
+    "max_parameters_per_model": 24576,
+    "exact_candidate_parameter_counts": {
+      "2": 9152,
+      "4": 14372
+    },
+    "native_scales": [
+      2,
+      4
+    ],
+    "seeds": [
+      43
+    ],
+    "max_updates_per_model_scale_seed": 32,
+    "batch_size": 1,
+    "lr_patch_shape": [
+      3,
+      16,
+      16
+    ],
+    "optimizer": {
+      "name": "Adam",
+      "learning_rate": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "loss": "mean_squared_error_linear_sdr_unclipped_prediction",
+    "max_wall_seconds_per_run": 60,
+    "device": "cpu",
+    "dtype": "float32",
+    "cpu_threads": 1,
+    "datasets": "approved_originals_only; exact source-disjoint train/validation/test identities must be bound before comparison",
+    "comparison_requirements": [
+      "Identical manifested split identities, degradations, batches, update counts, seeds, optimizer and loss for each compared model.",
+      "Record actual parameters and matched declared parameter cap; cap alone does not establish equal model capacity.",
+      "Record actual updates, elapsed time, CPU identity, versions and failures; early timeout is an incomplete comparison."
+    ],
+    "max_gpu_seconds": 0,
+    "max_paid_api_cost_usd": 0
+  },
+  "correctness_fixture_budget": {
+    "source": "original deterministic tensors authored in tests/test_window_transformer.py",
+    "max_sgd_updates_per_scale": 2,
+    "max_total_sgd_updates": 4,
+    "scales": [
+      2,
+      4
+    ],
+    "seed": 43,
+    "training_input_shape": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "optimizer": "SGD",
+    "learning_rate": 0.001,
+    "purpose": "gradient plumbing only; separate from proposed comparison"
+  },
+  "promotion": {
+    "status": "blocked_pending_comparative_evidence",
+    "requirements": [
+      "Reproducible comparative evidence with identical bound data, seeds and complete fixed budgets.",
+      "Independent evaluation of distortion, border/window artifacts and measured latency/memory on the same hardware.",
+      "Independent review and explicit promotion decision; preserve previous selected model."
+    ],
+    "quality_claim": null,
+    "comparison_results": []
+  },
+  "limitations": [
+    "Only CPU FP32 eager correctness is covered. No benchmark or representative image-quality comparison is executed.",
+    "Attention uses unshifted windows; stem and fusion convolutions provide cross-window mixing.",
+    "Top-left window alignment must be preserved by any future tiled adapter; existing CNN halos do not establish equivalence.",
+    "Hard limits bound input/padded/output tensors and attention-score tensors, not full process RSS, autograd or backend workspace.",
+    "Existing accepted training/inference factories remain unchanged; experiment integration requires a reviewed adapter."
+  ]
+}

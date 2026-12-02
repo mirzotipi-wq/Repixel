@@ -2,15 +2,17 @@
 
 ## Active continuation
 
-**40/100 assignments accepted.** Twenty distinct continuation workers have been dispatched, and all twenty are independently accepted. A021–A030 provide the original-data/CPU-training/checkpoint/lineage workflow and independently reproduced frozen P0 results. All ten Wave 4 assignments, A031–A040, are accepted: both selected spatial models, reconstruction layers, interpolation baselines, metrics, bounded training, verified checkpoint inference and controlled original-image evaluation. A040 independently validated their bounded end-to-end composition. The full Wave 4 handoff is being prepared; **Wave 5 remains pending an independently approved transition**. The future approval must be recorded in `.agents/reports/waves/04_audit.json`. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion, assignment acceptance and transition approval remain distinct.
+**43/100 assignments accepted.** A001–A040 retain their accepted source-bound history. A041–A043 now add independently verified residual-dense, channel-attention and bounded window-transformer candidates at native 2x/4x. A044–A046 are actively implementing multiscale fusion, fixed-feature perceptual diagnostics and edge-aware objectives. A047–A050 remain pending their dependency gates. The [Wave 4 transition](.agents/reports/waves/04_audit.json) is independently approved. Canonical state is authoritative; dispatch, authored completion and acceptance remain distinct.
+
+The renewed eighty-agent request starts from forty accepted assignments: sixty new assignment workers and twenty independent review/support workers are planned. Six new assignment workers and four review/support workers have actually been spawned at this checkpoint. Three new assignment workers are accepted; three are running. The [session dispatch record](.agents/reports/dispatch/session_20261202_80.json) distinguishes planned totals from actual execution.
 
 | Wave | State at this checkpoint | Scope |
 | --- | --- | --- |
 | 1: A001–A010 | Accepted, transition reviewed | Engineering foundation and governance |
 | 2: A011–A020 | Accepted, transition reviewed | Numerical, architecture, temporal and provenance research |
 | 3: A021–A030 | Ten accepted; transition independently approved | Data, CPU training, recovery and evidence |
-| 4: A031–A040 | Ten accepted; transition review pending | Spatial models, interpolation and evaluation |
-| 5: A041–A050 | Pending Wave 4 transition approval | Advanced spatial candidates, objectives and evidence audit |
+| 4: A031–A040 | Ten accepted; transition approved | Spatial models, interpolation and evaluation |
+| 5: A041–A050 | Three accepted, three running, four pending | Advanced spatial candidates, objectives and evidence audit |
 | 6–10: A051–A100 | Pending | Temporal models, runtime, renderer/SDK, robustness and final audits |
 
 ## Current capability
@@ -26,6 +28,10 @@ Checkpoint-backed inference validates the exact body snapshot, full model/run co
 A separate [private software Vulkan preparation](.agents/reports/benchmarks/environment-software-vulkan.json) successfully enumerated the Mesa lavapipe CPU device, reported as llvmpipe with LLVM 19.1.7, and a compute-capable queue family. No logical device, shader dispatch, model execution or physical GPU was tested. This is environment readiness for later bounded software-driver checks, with no GPU correctness or performance claim.
 
 ## Verification and evidence
+
+The [43-assignment integrated checks](.agents/reports/audits/continuation-43-checks.json) passed **584 tests and 2,515 subtests** at local executable source `bb9d528`, with one explicit AF_UNIX tensor-sharing capability skip and one external dependency deprecation warning. Ruff lint, formatting across **155 files**, and standard-library repository gates passed. These results include independent nonzero-path arithmetic, checkpoint/gradient checks, ablation isolation and attention-padding tests; they do not establish useful trained quality or GPU performance.
+
+The refreshed public forty-assignment source `b0f0ea6` also passed a fresh [local CPU reproduction](.agents/reports/audits/continuation-refresh-40-checks.json) and [Ubuntu CI run46795756735](https://github.com/mirzotipi-wq/Repixel/actions/runs/46795756735). Its earlier538-test/2081-subtest evidence remains separately source-bound.
 
 The integrated local source `278e4f80fd981b723a2739fa2da565ff194345c4` passed **538 tests and 2,081 subtests**, with one explicit AF_UNIX tensor-transport skip because the sandbox denies the required Unix sockets. The same source passed **145 standard-library governance tests**, repository gates and Ruff checks, including formatting checks across **145 files**. The [40-assignment checks](.agents/reports/audits/continuation-40-checks.json) bind the exact commands, source and Debian 13 environment.
 
@@ -56,11 +62,9 @@ The [36-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/89
 
 ## Current gate and limits
 
-All ten Wave 4 assignments are independently accepted. The full Wave 4 archive, source-state snapshot, concise handoff and A041–A050 contexts are being prepared for independent transition review. **Wave 5 is pending** until the future `.agents/reports/waves/04_audit.json` records approval bound to that evidence. Assignment acceptance and the integrated checks do not themselves open the next wave. The previously approved Wave 3 transition remains historical evidence.
+The independently approved Wave4 transition permits bounded Wave5 work. A041–A043 are accepted experimental candidates; the selected A037/A038 model factories remain unchanged. A044–A046 are running, and A049/A050 must wait for their registered dependencies. The following wave still requires its own complete source-bound handoff, contexts and independent transition approval.
 
-The [continuation migration](.agents/config/continuation_20261201.json) preserves the original campaign clock and its 43,200 total wall-second and 14,400 owned-local command-second allowances. Context caps and three-worker concurrency remain unchanged; API/GPU allowances remain zero. [Handoff](HANDOFF.md) gives the active clock and continuation procedure.
-
-External/session token usage, worker compute and billing remain unknown. A zero owned-local ledger charge does not mean zero session resource use. Current acceptance is not a production-readiness claim. The versioned capability matrix is a dated earlier assessment; A097 will reassess all subsystems against the final implementation evidence.
+The existing continuation preserves the original clock and **43,200 total wall seconds**, **14,400 owned-local command seconds**, three-worker concurrency and unchanged context caps. API/GPU allowances remain zero. External/session usage is unknown; zero owned-local ledger entries do not mean zero session resource use. Experimental acceptance is separate from model promotion and production readiness.
 
 ## Maturity definitions
 

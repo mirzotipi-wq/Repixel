@@ -1,0 +1,35 @@
+{
+  "evidence": [
+    "Read the complete residual-dense implementation, fixed budgets, configuration and tests. Two dense blocks, local/global fusion, replication convolution and single shared baseline implement the declared recipe; no_dense is explicitly not parameter matched.",
+    "Independent focused execution passed12 tests and175 subtests in3.76s, with one external anyio deprecation warning, no skips; Ruff check passed and the worker checkout remained clean.",
+    "Nonzero predictions are compared against independent FP64 NumPy convolution/fusion/phase/interpolation. Actual safe A027 checkpoint files restore exact weights, predictions and the next Adam update; finite/nonzero trunk/input gradients and checksum/identity rejection are covered.",
+    "Fixed parameter and input ceilings are implemented. The declared32-update/60s ceiling is a caller obligation and cannot be claimed as a stateless-model runtime counter. No selected-model integration or quality promotion occurred.",
+    "Verified exact five-file scope, complete current report schema, all23 array fields, rendered Markdown equality and final source SHA256 bindings."
+  ],
+  "independent_verification": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONHASHSEED=0 timeout180 /workspace/scratch/20cc09e585fc/.venv/bin/python -m pytest -q tests/test_residual_dense.py",
+    "environment": "Local Linux, Python3.12.16, CPU Torch2.15.0+cpu",
+    "exit_code": 0,
+    "lint_exit_code": 0,
+    "pytest_seconds": 3.76,
+    "scope": "Focused exact worker checkout; later integrated/hosted checks remain separate.",
+    "subtests_passed": 175,
+    "tests_passed": 12
+  },
+  "limitations": [
+    "CPU original-fixture numerical and gradient evidence only; no useful-quality, GPU, real-time, export or promotion claim.",
+    "Declared experimental training budgets must be enforced by the future bounded runner; existing selected-model factories remain unchanged."
+  ],
+  "report_sha256": "f08b9b40615910cbf2d0381d099503da6c830af232137dd4a6c0969e064e142b",
+  "reviewer": "root-coordinator-20261202",
+  "source_commit": "f8867cad9daeb101b082d59fc3729f0f0e50eac2",
+  "source_sha256": {
+    ".agents/reports/agents/041.json": "d61e7b521e809f30074d38daf36be1c24d5b7900afb530f52b4d373684029b86",
+    ".agents/reports/agents/041.md": "9590293e041763ec9f64dacc8a5770521156e85c40066ffc0f981f156d9c07e8",
+    "configs/experiments/residual_dense.json": "b3a44ed79142580677393c1474597629eac5029f23113dcfee71fda9943e4135",
+    "src/repixel/models/experimental/residual_dense.py": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266",
+    "tests/test_residual_dense.py": "db7bfca7baa3d565e73c6ed1aaa5670b52cc58cb4a5b65f4f04f76631f5e241d"
+  },
+  "status": "approved",
+  "tests_passed": true
+}

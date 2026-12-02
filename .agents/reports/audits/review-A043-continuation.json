@@ -1,0 +1,49 @@
+{
+  "reviewer": "root-coordinator-20261202",
+  "status": "approved",
+  "tests_passed": true,
+  "source_commit": "444c7d2e78b1b15e166fc012c54ad7334e1e5435",
+  "report_sha256": "723050b679055105557f50a7067636eacf17580aa09cfa71ce8d36ac8f1f1579",
+  "evidence": [
+    "Read the complete window-attention implementation and all focused test cases. Partition/reassembly, top-left window origin, masked keys, zeroed invalid queries and crop-before-fusion preserve the declared padded geometry. The full model connects neighboring windows only through the declared convolutions.",
+    "Independent exact-worker focused run passed17 tests and65 subtests in3.54s, with one external anyio warning, no skips; Ruff check passed and the checkout remained clean.",
+    "Independent uniform-attention arithmetic, padded-token isolation, window isolation, limits-before-allocation, both native scales and nonzero learned gradient/state paths are covered. The head preserves accepted baseline and unclipped outputs.",
+    "Theoretical per-score tensor bounds are explicit and are not a process-memory guarantee. Comparison parameter/update/time ceilings are predeclared; quality/promotion and tile equivalence are unestablished.",
+    "Verified exact five-file scope, full report schema, all23 array fields and exact rendered Markdown."
+  ],
+  "independent_verification": {
+    "argv": [
+      "/workspace/scratch/20cc09e585fc/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_window_transformer.py"
+    ],
+    "environment_overrides": {
+      "PYTHONPATH": "src",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONHASHSEED": "0"
+    },
+    "timeout_seconds": 180,
+    "exit_code": 0,
+    "tests_passed": 17,
+    "subtests_passed": 65,
+    "pytest_seconds": 3.54,
+    "lint_exit_code": 0,
+    "source_checkout": "worktrees/a043"
+  },
+  "source_sha256": {
+    ".agents/reports/agents/043.json": "fed8f3a4e3b95f38b85c1c70188b97deb2c393342088efe9ef39742360bab476",
+    ".agents/reports/agents/043.md": "09e18190448867b944405c889b6aea8d13f6b8d5973de6d27dae8eebf6e6d147",
+    "configs/experiments/window_transformer.json": "719fd33cfb08e255dda0628b910acc8c6da6ff2223e87fc26f8f2d0a49c9b03b",
+    "src/repixel/models/experimental/window_transformer.py": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f",
+    "tests/test_window_transformer.py": "e9734e56d1d73731f83674d8b15e6d2ced0d907fc72e094d4383baf6e985c9e8"
+  },
+  "limitations": [
+    "Original small CPU fixtures establish numerical/model plumbing, not useful visual quality, representative data, GPU speed or promotion.",
+    "Proposed32-update comparisons were not run by this assignment. Existing selected training/inference factories remain unchanged.",
+    "Exact independent tiling requires full-image window origin alignment and separately established halos."
+  ]
+}
