@@ -1,0 +1,149 @@
+{
+  "source_state_revision": 69,
+  "full_evidence_sha256": "15d2448f829fe17924fd06ce28d97bf15b263ec66d46bd1bda63b482e2d71487",
+  "concise_handoff_sha256": "af249b56a1e3be52d510ee185c6c806b03bde3dfceb6d8e7f4330d9b75c370e0",
+  "contexts": [
+    {
+      "task_id": "A031",
+      "path": ".agents/reports/contexts/A031.json",
+      "file_sha256": "9dadb2414fc1564185aa426559ebe8c71680bc134fb2fb72bf441eb34916a311",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31213,
+        "content_bytes": 28569,
+        "estimated_tokens": 7804,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A032",
+      "path": ".agents/reports/contexts/A032.json",
+      "file_sha256": "50edbf9d9dc9e9c91803c161f06295a52f828d5c5cfe5920815809d488e9b6d6",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31196,
+        "content_bytes": 28569,
+        "estimated_tokens": 7799,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A033",
+      "path": ".agents/reports/contexts/A033.json",
+      "file_sha256": "cf12b5ab65feea49dce410b02660bb447f5a13ce0bbaca763fdb4e5efa995e88",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31176,
+        "content_bytes": 28569,
+        "estimated_tokens": 7794,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A034",
+      "path": ".agents/reports/contexts/A034.json",
+      "file_sha256": "047d74c5c79d71285c5172919760ee0458dc293cd172f5ffd19d4089ab4d02c3",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31179,
+        "content_bytes": 28569,
+        "estimated_tokens": 7795,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A035",
+      "path": ".agents/reports/contexts/A035.json",
+      "file_sha256": "354d7be5e4adf8fbee130ede2bde53d6393e36f08a20e22ed02f20b03cef6544",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31210,
+        "content_bytes": 28569,
+        "estimated_tokens": 7803,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A036",
+      "path": ".agents/reports/contexts/A036.json",
+      "file_sha256": "5317baa6f7331be2e6ddc2d31ff8f985c75816aa7dcbf7c98dd73ec90f5b7f14",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31247,
+        "content_bytes": 28569,
+        "estimated_tokens": 7812,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A037",
+      "path": ".agents/reports/contexts/A037.json",
+      "file_sha256": "42089847d0ae3277e02196212bbb705d1f4a0a7cc80d44ce954027f67a4896a5",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31215,
+        "content_bytes": 28569,
+        "estimated_tokens": 7804,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A038",
+      "path": ".agents/reports/contexts/A038.json",
+      "file_sha256": "74ffd69cc773a935ecca68b52b1ba0431d5539167de62c90cad1c6a077dbed77",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31253,
+        "content_bytes": 28569,
+        "estimated_tokens": 7814,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A039",
+      "path": ".agents/reports/contexts/A039.json",
+      "file_sha256": "0b70654c6692b0a60ea9bfac1db804ae6c86029e4493683318e365b48c444dc6",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31311,
+        "content_bytes": 28569,
+        "estimated_tokens": 7828,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    },
+    {
+      "task_id": "A040",
+      "path": ".agents/reports/contexts/A040.json",
+      "file_sha256": "6dc3732fffff7d486e081ee7ce435c4aaffc0929b3a4cb431a86f6e78dffded4",
+      "budget": {
+        "max_bytes": 32768,
+        "max_estimated_tokens": 8000,
+        "serialized_bytes": 31242,
+        "content_bytes": 28569,
+        "estimated_tokens": 7811,
+        "estimate_method": "ceil(compact_json_utf8_bytes / 4)"
+      },
+      "omitted_file_count": 0
+    }
+  ],
+  "limits_changed": false,
+  "transition_review_location": ".agents/reports/waves/03_audit.json"
+}

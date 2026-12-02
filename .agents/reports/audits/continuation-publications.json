@@ -257,6 +257,39 @@
           "blob_sha": "985ad75861f4a27020df53b9c5ce67e13d6f9f48"
         }
       ]
+    },
+    {
+      "assignment": "A029",
+      "local_worker_commit": "b6d447614a7e92e463dcefddf7a440899f1cbcc0",
+      "local_implementation_commit": "cbd0b6f8c546d23286c13b65807c01c8b2f196c4",
+      "public_source_checkpoint": "06b18bb74f34e37afa4b2b43c3b3caf342d097b4",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/training/reproducibility.py",
+          "blob_sha": "246150cebcd92e42b3654222d9a114bca2c368e0"
+        },
+        {
+          "path": "configs/training/resource_presets.json",
+          "blob_sha": "d28cc78cbf9a8ca49e7e0c6f3ba3ad9d410f9af8"
+        },
+        {
+          "path": "tests/test_reproducibility.py",
+          "blob_sha": "82e68e16eb47634dd4f77f503d0add9c153a3ae0"
+        },
+        {
+          "path": "TRAINING.md",
+          "blob_sha": "4d187ec5970a94b9ead978e1e592be1c23743ed6"
+        },
+        {
+          "path": ".agents/reports/agents/029.json",
+          "blob_sha": "4dff6abfda8f32a6aaf9075c3461cb0cca3f0b4c"
+        },
+        {
+          "path": ".agents/reports/agents/029.md",
+          "blob_sha": "4327292c9427c44eff06f47670043896c0e646ab"
+        }
+      ]
     }
   ]
 }

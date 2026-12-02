@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+  "checks": [
+    {
+      "name": "integrated-pytest",
+      "source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+      "cwd": "/workspace/scratch/6182f1039fa3/Repixel",
+      "argv": [
+        "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "-s"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/Repixel/src",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T00:20:26.622702+00:00",
+      "elapsed_seconds": 32.02447468799983,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "2aae026e4addc16ebc8a4d68cc7a9c0a07913a7cec94ff2deaf8c5c4f838e632"
+    },
+    {
+      "name": "stdlib-governance",
+      "source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+      "cwd": "/workspace/scratch/6182f1039fa3/Repixel",
+      "argv": [
+        "python3",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".agents/tests",
+        "-v"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/Repixel/src",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T00:20:26.623783+00:00",
+      "elapsed_seconds": 10.020254592000128,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "5dbcfff66a89b2be88990057271e4100f51f3e05357e5c405266115b0e6efc2f"
+    },
+    {
+      "name": "repository-gates",
+      "source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+      "cwd": "/workspace/scratch/6182f1039fa3/Repixel",
+      "argv": [
+        "python3",
+        "-S",
+        "scripts/validate_repository.py",
+        "all"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/Repixel/src",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T00:20:26.624540+00:00",
+      "elapsed_seconds": 0.11502010799995332,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "76aa3b58148d89cc797ae408eba304f008308b708476e2db124fcf4e5d1c7a2e"
+    },
+    {
+      "name": "ruff-check",
+      "source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+      "cwd": "/workspace/scratch/6182f1039fa3/Repixel",
+      "argv": [
+        "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        ".agents"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/Repixel/src",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T00:20:26.625563+00:00",
+      "elapsed_seconds": 0.06507765799869958,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "name": "ruff-format",
+      "source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+      "cwd": "/workspace/scratch/6182f1039fa3/Repixel",
+      "argv": [
+        "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        ".agents"
+      ],
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": "/workspace/scratch/6182f1039fa3/Repixel/src",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "started_at": "2026-12-02T00:20:26.690987+00:00",
+      "elapsed_seconds": 0.06490704099996947,
+      "exit_code": 0,
+      "timed_out": false,
+      "log_sha256": "f4d501ad7405c927e0a57b16f24ccd530ee06a8c4da5838f861086d20077e073"
+    }
+  ],
+  "pytest_summary": "340 passed, 1 skipped, 1 warning, 753 subtests passed in 30.91s",
+  "skip": "Local sandbox denies AF_UNIX tensor FD transport; actual hosted transport passed at the earlier accepted-29 checkpoint.",
+  "stdlib_summary": "145 tests passed in 9.857s",
+  "p0_independent_reproduction": {
+    "actual_optimizer_updates": [
+      {
+        "absolute_step": 1,
+        "segment": "uninterrupted",
+        "theta": 0.009999999776482582
+      },
+      {
+        "absolute_step": 2,
+        "segment": "uninterrupted",
+        "theta": 0.017999999225139618
+      },
+      {
+        "absolute_step": 3,
+        "segment": "uninterrupted",
+        "theta": 0.024399997666478157
+      },
+      {
+        "absolute_step": 4,
+        "segment": "uninterrupted",
+        "theta": 0.029519997537136078
+      },
+      {
+        "absolute_step": 1,
+        "segment": "repeat",
+        "theta": 0.009999999776482582
+      },
+      {
+        "absolute_step": 2,
+        "segment": "repeat",
+        "theta": 0.017999999225139618
+      },
+      {
+        "absolute_step": 3,
+        "segment": "repeat",
+        "theta": 0.024399997666478157
+      },
+      {
+        "absolute_step": 4,
+        "segment": "repeat",
+        "theta": 0.029519997537136078
+      },
+      {
+        "absolute_step": 1,
+        "segment": "interrupted",
+        "theta": 0.009999999776482582
+      },
+      {
+        "absolute_step": 2,
+        "segment": "interrupted",
+        "theta": 0.017999999225139618
+      },
+      {
+        "absolute_step": 3,
+        "segment": "resumed",
+        "theta": 0.024399997666478157
+      },
+      {
+        "absolute_step": 4,
+        "segment": "resumed",
+        "theta": 0.029519997537136078
+      }
+    ],
+    "cleanup_verified": true,
+    "config": {
+      "accumulation_steps": 1,
+      "batch_size": 1,
+      "device": "cpu",
+      "loss": "mse",
+      "max_steps": 4,
+      "max_wall_seconds": 15,
+      "precision": "fp32"
+    },
+    "config_sha256": "b3044073eee9c0feec817efefb7cc3eb0140ae4837aa7e49525777d25daff376",
+    "content_sha256": [
+      {
+        "hr": "58df9a4333c637af23f26153a7ee91275966ec74f51cdf33d66832341052d737",
+        "lr": "696fa06e0f9876b285c8f765872ce0fa6e2cd41c0601d6d4ff7edd9a2218fef5",
+        "source_id": "p0-original-k00",
+        "split": "train"
+      },
+      {
+        "hr": "b9c3031c65ee118e6a0f6c07d0ba4cedcf3480923d17d8403219447cc2b6a1cf",
+        "lr": "e79e44ea0a32ad5fd5c01294b8001723bb7f0c303e6eac4f12bdee696cd0f9f4",
+        "source_id": "p0-original-k01",
+        "split": "train"
+      },
+      {
+        "hr": "3000caa9eddf1c087e6797b742db2998aff1407581ffe4ed7dd4050b2c77186b",
+        "lr": "f2d833246095311c514b46aacc2c147cb3a7830e4cbb22575581a559c4eaff48",
+        "source_id": "p0-original-k02",
+        "split": "train"
+      },
+      {
+        "hr": "7df73b7f68dd62fbabd7a83edbc5862438b6c52edde01be110fc02d1596827aa",
+        "lr": "233d5046fa7e8bcf9877e25cf4f258bab2d5ea663839a42de919e01a5657b60d",
+        "source_id": "p0-original-k03",
+        "split": "train"
+      },
+      {
+        "hr": "79ebd272c06b289e536d9e0aa69db3c76088785d26709457522895499499e394",
+        "lr": "7bb839c8488681086a416a5fa5f8d548edc7a18c44524a4bfef38511b58aae27",
+        "source_id": "p0-original-k04",
+        "split": "train"
+      },
+      {
+        "hr": "7bea5d0b32e9e029c9d6688407e4e2aa360f11954b2964a24b3600be1ff033d9",
+        "lr": "7631f3ef7a75480a97b46c222f9b7d22f89636b7166cdddb8676c3de84106eec",
+        "source_id": "p0-original-k05",
+        "split": "train"
+      },
+      {
+        "hr": "f325b6d266e4e1c9726791c96e1b5c7452c7f2ff34dccf28be364bffaa3edb2e",
+        "lr": "f67a2066789fc421b1f065bdb71a5284f678257a9fd6f82e84da935246ff5638",
+        "source_id": "p0-original-k06",
+        "split": "train"
+      },
+      {
+        "hr": "b76b9d590831bb9468f997b97b7d82d2ac5ab4082ec9ed47e6e3f8cfb0ec418a",
+        "lr": "4b94271c89ee551834058b4e20d4b83a9bca4f70f07f1f086d02df60633a46b6",
+        "source_id": "p0-original-k07",
+        "split": "train"
+      },
+      {
+        "hr": "2fa2ccd06838adcb00fa6b4780cd17e98848a57e1e5cc6e0720fe4eeb426c71f",
+        "lr": "a6df0c2499f4e3b9b87e7adbda812e5030cd50fee69ab46fbc1686acf94c4280",
+        "source_id": "p0-original-k08",
+        "split": "validation"
+      },
+      {
+        "hr": "595c3ac780e322dfb7b646dc9b47f523a1c503f58dce2064d35b18895da33fe3",
+        "lr": "87ec0aa583c585f5adf44bd720c19f98ed9ce9af925a287b9b7a062231cc7b79",
+        "source_id": "p0-original-k09",
+        "split": "validation"
+      },
+      {
+        "hr": "b5a8471d0246aecc6260e3a3b4b8de7d76b8ac8d1f6448749b3d24366c0c1d33",
+        "lr": "cb46f4632abcc176998e314948c696e4722075bb81475be4500561dfe1c1daa9",
+        "source_id": "p0-original-k10",
+        "split": "validation"
+      },
+      {
+        "hr": "523abe5e5168035ae5bd53c6bba073beb4b00feb87188fe6075fb511ab68c14d",
+        "lr": "390229d0d9ad2b69086c89f584f6cbc3a13f80369ee3dd4b1cb84615b10a5173",
+        "source_id": "p0-original-k11",
+        "split": "validation"
+      },
+      {
+        "hr": "68c81dc8a83ee101e4d4f52590d2cc1bcae79bbf85c393cd4b4387dba2f928fb",
+        "lr": "61968f7b3938f6aa282e68a24093d4e2c625f723ca13bbf2f6ceb989cf5b4f3c",
+        "source_id": "p0-original-k12",
+        "split": "test"
+      },
+      {
+        "hr": "980978fefbb5e2d67af4fb48ed59104db6f15186711d34981e8970e67246465c",
+        "lr": "0a35bebf726bd0dd512eaf9295d270d612071be4a1cd9c44beed05b01bc15f9b",
+        "source_id": "p0-original-k13",
+        "split": "test"
+      },
+      {
+        "hr": "a57ced3d19f9dd90a2ef30a660563ca982d8506d57687dd39701cd5cb0421513",
+        "lr": "0870e50953a34ee6115c9464c7cd98eebf49b125eb132397b68c34def52ac4e9",
+        "source_id": "p0-original-k14",
+        "split": "test"
+      },
+      {
+        "hr": "d305f0217ffa4cd27a335f6070b8e037342b24980fb87c3ae0b5765450a2a76e",
+        "lr": "256ccfdd049b569c4f45bf466ac75b67e4a54f192ca27cf815d334e1cd4ecf5a",
+        "source_id": "p0-original-k15",
+        "split": "test"
+      }
+    ],
+    "environment": {
+      "actual": {
+        "deterministic_algorithms": true,
+        "deterministic_warn_only": false,
+        "inter_op_threads": 1,
+        "intra_op_threads": 1
+      },
+      "device": "cpu",
+      "gpu": {
+        "configured": false,
+        "runtime_probed": false,
+        "torch_cuda_build": null
+      },
+      "host": {
+        "affinity_cpus": 9,
+        "distribution": "Debian GNU/Linux 13 (trixie)",
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "release": "6.18.64",
+        "system": "Linux"
+      },
+      "limitations": [
+        "Only global Python, legacy NumPy and default CPU Torch RNGs are seeded.",
+        "Seed custom generators and loader workers explicitly; preserve data ordering.",
+        "Torch thread counts do not bound every process or NumPy BLAS thread pool.",
+        "Set BLAS/OpenMP environment before process startup; values here are observations.",
+        "Determinism is scoped to supported operations in the tested software/hardware stack.",
+        "No GPU configuration, quality result or memory/latency measurement is implied."
+      ],
+      "limits": {
+        "max_rss_bytes": null,
+        "max_steps": null,
+        "max_wall_seconds": null,
+        "note": "No run budget is set here; the engine and external supervisor own those limits."
+      },
+      "python_hash_seed": {
+        "changed_by_configure_cpu": false,
+        "effective_seed": null,
+        "environment_value": null,
+        "hash_randomization_enabled": true,
+        "note": "Startup property; the current environment does not establish the effective seed."
+      },
+      "requested": {
+        "deterministic": true,
+        "threads": 1
+      },
+      "schema_version": 1,
+      "seed": 19,
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "torch_cpu_initial_seed": 19,
+      "versions": {
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "torch": "2.15.0+cpu"
+      }
+    },
+    "exact_final_parameter_optimizer_rng_cursor_equality": true,
+    "experiment_id": "P0",
+    "final_prediction_maxabs": 0.0,
+    "initial_bilinear_maxabs": 0.0,
+    "license_manifest_count": 7,
+    "license_reference_count": 28,
+    "limitations": [
+      "Scalar plumbing only; no neural upscaler, useful image quality, GPU or latency claim.",
+      "Constant LR fixtures cannot establish general interpolation geometry or generalization.",
+      "Same CPU/software environment only; SGD momentum zero has no momentum-state tensors.",
+      "Global RNG/cursor at committed batch-one boundaries; no worker prefetch or pending gradients.",
+      "RSS covers this child process; tracker run-local RSS and external usage remain unknown.",
+      "Temporary checkpoint/run records are read and verified, then removed; hashes are evidence locators, not authentication."
+    ],
+    "loader_workers": 0,
+    "manifest_sha256": "7cfe16881246c47f6a59bc3062ca16ab12b99796b81cead79eb120c775da13ac",
+    "negative_controls_passed": [
+      "acquisition_without_opt_in",
+      "external_acquisition",
+      "acquisition_checksum",
+      "missing_license",
+      "missing_attribution",
+      "cross_split_content",
+      "cross_split_source",
+      "loader_content_corruption"
+    ],
+    "parent_checkpoint_unchanged": true,
+    "parent_history_file_sha256": {
+      "00000000.json": "67555d1c0388e4cc043cdb73351d8b81f14b13c7f34e305c3e5eefa22fa7354e",
+      "00000001.json": "39bf39bfb2ab4b44d9c4b128f55c6b67a04418ddfee578112890776328b691cd",
+      "00000002.json": "fce0aaf3b4914b068e3741990fb61684ecf4e26b75f5e9baf86ee79de0fc4b9b",
+      "00000003.json": "065c4e599181dac6ffe7711591994e4c0fe47d5018c634fc4614118a4481d2c2",
+      "00000004.json": "7133097331ae18f96c42a0a8532ecb3a21676e6f5c58d27ed9d0aaf53affa861",
+      "run.json": "fc6dbe111a3c401fb09ea6e499f554048f961a6bf6ef188fb6cc1a4c22de74b6"
+    },
+    "parent_history_unchanged": true,
+    "peak_child_rss_bytes": 338976768,
+    "protocol_id": "ReplicateResidual-SDR-v1/P0-phase-plumbing-v1",
+    "protocol_sha256": "71df7957d696a4b6bf185ebfe12812ee6296064c232e5421b976099c183818a8",
+    "python_socket_connection_attempts": 0,
+    "restored_rng_sha256": "20e2201663b8d99a1c5af04e72db1456f663f2e90991df2ea078112d2286b529",
+    "retained_artifact_bytes_after_cleanup": 0,
+    "retained_artifact_bytes_before_cleanup": 957014,
+    "runs": [
+      {
+        "checkpoint_body_sha256": "e74c92552af20a02831c19bf4e1e18b16488f1a38fca69880c39bdc1817dad45",
+        "checkpoint_cursor": {
+          "batch_index": 4,
+          "sample_offset": 0
+        },
+        "checkpoint_file_sha256": "f49c1617426ae08ca4d2bd7f4ee3075f8ff2d940a5e75295aedbc93908cb8fc3",
+        "event_statuses": [
+          "planned",
+          "running",
+          "running",
+          "running",
+          "running",
+          "running",
+          "completed"
+        ],
+        "history_sha256": "f8ca3c50e3cb38fbbee4974672841c67a78e8bab487fad0d111ee2ebce1dd1a2",
+        "lineage": {
+          "parent_checkpoint_hash": null,
+          "parent_run_id": null,
+          "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-4ee5e42c894d4b1fb21c8521468b0102"
+        },
+        "result": {
+          "completed_steps": 4,
+          "elapsed_seconds": 0.011577363999094814,
+          "losses": [
+            0.002500000254561504,
+            0.0015999996103346348,
+            0.0010240000362197559,
+            0.0006553602094451586
+          ],
+          "status": "completed",
+          "steps_this_run": 4,
+          "stop_reason": "max_steps"
+        },
+        "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-4ee5e42c894d4b1fb21c8521468b0102",
+        "step_events": [
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 1,
+            "elapsed_seconds": 0.0017018929993355414,
+            "loss": 0.002500000254561504,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 2,
+            "elapsed_seconds": 0.004523808000158169,
+            "loss": 0.0015999996103346348,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 3,
+            "elapsed_seconds": 0.006708457000058843,
+            "loss": 0.0010240000362197559,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 4,
+            "elapsed_seconds": 0.00945006599977205,
+            "loss": 0.0006553602094451586,
+            "samples": 1
+          }
+        ],
+        "theta_updates": [
+          0.009999999776482582,
+          0.017999999225139618,
+          0.024399997666478157,
+          0.029519997537136078
+        ],
+        "tracking_process_cpu_seconds": 0.033355019,
+        "tracking_wall_seconds": 0.033354661
+      },
+      {
+        "checkpoint_body_sha256": "ea9d6f3871db22ec3c45152a615a526f15143b455742b20902b8423a6ccba6c2",
+        "checkpoint_cursor": {
+          "batch_index": 4,
+          "sample_offset": 0
+        },
+        "checkpoint_file_sha256": "e68f9e625ce048b5ebcbce2b25c2ffffc32f4b9446747c0f343b6f52eb571c29",
+        "event_statuses": [
+          "planned",
+          "running",
+          "running",
+          "running",
+          "running",
+          "running",
+          "completed"
+        ],
+        "history_sha256": "e2973860b9de790596acc5db970e380553a42beb17d760a2c7f518f5cc2770a2",
+        "lineage": {
+          "parent_checkpoint_hash": null,
+          "parent_run_id": null,
+          "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-80baed4de0184d97a7aa868e33097e63"
+        },
+        "result": {
+          "completed_steps": 4,
+          "elapsed_seconds": 0.0101340170003823,
+          "losses": [
+            0.002500000254561504,
+            0.0015999996103346348,
+            0.0010240000362197559,
+            0.0006553602094451586
+          ],
+          "status": "completed",
+          "steps_this_run": 4,
+          "stop_reason": "max_steps"
+        },
+        "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-80baed4de0184d97a7aa868e33097e63",
+        "step_events": [
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 1,
+            "elapsed_seconds": 0.0006926500009285519,
+            "loss": 0.002500000254561504,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 2,
+            "elapsed_seconds": 0.002703406000364339,
+            "loss": 0.0015999996103346348,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 3,
+            "elapsed_seconds": 0.004860060000282829,
+            "loss": 0.0010240000362197559,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 4,
+            "elapsed_seconds": 0.007686146000196459,
+            "loss": 0.0006553602094451586,
+            "samples": 1
+          }
+        ],
+        "theta_updates": [
+          0.009999999776482582,
+          0.017999999225139618,
+          0.024399997666478157,
+          0.029519997537136078
+        ],
+        "tracking_process_cpu_seconds": 0.16035085,
+        "tracking_wall_seconds": 0.160347398
+      },
+      {
+        "checkpoint_body_sha256": "a0251ff9824a4fd67c6b4bd5a7e89769c5803a6a87395833436db339ade64a2f",
+        "checkpoint_cursor": {
+          "batch_index": 2,
+          "sample_offset": 0
+        },
+        "checkpoint_file_sha256": "f7539d0fb561dbdbdc7d2409a5bbfd4d5dbc585f960eef9382bfdb40bc77c7c6",
+        "event_statuses": [
+          "planned",
+          "running",
+          "running",
+          "running",
+          "interrupted"
+        ],
+        "history_sha256": "87ef601efb2f99809fa0e4c164cb5bdde1f81ec7cbcd99514b0e6bdd5fc474ab",
+        "lineage": {
+          "parent_checkpoint_hash": null,
+          "parent_run_id": null,
+          "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-7d45e5685a354ffea8149f8c86483529"
+        },
+        "result": {
+          "completed_steps": 2,
+          "elapsed_seconds": 0.005246818000159692,
+          "losses": [
+            0.002500000254561504,
+            0.0015999996103346348
+          ],
+          "status": "interrupted",
+          "steps_this_run": 2,
+          "stop_reason": "stop_requested"
+        },
+        "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-7d45e5685a354ffea8149f8c86483529",
+        "step_events": [
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 1,
+            "elapsed_seconds": 0.0011894540002685972,
+            "loss": 0.002500000254561504,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 2,
+            "elapsed_seconds": 0.0032409039995400235,
+            "loss": 0.0015999996103346348,
+            "samples": 1
+          }
+        ],
+        "theta_updates": [
+          0.009999999776482582,
+          0.017999999225139618
+        ],
+        "tracking_process_cpu_seconds": 0.024313383,
+        "tracking_wall_seconds": 0.024332413
+      },
+      {
+        "checkpoint_body_sha256": "23cd0f05fe8506f046c2b8e674f0c875063b239ed73f798db4efcc547b73d06c",
+        "checkpoint_cursor": {
+          "batch_index": 4,
+          "sample_offset": 0
+        },
+        "checkpoint_file_sha256": "3550f5b1af1f35fa41f0b16289bd9a8e0d27bdda3fdee8d49e686a933036b522",
+        "event_statuses": [
+          "planned",
+          "running",
+          "running",
+          "running",
+          "completed"
+        ],
+        "history_sha256": "3cfebfbf4a61bace1b588d41ebfc235771b941641c0d2a3ca2046df6cbdc739a",
+        "lineage": {
+          "parent_checkpoint_hash": "a0251ff9824a4fd67c6b4bd5a7e89769c5803a6a87395833436db339ade64a2f",
+          "parent_run_id": "/tmp/repixel-p0-u0802bdh/runs/run-7d45e5685a354ffea8149f8c86483529",
+          "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-f6c750a771f744459e23682561cb1439"
+        },
+        "result": {
+          "completed_steps": 4,
+          "elapsed_seconds": 0.004925903000184917,
+          "losses": [
+            0.0010240000362197559,
+            0.0006553602094451586
+          ],
+          "status": "completed",
+          "steps_this_run": 2,
+          "stop_reason": "max_steps"
+        },
+        "run_id": "/tmp/repixel-p0-u0802bdh/runs/run-f6c750a771f744459e23682561cb1439",
+        "step_events": [
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 3,
+            "elapsed_seconds": 0.0009384360000694869,
+            "loss": 0.0010240000362197559,
+            "samples": 1
+          },
+          {
+            "accumulation_steps": 1,
+            "completed_steps": 4,
+            "elapsed_seconds": 0.002967510999951628,
+            "loss": 0.0006553602094451586,
+            "samples": 1
+          }
+        ],
+        "theta_updates": [
+          0.024399997666478157,
+          0.029519997537136078
+        ],
+        "tracking_process_cpu_seconds": 0.026649119,
+        "tracking_wall_seconds": 0.026648968
+      }
+    ],
+    "schema_version": 1,
+    "source_checkout": "/workspace/scratch/6182f1039fa3/Repixel",
+    "source_commit": "ead1e4910fdcd109a2d0b39816732f3280c454cd",
+    "source_hashes": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "configs/research/experiment_matrix.json": "a9617975efee67663790d1e935ea43118a63505cff59b9df50463d21d342ae4d",
+      "research/implementation_spec.md": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+      "research/license_register.json": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+      "research/references/attention.json": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9",
+      "research/references/cnn_residual.json": "43fadf9abfdebb2387f4d0c70604877e2141ffa8f251297b5c9da46fc4188868",
+      "research/references/flow_antialiasing.json": "7e60a1a7a3e06165782b5ab28ccd8a690f1ce952a9538b4285a6ecfa0e4fa2d3",
+      "research/references/hdr_depth.json": "94ce91d1a7b07e6f7b189fe2a0e0e4cf89bdd7e5d81ce603e81832c4c16ee48b",
+      "research/references/spatial_sampling.json": "cd972b9a32414657531a233517c3b6f9236eb74805ce08d3f5a36222d5e61498",
+      "research/references/subpixel_upsampling.json": "fa2f1d4a363883432890b01663e993e2f786da5b99f1d52b33fd1b5b754dc88c",
+      "research/references/temporal_reconstruction.json": "22e18f0b7bc707da5623196f35b98c8264a43a8faf854181e49b94f30b35d14b",
+      "src/repixel/data/acquisition.py": "791cf1545d60a277aae754ce399ad74cf2dd89b1b3478adb6fb071c64fc03c4a",
+      "src/repixel/data/augmentation.py": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb",
+      "src/repixel/data/dataset.py": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2",
+      "src/repixel/data/degradation.py": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650",
+      "src/repixel/data/manifests.py": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf",
+      "src/repixel/data/synthetic.py": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+      "src/repixel/training/checkpoint.py": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4",
+      "src/repixel/training/engine.py": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b",
+      "src/repixel/training/reproducibility.py": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316",
+      "src/repixel/training/tracking.py": "0d6e111586329f8bc1b2b4a9b08e66d281581383240f293e1f7710ae558c33f6",
+      "tests/test_training_integration.py": "0add988699d023e0ea048cb87c35539cd157ee1789f3a6084b28d9093bf1184a"
+    },
+    "source_manifest_sha256": {
+      "p0-original-k00": "6a393cd4d9ef92afef3404b7b7dca9302fd264f119af813e5a5d516161fa9dd3",
+      "p0-original-k01": "ca00a8a842a2016aaec085878f44d72db32fa0aaa5e42ede9b330ec35b2e02b6",
+      "p0-original-k02": "190bf0ffe5faab43fbfefd22dcc0c22eb1764227797ac62534f451610eae12c9",
+      "p0-original-k03": "bc0c6531134447316912b8972ff9c2eacae5de62671a08faa6d00f93d718e329",
+      "p0-original-k04": "a9ec5ec68aeb7f6860da5415b4e9cd2fcc665c058530a64fa79b0b0ba814f911",
+      "p0-original-k05": "09b5b1fdb074a22170b46cbe666958c66f72923269e74477ce839d0dc776d193",
+      "p0-original-k06": "23aebd1807d2b7752768e3f9b0cbab8826995da41212c76d6a0ef5ae1258f40f",
+      "p0-original-k07": "49d2524f481c2cd2e9d4e3df336d58a00131436144dad37844bd409ca0a11531",
+      "p0-original-k08": "c9ea59b77270b44a124af1adb296c774d981512e202bd5436944f855b937014d",
+      "p0-original-k09": "37738fdf5fa2e241a933d387b979436e96c18be31d05b0af96cf2e16b25f5fd1",
+      "p0-original-k10": "14f746e000ec41d85f9da0fa8840c7d435bb3dd17bac442ab274b3c73e1d62ad",
+      "p0-original-k11": "b09c6527193cee23786360da1e09c85c9e54eacfe72f66decbb130bad17ac93c",
+      "p0-original-k12": "b6693e1796850058b57db5f4710e167498dfee444272f5dd7a0ea6c2b09c4dae",
+      "p0-original-k13": "ef80eb64fa2ef63abfe6463ec05ae4dc25db2f7e9f9b52479b39dc515ef4328f",
+      "p0-original-k14": "c25724d9e9ad25dbb10bed9695d7c8fdc00a9b8075d42c8e124cb76698149784",
+      "p0-original-k15": "ca08102f87c73288b3a0f825101151b573a9bb5cb3a3461eb749ceb4bced0bcf"
+    },
+    "source_worktree_clean": true,
+    "split_counts": {
+      "test": 4,
+      "train": 8,
+      "validation": 4
+    },
+    "summed_engine_training_seconds": 0.03188410199982172,
+    "supervised_wall_seconds_including_startup_cleanup": 4.035200045000238,
+    "total_actual_updates": 12,
+    "training_example_indices": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "limitations": [
+    "This is a separately labeled root reproduction of the frozen scalar P0; no useful-quality or GPU claim.",
+    "External/session usage remains unknown. Hosted A030 CI has not yet run."
+  ]
+}

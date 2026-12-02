@@ -87,6 +87,45 @@
       ],
       "host": "Ubuntu 24.04.5, Python 3.12.16, CPU Torch 2.15.0+cpu",
       "limitation": "CPU correctness and local evidence paths only; no GPU or useful reconstruction-quality claim."
+    },
+    {
+      "head_sha": "06b18bb74f34e37afa4b2b43c3b3caf342d097b4",
+      "workflow_run_id": 46775810546,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46775810546",
+      "jobs": [
+        {
+          "id": 143100850434,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "verification_summary": [
+            "2026-12-02T00:06:45.7293898Z SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable",
+            "2026-12-02T00:06:45.7294612Z 339 passed, 1 skipped, 753 subtests passed in 25.09s"
+          ],
+          "skipped_steps": []
+        },
+        {
+          "id": 143100850713,
+          "name": "governance",
+          "conclusion": "success",
+          "verification_summary": [
+            "2026-12-02T00:05:54.3075529Z Ran 145 tests in 9.180s"
+          ],
+          "skipped_steps": []
+        },
+        {
+          "id": 143100850844,
+          "name": "reference-and-lint",
+          "conclusion": "success",
+          "verification_summary": [
+            "2026-12-02T00:05:59.4458875Z SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable",
+            "2026-12-02T00:05:59.4464573Z 308 passed, 32 skipped, 721 subtests passed in 9.49s",
+            "2026-12-02T00:05:59.5344359Z All checks passed!",
+            "2026-12-02T00:05:59.5869254Z 108 files already formatted"
+          ],
+          "skipped_steps": []
+        }
+      ],
+      "limitation": "CPU verification only; no GPU execution or useful reconstruction-quality claim."
     }
   ]
 }
