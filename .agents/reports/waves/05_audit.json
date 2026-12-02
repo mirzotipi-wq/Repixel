@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "wave": 5,
+  "transition_review": {
+    "status": "approved",
+    "reviewer": "transition05_review",
+    "reviewer_execution_identity": "/root/transition05_review",
+    "execution_kind": "independent_agent",
+    "reviewed_at": "2026-12-02T10:37:49.955139+00:00",
+    "reviewed_root_commit": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+    "reviewed_root_tree": "1701fbce78240fd973d8d6a792fa6c1e7e201e82",
+    "frozen_handoff_commit": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
+    "decision": "Approve the frozen revision-126 Wave 5 archive, complete concise context and ten Wave 6 assignment contexts. All fifty existing reports remain independently accepted and report-bound; fresh schema, governance, source and context checks pass. This decision authorizes bounded Wave 6 dispatch subject to the unchanged gates below; it does not dispatch or accept any assignment.",
+    "dispatch_authorized": true,
+    "dispatch_conditions": [
+      "Recheck live remaining resources before allocation; retain the original campaign clock ending 2026-12-02T21:00:16.561446+00:00, 86400 total wall seconds, 28800 cumulative owned-local command seconds, current attempts/accounting, context caps and maximum three concurrent assignment workers.",
+      "Begin the scoped A051/A052/A053 component work. Agree exact state/reprojection interfaces before imports; follow the reviewed A054/A055/A058, then A056/A057 composition order. A059 requires accepted A051-A058; A060 requires accepted A051-A059. Each assignment still needs actual execution, schema-complete evidence and distinct report-bound acceptance.",
+      "Use bounded CPU execution and original synthetic fixtures. This review grants no paid API use, GPU jobs, external data or pretrained-weight downloads, model promotion, or useful-quality claim.",
+      "Preserve normalized backward jitter-free UV, distinct current/history sampling, complete positive-weight history support, previous-view predicted axial depth in meters, explicit validity and existing FrameRecord-v1 fields. Supplied backward_uv/z_pred_prev_m/masks are a supported correspondence path; do not require nonexistent camera-transform fields.",
+      "Require real trainable forward/backward execution for A057 and actual updates, state resets and exact same-environment checkpoint continuation for A059. Only A053 explicitly permits an unavailable optional estimator under its registered criterion. No stub or mocked update can satisfy neural or integration acceptance.",
+      "Integrate independently reviewed/tested scoped commits on main only. Wave 7 remains gated by its own complete Wave 6 handoff, next-wave contexts and independent transition review."
+    ],
+    "source_state": {
+      "path": ".agents/reports/handoffs/wave_05_state.json",
+      "sha256": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6",
+      "bytes": 6216465,
+      "revision": 126,
+      "canonical_sha256": "cdd9b776c5ad78be04983b93ed2b517d5afa54c7d469d3c1a084eb62a5fc28d8",
+      "status": "running"
+    },
+    "current_canonical_state": {
+      "path": ".agents/state/project_state.json",
+      "sha256": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6",
+      "bytes": 6216465
+    },
+    "full_evidence": {
+      "path": ".agents/reports/handoffs/wave_05.json",
+      "sha256": "539ea856b36eb3bfd46a4b7db85f415837b0f498d404dfde543776a2b68c72e0",
+      "bytes": 258499
+    },
+    "full_markdown": {
+      "path": ".agents/reports/handoffs/wave_05.md",
+      "sha256": "cbe65fee199eed0ed056c5108b69a8434f7ef7fdea3ce72c557d856eb54bdd07",
+      "bytes": 252170
+    },
+    "concise_handoff": {
+      "path": ".agents/reports/handoffs/wave_05_context.json",
+      "sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+      "bytes": 19638
+    },
+    "concise_markdown": {
+      "path": ".agents/reports/handoffs/wave_05_context.md",
+      "sha256": "83635a88a8d1e13dc55744ad40a8a3669f1e5d8b810713d7bf18cf056f6b98b3",
+      "bytes": 18760
+    },
+    "context_validation": {
+      "path": ".agents/reports/handoffs/wave_05_context_validation.json",
+      "sha256": "e4bc14237d494941656ee61c2c1bb428485bfa6848368d4e04c8abdd272cbeb3",
+      "bytes": 4593
+    },
+    "registry_sha256": "534fe51ce8a64dda3cc1995926b0742df56e745457331f1d8d825f6f792dbb81",
+    "registry_canonical_sha256": "d196ab84d2512a2280ec16cebc24dcec9c8da7e4bbe45c92022d2eba7697a2ec",
+    "resource_policy_sha256": "1692aaa9c9fdabe83295f04e250b8c4b73123cd8d56d2e519cff382f8f48d62a",
+    "reviewed_source_bindings": [
+      {
+        "path": ".agents/config/agent_registry.yaml",
+        "sha256": "534fe51ce8a64dda3cc1995926b0742df56e745457331f1d8d825f6f792dbb81",
+        "bytes": 166348
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "a5df9adeadd9af7d8f403af161939c9691e552a6b2515c4ca6d73fe7a7384f73",
+        "bytes": 3932
+      },
+      {
+        "path": "PROJECT_STATUS.md",
+        "sha256": "a15b27686407cf617ac0c68f4da089a34d711b975cd4c9b2019f4184304850d6",
+        "bytes": 7945
+      },
+      {
+        "path": "HANDOFF.md",
+        "sha256": "6448b96dde3c87139f190716d9b28e2defa779958428d6ad00bad22ea30b47d2",
+        "bytes": 4638
+      },
+      {
+        "path": "NEXT_WAVE.md",
+        "sha256": "39581411e90b80aa7d2e15871dc9efd4f6ffc2ac6dad4a6fee120469d00e766b",
+        "bytes": 5976
+      },
+      {
+        "path": "research/temporal_reconstruction.md",
+        "sha256": "8d1df75ad9887ad794d73ebefac0631dd5987bbda2bfe6b1ea331e2c8143d13b",
+        "bytes": 18918
+      },
+      {
+        "path": "research/implementation_spec.md",
+        "sha256": "04efea33d8d20a7719a8198a6e8749ec74074e10f6232111ab5c0b52ff0c5dad",
+        "bytes": 18495
+      },
+      {
+        "path": ".agents/reports/audits/session_d483_interface_plan.json",
+        "sha256": "ea3aedc3162b2189756da4932f8b63fbb48e0abcc4ff2449c5770f7578178dc8",
+        "bytes": 32932
+      },
+      {
+        "path": "src/repixel/data/synthetic.py",
+        "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988",
+        "bytes": 24889
+      },
+      {
+        "path": "tests/test_synthetic_data.py",
+        "sha256": "35f2f2fb588d4c215dca783578990d4ad44df46d08cd23c0ca4718f9279c61b1",
+        "bytes": 20142
+      },
+      {
+        "path": ".agents/orchestration/context_builder.py",
+        "sha256": "608177878d3801850b9760209acc6300c23738a349bcf43ba0b69f87ea19b31a",
+        "bytes": 9452
+      },
+      {
+        "path": ".agents/orchestration/wave_manager.py",
+        "sha256": "a47d684e19c5bf07e8894af4174f96aa20f4cb84563d5bd64d2f88fbee52b832",
+        "bytes": 17233
+      },
+      {
+        "path": ".agents/schemas/report.schema.json",
+        "sha256": "aef976c7ae49ef29f378015f7686b88ef325eaedbb4605afb4cb2a698bdd5027",
+        "bytes": 8949
+      }
+    ],
+    "contexts": [
+      {
+        "task_id": "A051",
+        "path": ".agents/reports/contexts/A051.json",
+        "sha256": "22ffb9b2a6ac88dd7a972bf3da5b5385ab665a2bcbb7286d816a6963b9abddd6",
+        "bytes": 26489,
+        "serialized_bytes": 26488,
+        "estimated_tokens": 6622,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A052",
+        "path": ".agents/reports/contexts/A052.json",
+        "sha256": "4c550a0a06ddfe303529a5146c255e334d1b23cc4916dff269b2f89450dfb965",
+        "bytes": 26431,
+        "serialized_bytes": 26430,
+        "estimated_tokens": 6608,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A053",
+        "path": ".agents/reports/contexts/A053.json",
+        "sha256": "e8e841178a371754228ef34f4a80b36d5ed9e1cea3f5ad2db0025c1442fc6d18",
+        "bytes": 26495,
+        "serialized_bytes": 26494,
+        "estimated_tokens": 6624,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A054",
+        "path": ".agents/reports/contexts/A054.json",
+        "sha256": "7684192aee46b421643dbbf730ff6a74594980316865ec0474f3436e2958672a",
+        "bytes": 26423,
+        "serialized_bytes": 26422,
+        "estimated_tokens": 6606,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A055",
+        "path": ".agents/reports/contexts/A055.json",
+        "sha256": "dfc07594ebf00994013a1090cc2f3247433a99125a65ff9f895107fc30f7accb",
+        "bytes": 26426,
+        "serialized_bytes": 26425,
+        "estimated_tokens": 6607,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A056",
+        "path": ".agents/reports/contexts/A056.json",
+        "sha256": "2a8928b46fe95c5f2a9a418ced0cac17581b0c80399f1dc12101c3c11deabfd4",
+        "bytes": 26489,
+        "serialized_bytes": 26488,
+        "estimated_tokens": 6622,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A057",
+        "path": ".agents/reports/contexts/A057.json",
+        "sha256": "b4dcaf1577036e4b3a99c09c19dc9f1164f2a4ecb290a9df6512a33c20237de2",
+        "bytes": 26499,
+        "serialized_bytes": 26498,
+        "estimated_tokens": 6625,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A058",
+        "path": ".agents/reports/contexts/A058.json",
+        "sha256": "4354cd652b9d1ebe859a8f11b5a82a822adcaa4f88126864966eda1574ade043",
+        "bytes": 26488,
+        "serialized_bytes": 26487,
+        "estimated_tokens": 6622,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A059",
+        "path": ".agents/reports/contexts/A059.json",
+        "sha256": "ed9cf6d5845ba4cb0f5c678d482f4c48e197425dcd5399c88bec837e1c9badeb",
+        "bytes": 26528,
+        "serialized_bytes": 26527,
+        "estimated_tokens": 6632,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      },
+      {
+        "task_id": "A060",
+        "path": ".agents/reports/contexts/A060.json",
+        "sha256": "d24de3126942e1eb7daaaadeafd75b75a538c869b478097c44ea5a1459ac95a4",
+        "bytes": 26564,
+        "serialized_bytes": 26563,
+        "estimated_tokens": 6641,
+        "complete_AGENTS_and_prior_handoff": true,
+        "omitted_file_count": 0,
+        "truncated": false,
+        "byte_equivalent_regeneration": true
+      }
+    ],
+    "wave5_report_acceptance": [
+      {
+        "task_id": "A041",
+        "report_sha256": "f08b9b40615910cbf2d0381d099503da6c830af232137dd4a6c0969e064e142b",
+        "report_file_sha256": "d61e7b521e809f30074d38daf36be1c24d5b7900afb530f52b4d373684029b86",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "f8867cad9daeb101b082d59fc3729f0f0e50eac2"
+      },
+      {
+        "task_id": "A042",
+        "report_sha256": "145b61902ad507604f4ad85f33d3112283bb89fbb80892977566ed6975347983",
+        "report_file_sha256": "d7405cbaa6d378d8d5026e94eb923ac8ab4ae620b144ea8290c4f7e3a6939884",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "a1c42af27d2e19b05f9afe7b9e51582c3152d826"
+      },
+      {
+        "task_id": "A043",
+        "report_sha256": "723050b679055105557f50a7067636eacf17580aa09cfa71ce8d36ac8f1f1579",
+        "report_file_sha256": "fed8f3a4e3b95f38b85c1c70188b97deb2c393342088efe9ef39742360bab476",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "444c7d2e78b1b15e166fc012c54ad7334e1e5435"
+      },
+      {
+        "task_id": "A044",
+        "report_sha256": "8b5061991b9da7f1028fd49a0104fb08d1f31e2b7b0d3f116aebe8ca4ee844e4",
+        "report_file_sha256": "31f334749a0ab627740e298f81d757ed94d41d3a94d726ad0bd34b3becca6eef",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "eaef940ee6f1536860bf51b253d13a068f7ce9f3"
+      },
+      {
+        "task_id": "A045",
+        "report_sha256": "84935b7b08a2e202cc80ae46066d69198561998be0aa4c5d51a5f79dde5c24c7",
+        "report_file_sha256": "636f691f52ec799d3ab6ee8fdcf694cbc9c94c9304adefc1174263a7ba6e701d",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "26c954bc6d92a73b637eec75e932d14839337c57"
+      },
+      {
+        "task_id": "A046",
+        "report_sha256": "069d1843526b4dba7fcabd7dc06ec91cd6abaac259177129a29f87795ac35471",
+        "report_file_sha256": "317c9ef5878cdb771a15087681242ee11015208a0c75dee88ee170112b57c705",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "4e00f5ac2ea562a2ca456b7c10b75e3475034ed5"
+      },
+      {
+        "task_id": "A047",
+        "report_sha256": "b91e829eb7daf88043ec462d7b1822adaa7398a27e838e41c9baf76486791c59",
+        "report_file_sha256": "6679844197c4cecb37b9d87c291269da609a51e317073d71b9ed44edebc81cfa",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "dd2aacee752a2e32e3c55a0111ede3779309a3d2"
+      },
+      {
+        "task_id": "A048",
+        "report_sha256": "71e77d48882fde05d6abd2c3d81d0bc0f05046569a6936d78226a4a76ab12ba5",
+        "report_file_sha256": "d75025841b05a438122234093d31049a13f0220b677b1885da247928559fa014",
+        "reviewer": "root-coordinator-20261202",
+        "review_source_commit": "4d5d16a87d31c6cbae61b9c50803931091754ad4"
+      },
+      {
+        "task_id": "A049",
+        "report_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+        "report_file_sha256": "66d4342c82729aa376a8cd2c0876b77258f19344f5af5943cbc6320ca91bd030",
+        "reviewer": "review06-comparison-d483",
+        "review_source_commit": "6dfc9c9e50434ee953e0cb16db24cf87f351e70e"
+      },
+      {
+        "task_id": "A050",
+        "report_sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03",
+        "report_file_sha256": "53ce8bbd091db9a0bc359c69cf77d8c140d2b945c98052bbe0a6b4a1f9e3fd73",
+        "reviewer": "root-d483-coordinator",
+        "review_source_commit": "fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6"
+      }
+    ],
+    "integrity_results": {
+      "schema_definitions_checked": 5,
+      "schema_dialect": "Draft 2020-12 with local reference registry and FormatChecker",
+      "validated_documents": "Canonical and frozen state, registry, full and concise handoffs, all fifty current assignment reports.",
+      "accepted_assignments": 50,
+      "accepted_range": "A001-A050",
+      "pending_assignments": 50,
+      "pending_range": "A051-A100",
+      "active_assignments": 0,
+      "current_reports_schema_validated": 50,
+      "current_reports_equal_canonical_snapshots": true,
+      "independent_reviews_bind_current_digests": true,
+      "report_markdown_pairs_match": true,
+      "all_report_digests_sha256": "e41dd10d9644a9bc3c4d857486ccf431e3806b037617bb2b6f37ea231ddd4824",
+      "all_report_digests_encoding": "SHA-256 of compact sorted-key UTF-8 JSON array [{task_id, report_sha256}, ...] ordered A001-A050; each report digest uses the same compact sorted-key JSON encoding.",
+      "frozen_state_byte_equal_to_canonical": true,
+      "frozen_archive_files_byte_equal_to_reachable_commit": true,
+      "full_handoff_regenerated": true,
+      "regeneration_adjustments": [
+        "generated_at necessarily changes on regeneration.",
+        "The clean detached checkout has a .git pointer and no original .pytest_cache directory; every other recorded top-level entry agrees.",
+        "The frozen architecture excerpt and capability matrix predate the milestone-50 documentation update. Both exactly match c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7; current metadata is not substituted into that historical archive."
+      ],
+      "historical_architecture_prefix_sha256": "0e6c22c8b4972e3f93a42e6e340e64081f980963db02a611b4bfbcb165845991",
+      "historical_maturity_canonical_sha256": "c2a5f2d9b0bad09a81badcb08a1e0bbaf50713b9c45839714a185d89d0867108",
+      "full_and_concise_markdown_match_renderer": true,
+      "all_next_wave_criteria_scopes_dependencies_match_registry_and_state": true,
+      "contexts_regenerated_byte_equivalently": 10,
+      "context_sources_complete_without_truncation": true,
+      "context_validation_manifest_matches_actual_bytes": true,
+      "wave5_structured_review_source_bindings_matching_current_files": 19,
+      "wave5_unresolved_structured_source_bindings": 0,
+      "wave5_original_review_source_commit_objects_absent": [
+        "26c954bc6d92a73b637eec75e932d14839337c57",
+        "444c7d2e78b1b15e166fc012c54ad7334e1e5435",
+        "4d5d16a87d31c6cbae61b9c50803931091754ad4",
+        "4e00f5ac2ea562a2ca456b7c10b75e3475034ed5",
+        "6dfc9c9e50434ee953e0cb16db24cf87f351e70e",
+        "a1c42af27d2e19b05f9afe7b9e51582c3152d826",
+        "dd2aacee752a2e32e3c55a0111ede3779309a3d2",
+        "eaef940ee6f1536860bf51b253d13a068f7ce9f3",
+        "f8867cad9daeb101b082d59fc3729f0f0e50eac2",
+        "fc9c9978f73b64a5d82d34e30c84ff31cbf73ae6"
+      ],
+      "canonical_state_unchanged": true,
+      "policy_unchanged": true,
+      "task_dispatches": 0,
+      "new_assignment_acceptances": 0
+    },
+    "temporal_semantics_review": {
+      "reviewer_execution_identity": "/root/transition05_review/context_semantics",
+      "source_commit": "9e32a8106ae47b3f56bf4992156872504aeeffda",
+      "status": "passed",
+      "blocking_contradictions": [],
+      "findings": [
+        "The registered A051-A060 assignments and every embedded prior handoff match the frozen concise context. Shared state/warp ownership is sufficient to start the first component batch; concrete signatures still require owner coordination.",
+        "Actual two-frame 3x2 original fixtures use unbatched CHW FrameRecord-v1 / SyntheticTemporal-LinearSDR-v1, surface ID zero, reset_reason first_frame then null, backward_uv, predicted previous depth and explicit masks. They do not provide camera_cut, motion_valid, transform, device or context fields.",
+        "Current reconstruction replicates image borders; history rejects invalid positive-weight support and ignores zero-weight out-of-bounds neighbors. Point-visibility fixture masks do not establish complete discrete history-footprint validity.",
+        "Initial E=1 linear-SDR fixtures reject exposure 2. Exposure incompatibility must be tested as rejection/reset behavior; this does not require silently enabling deferred HDR support.",
+        "Temporal metrics need fixed oracle masks and reported denominators; method-dependent rejection masks must not hide reconstruction errors."
+      ]
+    },
+    "resource_observation": {
+      "observed_at": "2026-12-02T10:37:49.955139+00:00",
+      "original_clock": {
+        "boot_id": "ed8d93f0-b0b7-4b1d-9455-c2a1b6567e02",
+        "monotonic_seconds": 4291.572965538,
+        "wall_seconds": 1796158816.5614464
+      },
+      "policy": {
+        "agent_timeout_seconds": 1800,
+        "max_attempts_per_task": 2,
+        "max_campaign_api_cost_usd": 0,
+        "max_campaign_compute_seconds": 28800,
+        "max_campaign_gpu_cost_usd": 0,
+        "max_campaign_gpu_seconds": 0,
+        "max_campaign_tasks": 100,
+        "max_campaign_tokens": 200000,
+        "max_campaign_wall_seconds": 86400,
+        "max_command_output_bytes": 65536,
+        "max_concurrent_agents": 3,
+        "schema_version": 1
+      },
+      "remaining_wall_seconds_at_check": 37346.606303453445,
+      "campaign_deadline_utc": "2026-12-02T21:00:16.561446+00:00",
+      "owned_local_ledger_spent": {
+        "api_cost_usd": 0,
+        "compute_seconds": 0,
+        "gpu_cost_usd": 0,
+        "gpu_seconds": 0,
+        "tokens": 0
+      },
+      "owned_local_ledger_reservations": {},
+      "breaches": [],
+      "coverage": "Owned local commands after policy adoption; earlier and external usage is unmeasured"
+    },
+    "environment": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "jsonschema": "4.26.0",
+      "numpy": "2.3.5",
+      "pillow": "13.0.0"
+    },
+    "commands_executed": [
+      {
+        "command": "python3 -B -S -m unittest discover -s .agents/tests -q",
+        "exit_code": 0,
+        "result": "145 tests passed in 8.329 seconds; no skips reported.",
+        "execution_identity": "/root/transition05_review"
+      },
+      {
+        "command": "python3 -B -S scripts/validate_repository.py all",
+        "exit_code": 0,
+        "result": "passed=true; errors=[].",
+        "execution_identity": "/root/transition05_review"
+      },
+      {
+        "command": "python3 -B .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+        "exit_code": 0,
+        "result": "ok=true; issues=[]; revision126; fifty accepted, fifty pending, zero active.",
+        "execution_identity": "/root/transition05_review"
+      },
+      {
+        "command": "python3 -B -",
+        "stdin_description": "Independent inline verifier using jsonschema.Draft202012Validator, referencing.Registry, SHA-256 and Git source retrieval; checks every invariant in integrity_results and records /tmp/repixel_transition05_integrity.json. It invokes build_handoff and build_context in memory and never writes canonical state.",
+        "exit_code": 0,
+        "result": "Five schemas, fifty reports, ten contexts, three frozen source bindings, six frozen archive files and nineteen structured Wave 5 review source-file bindings verified. Historical architecture/maturity and detached-checkout inventory differences resolved exactly.",
+        "execution_identity": "/root/transition05_review"
+      },
+      {
+        "command": "PYTHONPATH=src python3 -B -m unittest discover -s tests -p 'test_synthetic_data.py' -q",
+        "exit_code": 0,
+        "result": "23 tests passed in 0.087 seconds; no skips reported.",
+        "execution_identity": "/root/transition05_review/context_semantics"
+      }
+    ],
+    "limitations": [
+      "This transition verifies existing stored acceptance and next-wave readiness. It performs no neural training, architecture comparison, native/Vulkan execution, hosted-CI query or new assignment implementation. Historical execution claims remain tied to their original source/environment.",
+      "The ten original Wave 5 detached worker review source commit objects are absent from this public-history checkout. All fifty report snapshots match current canonical approvals, all nineteen structured Wave 5 review source-file digests match current files, and frozen handoff files match reachable c660d06; this review does not reconstruct missing local commit objects.",
+      "The full archive intentionally contains a 16384-byte truncated historical ARCHITECTURE excerpt. Required AGENTS.md and concise prior-handoff content in every Wave 6 context are complete and untruncated.",
+      "Manual/external worker and session use is unknown. Zero owned-local counters do not mean zero total usage, and this audit does not reset budgets or extend the original deadline.",
+      "Review identities and human execution attestations are not cryptographically authenticated; byte hashes establish content integrity.",
+      "A preliminary metadata-printing command stopped when it treated a pending null review as a mapping. The final verifier explicitly distinguishes accepted and pending tasks; no source or acceptance condition was changed."
+    ]
+  }
+}
