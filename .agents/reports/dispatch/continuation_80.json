@@ -131,24 +131,53 @@
       "worker_task": "/root/a031",
       "worktree": "worktrees/a031",
       "base_commit": "6046079347cd21fc79e701ddde2cd0987f2ba6ac",
-      "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call after independent A033 helper acceptance"
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call after independent A033 helper acceptance",
+      "worker_commit": "f68c49515945a8cd4910aca54ca9434ee5f0ba32"
     },
     {
       "assignment": "A036",
       "worker_task": "/root/a036",
       "worktree": "worktrees/a036",
       "base_commit": "fbaefc77b4ac9f80085f86ab81d0b13b9d588c38",
-      "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call after independent A035 metric acceptance"
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call after independent A035 metric acceptance",
+      "worker_commit": "b554b27be16487b8a9d3f8d15241bfcd5c00a79c"
     },
     {
       "assignment": "A032",
       "worker_task": "/root/a032",
       "worktree": "worktrees/a032",
       "base_commit": "64783370d045cb4e442529f833bfd352c7396d7b",
+      "status": "accepted",
+      "evidence": "Actual collaboration.spawn_agent call after independent A034 acceptance, consuming accepted A033 reconstruction API",
+      "worker_commit": "46c6294a30b1976b365db94112897f064b4957b8"
+    },
+    {
+      "assignment": "A037",
+      "worker_task": "/root/a037",
+      "worktree": "worktrees/a037",
+      "base_commit": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40",
       "status": "dispatched",
-      "evidence": "Actual collaboration.spawn_agent call after independent A034 acceptance, consuming accepted A033 reconstruction API"
+      "evidence": "Actual collaboration.spawn_agent call after independently accepted Plain24-R implementation; residual dependency integration will be recorded separately",
+      "dependency_base_history": [
+        {
+          "base_commit": "36c24a100042200a3d0afd946082f760d9b5295b",
+          "reason": "Original assignment allocation and actual worker spawn"
+        },
+        {
+          "base_commit": "5db536a7bc28fd2596c5c94e4ddb22a207ab4a40",
+          "reason": "Coordinator advanced detached base to independently accepted A032 before any authored commit; A037 owned files preserved"
+        }
+      ]
+    },
+    {
+      "assignment": "A038",
+      "worker_task": "/root/a038",
+      "worktree": "worktrees/a038",
+      "base_commit": "f0fd8e121e0d473e8d8fa88542fbe364dfd512db",
+      "status": "dispatched",
+      "evidence": "Actual collaboration.spawn_agent call after both selected spatial models received independent acceptance"
     }
   ],
   "counts_are_not_acceptance": true

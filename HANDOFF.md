@@ -2,9 +2,9 @@
 
 ## Current work
 
-The owner requested eighty distinct workers to complete A021–A100 after the original twenty accepted assignments. This continuation is active. **A001–A030 and A033–A035 are independently accepted; A031, A032 and A036 are running under the approved Wave 3 transition.** Read canonical state for subsequent progress. The previous twenty-assignment pause is historical and remains preserved in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md).
+The owner requested eighty distinct workers to complete A021–A100 after the original twenty accepted assignments. This continuation is active. **A001–A036 are independently accepted; A037 and A038 are running under the approved Wave 3 transition.** Read canonical state for subsequent progress. The previous twenty-assignment pause is historical and remains preserved in the [Wave 2 closeout](.agents/reports/handoffs/wave_02_closeout.md).
 
-The current implementation includes source and split validation, original synthetic fixtures, exact paired degradation, aligned tensor loading, bounded real CPU optimizer updates, atomic pickle-free checkpoint recovery, and immutable local experiment history. Exact deterministic CPU resumption is tested. These capabilities establish data/training plumbing, not useful reconstruction quality, a complete RePixel neural model, GPU inference, or game integration.
+The current implementation includes source and split validation, original synthetic fixtures, exact paired degradation, aligned tensor loading, bounded real CPU optimizer updates, atomic pickle-free checkpoint recovery, and immutable local experiment history. Exact deterministic CPU resumption is tested. The selected Plain24-R and Res16x3-R architectures are also independently accepted at native 2x/4x. These capabilities establish numerical behavior and data/training plumbing; useful reconstruction quality, GPU inference and game integration remain unestablished.
 
 ## Inspect before continuing
 

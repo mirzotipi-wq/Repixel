@@ -242,6 +242,100 @@
           ]
         }
       ]
+    },
+    {
+      "head_sha": "d9ef60a009662b04d99e454f8704181327698265",
+      "workflow_run_id": 46785808741,
+      "url": "https://github.com/mirzotipi-wq/Repixel/actions/runs/46785808741",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143135307315,
+          "name": "optional-neural-cpu",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "413 passed, 1 skipped, 1208 subtests passed in 19.62s"
+          ],
+          "skip_reasons": [
+            "SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable"
+          ]
+        },
+        {
+          "id": 143135307659,
+          "name": "governance",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "Ran 145 tests in 6.805s"
+          ],
+          "skip_reasons": []
+        },
+        {
+          "id": 143135307822,
+          "name": "reference-and-lint",
+          "conclusion": "success",
+          "skipped_steps": [],
+          "summary_lines": [
+            "362 passed, 52 skipped, 1034 subtests passed in 10.94s",
+            "125 files already formatted"
+          ],
+          "skip_reasons": [
+            "SKIPPED [1] tests/test_baselines.py:426: optional CPU Torch comparison unavailable",
+            "SKIPPED [1] tests/test_checkpoint.py:466: optional CPU Torch not installed",
+            "SKIPPED [1] tests/test_checkpoint.py:502: optional CPU Torch not installed",
+            "SKIPPED [1] tests/test_checkpoint.py:480: optional CPU Torch not installed",
+            "SKIPPED [1] tests/test_dataset_loader.py:455: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:492: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:351: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:420: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:334: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:376: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:309: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:406: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:528: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_dataset_loader.py:437: optional PyTorch unavailable",
+            "SKIPPED [1] tests/test_foundation_integration.py:167: Optional JSON Schema validator unavailable",
+            "SKIPPED [1] tests/test_reproducibility.py:257: optional CPU PyTorch/NumPy is unavailable",
+            "SKIPPED [1] tests/test_reproducibility.py:263: optional CPU PyTorch/NumPy is unavailable",
+            "SKIPPED [1] tests/test_tracking.py:468: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:239: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:368: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:300: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:276: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:337: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:312: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:350: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:268: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:183: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:422: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:380: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:400: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:212: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:255: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_engine.py:231: optional CPU PyTorch is unavailable",
+            "SKIPPED [1] tests/test_training_integration.py:742: P0 requires Linux and optional NumPy/CPU PyTorch",
+            "SKIPPED [1] tests/test_upsampling.py:168: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:202: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:299: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:248: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:139: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:230: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:157: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:99: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:331: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:376: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:284: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:265: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:210: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:85: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:148: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:112: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:347: optional PyTorch is absent; CPU neural checks unavailable",
+            "SKIPPED [1] tests/test_upsampling.py:312: optional PyTorch is absent; CPU neural checks unavailable"
+          ]
+        }
+      ]
     }
   ]
 }

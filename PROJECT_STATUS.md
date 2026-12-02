@@ -2,14 +2,14 @@
 
 ## Active continuation
 
-**33/100 assignments accepted.** Sixteen distinct continuation workers have been dispatched; thirteen are independently accepted. A033–A035 provide tested reconstruction layers, interpolation baselines and explicit spatial metrics. A031, A032 and A036 are implementing the selected CNN, residual network and optional perceptual adapter. A021–A030 provide the accepted original-data/CPU-training/checkpoint/lineage workflow, including independently reproduced frozen P0 results. The complete Wave 3 handoff and next-wave contexts have independent transition approval. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion and independent acceptance remain different records.
+**36/100 assignments accepted.** Eighteen distinct continuation workers have been dispatched; sixteen are independently accepted. A031–A036 now provide both selected CPU spatial models, reconstruction layers, interpolation baselines, explicit PSNR/SSIM and a gated optional perceptual adapter. A037 and A038 are connecting genuine bounded spatial training, checkpoint recovery and image inference. A021–A030 provide the accepted original-data/CPU-training/checkpoint/lineage workflow and independently reproduced frozen P0 results. The complete Wave 3 handoff and next-wave contexts have independent transition approval. Canonical state is authoritative for subsequent progress; registration, dispatch, authored completion and independent acceptance remain different records.
 
 | Wave | State at this checkpoint | Scope |
 | --- | --- | --- |
 | 1: A001–A010 | Accepted, transition reviewed | Engineering foundation and governance |
 | 2: A011–A020 | Accepted, transition reviewed | Numerical, architecture, temporal and provenance research |
 | 3: A021–A030 | Ten accepted; transition independently approved | Data, CPU training, recovery and evidence |
-| 4: A031–A040 | Three accepted, three running | Spatial models, interpolation and evaluation |
+| 4: A031–A040 | Six accepted, two running | Spatial models, interpolation and evaluation |
 | 5–10: A041–A100 | Pending | Advanced/temporal models, runtime, renderer/SDK, robustness and final audits |
 
 ## Current capability
@@ -20,7 +20,7 @@ The training engine performs real CPU FP32 MSE updates with accumulation, cooper
 
 The spatial primitives now implement the frozen zero-initialized reconstruction head, exact pixel-shuffle channel phases, three classical interpolation modes and explicit PSNR/SSIM contracts. Independent focused runs passed 20 helper tests / 132 subtests, 18 baseline tests / 199 subtests and 30 metric tests / 94 subtests. Reports and source-bound coordinator reviews preserve each actual command and numerical limitation; these are focused component results, with integrated wave validation still to come.
 
-These are experimental CPU data/training capabilities. No complete learned RePixel architecture or useful-quality trained model, temporal reconstruction backend, Vulkan inference engine, renderer, or game integration is accepted yet. Analytic motion fixtures are not a temporal reconstruction implementation. Existing C/C++ code still validates buffer layouts rather than processing pixels.
+These are experimental CPU data/training capabilities. The two fixed model architectures are accepted, while a useful-quality trained model, temporal reconstruction backend, Vulkan inference engine, renderer, and game integration remain unestablished. Analytic motion fixtures are not a temporal reconstruction implementation. Existing C/C++ code still validates buffer layouts rather than processing pixels.
 
 ## Verification and evidence
 
@@ -38,6 +38,8 @@ The thirty-assignment local integrated source passed 340 tests and 753 subtests,
 | `.agents/reports/audits/continuation-publications.json` | Exact worker-file mappings to accessible GitHub source checkpoints |
 
 The [corrected thirty-assignment checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/b90ca21ae39b00c341839b1c46205a81fe073663) also passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46782098513): **345 CPU-neural tests and 783 subtests**, with only the optional JSON Schema validator skipped; 145 standard-library governance tests and all lint/format checks passed. This includes the five report-correction regressions. The source-bound receipt distinguishes this result from earlier checkpoints.
+
+The [spatial-primitives checkpoint](https://github.com/mirzotipi-wq/Repixel/commit/d9ef60a009662b04d99e454f8704181327698265) passed [Ubuntu CI](https://github.com/mirzotipi-wq/Repixel/actions/runs/46785808741): **413 CPU-neural tests and 1,208 subtests**, with only optional JSON Schema validation skipped; 145 governance tests and all lint/format checks passed. That source includes A033–A035, before the subsequently accepted model/perceptual components. Their focused independent results remain separately bound in the coordinator reviews.
 
 ## Current gate and limits
 

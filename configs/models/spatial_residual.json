@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "architecture": "Res16x3-R",
+  "protocol": "ReplicateResidual-SDR-v1",
+  "scale": 2,
+  "parameter_count": 16108,
+  "settings": {
+    "input_channels": 3,
+    "output_channels": 3,
+    "feature_channels": 16,
+    "stem": {
+      "in_channels": 3,
+      "out_channels": 16,
+      "activation": null
+    },
+    "block_count": 3,
+    "residual_scaling": 0.1,
+    "block": {
+      "convolutions": 2,
+      "activation": "relu",
+      "activation_after_convolution": 1,
+      "post_add_activation": null,
+      "shared_weights": false
+    },
+    "convolution": {
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1,
+      "padding_mode": "replicate",
+      "dilation": 1,
+      "groups": 1,
+      "bias": true
+    },
+    "initialization": {
+      "non_head_weights": "normal(0,sqrt(2/(9*Cin)))",
+      "non_head_bias": 0.0,
+      "head_weights": 0.0,
+      "head_bias": 0.0
+    },
+    "reconstruction": {
+      "head_channels": 12,
+      "pixel_shuffle_scale": 2,
+      "pixel_shuffle_stages": 1,
+      "baseline": "bilinear_half_pixel_edge_clamp",
+      "align_corners": false,
+      "antialias": false,
+      "baseline_additions": 1
+    },
+    "input": {
+      "layout": "NCHW",
+      "dtype": "float32",
+      "color_profile": "linear_srgb_d65_sdr_v1",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "exposure": 1.0
+    },
+    "output_clamp": false,
+    "normalization": null,
+    "dropout": false
+  }
+}

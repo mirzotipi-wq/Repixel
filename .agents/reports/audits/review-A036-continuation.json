@@ -1,0 +1,21 @@
+{
+  "reviewer": "root-coordinator",
+  "status": "approved",
+  "tests_passed": true,
+  "report_sha256": "ba3b06cfdb6ac587def2a7f1ad1cedd2d037001bec4e2f4d97c4282e71016a1b",
+  "source_commit": "b554b27be16487b8a9d3f8d15241bfcd5c00a79c",
+  "evidence": [
+    "Read the complete optional adapter, original fixtures and protocol. Confirmed import-safe unavailable behavior, explicit A035 contracts, linear-to-encoded-sRGB and [-1,1] conversion, explicit overshoot rejection or recorded clipping, and no hidden resize.",
+    "Independent final focused run passed 20 tests and 39 subtests in 7.24 seconds, with no skips. Final runtime and tests match the reviewed SHA256 values exactly.",
+    "No actual pretrained artifact is enabled: the source-controlled approved-manifest digest allowlist is empty and cannot be overridden by a caller approval field. Real LPIPS remains unavailable/null. Original sentinel provider tests are explicitly adapter-plumbing evidence only.",
+    "Checked bounded same-byte weight hash/decode, no-pickle NPY/NPZ validation, malformed header/shape/key/size tests, runtime/source bindings, explicit no-download flags, CPU construction and RNG preservation. Invalid provider outputs remain null.",
+    "Independent Decimal normalization fixtures and shared contract/crop/full-input validation pass. Complete report schema, all 23 arrays, exact Markdown and registered five-file scope checked before integration."
+  ],
+  "limitations": [
+    "No real LPIPS provider, pretrained artifact or real-provider reference score was executed. The original 0.375 sentinel is not a perceptual measurement.",
+    "Future activation requires independently reviewed exact assets, source/runtime/conversion provenance, register and allowlist changes, and actual provider numerical checks. Current availability is intentionally false.",
+    "Only declared linear SDR inputs, CPU FP32, limited image geometry and at most four CPU threads are supported. A non-FP32 global default returns unavailable without changing globals.",
+    "Private A035 _prepare dependency requires joint review when that internal contract changes. Per-call sizes are bounded, but this adapter alone imposes no hard wall timeout.",
+    "No quality, human preference, speed, memory benchmark, training, GPU, S1 promotion or production claim is established; hashes provide integrity rather than authentication."
+  ]
+}

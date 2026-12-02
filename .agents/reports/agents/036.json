@@ -1,0 +1,254 @@
+{
+  "agent_id": "036",
+  "specialization": "Optional perceptual metrics with explicit availability and provenance",
+  "objective": "Implement the A036 optional licensed perceptual-evaluation adapter within its exact scope, with no implicit weight downloads and honest unavailable reporting under the current blocked external-asset policy.",
+  "initial_repository_state": {
+    "base_commit": "fbaefc77b4ac9f80085f86ab81d0b13b9d588c38",
+    "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a036",
+    "mode": "detached",
+    "working_tree": "clean on initial inspection",
+    "accepted_dependencies": "A033 and A035 accepted at dispatch; A031/A034 remain separate workers. A036 does not alter their files."
+  },
+  "context_received": [
+    "Complete AGENTS.md, PROJECT_STATUS.md, HANDOFF.md and latest Wave 3 closeout; full A036 context including its complete embedded concise handoff.",
+    {
+      "path": ".agents/reports/contexts/A036.json",
+      "sha256": "3490e127eb5322b25a61a2e31827629f410a5c1992d788c28338df56f4ecafd1",
+      "complete_read": true
+    },
+    {
+      "path": ".agents/reports/waves/03_audit.json",
+      "sha256": "6d1d004c0092485e64ce98ea1a1df62d7415090cf217af82b0df1d485b63f3cd",
+      "decision": "approved bounded Wave 4 continuation; external weights/datasets remain blocked"
+    },
+    "Exact A036 registry objective, dependencies, five scoped paths and both acceptance criteria.",
+    {
+      "path": "src/repixel/evaluation/spatial_metrics.py",
+      "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d",
+      "contract": "required ImageContract, CHW little-endian FP32 linear SDR RGB, reference 0..1, finite unclipped predictions"
+    },
+    {
+      "path": "evaluation/spatial_protocol.md",
+      "sha256": "99dd259c51ca92c14a9ef7dd19807b7f4960310acd2e630f37ed9c93cec0c09c"
+    },
+    {
+      "path": "research/license_register.json",
+      "sha256": "a928de76ebe95532073af998a25f01076562eae09206836489a531dfeabcb3f7",
+      "acquisitions": [],
+      "decision": "no approved external pretrained artifact"
+    },
+    "Relevant research/references/cnn_residual.json, research/references/spatial_sampling.json, original synthetic fixture provenance, architecture/experiment policy and dependency inventory boundaries.",
+    "Coordinator feedback: keep approval tied to the repository allowlist rather than caller assertions; explicit non-FP32-default unavailability is acceptable; keep original test doubles separate from real metric evidence."
+  ],
+  "problems_investigated": [
+    "LPIPS has independent calibration and backbone weight-loading controls; setting only pretrained=False could still download a backbone.",
+    "The accepted spatial domain is linear SDR with unclipped predictions, whereas the chosen provider protocol uses encoded RGB normalized to [-1,1].",
+    "Package presence and permissive software notices do not approve an exact pretrained artifact, source training data, or a converted model bundle.",
+    "Optional imports, safe bounded array decoding, strict complete state loading, runtime/source identity, JSON-null missing measurements and honest provider-double evidence."
+  ],
+  "research_conducted": [
+    {
+      "source": "https://github.com/richzhang/PerceptualSimilarity/blob/master/lpips/lpips.py",
+      "inspected_on": "2026-12-02",
+      "finding": "Separate pretrained and pnet_rand flags; LPIPS v0.1 scaling, normalize argument, AlexNet selection and scalar output. Read only; no code or weights incorporated."
+    },
+    {
+      "source": "https://github.com/richzhang/PerceptualSimilarity/blob/master/lpips/pretrained_networks.py",
+      "finding": "AlexNet wrapper passes pretrained to torchvision; feature state shapes and slicing inspected. Read only."
+    },
+    {
+      "source": "https://docs.pytorch.org/vision/stable/_modules/torchvision/models/alexnet.html",
+      "finding": "Official documentation labeled torchvision 0.29: state retrieval guarded by weights is not None. No runtime package installed."
+    },
+    {
+      "source": "https://github.com/pytorch/vision/blob/main/torchvision/models/_utils.py",
+      "finding": "Legacy pretrained=False maps to weights=None; actual future runtime source hashes must match independent review."
+    },
+    {
+      "source": "https://pypi.org/project/lpips/0.1.4/",
+      "finding": "Package version, RGB [-1,1] convention and lower-is-more-similar interpretation; no score transferred."
+    },
+    {
+      "source": "https://github.com/richzhang/PerceptualSimilarity/blob/master/lpips/__init__.py",
+      "finding": "Author image utilities consume ordinary encoded image samples; linear-to-sRGB conversion is explicitly a RePixel protocol choice."
+    },
+    {
+      "source": "https://www.w3.org/TR/2026/CRD-css-color-4-20261201/#color-conversion-code",
+      "finding": "Piecewise sRGB transfer mathematics independently expressed; no W3C sample code copied."
+    },
+    {
+      "sources": [
+        "https://github.com/richzhang/PerceptualSimilarity/blob/master/LICENSE",
+        "https://github.com/pytorch/vision/blob/main/LICENSE"
+      ],
+      "finding": "Observed BSD two-clause LPIPS software terms and BSD three-clause torchvision software terms; no exact checkpoint rights inferred or acquisition authorized."
+    }
+  ],
+  "decisions": [
+    "Implement LocalLPIPSWeights(path, provenance), perceptual_availability(weights=None), and measure_lpips with explicit A035 contracts, crop_border and overshoot policy.",
+    "Target only LPIPS metric v0.1, lpips package 0.1.4 and AlexNet learned calibration; no silent provider, model, version, or weight substitution.",
+    "Enforce an empty source-controlled approved-manifest SHA256 allowlist derived from the inspected repository license register. Caller approval fields cannot activate real weights.",
+    "Use complete local uncompressed NPZ state, exact bytes/hash, strict names/shapes/load, runtime/source bindings and no pickle. No acquisition or dependency installation.",
+    "Use A035 private _prepare lazily with documented coupling and shared-contract tests; do not change its accepted source.",
+    "Default overshoot rejects with unavailable/null; explicit clip is separately recorded. Apply linear-sRGB transfer then 2*x-1, no resize/quantization, provider normalize=False.",
+    "Bound input to 65536 pixels and 512 per axis, retained dimensions at least 32, weights 16 MiB, CPU threads at most four; CPU only. Non-FP32 global default returns unavailable before construction without mutation."
+  ],
+  "alternatives_considered": [
+    "Rejected ordinary lpips.LPIPS(net=\"alex\") because it can select/download backbone weights and implicitly select calibration assets.",
+    "Rejected randomly initialized LPIPS, Euclidean surrogate or another invented perceptual score as an available real metric.",
+    "Rejected raw linear input, silent clipping, 8-bit conversion and automatic classification resizing because they would hide incompatible measurement settings.",
+    "Rejected pickle checkpoint loading and caller-only approval as insufficient for the current artifact provenance boundary."
+  ],
+  "files_created": [
+    "src/repixel/evaluation/perceptual.py",
+    "tests/test_perceptual_metrics.py",
+    "evaluation/perceptual_protocol.md",
+    ".agents/reports/agents/036.json",
+    ".agents/reports/agents/036.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "Standard-library-only import/readiness path; dependency versions observed through importlib.metadata without importing optional providers.",
+    "JSON-safe result contains available/status/reason/value plus metric, protocol, dependencies, missing_dependencies, weights, contracts, preprocessing and observations. Missing measurement stays null.",
+    "Provenance copied as bounded canonical JSON with full artifact/source/license/attribution/review fields; digest must be in the repository allowlist before provider use. Exact dependency versions and four installed-source hashes are checked.",
+    "Local file reader rejects URL/final symlink/FIFO/nonregular or oversized files. One verified byte snapshot is decoded with no reopening. NPZ forbids compressed/duplicate/unknown members; NPY-v1 headers verify exact keys/shapes/dtypes/byte lengths before array allocation.",
+    "Construction uses pretrained=False and pnet_rand=True, CPU device context and CPU RNG restore; complete state loads strictly and is reread to detect conflicting aliases. Evaluation mode, FP32 placement and disabled gradients are explicit.",
+    "Float64 transfer/affine arithmetic on stored FP32 values produces contiguous CPU FP32 NCHW tensors. Complete input validation precedes symmetric crop. Requested vs actual transformations and clipping counts remain distinct.",
+    "Original one-element dummy provider returns constant sentinel 0.375 only for call/result plumbing; tests temporarily patch the approval and source-check boundaries and dummy state shape. This is not an LPIPS score or pretrained-model execution."
+  ],
+  "reasoning": "The scoped deliverable can satisfy availability, preprocessing and provenance acceptance without violating the current external-asset prohibition. Fail-closed repository approval, strict local state construction and explicit color/range metadata provide an auditable future integration boundary. Current real measurements remain unavailable; source inspection and original test doubles cannot establish perceptual validity.",
+  "commands_executed": [
+    {
+      "command": "git status --short; git rev-parse HEAD",
+      "outcome": "Initial tree clean; base fbaefc77b4ac9f80085f86ab81d0b13b9d588c38"
+    },
+    {
+      "command": "cat AGENTS.md",
+      "outcome": "Required contracts and current blocked external-asset scope inspected. Initial combined output was truncated; complete A036 and relevant omitted policy/source projections were reread.",
+      "additional_context_reads": "Full A036 JSON was pretty-printed without truncation; status/handoff, registry, Wave 3 approval, A035 source/protocol, license policy and relevant manifest projections were read separately."
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/evaluation/perceptual.py tests/test_perceptual_metrics.py",
+      "outcome": "Two scoped Python files formatted."
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_perceptual_metrics.py",
+      "outcome": "Initial run 20 tests and 39 subtests passed in 3.41s; final formatted/refined source run 20 tests and 39 subtests passed in 6.54s; exit 0, no skips."
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/evaluation/perceptual.py tests/test_perceptual_metrics.py",
+      "outcome": "Passed on final source."
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/evaluation/perceptual.py tests/test_perceptual_metrics.py",
+      "outcome": "Passed; two files already formatted."
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python - <<'PY'\nimport json\nfrom repixel.evaluation.perceptual import perceptual_availability\nprint(json.dumps(perceptual_availability(), indent=2, allow_nan=False))\nPY",
+      "outcome": "Actual unavailable record: approved_weights_missing, value null, missing torchvision/lpips/tqdm; NumPy 2.3.5, CPU Torch 2.15.0+cpu, SciPy 1.17.0 observed."
+    },
+    {
+      "command": "sha256sum research/license_register.json .agents/reports/contexts/A036.json .agents/reports/waves/03_audit.json src/repixel/evaluation/spatial_metrics.py evaluation/spatial_protocol.md",
+      "outcome": "Input identities recorded in context_received."
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python - <<'PY'\nimport json\nfrom pathlib import Path\nfrom jsonschema import Draft202012Validator\nschema=json.loads(Path('.agents/schemas/report.schema.json').read_text())\nreport=json.loads(Path('.agents/reports/agents/036.json').read_text())\nDraft202012Validator.check_schema(schema)\nDraft202012Validator(schema).validate(report)\narrays=[name for name, rule in schema['properties'].items() if rule.get('type')=='array']\nassert len(report)==30 and len(arrays)==23\nassert all(isinstance(report[name],list) for name in arrays)\nprint('PASS: full report schema; 30 fields; all 23 schema array fields are lists')\nPY",
+      "outcome": "Passed: full report.schema.json; 30 fields; all 23 schema arrays are lists."
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/report_assignment.py .agents/reports/agents/036.json",
+      "outcome": "Passed; readable counterpart generated from JSON."
+    },
+    {
+      "command": "git diff --check",
+      "outcome": "Passed; no tracked whitespace defect."
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python scripts/validate_scope.py A036 fbaefc77b4ac9f80085f86ab81d0b13b9d588c38 HEAD",
+      "outcome": "Passed after scoped commit: exactly the five registered A036 files changed, scope_violations=[], passed=true. Final amended HEAD is rechecked in the coordinator handoff."
+    }
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "Actual optional providers lpips/torchvision/tqdm and any approved pretrained weights are absent. This is reported as unavailable, not repaired through acquisition.",
+    "External AnyIO pytest plugin emits one PytestRemovedIn10Warning; tests still pass without skips. This unrelated installed-plugin warning is outside the assigned scope."
+  ],
+  "failed_approaches": [
+    "Raw GitHub source URLs and version-specific torchvision v0.29.0 URL opens returned DisabledError; official GitHub HTML/current official source pages were inspected instead. This is source research only, not an acquired package revision.",
+    "Combined early context output exceeded the display budget; full A036 context and relevant omitted source/license policy projections were reread in smaller calls. No omitted A036 context was assumed."
+  ],
+  "limitations": [
+    "No real LPIPS provider or pretrained artifact was executed. The current empty allowlist means real LPIPS remains unavailable even if a caller supplies a structurally valid approved-looking manifest.",
+    "No real-provider numerical reference equivalence, useful visual quality, perceptual validity, human preference, speed, memory benchmark, training, S1 result or GPU evidence is claimed.",
+    "Activation needs independently reviewed exact artifacts and conversion mapping, repository register and allowlist changes, exact runtime/source bindings and real-provider reference checks; this assignment neither authorizes nor performs them.",
+    "Private A035 _prepare coupling requires joint review if that helper changes. Only the existing linear-SDR ImageContract is accepted.",
+    "Non-FP32 default dtype rejects before construction; the adapter does not mutate it. CPU thread limit, bounded image sizes, minimum retained geometry and no resizing restrict coverage.",
+    "Per-call data/resource limits are finite but not a hard wall timeout; callers supervise duration and number of invocations. Hashes establish integrity, not authenticity or trustworthy installed packages.",
+    "Test doubles and synthetic arrays establish plumbing only. The 0.375 sentinel has no perceptual meaning and must never appear as a measured LPIPS result."
+  ],
+  "next_tasks": [
+    "Coordinator independently bind and accept the final scoped report/commit, integrate to main, and own any publication/state changes.",
+    "A039 may include the JSON-safe real unavailable record; it must not aggregate the test-double sentinel or compare incompatible crop, color, overshoot, runtime or weight settings."
+  ],
+  "handoff_instructions": [
+    "Public module: repixel.evaluation.perceptual. LocalLPIPSWeights(path, provenance); perceptual_availability(*, weights=None); measure_lpips(reference,prediction,*,reference_contract,prediction_contract,weights=None,crop_border=0,overshoot=\"reject\").",
+    "Read evaluation/perceptual_protocol.md for record layout, strict local container, future provenance declaration, explicit transfer/crop/overshoot policy and empty repository approval gate.",
+    "Current real availability: available=false/status=unavailable/reason=approved_weights_missing/value=null; missing_dependencies=[torchvision,lpips,tqdm]. All provider fixture evidence is explicitly original dummy evidence.",
+    "No shared files, state, branch, dependency pins, external assets or campaign policy changed. Only the five registered A036 paths are authored. Coordinator owns review/integration/publication."
+  ],
+  "next_acceptance_criteria": [
+    "Independently confirm final file hashes, focused tests, lint/format, full report schema and five-file A036 scope before integration.",
+    "Preserve unavailable/null real metric reporting and the original-fixture boundary; any future real artifact activation requires separate approved provenance and runtime evidence."
+  ],
+  "commit_references": [
+    {
+      "kind": "base",
+      "sha": "fbaefc77b4ac9f80085f86ab81d0b13b9d588c38",
+      "note": "Detached assigned base; coordinator records final integration SHA separately to avoid report self-reference."
+    }
+  ],
+  "completion_evidence": [
+    "Final author focused suite passed 20 tests and 39 subtests with no skips; Ruff check and format --check passed.",
+    "Actual standard-library availability observation reports real metric unavailable with null value and explicit missing packages/weights.",
+    "Original tests cover scalar Decimal conversion oracle, required shared image contracts, crop and clipping counts, source/runtime integrity, malicious container headers, repository approval rejection, CPU-only construction, dtype rejection, RNG preservation, strict state loading and provider failures.",
+    "Root coordinator independently reviewed final source/tests and reported 20 tests and 39 subtests passed in 7.24s with no skips; root owns source-bound acceptance record. That independent test run is distinct from author runs.",
+    "Complete 30-field report and all 23 array fields passed the full local schema; generated Markdown and postcommit five-file scope gate passed. Final local commit SHA is supplied separately."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent",
+  "tools_used": [
+    "Shell/read-only Git, rg, bounded Python 3.12 subprocesses, NumPy 2.3.5, CPU Torch 2.15.0+cpu, pytest 9.2.0, Ruff 0.17.6, jsonschema 4.26.0, web source inspection and coordinator messaging. No GPU, external assets, model downloads, dependency install, training or full-suite execution."
+  ],
+  "tests_executed": [
+    {
+      "suite": "tests/test_perceptual_metrics.py",
+      "environment": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src; existing /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python",
+      "kind": "focused original-fixture and provider-double adapter tests; no real LPIPS metric"
+    }
+  ],
+  "test_results": [
+    {
+      "run": "initial author",
+      "passed": 20,
+      "subtests_passed": 39,
+      "skipped": 0,
+      "seconds": 3.41,
+      "exit_code": 0
+    },
+    {
+      "run": "final author source",
+      "passed": 20,
+      "subtests_passed": 39,
+      "skipped": 0,
+      "seconds": 6.54,
+      "exit_code": 0
+    },
+    "Final Ruff check and format --check passed. One unrelated AnyIO pytest deprecation warning; no source test failure.",
+    "Full local report.schema.json validated with Draft202012Validator; exactly 30 fields and all 23 schema array fields verified as lists. Markdown generated by scripts/report_assignment.py.",
+    "Postcommit validate_scope.py A036 BASE HEAD passed: five registered files, no violations."
+  ],
+  "technical_debt": [
+    "Private A035 validator coupling and unexecuted real-provider path remain explicit. No approved pretrained bundle or provider installation is available; activation and representative perceptual validation are future separately reviewed work."
+  ]
+}

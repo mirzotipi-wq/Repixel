@@ -333,6 +333,86 @@
           "blob_sha": "aba4526a1898bca3819b153c690570d1bb337bb8"
         }
       ]
+    },
+    {
+      "assignment": "A033",
+      "local_worker_commit": "d7dd1dff5977e2ebdbea138c348e8bad884de98a",
+      "public_source_checkpoint": "d9ef60a009662b04d99e454f8704181327698265",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/models/spatial/upsampling.py",
+          "blob_sha": "30a2596e2ad321ad7eec3dd2869abf7c21f12a31"
+        },
+        {
+          "path": "tests/test_upsampling.py",
+          "blob_sha": "24d2a70f89f3bd595e03549a7934aa9acc542016"
+        },
+        {
+          "path": ".agents/reports/agents/033.json",
+          "blob_sha": "6aa7fd15bb5a268a92ebf194432ef7b187830d7b"
+        },
+        {
+          "path": ".agents/reports/agents/033.md",
+          "blob_sha": "1401888ea73bf2b9ddc7641d50a57294ab96f858"
+        }
+      ]
+    },
+    {
+      "assignment": "A034",
+      "local_worker_commit": "1c08122e07247f0eb488bacb4312a4b443fe18f1",
+      "public_source_checkpoint": "d9ef60a009662b04d99e454f8704181327698265",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/baselines.py",
+          "blob_sha": "6b2c18a865b2a8cf8a03c0eca775da9c54dba963"
+        },
+        {
+          "path": "tests/test_baselines.py",
+          "blob_sha": "26fb75022cfec71f2f8630cc16169a8c85a2a49d"
+        },
+        {
+          "path": "evaluation/baselines.md",
+          "blob_sha": "9ab753839427d3e1215bbcfbfaa1c5a2790893d1"
+        },
+        {
+          "path": ".agents/reports/agents/034.json",
+          "blob_sha": "ef23b7ccccc94c87a98404598111eee941e0adad"
+        },
+        {
+          "path": ".agents/reports/agents/034.md",
+          "blob_sha": "5f38f06b664c1c84e108a681358a3426425dd922"
+        }
+      ]
+    },
+    {
+      "assignment": "A035",
+      "local_worker_commit": "5fc83b016bb2337ae657160ddf449b4fbdfb9d91",
+      "public_source_checkpoint": "d9ef60a009662b04d99e454f8704181327698265",
+      "all_worker_file_blobs_verified_equal": true,
+      "files": [
+        {
+          "path": "src/repixel/evaluation/spatial_metrics.py",
+          "blob_sha": "852182a4b22c8bac0f896be525fd2864a9222304"
+        },
+        {
+          "path": "tests/test_spatial_metrics.py",
+          "blob_sha": "3d1600b0b0b7cf11511a2fc3b7f9af7fd5869fa8"
+        },
+        {
+          "path": "evaluation/spatial_protocol.md",
+          "blob_sha": "8afcff9de51dc9af3e2920eb44d7b93a40a2459c"
+        },
+        {
+          "path": ".agents/reports/agents/035.json",
+          "blob_sha": "23eb5f315b58db0b70c7ab90550a730858b2bdba"
+        },
+        {
+          "path": ".agents/reports/agents/035.md",
+          "blob_sha": "86a6d563b789a3343f468c06c4bd3e4521343af6"
+        }
+      ]
     }
   ]
 }

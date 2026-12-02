@@ -1,0 +1,195 @@
+{
+  "agent_id": "032",
+  "specialization": "Residual network engineer",
+  "objective": "Implement and verify the frozen Res16x3-R native 2x/4x residual feature model and complete strict configuration for ReplicateResidual-SDR-v1.",
+  "initial_repository_state": {
+    "base_commit": "64783370d045cb4e442529f833bfd352c7396d7b",
+    "worktree": "/workspace/scratch/6182f1039fa3/worktrees/a032",
+    "mode": "detached",
+    "working_tree_at_start": "clean",
+    "accepted_dependency": "A033 shared upsampling operators existed at dispatch; no residual model, model config or residual tests existed.",
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu",
+      "numpy": "2.3.5",
+      "pytest": "9.2.0",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "system_python": "3.12.16 without Torch"
+    }
+  },
+  "context_received": [
+    "AGENTS.md, PROJECT_STATUS.md and HANDOFF.md were read; detached scoped work and independent coordinator acceptance are required.",
+    "The complete A032 agent and task definitions in .agents/config/agent_registry.yaml and approved .agents/reports/contexts/A032.json were read. The embedded complete Wave 3 concise handoff matched its source text and SHA256 exactly.",
+    "Wave 3 concise context, linked full archive integrity and the approved .agents/reports/waves/03_audit.json transition were checked. The full archive SHA256 is 1d192a5adb24e94d9ecde128b2c5bce426342a28de38e94dece8e80c4b9ef801; A032 context SHA256 is a27a0ce25c06ee84174ba4c2d9b5d085c5145584df223e77845b3dce3c7858bd.",
+    "research/implementation_spec.md was read in full. Current continuation authorizes bounded original-data CPU implementation checks; its historical proposal-only and old clock text does not replace the active continuation.",
+    "Root froze the exact Res16x3-R architecture, input/output geometry, initialization and shared A033 API; coordinated common full-config fields with A031 and public builder contract with A037.",
+    "Accepted src/repixel/models/spatial/upsampling.py and its optional-dependency/test conventions were inspected. The dependency SHA256 is 9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1."
+  ],
+  "problems_investigated": [
+    "Preserve the linear stem, three independently parameterized residual blocks, exact ReLU placement and residual scaling while preserving signed features.",
+    "Keep one native-scale reconstruction head and one bilinear baseline addition, with exactly 16108 parameters at 2x and 21328 at 4x.",
+    "Enforce complete configuration identity and JSON scalar types rather than silently accepting missing fields, changed protocol details or a scale-only edit.",
+    "Distinguish expected zero initial trunk gradients from broken gradient propagation, and prove later trunk updates after a real zero-head update.",
+    "Keep no-Torch test collection safe, explicit CPU FP32 construction independent of global defaults, and clear input/state corruption errors."
+  ],
+  "research_conducted": [
+    "Used the accepted local ReplicateResidual-SDR-v1 equations and A033 implementation; no new external research, assets, weights or downloads were required.",
+    "Computed total parameters as stem 448 + six 16-to-16 convolutions of 2320 parameters each + head 435*s^2, yielding 14368 + 435*s^2.",
+    "Built an independent float64 NumPy oracle using explicit edge padding, cross-correlation accumulation, scalar half-pixel bilinear coordinates and scalar phase indexing."
+  ],
+  "decisions": [
+    "Expose Res16x3R(scale), default_config(scale), build_model(config), and model.to_config(); scale is the only selectable architecture choice and must be exact JSON integer 2 or 4.",
+    "Use model.stem, model.blocks and model.head, with each block owning conv1/relu/conv2 and evaluating f + 0.1*conv2(relu(conv1(f))).",
+    "Reuse A033 make_conv3x3 and ResidualReconstructionHead so convolution geometry, initialization, shuffle order and baseline behavior stay shared.",
+    "Persist a complete native-2x default JSON and synthesize a fresh complete native-4x recipe through default_config(4). Reject every unknown, omitted, mistyped or mismatched field before constructing parameters.",
+    "Keep all constructors on CPU FP32, preserve caller RNG ownership, and rely on explicit caller moves. Source values and produced features are validated eagerly through the shared head; tensor metadata remains the caller responsibility.",
+    "Perform exactly two MSE/SGD steps at each scale in the authored gradient test, solely as bounded gradient and weight-update evidence."
+  ],
+  "alternatives_considered": [
+    "Duplicating the reconstruction head would risk inconsistent bilinear geometry or double baseline addition, so the accepted A033 head is reused.",
+    "Arbitrary widths, block counts, stem/post-add activations, shared block weights, two-stage 4x upsampling, normalization and dropout contradict the frozen architecture and are rejected rather than exposed under Res16x3-R.",
+    "Nonzero head initialization would invalidate exact bilinear startup; zero head is retained and gradient checks explicitly account for its first-step behavior.",
+    "Implicit dtype/device casts, missing-field defaults and partial configuration acceptance were rejected because they hide changes to the serialized protocol."
+  ],
+  "tools_used": [
+    "functions.exec with bounded shell/Python commands",
+    "functions.exec tools.apply_patch for scoped files",
+    "collaboration.send_message for root/A031/A037 API coordination",
+    "Git",
+    "PyTorch CPU, NumPy and unittest/pytest",
+    "Ruff",
+    "jsonschema Draft 2020-12 and scripts/report_assignment.py"
+  ],
+  "files_created": [
+    "src/repixel/models/spatial/residual.py",
+    "configs/models/spatial_residual.json",
+    "tests/test_spatial_residual.py",
+    ".agents/reports/agents/032.json",
+    ".agents/reports/agents/032.md"
+  ],
+  "files_modified": [],
+  "implementation_details": [
+    "Eight independent replication-padded 3x3 biased convolutions: stem 3->16, six block convolutions 16->16, and one 16->3*s*s head. No learnable projections, normalization, dropout, stem ReLU or post-add activation exist.",
+    "Stem and block weights use the shared Normal(0,sqrt(2/(9*Cin))) initializer and zero bias. Head weights/biases are zero. All model parameters are allocated CPU FP32 despite global dtype/device defaults.",
+    "Complete configuration has exact keys schema_version, architecture, protocol, scale, parameter_count, settings. Settings declare input/output channels, linear stem, feature width, independent block structure, residual scaling, shared convolution/initialization/reconstruction/input fields and disabled output clipping/normalization/dropout.",
+    "Validation walks every nested object, list and leaf, checking exact types before values. All dictionary keys are exact and every list entry is validated. Invalid configuration does not consume Torch RNG.",
+    "Forward rejects non-tensors, nonmaterialized/non-strided data, wrong NCHW shape/channels, non-FP32 inputs, parameter dtype/device mismatch and invalid source/features through the A033 head. Predictions are not clamped.",
+    "Tests compare learned nonzero-head model outputs against an independent NumPy oracle at both native scales and odd/singleton sizes. Other fixtures verify signed skip identity, exact startup baseline, phase ordering, unclipped excursions, storage independence, initialization calls, strict configs and state-dict failures."
+  ],
+  "reasoning": "The implementation follows one frozen scientific contract through shared operators, complete versioned model identity and independent numeric fixtures. Zero-head startup is validated separately from trainability: the first update affects only the head, while a subsequent backward pass reaches every trunk parameter and the second SGD step changes trunk weights. These checks establish model plumbing within CPU FP32 eager execution; they do not establish useful reconstruction quality or the deferred S1 study.",
+  "commands_executed": [
+    "git status --short; git rev-parse HEAD (read-only preflight; clean detached base verified).",
+    "Focused cat/rg/Python reads of AGENTS.md, PROJECT_STATUS.md, HANDOFF.md, A032 registry/context, Wave 3 concise/full bindings and transition approval, research/implementation_spec.md, A033 source/tests and A031 public config/API.",
+    "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python (bounded heredoc): write configs/models/spatial_residual.json from default_config(2).",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format src/repixel/models/spatial/residual.py tests/test_spatial_residual.py",
+    "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_residual.py",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/models/spatial/residual.py tests/test_spatial_residual.py",
+    "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/models/spatial/residual.py tests/test_spatial_residual.py",
+    "git diff --check",
+    "PYTHONPATH=src python3 -B -m unittest discover -s tests -p test_spatial_residual.py -v",
+    "Bounded environment/source-hash inspection printed actual Python/Torch/NumPy/pytest versions and SHA256 for the three authored implementation files plus accepted A033 dependency."
+  ],
+  "tests_executed": [
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m pytest -q tests/test_spatial_residual.py",
+      "purpose": "Actual CPU architecture/numerics/configuration/gradient/corruption checks",
+      "author_invocations": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 -B -m unittest discover -s tests -p test_spatial_residual.py -v",
+      "purpose": "No-Torch collection and actionable optional import behavior"
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff check src/repixel/models/spatial/residual.py tests/test_spatial_residual.py",
+      "purpose": "Scoped lint"
+    },
+    {
+      "command": "/workspace/scratch/6182f1039fa3/Repixel/.venv/bin/python -m ruff format --check src/repixel/models/spatial/residual.py tests/test_spatial_residual.py",
+      "purpose": "Scoped formatting"
+    },
+    {
+      "command": "git diff --check",
+      "purpose": "Whitespace verification"
+    }
+  ],
+  "test_results": [
+    {
+      "suite": "A032 authored CPU suite",
+      "passed": 20,
+      "subtests_passed": 230,
+      "failed": 0,
+      "skipped": 0,
+      "pytest_elapsed_seconds": 3.06,
+      "optimizer_steps": 4,
+      "step_detail": "Two genuine MSE/SGD updates at scale 2 plus two at scale 4. No S1 run."
+    },
+    {
+      "suite": "System Python without Torch",
+      "discovered": 20,
+      "passed": 2,
+      "skipped": 18,
+      "failed": 0,
+      "unittest_elapsed_seconds": 0.008,
+      "skip_reason": "optional PyTorch is absent; CPU model checks unavailable"
+    },
+    "Ruff check passed and both authored Python files were already formatted in the final format check. git diff --check passed.",
+    "Root independently read the implementation/configuration/fixtures, reported no blocker and reproduced 20 tests plus 230 subtests in 3.89 seconds. This is separate coordinator execution, not part of the author invocation. Root captured the same three file hashes before report finalization."
+  ],
+  "benchmark_methodology": [],
+  "benchmark_results": [],
+  "problems_encountered": [
+    "The installed external anyio pytest plugin emitted one PytestRemovedIn10Warning for its CallSpec2 import; all model tests and subtests passed.",
+    "Initial combined context output exceeded the display limit; focused reads then retrieved the full required concise handoff and implementation specification."
+  ],
+  "failed_approaches": [],
+  "limitations": [
+    "Only bounded CPU FP32 eager execution was exercised. GPU, export/tracing, mixed precision, native runtime and real-time performance are unmeasured.",
+    "No external images/weights, representative game footage, quality benchmark, long training or S1 12-run L1 study was executed. Four authored SGD steps prove plumbing only.",
+    "Tensors cannot authenticate linear_srgb_d65_sdr_v1 or exposure 1.0; callers must validate sample metadata and provenance before model inference.",
+    "The module requires optional PyTorch to import and gives an actionable ImportError when absent. Standard-library collection remains safe and explicitly skips the 18 neural tests.",
+    "Configuration identifies a fixed construction recipe, not weight contents, a training seed, runtime device or checkpoint provenance. Checkpoint/inference integration belongs to subsequent assignments.",
+    "Current scope supplies a tested model implementation; campaign acceptance and publication remain coordinator-owned. No canonical state or other assignment file was edited."
+  ],
+  "technical_debt": [
+    "Eager tensor finite/range validation uses Python control flow and needs a separately reviewed export path before graph-export claims.",
+    "Useful-quality training, full checkpoint recipe provenance, inference pipeline integration and representative evaluation are subsequent scoped work."
+  ],
+  "next_tasks": [
+    "A037 should construct this model from the complete configuration via the explicit Res16x3-R module allowlist, and retain that configuration in versioned checkpoint identity.",
+    "A038 should reconstruct from the complete validated configuration and strictly load matching-scale weights, rejecting corrupt checkpoints without substituting another model.",
+    "A039/A040 should compose accepted models, metrics, baselines and training/inference evidence under fair protocols. S1 remains deferred."
+  ],
+  "handoff_instructions": [
+    "Public import: from repixel.models.spatial.residual import Res16x3R, default_config, build_model. Build directly with Res16x3R(2 or 4), or pass a full fresh config to build_model; model.to_config() returns another independent complete dictionary.",
+    "configs/models/spatial_residual.json is the complete 2x recipe. Use default_config(4) for native 4x; editing only scale is intentionally rejected because parameter_count, head_channels and pixel_shuffle_scale must agree.",
+    "The head already adds the baseline and shuffles. Initial output is bit-exact bilinear; do not add another baseline or demand nonzero trunk gradients before a real head update.",
+    "Use the shared virtualenv and PYTHONPATH=src with OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 for bounded local neural verification. No whole-repository or P0 rerun is needed for this isolated change.",
+    "Final report schema/render and committed-scope results are returned separately to root to avoid self-referential commit claims. Validate committed scope with python3 scripts/validate_scope.py A032 64783370d045cb4e442529f833bfd352c7396d7b HEAD. Root alone records independent acceptance and integration/publication."
+  ],
+  "next_acceptance_criteria": [
+    "Root verifies the final scoped commit contains only the five registered A032 paths and that the three reviewed implementation hashes remain unchanged.",
+    "Validate all 30 report fields and 23 required list fields against .agents/schemas/report.schema.json, and exact generated Markdown parity with scripts/report_assignment.py.",
+    "Integrate the reviewed A032 commit without canonical-state edits from this worker; subsequent adapters preserve the exact model/config/protocol contract."
+  ],
+  "commit_references": [
+    {
+      "base_commit": "64783370d045cb4e442529f833bfd352c7396d7b",
+      "note": "Detached worker base; final worker/integration commit is recorded by the coordinator to avoid report self-reference."
+    }
+  ],
+  "completion_evidence": [
+    {
+      "source_sha256": {
+        "src/repixel/models/spatial/residual.py": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950",
+        "configs/models/spatial_residual.json": "cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf",
+        "tests/test_spatial_residual.py": "472da400c3b0ca7c69ecb4e9888d75ffcd0ce2a5254d5f3c85ab9e7fc11aae42"
+      }
+    },
+    "Both native scales contain the exact frozen parameter counts and independent residual blocks; independent NumPy numeric outputs and hand-computed signed/phase fixtures pass.",
+    "Initial outputs are exactly the shared baseline and initial trunk gradients are zero. A real head update produces nonzero gradients for every trainable tensor; the second step changes all trunk weights/biases.",
+    "20 authored CPU tests and 230 subtests passed. System Python ran both optional-import tests and explicitly skipped only unavailable neural tests. Scoped Ruff/format/whitespace checks passed.",
+    "Root reviewed the same source bytes and independently reproduced all authored tests before report finalization."
+  ],
+  "status": "completed",
+  "execution_kind": "independent_agent"
+}
