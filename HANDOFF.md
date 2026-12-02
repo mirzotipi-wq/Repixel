@@ -1,42 +1,42 @@
-# Active continuation handoff
+# Milestone 50 handoff
 
-**50/100 assignments accepted.** A001–A050 have independent report-bound acceptance. Wave 5 is complete at the assignment level. Its architecture audit reproduced retained numerical evidence and classified all seven candidates without promoting a model. The source-bound handoff and independent transition review govern the start of temporal reconstruction.
-
-This renewed request starts from 48 accepted assignments and plans **80 actual workers**: 52 assignment or continuation contributors and 28 review/support workers. Twelve workers have actually been spawned so far. Dispatch, authored completion, independent acceptance and model promotion remain separate. The [current dispatch ledger](.agents/reports/dispatch/session_d483_80.json) records this session; earlier dispatch files retain their historical checkpoints.
+**50/100 assignments accepted.** A001–A050 have independent report-bound acceptance. The fresh [milestone verification](docs/MILESTONE_50.md) verifies the existing ledger and executable workflows. It leaves the acceptance count, accepted reports, model selections and resource policy unchanged. A051–A100 remain pending.
 
 ## Start here
 
-Read AGENTS.md, canonical `.agents/state/project_state.json`, the assigned registry entry and context, and the immediately preceding independently approved transition. Do not repeat accepted assignments. Current Wave5 transition approval is `.agents/reports/waves/04_audit.json`; its frozen revision92 archive and A041–A050 contexts remain valid historical inputs.
+Read [AGENTS.md](AGENTS.md), [Project status](PROJECT_STATUS.md), canonical `.agents/state/project_state.json`, and the [Wave 5 concise handoff](.agents/reports/handoffs/wave_05_context.md). Inspect the exact registered next assignment and its context before implementation.
 
-Use `python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state` and `audit` before new allocation. The coordinator owns canonical state; workers own only their scoped detached checkouts. Accepted reports/reviews are immutable. A minor display-space typo in two root test-command strings is preserved with an explicit separate erratum; no execution, acceptance or policy changed.
+```bash
+python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state
+python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state
+python3 -S scripts/validate_repository.py all
+```
 
-## Active implementation
+Canonical revision 126 records campaign status `running`, fifty accepted and fifty pending tasks, with zero active assignments. Existing report snapshots and reviews remain immutable. Do not recreate state, repeat accepted assignments to inflate progress, or treat historical planned dispatch counts as active workers.
 
-A041 exposes `ResidualDenseSR`, `default_config(scale, variant)` and strict `build_model`; dense/no_dense variants have16,764/21,984 and10,492/15,712 parameters at2x/4x. Geometry is capped before work, and actual safe checkpoint resume is independently tested.
+## Next gate
 
-A042 exposes `LightweightAttentionSR(scale, attention=...)` and `estimate_cost`. Its channel gates add444 parameters over the matched no-attention residual trunk. Global pooling prevents ordinary independent tiling after learning. Tiny initialized32x32 CPU overhead samples are descriptive, with theoretical arithmetic/memory kept separate.
+All ten Wave 5 assignments are accepted. Its complete revision-126 archive and concise context are `ready_for_review`; **Wave 5 transition approval is still pending**. The previous `.agents/reports/waves/04_audit.json` authorized Wave 5, not Wave 6. No `.agents/reports/waves/05_audit.json` has been issued.
 
-A043 exposes `Window16x2W4R` and `allocation_plan`. Fixed4x4 masked windows, full-image origin, bounded attention tensors and native2x/4x heads are tested. Existing CNN halos do not establish its tile equivalence. The proposed comparison budgets have not yet executed.
+A separate reviewer must verify the frozen Wave 5 source/context bindings and next-wave requirements before temporal work begins. [NEXT_WAVE.md](NEXT_WAVE.md) lists the registered A051–A060 objectives. This verification did not allocate or start any of them.
 
-The common strict JSON interface is `default_config`, `build_model`, `to_config`. New architectures remain separate experimental identities; no selected factory has been widened and no candidate promoted. Preserve finite linear-SDR inputs, unclipped predictions and one accepted half-pixel bilinear baseline. A045 labels original fixed-feature losses as diagnostic proxies; learned perceptual weights remain unavailable. A047 artifact diagnostics retain both helpful and destructive mitigation outcomes. A048 exposes load_candidates, validate_search_spec, run_search and gate_promotion in research/architecture_search.py; its four-family allowlist leaves selected-model/bilinear adapters to A049. Each study has a distinct complete source and dataset identity; preserve all reservations and uncertainty after failures.
+## Preserve these implementation contracts
 
-## Verification
+- Use finite CHW/NCHW FP32 linear-SDR RGB, native scales 2 and 4, exact stored-pair identity, and unclipped predictions for loss/evaluation. Preserve the frozen half-pixel bilinear baseline and source-disjoint manifests.
+- Plain24-R and Res16x3-R remain the selected experimental factories. Four advanced families remain separate experimental identities; A049/A050 promoted no candidate or weights.
+- Preserve full checkpoint/config/manifest/source identity and terminal parent history when resuming. Checkpoint BODY hashes and whole-file hashes have different meanings.
+- A042 channel attention uses global pooling; existing CNN halo rules do not prove tile equivalence for it. Window-transformer alignment/window boundaries likewise need their own tiling evidence.
+- A024 sequence fixtures provide normalized motion, predicted previous-frame depth and validity masks directly. Inspect their accepted schema; do not require invented camera-transform fields.
+- Fixed-feature perceptual proxies and synthetic artifact screens remain diagnostics. Learned perceptual weights, representative quality, temporal stability and GPU performance are unestablished.
 
-Independent reviews now cover [edge evidence](.agents/reports/audits/review06-loss-evidence.json), [artifact images](.agents/reports/audits/reproduction-A047-integrity.json) and [bounded search](.agents/reports/audits/reproduction-A048-integrity.json). Root passed28artifact tests/126subtests and19search tests/41subtests; the distinct edge reviewer passed20tests/32subtests. All30artifact images,20rational MSEs and10pixelwise mitigation transforms were independently verified. Both8-trial search receipts and historical sources reconstruct exactly, and their datasets remain separate. No candidate was promoted. The preceding45-assignment checkpoint passed [Ubuntu CI run46802598535](https://github.com/mirzotipi-wq/Repixel/actions/runs/46802598535); its result is source-bound and does not cover these subsequent modules.
+## Verification and retained evidence
 
-A044 multiscale fusion is independently approved with ten focused tests,294 subtests and460 additional cross-model probes across18 configurations. A045 corrected acquisition and measurement precision after review: an independent144-update reproduction matches every non-timing field of the worker receipt, including final states. All tested4x trained loss variants still worsen held-out distortion versus their initial bilinear output. These tiny diagnostic results support no quality promotion. See [model crosschecks](.agents/reports/audits/wave05-model-crosschecks.json), [A045 review](.agents/reports/audits/review-A045-continuation.json) and [corrected reproduction](.agents/reports/audits/reproduction-A045-corrected.json).
+The complete baseline passed **701 tests and 3,396 subtests**, with one Unix-socket capability skip and one optional JSON Schema dependency skip. Focused independent checks exercise actual training and image inference, reproduce the architecture comparison, and verify native and Python installation. See [the milestone report](docs/MILESTONE_50.md) and its linked source-bound receipts for exact commands and limits.
 
-The public43-assignment checkpoint also passed [Ubuntu CI run46800382294](https://github.com/mirzotipi-wq/Repixel/actions/runs/46800382294): all three jobs completed, including actual CPU PyTorch testing. The [source-bound receipt](.agents/reports/audits/continuation-hosted-43.json) records job/step outcomes without inferring unseen per-test counts.
-
-The [43-assignment integrated checks](.agents/reports/audits/continuation-43-checks.json) passed **584 tests and 2,515 subtests** at local executable source `bb9d528`, with one explicit AF_UNIX tensor-sharing capability skip and one external dependency deprecation warning. Ruff lint, formatting across **155 files**, and standard-library repository gates passed. These results include independent nonzero-path arithmetic, checkpoint/gradient checks, ablation isolation and attention-padding tests; they do not establish useful trained quality or GPU performance.
-
-The refreshed public forty-assignment source `b0f0ea6` also passed a fresh [local CPU reproduction](.agents/reports/audits/continuation-refresh-40-checks.json) and [Ubuntu CI run46795756735](https://github.com/mirzotipi-wq/Repixel/actions/runs/46795756735). Its earlier538-test/2081-subtest evidence remains separately source-bound.
-
-
-The original A040 receipt and all prior wave/checkpoint evidence remain unchanged. Fresh private software Vulkan tools and CPU-device enumeration are available, but no new logical-device/shader/model execution has occurred. Native baseline CMake build and both existing buffer/C API tests passed locally; native pixel reconstruction is still pending.
+Historical evidence is preserved. The new architecture reproduction retains its raw outputs and model-state artifacts, with archive hashes, for later independent inspection. Fresh reports are supplements; they do not replace or retroactively rewrite accepted author evidence.
 
 ## Resources and publication
 
-The original campaign clock is **2026-12-01 21:00:16.561446 UTC**. The reviewed renewal allows 86,400 total wall seconds (ending 2026-12-02 21:00:16.561446 UTC), 28,800 cumulative owned-local command seconds and three concurrent assignment workers. No pause, restart, new worker or acceptance renews it. Paid API/GPU allowances remain zero; long training and external data/weights require their separate authorization. External/session tokens, billing and worker compute remain unknown.
+The original campaign clock is **2026-12-01 21:00:16.561446 UTC**. The reviewed policy allows 86,400 total wall seconds (ending 2026-12-02 21:00:16.561446 UTC), 28,800 cumulative owned-local command seconds and three concurrent assignment workers. Check the actual remaining budget before future allocation. A pause, restart or new request does not silently renew the campaign; any necessary policy change retains its separate reviewed process. Paid API/GPU allowances remain zero, and external data/weights require artifact-specific authorization.
 
-`main` is the only branch. Root reviews/tests scoped detached commits, then publishes through the connected GitHub Git Data API and verifies exact Git-tree equality before synchronizing local main. Checkpoint regularly; local workspace durability is not assumed. Preserve source-specific local/hosted evidence and the publication map, and check remote main before publishing to avoid overwriting concurrent work.
+`main` is the only branch. Use scoped detached worktrees, independently review changes and verify the combined tree before publication. Compare remote main before pushing so concurrent work is preserved. Checkpoint reviewed work regularly and retain the exact source/test/evidence relationship. The repository has no unattended external-agent provider service.

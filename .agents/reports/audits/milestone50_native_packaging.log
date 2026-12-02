@@ -1,0 +1,500 @@
+COMMAND 01: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "--version"]
+cmake version 4.5.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+COMMAND 02: ["g++", "--version"]
+g++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+COMMAND 03: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "-S", "/workspace/scratch/000da8047883/worktrees/milestone50-native", "-B", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native", "-DCMAKE_BUILD_TYPE=Release"]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native
+
+COMMAND 04: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "--build", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native", "--parallel", "2"]
+[ 16%] Building CXX object CMakeFiles/repixel_runtime.dir/runtime/src/image_buffer.cpp.o
+[ 33%] Linking CXX static library librepixel_runtime.a
+[ 33%] Built target repixel_runtime
+[ 66%] Building C object CMakeFiles/repixel_c_api_test.dir/tests/native/test_c_api.c.o
+[ 66%] Building CXX object CMakeFiles/repixel_native_tests.dir/tests/native/test_image_buffer.cpp.o
+[ 83%] Linking CXX executable repixel_c_api_test
+[ 83%] Built target repixel_c_api_test
+[100%] Linking CXX executable repixel_native_tests
+[100%] Built target repixel_native_tests
+
+COMMAND 05: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/ctest", "--test-dir", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native", "--output-on-failure", "-V"]
+UpdateCTestConfiguration  from :/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native/DartConfiguration.tcl
+Test project /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: native_buffer_contract
+
+1: Test command: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native/repixel_native_tests
+1: Working Directory: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native
+1: Test timeout computed to be: 10
+1: 41 contract checks; 0 failures
+1/2 Test #1: native_buffer_contract ...........   Passed    0.00 sec
+test 2
+    Start 2: native_c_api
+
+2: Test command: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native/repixel_c_api_test
+2: Working Directory: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native
+2: Test timeout computed to be: 10
+2/2 Test #2: native_c_api .....................   Passed    0.00 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.00 sec
+
+COMMAND 06: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "--install", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native", "--prefix", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install"]
+-- Install configuration: "Release"
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/lib/librepixel_runtime.a
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/include
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/include/repixel
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/include/repixel/repixel.h
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/lib/cmake/RePixel/RePixelTargets.cmake
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/lib/cmake/RePixel/RePixelTargets-release.cmake
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/lib/cmake/RePixel/RePixelConfig.cmake
+-- Installing: /workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install/lib/cmake/RePixel/RePixelConfigVersion.cmake
+
+COMMAND 07: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "-S", "/workspace/scratch/000da8047883/native-packaging-validation/c", "-B", "/workspace/scratch/000da8047883/native-packaging-validation/c/build", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=/workspace/scratch/000da8047883/native-packaging-validation/relocated-prefix"]
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/000da8047883/native-packaging-validation/c/build
+
+COMMAND 08: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "--build", "/workspace/scratch/000da8047883/native-packaging-validation/c/build", "--parallel", "2"]
+[ 50%] Building C object CMakeFiles/consumer.dir/main.c.o
+[100%] Linking C executable consumer
+[100%] Built target consumer
+
+COMMAND 09: ["/workspace/scratch/000da8047883/native-packaging-validation/c/build/consumer"]
+RePixel 0.1.0 installed consumer passed; capacity=41; neural=0; vulkan=0
+
+COMMAND 10: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "-S", "/workspace/scratch/000da8047883/native-packaging-validation/cpp", "-B", "/workspace/scratch/000da8047883/native-packaging-validation/cpp/build", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=/workspace/scratch/000da8047883/native-packaging-validation/relocated-prefix"]
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/000da8047883/native-packaging-validation/cpp/build
+
+COMMAND 11: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake", "--build", "/workspace/scratch/000da8047883/native-packaging-validation/cpp/build", "--parallel", "2"]
+[ 50%] Building CXX object CMakeFiles/consumer.dir/main.cpp.o
+[100%] Linking CXX executable consumer
+[100%] Built target consumer
+
+COMMAND 12: ["/workspace/scratch/000da8047883/native-packaging-validation/cpp/build/consumer"]
+RePixel 0.1.0 installed consumer passed; capacity=41; neural=0; vulkan=0
+
+COMMAND 13: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/python", "-m", "build", "--no-isolation", "--outdir", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/dist"]
+running egg_info
+writing src/repixel.egg-info/PKG-INFO
+writing dependency_links to src/repixel.egg-info/dependency_links.txt
+writing requirements to src/repixel.egg-info/requires.txt
+writing top-level names to src/repixel.egg-info/top_level.txt
+reading manifest file 'src/repixel.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/repixel.egg-info/SOURCES.txt'
+running sdist
+running egg_info
+writing src/repixel.egg-info/PKG-INFO
+writing dependency_links to src/repixel.egg-info/dependency_links.txt
+writing requirements to src/repixel.egg-info/requires.txt
+writing top-level names to src/repixel.egg-info/top_level.txt
+reading manifest file 'src/repixel.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/repixel.egg-info/SOURCES.txt'
+running check
+creating repixel-0.1.0.dev0
+creating repixel-0.1.0.dev0/src/repixel
+creating repixel-0.1.0.dev0/src/repixel.egg-info
+creating repixel-0.1.0.dev0/src/repixel/data
+creating repixel-0.1.0.dev0/src/repixel/evaluation
+creating repixel-0.1.0.dev0/src/repixel/inference
+creating repixel-0.1.0.dev0/src/repixel/models/experimental
+creating repixel-0.1.0.dev0/src/repixel/models/spatial
+creating repixel-0.1.0.dev0/src/repixel/training
+creating repixel-0.1.0.dev0/src/repixel/training/losses
+creating repixel-0.1.0.dev0/tests
+copying files to repixel-0.1.0.dev0...
+copying LICENSE -> repixel-0.1.0.dev0
+copying README.md -> repixel-0.1.0.dev0
+copying pyproject.toml -> repixel-0.1.0.dev0
+copying src/repixel/__init__.py -> repixel-0.1.0.dev0/src/repixel
+copying src/repixel/baselines.py -> repixel-0.1.0.dev0/src/repixel
+copying src/repixel.egg-info/PKG-INFO -> repixel-0.1.0.dev0/src/repixel.egg-info
+copying src/repixel.egg-info/SOURCES.txt -> repixel-0.1.0.dev0/src/repixel.egg-info
+copying src/repixel.egg-info/dependency_links.txt -> repixel-0.1.0.dev0/src/repixel.egg-info
+copying src/repixel.egg-info/requires.txt -> repixel-0.1.0.dev0/src/repixel.egg-info
+copying src/repixel.egg-info/top_level.txt -> repixel-0.1.0.dev0/src/repixel.egg-info
+copying src/repixel/data/acquisition.py -> repixel-0.1.0.dev0/src/repixel/data
+copying src/repixel/data/augmentation.py -> repixel-0.1.0.dev0/src/repixel/data
+copying src/repixel/data/dataset.py -> repixel-0.1.0.dev0/src/repixel/data
+copying src/repixel/data/degradation.py -> repixel-0.1.0.dev0/src/repixel/data
+copying src/repixel/data/manifests.py -> repixel-0.1.0.dev0/src/repixel/data
+copying src/repixel/data/synthetic.py -> repixel-0.1.0.dev0/src/repixel/data
+copying src/repixel/evaluation/artifacts.py -> repixel-0.1.0.dev0/src/repixel/evaluation
+copying src/repixel/evaluation/perceptual.py -> repixel-0.1.0.dev0/src/repixel/evaluation
+copying src/repixel/evaluation/spatial_metrics.py -> repixel-0.1.0.dev0/src/repixel/evaluation
+copying src/repixel/inference/spatial.py -> repixel-0.1.0.dev0/src/repixel/inference
+copying src/repixel/models/experimental/attention.py -> repixel-0.1.0.dev0/src/repixel/models/experimental
+copying src/repixel/models/experimental/multiscale.py -> repixel-0.1.0.dev0/src/repixel/models/experimental
+copying src/repixel/models/experimental/residual_dense.py -> repixel-0.1.0.dev0/src/repixel/models/experimental
+copying src/repixel/models/experimental/window_transformer.py -> repixel-0.1.0.dev0/src/repixel/models/experimental
+copying src/repixel/models/spatial/cnn.py -> repixel-0.1.0.dev0/src/repixel/models/spatial
+copying src/repixel/models/spatial/residual.py -> repixel-0.1.0.dev0/src/repixel/models/spatial
+copying src/repixel/models/spatial/upsampling.py -> repixel-0.1.0.dev0/src/repixel/models/spatial
+copying src/repixel/training/checkpoint.py -> repixel-0.1.0.dev0/src/repixel/training
+copying src/repixel/training/engine.py -> repixel-0.1.0.dev0/src/repixel/training
+copying src/repixel/training/reproducibility.py -> repixel-0.1.0.dev0/src/repixel/training
+copying src/repixel/training/tracking.py -> repixel-0.1.0.dev0/src/repixel/training
+copying src/repixel/training/losses/edge.py -> repixel-0.1.0.dev0/src/repixel/training/losses
+copying src/repixel/training/losses/perceptual.py -> repixel-0.1.0.dev0/src/repixel/training/losses
+copying tests/test_architecture_comparison.py -> repixel-0.1.0.dev0/tests
+copying tests/test_architecture_search.py -> repixel-0.1.0.dev0/tests
+copying tests/test_artifacts.py -> repixel-0.1.0.dev0/tests
+copying tests/test_attention_model.py -> repixel-0.1.0.dev0/tests
+copying tests/test_baselines.py -> repixel-0.1.0.dev0/tests
+copying tests/test_checkpoint.py -> repixel-0.1.0.dev0/tests
+copying tests/test_continuation_policy.py -> repixel-0.1.0.dev0/tests
+copying tests/test_data_acquisition.py -> repixel-0.1.0.dev0/tests
+copying tests/test_data_manifests.py -> repixel-0.1.0.dev0/tests
+copying tests/test_dataset_loader.py -> repixel-0.1.0.dev0/tests
+copying tests/test_degradation.py -> repixel-0.1.0.dev0/tests
+copying tests/test_dependency_audit.py -> repixel-0.1.0.dev0/tests
+copying tests/test_edge_loss.py -> repixel-0.1.0.dev0/tests
+copying tests/test_foundation_integration.py -> repixel-0.1.0.dev0/tests
+copying tests/test_multiscale.py -> repixel-0.1.0.dev0/tests
+copying tests/test_packaging.py -> repixel-0.1.0.dev0/tests
+copying tests/test_perceptual_loss.py -> repixel-0.1.0.dev0/tests
+copying tests/test_perceptual_metrics.py -> repixel-0.1.0.dev0/tests
+copying tests/test_report_format_correction.py -> repixel-0.1.0.dev0/tests
+copying tests/test_repository_validation.py -> repixel-0.1.0.dev0/tests
+copying tests/test_reproducibility.py -> repixel-0.1.0.dev0/tests
+copying tests/test_residual_dense.py -> repixel-0.1.0.dev0/tests
+copying tests/test_scope_validation.py -> repixel-0.1.0.dev0/tests
+copying tests/test_security_contracts.py -> repixel-0.1.0.dev0/tests
+copying tests/test_spatial_benchmark.py -> repixel-0.1.0.dev0/tests
+copying tests/test_spatial_cnn.py -> repixel-0.1.0.dev0/tests
+copying tests/test_spatial_end_to_end.py -> repixel-0.1.0.dev0/tests
+copying tests/test_spatial_inference.py -> repixel-0.1.0.dev0/tests
+copying tests/test_spatial_metrics.py -> repixel-0.1.0.dev0/tests
+copying tests/test_spatial_residual.py -> repixel-0.1.0.dev0/tests
+copying tests/test_spatial_training.py -> repixel-0.1.0.dev0/tests
+copying tests/test_synthetic_data.py -> repixel-0.1.0.dev0/tests
+copying tests/test_tracking.py -> repixel-0.1.0.dev0/tests
+copying tests/test_training_engine.py -> repixel-0.1.0.dev0/tests
+copying tests/test_training_integration.py -> repixel-0.1.0.dev0/tests
+copying tests/test_upsampling.py -> repixel-0.1.0.dev0/tests
+copying tests/test_window_transformer.py -> repixel-0.1.0.dev0/tests
+Writing repixel-0.1.0.dev0/setup.cfg
+Creating tar archive
+removing 'repixel-0.1.0.dev0' (and everything under it)
+running egg_info
+writing src/repixel.egg-info/PKG-INFO
+writing dependency_links to src/repixel.egg-info/dependency_links.txt
+writing requirements to src/repixel.egg-info/requires.txt
+writing top-level names to src/repixel.egg-info/top_level.txt
+reading manifest file 'src/repixel.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/repixel.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/repixel
+copying src/repixel/baselines.py -> build/lib/repixel
+copying src/repixel/__init__.py -> build/lib/repixel
+creating build/lib/repixel/training
+copying src/repixel/training/tracking.py -> build/lib/repixel/training
+copying src/repixel/training/reproducibility.py -> build/lib/repixel/training
+copying src/repixel/training/engine.py -> build/lib/repixel/training
+copying src/repixel/training/checkpoint.py -> build/lib/repixel/training
+creating build/lib/repixel/inference
+copying src/repixel/inference/spatial.py -> build/lib/repixel/inference
+creating build/lib/repixel/evaluation
+copying src/repixel/evaluation/spatial_metrics.py -> build/lib/repixel/evaluation
+copying src/repixel/evaluation/perceptual.py -> build/lib/repixel/evaluation
+copying src/repixel/evaluation/artifacts.py -> build/lib/repixel/evaluation
+creating build/lib/repixel/data
+copying src/repixel/data/synthetic.py -> build/lib/repixel/data
+copying src/repixel/data/manifests.py -> build/lib/repixel/data
+copying src/repixel/data/degradation.py -> build/lib/repixel/data
+copying src/repixel/data/dataset.py -> build/lib/repixel/data
+copying src/repixel/data/augmentation.py -> build/lib/repixel/data
+copying src/repixel/data/acquisition.py -> build/lib/repixel/data
+creating build/lib/repixel/training/losses
+copying src/repixel/training/losses/perceptual.py -> build/lib/repixel/training/losses
+copying src/repixel/training/losses/edge.py -> build/lib/repixel/training/losses
+creating build/lib/repixel/models/spatial
+copying src/repixel/models/spatial/upsampling.py -> build/lib/repixel/models/spatial
+copying src/repixel/models/spatial/residual.py -> build/lib/repixel/models/spatial
+copying src/repixel/models/spatial/cnn.py -> build/lib/repixel/models/spatial
+creating build/lib/repixel/models/experimental
+copying src/repixel/models/experimental/window_transformer.py -> build/lib/repixel/models/experimental
+copying src/repixel/models/experimental/residual_dense.py -> build/lib/repixel/models/experimental
+copying src/repixel/models/experimental/multiscale.py -> build/lib/repixel/models/experimental
+copying src/repixel/models/experimental/attention.py -> build/lib/repixel/models/experimental
+running egg_info
+writing src/repixel.egg-info/PKG-INFO
+writing dependency_links to src/repixel.egg-info/dependency_links.txt
+writing requirements to src/repixel.egg-info/requires.txt
+writing top-level names to src/repixel.egg-info/top_level.txt
+reading manifest file 'src/repixel.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/repixel.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/repixel
+creating build/bdist.linux-x86_64/wheel/repixel/models
+creating build/bdist.linux-x86_64/wheel/repixel/models/experimental
+copying build/lib/repixel/models/experimental/attention.py -> build/bdist.linux-x86_64/wheel/./repixel/models/experimental
+copying build/lib/repixel/models/experimental/multiscale.py -> build/bdist.linux-x86_64/wheel/./repixel/models/experimental
+copying build/lib/repixel/models/experimental/residual_dense.py -> build/bdist.linux-x86_64/wheel/./repixel/models/experimental
+copying build/lib/repixel/models/experimental/window_transformer.py -> build/bdist.linux-x86_64/wheel/./repixel/models/experimental
+creating build/bdist.linux-x86_64/wheel/repixel/models/spatial
+copying build/lib/repixel/models/spatial/cnn.py -> build/bdist.linux-x86_64/wheel/./repixel/models/spatial
+copying build/lib/repixel/models/spatial/residual.py -> build/bdist.linux-x86_64/wheel/./repixel/models/spatial
+copying build/lib/repixel/models/spatial/upsampling.py -> build/bdist.linux-x86_64/wheel/./repixel/models/spatial
+creating build/bdist.linux-x86_64/wheel/repixel/data
+copying build/lib/repixel/data/acquisition.py -> build/bdist.linux-x86_64/wheel/./repixel/data
+copying build/lib/repixel/data/augmentation.py -> build/bdist.linux-x86_64/wheel/./repixel/data
+copying build/lib/repixel/data/dataset.py -> build/bdist.linux-x86_64/wheel/./repixel/data
+copying build/lib/repixel/data/degradation.py -> build/bdist.linux-x86_64/wheel/./repixel/data
+copying build/lib/repixel/data/manifests.py -> build/bdist.linux-x86_64/wheel/./repixel/data
+copying build/lib/repixel/data/synthetic.py -> build/bdist.linux-x86_64/wheel/./repixel/data
+creating build/bdist.linux-x86_64/wheel/repixel/evaluation
+copying build/lib/repixel/evaluation/artifacts.py -> build/bdist.linux-x86_64/wheel/./repixel/evaluation
+copying build/lib/repixel/evaluation/perceptual.py -> build/bdist.linux-x86_64/wheel/./repixel/evaluation
+copying build/lib/repixel/evaluation/spatial_metrics.py -> build/bdist.linux-x86_64/wheel/./repixel/evaluation
+creating build/bdist.linux-x86_64/wheel/repixel/inference
+copying build/lib/repixel/inference/spatial.py -> build/bdist.linux-x86_64/wheel/./repixel/inference
+creating build/bdist.linux-x86_64/wheel/repixel/training
+creating build/bdist.linux-x86_64/wheel/repixel/training/losses
+copying build/lib/repixel/training/losses/edge.py -> build/bdist.linux-x86_64/wheel/./repixel/training/losses
+copying build/lib/repixel/training/losses/perceptual.py -> build/bdist.linux-x86_64/wheel/./repixel/training/losses
+copying build/lib/repixel/training/checkpoint.py -> build/bdist.linux-x86_64/wheel/./repixel/training
+copying build/lib/repixel/training/engine.py -> build/bdist.linux-x86_64/wheel/./repixel/training
+copying build/lib/repixel/training/reproducibility.py -> build/bdist.linux-x86_64/wheel/./repixel/training
+copying build/lib/repixel/training/tracking.py -> build/bdist.linux-x86_64/wheel/./repixel/training
+copying build/lib/repixel/__init__.py -> build/bdist.linux-x86_64/wheel/./repixel
+copying build/lib/repixel/baselines.py -> build/bdist.linux-x86_64/wheel/./repixel
+running install_egg_info
+Copying src/repixel.egg-info to build/bdist.linux-x86_64/wheel/./repixel-0.1.0.dev0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/repixel-0.1.0.dev0.dist-info/WHEEL
+creating '/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/dist/.tmp-io8idhk5/repixel-0.1.0.dev0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'repixel/__init__.py'
+adding 'repixel/baselines.py'
+adding 'repixel/data/acquisition.py'
+adding 'repixel/data/augmentation.py'
+adding 'repixel/data/dataset.py'
+adding 'repixel/data/degradation.py'
+adding 'repixel/data/manifests.py'
+adding 'repixel/data/synthetic.py'
+adding 'repixel/evaluation/artifacts.py'
+adding 'repixel/evaluation/perceptual.py'
+adding 'repixel/evaluation/spatial_metrics.py'
+adding 'repixel/inference/spatial.py'
+adding 'repixel/models/experimental/attention.py'
+adding 'repixel/models/experimental/multiscale.py'
+adding 'repixel/models/experimental/residual_dense.py'
+adding 'repixel/models/experimental/window_transformer.py'
+adding 'repixel/models/spatial/cnn.py'
+adding 'repixel/models/spatial/residual.py'
+adding 'repixel/models/spatial/upsampling.py'
+adding 'repixel/training/checkpoint.py'
+adding 'repixel/training/engine.py'
+adding 'repixel/training/reproducibility.py'
+adding 'repixel/training/tracking.py'
+adding 'repixel/training/losses/edge.py'
+adding 'repixel/training/losses/perceptual.py'
+adding 'repixel-0.1.0.dev0.dist-info/licenses/LICENSE'
+adding 'repixel-0.1.0.dev0.dist-info/METADATA'
+adding 'repixel-0.1.0.dev0.dist-info/WHEEL'
+adding 'repixel-0.1.0.dev0.dist-info/top_level.txt'
+adding 'repixel-0.1.0.dev0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built repixel-0.1.0.dev0.tar.gz and repixel-0.1.0.dev0-py3-none-any.whl
+* Getting build dependencies for sdist...
+* Building sdist...
+* Building wheel from sdist
+* Getting build dependencies for wheel...
+* Building wheel...
+
+COMMAND 14: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/python", "-m", "pip", "install", "--no-index", "--no-deps", "--no-compile", "--target", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/installed", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/dist/repixel-0.1.0.dev0-py3-none-any.whl"]
+Processing ./build/milestone50-native/dist/repixel-0.1.0.dev0-py3-none-any.whl
+Installing collected packages: repixel
+Successfully installed repixel-0.1.0.dev0
+
+COMMAND 15: ["/workspace/scratch/000da8047883/Repixel/.venv/bin/python", "-I", "/workspace/scratch/000da8047883/native-packaging-validation/wheel_probe.py", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/installed", "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/wheel_modules.json"]
+{
+  "modules_imported_from_installed_wheel": [
+    "repixel",
+    "repixel.baselines",
+    "repixel.data.acquisition",
+    "repixel.data.augmentation",
+    "repixel.data.dataset",
+    "repixel.data.degradation",
+    "repixel.data.manifests",
+    "repixel.data.synthetic",
+    "repixel.evaluation.artifacts",
+    "repixel.evaluation.perceptual",
+    "repixel.evaluation.spatial_metrics",
+    "repixel.inference.spatial",
+    "repixel.models.experimental.attention",
+    "repixel.models.experimental.multiscale",
+    "repixel.models.experimental.residual_dense",
+    "repixel.models.experimental.window_transformer",
+    "repixel.models.spatial.cnn",
+    "repixel.models.spatial.residual",
+    "repixel.models.spatial.upsampling",
+    "repixel.training.checkpoint",
+    "repixel.training.engine",
+    "repixel.training.losses.edge",
+    "repixel.training.losses.perceptual",
+    "repixel.training.reproducibility",
+    "repixel.training.tracking"
+  ],
+  "case_count": 10,
+  "cases": [
+    {
+      "scale": 2,
+      "kind": "bilinear",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 2,
+      "kind": "bicubic",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 2,
+      "kind": "lanczos3",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 2,
+      "kind": "cnn",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 2,
+      "kind": "residual",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 4,
+      "kind": "bilinear",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 4,
+      "kind": "bicubic",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 4,
+      "kind": "lanczos3",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 4,
+      "kind": "cnn",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    },
+    {
+      "scale": 4,
+      "kind": "residual",
+      "shape": [
+        3,
+        20,
+        24
+      ],
+      "mse": 0.0
+    }
+  ],
+  "numpy": "2.3.5",
+  "torch": "2.15.0+cpu",
+  "torch_cuda_build": null,
+  "training_updates": 0,
+  "claim": "installed core package data, baseline, metric and zero-head model plumbing only"
+}
+

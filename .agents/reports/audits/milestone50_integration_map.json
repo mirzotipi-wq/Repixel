@@ -1,0 +1,81 @@
+{
+  "baseline_public_commit": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
+  "purpose": "Map scoped detached worker commits to main integration commits with identical file bytes. Publication of the final tree is checked separately.",
+  "canonical_state_sha256": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6",
+  "worker_integrations": [
+    {
+      "author_detached_commit": "a45cbad2b413f4be5a0fbc04de1e52fd1945a008",
+      "integrated_main_commit": "736216f829d34a87ef5f4af2d5afdd14619e4f08",
+      "files": [
+        {
+          "path": ".agents/reports/audits/milestone50_native_packaging.json",
+          "blob_sha": "740fe6c0faeca65c6f1a51d307e4e040d4d24132"
+        },
+        {
+          "path": ".agents/reports/audits/milestone50_native_packaging.log",
+          "blob_sha": "33557bd82c1245a69c96170da2ed157fd69742a7"
+        }
+      ]
+    },
+    {
+      "author_detached_commit": "4e4d52df2eaa303fb154f9d98885c0024cf1ac07",
+      "integrated_main_commit": "4f64beded7e5339a16fed493b23edfcd2ad1e275",
+      "files": [
+        {
+          "path": ".agents/reports/audits/milestone50_pipeline_artifacts.tar.gz",
+          "blob_sha": "3575bfa0cbc7e4e4bb86ab6cb5e97e29233ffb6b"
+        },
+        {
+          "path": ".agents/reports/audits/milestone50_pipeline_receipt.json",
+          "blob_sha": "0a3861ee66a35846b89d1fcb7fcc957daed630be"
+        },
+        {
+          "path": ".agents/reports/audits/milestone50_pipeline_review.md",
+          "blob_sha": "19dcff3afb362590470dedb4beb5289ebd8de022"
+        },
+        {
+          "path": ".agents/reports/audits/milestone50_pipeline_verify.py",
+          "blob_sha": "4d8ed50c6b9f076361d85015078af1cb2715d958"
+        }
+      ]
+    },
+    {
+      "author_detached_commit": "585b3965ff272c6378bc4b2c4b53c6b9f789a758",
+      "integrated_main_commit": "d8ef827133e346106f2725ba1aa9e1149961b559",
+      "files": [
+        {
+          "path": ".agents/reports/audits/milestone50_acceptance_audit.json",
+          "blob_sha": "176cfb8c7027d7b6c15f3cfc64b5b89d004a0afb"
+        },
+        {
+          "path": "scripts/validate_repository.py",
+          "blob_sha": "a09186f8fbe4d06f61434a12f39e66be55f9ba03"
+        },
+        {
+          "path": "tests/test_repository_validation.py",
+          "blob_sha": "37884918abc53da755a4b99b1f2aaba9de7c19fa"
+        }
+      ]
+    },
+    {
+      "author_detached_commit": "a0e3f0d24a76050f0c5aaab161bca62e9e82f372",
+      "integrated_main_commit": "c4d57b6596540716793c8f986f3ff86e48c2e7a5",
+      "files": [
+        {
+          "path": ".agents/reports/audits/milestone50_progress_review.json",
+          "blob_sha": "e004d4b05eaf9c75c97ead3e86d6dfd4589ab47a"
+        }
+      ]
+    },
+    {
+      "author_detached_commit": "afaf5e0ecc6e806c5d1ccc13fcc5c6b7516ed14c",
+      "integrated_main_commit": "49680d2a22f8a92d28d7fa9efcffadf443663e3a",
+      "files": [
+        {
+          "path": ".agents/reports/audits/milestone50_documentation_review.json",
+          "blob_sha": "370fb3b02b3d92b28cd8aff48cadc7826e120ff3"
+        }
+      ]
+    }
+  ]
+}

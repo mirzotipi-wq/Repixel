@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "assessed_at": "2026-12-01T21:01:23.046707+00:00",
-  "assessment_author": "coordinator",
-  "independent_wave_acceptance": "A010 initial audit and actual bounded transition review approved; see .agents/reports/waves/01_audit.json.",
-  "implementation_source": "3ee64a2217e9b446408ab0a54d4e91869abae6c7",
+  "assessed_at": "2026-12-02T10:16:18.586510+00:00",
+  "assessment_author": "milestone50 coordinator; independently reviewed supplemental verification",
+  "independent_wave_acceptance": "A001-A050 independently accepted. Wave 1-4 transitions approved; Wave 5 handoff ready for review, transition unapproved. This assessment neither changes acceptance nor promotes a model.",
+  "implementation_source": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
   "scale": {
     "0": "not implemented",
     "1": "researched",
@@ -89,24 +89,24 @@
       "id": "linux_ci",
       "level": 4,
       "maturity": "Tested prototype",
-      "scope": "Ubuntu 24.04 Python/native checks with bounded manual audit/release workflows.",
+      "scope": "Ubuntu 24.04 governance, reference/lint and optional CPU-neural jobs passed for the fifty-assignment source. Native SDK separately rebuilt and installed locally.",
       "evidence": [
         ".github/workflows/python.yml",
         ".github/workflows/native.yml",
-        ".agents/reports/audits/hosted-ci-checkpoints.json"
+        ".agents/reports/audits/milestone50_integrated.json",
+        ".agents/reports/audits/milestone50_native_packaging.json"
       ],
       "limitations": [
-        "Exact hosted job conclusions are source-bound; optional neural/shader checks were skipped because their source is absent."
+        "Hosted outcomes are source-bound; local Debian validation is not Ubuntu execution. No physical GPU or shader-inference result."
       ]
     },
     {
       "id": "native_cpu_buffer_sdk",
       "level": 4,
       "maturity": "Tested prototype",
-      "scope": "C/C++17 layout/capacity validation and capability flags; 41 native checks and C ABI smoke.",
+      "scope": "C/C++17 layout/capacity validation and explicit capabilities; build/install and relocated C/C++ consumers verified.",
       "evidence": [
-        ".agents/reports/agents/006.json",
-        ".agents/reports/agents/008.json"
+        ".agents/reports/audits/milestone50_native_packaging.json"
       ],
       "limitations": [
         "Does not access image pixels or perform inference."
@@ -114,34 +114,70 @@
     },
     {
       "id": "dataset_pipeline",
-      "level": 0,
-      "maturity": "Not implemented",
-      "scope": "No acquired dataset or implemented data loader.",
-      "evidence": [],
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Original synthetic source/license/hash manifests, disjoint splits, exact 2x/4x degradation and aligned CPU loading/augmentation.",
+      "evidence": [
+        ".agents/reports/agents/021.json",
+        ".agents/reports/agents/022.json",
+        ".agents/reports/agents/023.json",
+        ".agents/reports/agents/024.json",
+        ".agents/reports/agents/025.json",
+        ".agents/reports/audits/milestone50_integrated.json"
+      ],
       "limitations": [
-        "Licensing/manifest/loader work is planned for Wave 3."
+        "Original synthetic inputs only; no representative external dataset acquired. One local multiprocess tensor-sharing test skips because Unix sockets are denied."
       ]
     },
     {
       "id": "training_pipeline",
-      "level": 0,
-      "maturity": "Not implemented",
-      "scope": "CPU PyTorch tensor smoke establishes environment only.",
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Bounded actual FP32 optimizer updates, accumulation, cancellation, immutable run records and pickle-free checkpoint/resume with model, optimizer, RNG and committed input cursor.",
       "evidence": [
-        ".agents/reports/benchmarks/environment-current-cpu.json"
+        ".agents/reports/agents/026.json",
+        ".agents/reports/agents/027.json",
+        ".agents/reports/agents/028.json",
+        ".agents/reports/agents/029.json",
+        ".agents/reports/agents/030.json",
+        ".agents/reports/agents/037.json",
+        ".agents/reports/audits/milestone50_integrated.json"
       ],
       "limitations": [
-        "No optimizer training or checkpoint has run in this repository."
+        "Tiny CPU fixtures establish workflow and same-environment numerical recovery; no useful trained quality or GPU training."
       ]
     },
     {
       "id": "spatial_neural_reconstruction",
-      "level": 0,
-      "maturity": "Not implemented",
-      "scope": "No model implementation or trained image-quality result.",
-      "evidence": [],
+      "level": 4,
+      "maturity": "Tested prototype",
+      "scope": "Plain24-R and Res16x3-R native 2x/4x checkpoint inference, learned-path full/tiled agreement, classical controls and explicit PSNR/SSIM.",
+      "evidence": [
+        ".agents/reports/agents/038.json",
+        ".agents/reports/agents/039.json",
+        ".agents/reports/agents/040.json",
+        ".agents/reports/audits/milestone50_integrated.json"
+      ],
       "limitations": [
-        "Research, baselines and experiments are pending."
+        "Tested bounded original CPU scope only; no released useful-quality trained model, natural-image generalization or real-time capability."
+      ]
+    },
+    {
+      "id": "advanced_spatial_candidates",
+      "level": 2,
+      "maturity": "Experimental",
+      "scope": "Four additional model families, loss/artifact diagnostics and fixed-budget architecture comparisons with independent evidence audit.",
+      "evidence": [
+        ".agents/reports/agents/041.json",
+        ".agents/reports/agents/042.json",
+        ".agents/reports/agents/043.json",
+        ".agents/reports/agents/044.json",
+        ".agents/reports/agents/049.json",
+        ".agents/reports/agents/050.json",
+        "research/architecture_audit.json"
+      ],
+      "limitations": [
+        "No candidate or weights promoted; 2x held-out distortion worsened and 4x differences stayed below 0.001 dB in the tiny original-data comparison."
       ]
     },
     {
@@ -186,7 +222,10 @@
     }
   ],
   "assessment_evidence": [
-    ".agents/reports/audits/wave_01_independent.md",
-    ".agents/reports/audits/hosted-ci-checkpoints.json"
-  ]
+    ".agents/reports/audits/milestone50_integrated.json",
+    ".agents/reports/audits/milestone50_native_packaging.json",
+    "docs/MILESTONE_50.md"
+  ],
+  "source_state_revision": 126,
+  "source_state_sha256": "cdd9b776c5ad78be04983b93ed2b517d5afa54c7d469d3c1a084eb62a5fc28d8"
 }

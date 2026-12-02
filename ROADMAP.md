@@ -19,9 +19,9 @@ The original ten-wave plan is retained below as a dependency framework. Each han
 
 ## Immediate priority
 
-Finish the recovered foundation through independent review and integrated validation. In particular, connect policy and resource enforcement to the durable execution boundary, distinguish preserved historical evidence from new results, validate context and handoff handling, and verify the actual CI configuration. See [Next wave](NEXT_WAVE.md) for continuation order and [Known issues](KNOWN_ISSUES.md) for observed gaps.
+A001–A050 are independently accepted. The complete CPU data/training/spatial pipeline and advanced architecture evidence have been freshly verified; see [the 50-assignment milestone](docs/MILESTONE_50.md). The architecture study supports no model promotion.
 
-The next research wave should begin only after the foundation handoff passes its gate. This restriction protects the evidence chain; it does not imply that every future graphics decision must already be solved.
+The next step is independent review of the complete Wave 5 handoff, followed by the registered temporal assignments A051–A060 once the transition and resource gates permit. Their priorities are history lifecycle, motion-vector reprojection, depth-aware rejection, ghosting/jitter behavior, a bounded temporal prototype and independent correctness review. See [Next wave](NEXT_WAVE.md) for exact objectives and evidence requirements. Runtime, renderer integration, robustness and final audits remain later waves.
 
 ## Scope beyond the current campaign
 

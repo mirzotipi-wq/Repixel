@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate report pairs, the 100-task registry, required docs and Linux CI policy."""
+"""Validate reports, campaign progress, required docs and Linux CI policy."""
 
 import argparse
 import json
@@ -15,6 +15,11 @@ REQUIRED_DOCS = (
     "DEVELOPMENT.md RESEARCH.md BENCHMARKS.md TRAINING.md KNOWN_ISSUES.md "
     "TECHNICAL_DEBT.md LESSONS_LEARNED.md NEXT_WAVE.md HANDOFF.md CONTRIBUTING.md SECURITY.md"
 ).split()
+PROGRESS_DOCS = ("README.md", "PROJECT_STATUS.md", "HANDOFF.md", "NEXT_WAVE.md")
+PROGRESS_HEADLINE = re.compile(
+    r"^\*\*(0|[1-9][0-9]{0,2})/(0|[1-9][0-9]{0,2}) assignments accepted\.\*\*(?:[ \t].*)?$",
+    re.MULTILINE,
+)
 
 
 def check_reports(root):
@@ -52,6 +57,52 @@ def check_docs(root):
         for name in REQUIRED_DOCS
         if not (root / name).is_file() or not (root / name).read_text().strip()
     ]
+
+
+def check_progress(root):
+    """Bind current public counts to accepted canonical evidence, without writing state."""
+    # Use the same standard-library rules as the campaign CLI, independent of
+    # --root. A fixture/source directory must not supply validator code.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents/orchestration"))
+    try:
+        from orchestrator import accepted, audit, registry_tasks
+        from state_store import load_json, validate_state
+    finally:
+        sys.path.pop(0)
+
+    try:
+        registry = load_json(root / ".agents/config/agent_registry.yaml")
+        definitions = registry_tasks(registry)
+        state = load_json(root / ".agents/state/project_state.json")
+        validate_state(state)
+        if len(definitions) != 100 or set(state["tasks"]) != set(definitions):
+            return ["Progress: canonical state must contain the registry's 100 assignments"]
+        result = audit(state)
+        if not result["ok"]:
+            return [f"Progress evidence: {issue}" for issue in result["issues"]]
+        count = sum(accepted(task) for task in state["tasks"].values())
+    except (ValueError, OSError, KeyError, TypeError, AttributeError, RecursionError) as exc:
+        return [f"Progress state/registry: {exc}"]
+
+    errors = []
+    total = len(definitions)
+    for name in PROGRESS_DOCS:
+        try:
+            content = (root / name).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            errors.append(f"{name}: cannot read current progress headline: {exc}")
+            continue
+        matches = list(PROGRESS_HEADLINE.finditer(content))
+        if len(matches) != 1:
+            errors.append(
+                f"{name}: requires exactly one line beginning '**N/100 assignments accepted.**'"
+            )
+        elif tuple(map(int, matches[0].groups())) != (count, total):
+            errors.append(
+                f"{name}: progress {matches[0][1]}/{matches[0][2]} differs from "
+                f"canonical independently accepted {count}/{total}"
+            )
+    return errors
 
 
 def _workflow_policy_fields(content):
@@ -150,11 +201,19 @@ def check_workflows(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "section", nargs="?", choices=["all", "reports", "docs", "workflows"], default="all"
+        "section",
+        nargs="?",
+        choices=["all", "reports", "docs", "progress", "workflows"],
+        default="all",
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
-    checks = {"reports": check_reports, "docs": check_docs, "workflows": check_workflows}
+    checks = {
+        "reports": check_reports,
+        "docs": check_docs,
+        "progress": check_progress,
+        "workflows": check_workflows,
+    }
     chosen = checks.values() if args.section == "all" else [checks[args.section]]
     errors = [error for check in chosen for error in check(args.root)]
     print(json.dumps({"passed": not errors, "errors": errors}, indent=2))

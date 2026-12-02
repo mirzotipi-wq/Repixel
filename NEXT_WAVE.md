@@ -1,40 +1,40 @@
-# Active Wave5 and next dependency gates
+# Next wave: temporal reconstruction
 
-The Wave4 transition is independently approved in `.agents/reports/waves/04_audit.json`. A041–A048 are accepted. A049 is actively implementing matched architecture comparison after all dependencies passed, and A050 requires its independent acceptance. Canonical state supersedes this checkpoint prose. Wave6 remains gated on a separately prepared and reviewed complete Wave5 handoff.
+**50/100 assignments accepted.** A001–A050 are complete with independent report-bound acceptance. A049's matched comparison and A050's architecture audit are accepted; neither promoted a model. The complete [Wave 5 handoff](.agents/reports/handoffs/wave_05_context.md) is ready for review. A051–A100 remain pending.
 
-## A041–A050: advanced spatial candidates and evidence
+## Transition required before implementation
 
-The following objectives and acceptance criteria are the actual registered Wave 5 entries.
+The existing `.agents/reports/waves/04_audit.json` approved entry to Wave 5. Entry to Wave 6 requires its own independently reviewed Wave 5 transition. No `.agents/reports/waves/05_audit.json` exists at this milestone, and the fresh verification does not supply that approval or start temporal work.
 
-| Assignment | Registered objective | Acceptance criteria |
+Review the frozen revision-126 archive, its concise context/source hashes and the next assignment contexts. Preserve the current selected model configuration: the original-data comparison supports no useful-quality or performance promotion. Inspect current resource availability before allocating work.
+
+## A051–A060: registered objectives
+
+| Assignment | Objective | Acceptance evidence required |
 | --- | --- | --- |
-| A041: Residual dense SR candidate | Implement a residual-dense candidate under the common experiment contract. | Both scales pass forward/backward and checkpoint tests. Experiments declare parameter and training budgets before comparison. |
-| A042: Lightweight attention candidate | Implement attention with documented compute and memory costs. | Tests cover shape, gradients and a no-attention ablation. Measured overhead is distinct from theoretical operation estimates. |
-| A043: Windowed transformer candidate | Implement bounded window attention with explicit padding and memory limits. | Odd image sizes and window boundaries pass gradient tests. Promotion requires comparative evidence under fixed training and parameter budgets. |
-| A044: Multiscale feature fusion | Implement aligned multiscale features and reconstruction fusion. | Both output scales preserve shape and pixel alignment at merges. Ablation configs isolate each branch contribution. |
-| A045: Perceptual loss ablations | Implement licensed optional perceptual losses with reproducible weights. | Losses have finite gradients and explicit normalization contracts. Fixed-budget ablations report perceptual and distortion tradeoffs. |
-| A046: Edge-aware objectives and evaluation | Implement edge losses and measurable edge-preservation evaluation. | Analytic fixtures verify edge magnitude, direction and border behavior. Quality gains are compared with distortion and artifact costs on identical data. |
-| A047: Artifact detection and mitigation | Measure ringing, checkerboards and smoothing and test targeted mitigations. | Positive and negative synthetic fixtures validate each detector. Mitigation reports retain source images and disclose quality losses. |
-| A048: Bounded architecture search | Compare architectures under explicit compute and quality constraints. | Search has hard candidate and compute limits and records failed trials. Promotion requires measured quality and latency gate evidence. |
-| A049: Architecture comparison and promotion | Compare candidates with consistent splits, seeds, budgets and hardware accounting. | Results disclose uncertainty and reject comparisons with budget or data mismatches. Promotion references reproducible evidence and preserves the previous model configuration. |
-| A050: Advanced architecture evidence audit | Independently review architecture claims and evidence-supported recommendations. | Candidates are classified as measured, unmeasured, rejected or recommended with reasons. Unsupported gains remain blocked and missing hardware/data prerequisites are explicit. |
+| A051: Temporal state and accumulation | Implement temporal state lifecycle and previous-frame accumulation. | Tests cover initialization, reset, resize, cuts and invalid history. Confidence is recorded and incompatible frame history cannot be reused silently. |
+| A052: Motion-vector reprojection | Implement reprojection with documented units, direction and sample coordinates. | Known integer and subpixel translations verify outputs. Invalid vectors, borders and out-of-bounds history have tests. |
+| A053: Optional flow adapter | Provide licensed optional flow and confidence when engine vectors are absent. | Synthetic translation tests measure error or explicitly report unavailable capability. No implicit weight downloads occur and low-confidence flow is rejected. |
+| A054: Depth-aware history rejection | Implement motion/depth rejection for newly visible surfaces. | Occlusion fixtures verify accepted and rejected history masks. Thresholds state units and missing or invalid depth behavior. |
+| A055: Ghosting suppression and clipping | Implement history clipping or confidence weighting against stale trails. | Moving contrast fixtures quantify ghosting changes with fixed settings. Tests disclose detail-loss and flicker tradeoffs. |
+| A056: Jitter and temporal anti-aliasing | Implement deterministic jitter and jitter-aware temporal anti-aliasing. | Tests verify bounds, repeatability and correct jitter removal from reprojection. Static and moving edge cases measure aliasing and stability. |
+| A057: Temporal neural prototype | Fuse current features, valid history and depth in a trainable prototype. | 2x forward/backward tests cover no history, disocclusion and finite output. Training/inference state contracts are documented without production claims. |
+| A058: Motion sequences and artifact metrics | Build sequence fixtures and flicker, ghosting and stability metrics. | Metrics detect injected flicker/trails and preserve stable controls. Protocols record masks, motion, frame rate and preprocessing. |
+| A059: Bounded temporal training and inference | Integrate sequence training and inference using approved temporal components. | CPU smoke runs perform actual updates and checkpoint resumption. Scene cuts, resize and invalid history trigger tested resets. |
+| A060: Temporal correctness and maturity audit | Review temporal artifacts and unresolved reconstruction limitations independently. | Actual tests cover motion, disocclusion, jitter and exposure failures. Production readiness remains blocked without representative quality/stability evidence. |
 
-The [registry](.agents/config/agent_registry.yaml) remains authoritative for scopes and dependencies. A041–A048 depend on the accepted Wave 4 assignments; A049 additionally requires A041–A048, and A050 additionally requires A041–A049. Coordinate shared APIs before editing and preserve existing model configurations until any evidence-backed change is independently accepted.
+The [registry](.agents/config/agent_registry.yaml) defines the exact file scopes and dependencies. Those requirements, the accepted research contracts and independent transition review govern implementation. Pending reports are not execution evidence.
 
-## Accepted evidence and comparison limits
+## Numerical and fixture contracts
 
-The [Wave 4 local checks](.agents/reports/audits/continuation-40-checks.json) and [A040 end-to-end receipt](.agents/reports/audits/a040-root-end-to-end.json) establish the bounded original-data CPU path through training, checkpoint loading, full/tiled inference, baselines and independently checked metrics. They do not establish useful reconstruction quality or justify promoting an advanced candidate.
+Use `ReplicateResidual-SDR-v1` in [the implementation specification](research/implementation_spec.md). Stored images are CHW FP32 linear SDR RGB; batches are NCHW, scales are native 2 and 4, inputs lie in [0,1], and predictions remain unclipped. Paired LR is the float64 nonoverlapping mean of stored FP32 HR, cast to FP32 with explicit bottom/right crop metadata.
 
-Predeclare candidate counts, seeds, parameter/update/compute budgets, fixed train/validation/test identities and comparison settings. Preserve failed trials and rejected comparisons. The A039 protocol evaluates only two analytic test patterns per scale; its checkerboard LR is spatially constant. Neural and interpolation public-API timing boundaries differ, and five timing samples cannot establish representative tail latency. Any broader quality or latency claim requires its own compatible evidence.
+The existing analytic sequences provide normalized motion, predicted previous-frame depth and validity masks. Read the accepted fixture schema and actual arrays before writing reprojection/rejection adapters. Camera-transform fields must not be assumed. New history contracts need explicit reset, resize, scene-cut, exposure, invalid-depth/vector and confidence behavior.
 
-## Frozen numerical contract
+The two selected spatial models use replication padding and the same half-pixel bilinear residual baseline. Their initialized zero residual head means the first head update precedes meaningful trunk gradients. Channel attention's global pooling and window-transformer boundaries require separate temporal/tiling analysis; existing CNN halos cannot be assumed to cover them.
 
-Use `ReplicateResidual-SDR-v1` in `research/implementation_spec.md`. Stored samples are CHW FP32 linear SDR RGB; batches are NCHW. Native scales are 2 and 4. Inputs lie in [0,1], while predictions remain unclipped for loss and evaluation. Paired LR is the float64 nonoverlapping mean of stored FP32 HR, cast to FP32, with explicit bottom/right crop metadata.
+## Evidence and resource limits
 
-The two accepted baseline models use replication padding before every learned 3x3 convolution and add the same half-pixel bilinear RGB baseline. Plain24-R has 13,692/21,504 parameters at 2x/4x; Res16x3-R has 16,108/21,328. Non-head weights use the frozen normal initialization and zero biases; residual head weights and biases start at zero. Initial output must equal the baseline. The first head update precedes meaningful trunk gradients, so a test must not falsely require nonzero trunk gradients at initialization.
+The [milestone verification](docs/MILESTONE_50.md) establishes executable original-data CPU paths and preserved acceptance. Representative image quality, learned perceptual metrics, temporal stability, physical-GPU support and real-time behavior still need their own evidence.
 
-Original synthetic CPU checks establish implementation behavior only. Useful reconstruction quality, representative held-out scenes, temporal stability, hardware acceleration and real-time claims need their own measured evidence. Optional metric weights, external data and paid/GPU work remain subject to their explicit authorization and provenance gates.
-
-## Authorization and resources
-
-The original campaign clock began at **2026-12-01 21:00:16.561446 UTC**. The reviewed continuation retains **43,200 total wall seconds**, **14,400 owned-local command seconds**, three concurrent workers and unchanged context caps. Wave acceptance, a new worker or a pause does not renew these allowances; check canonical state before dispatch. Paid API/GPU allowances remain zero, external data/weights require artifact-specific authorization, and long or expensive training is outside this bounded continuation. Missing perceptual weights or hardware capabilities remain explicit unavailable prerequisites. External/session resource use remains unknown.
+The original campaign began at **2026-12-01 21:00:16.561446 UTC**. The reviewed renewal retains **86,400 total wall seconds**, **28,800 owned-local command seconds**, three concurrent assignment workers and unchanged context caps. These replace the historical 43,200/14,400-second limits without resetting the original clock or accounting. Inspect canonical policy and remaining time before dispatch; acceptance or a pause does not renew allowances. API/GPU allowances remain zero, and external data/weights require artifact-specific authorization.

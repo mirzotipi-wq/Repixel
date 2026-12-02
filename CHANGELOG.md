@@ -2,6 +2,14 @@
 
 This changelog summarizes source changes. It does not replace execution reports, independent reviews, or release evidence.
 
+## Unreleased — verified 50-assignment milestone
+
+- Confirmed A001–A050 already accepted on main, with unchanged report snapshots, reviews, source/context bindings and canonical state. The independent milestone audit supplements historical evidence.
+- Reproduced the complete CPU regression, actual training-to-inference path, saved-state architecture outputs, native installation and isolated Python-wheel use. Retained source-bound receipts and raw architecture artifacts; see [milestone evidence](docs/MILESTONE_50.md).
+- Added a read-only progress gate to repository validation so README, status, handoff and next-wave summaries cannot silently disagree with the actual accepted-task count.
+- Updated stale 48-assignment summaries, foundation-era capability assessments and next-wave instructions to the verified 50-assignment scope. Preserved historical reports and independently reviewed resource-policy records.
+- Kept advanced candidates experimental. No model/weight promotion, temporal implementation, GPU-performance claim, Wave 6 allocation or release is implied.
+
 ## Unreleased — foundation campaign
 
 ### Combined foundation follow-up

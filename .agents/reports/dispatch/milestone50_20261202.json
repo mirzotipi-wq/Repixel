@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "owner_request": "https://github.com/mirzotipi-wq/Repixel.git get this to 50/100 truly end to end",
+  "baseline_public_commit": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
+  "baseline_accepted": 50,
+  "purpose": "Independent end-to-end verification and correction of stale current summaries. No new campaign assignments were allocated.",
+  "created_at_utc": "2026-12-02T10:18:05.921759+00:00",
+  "actual_workers": [
+    {
+      "task_name": "/root/acceptance_audit",
+      "role": "Canonical acceptance integrity audit and progress consistency validation"
+    },
+    {
+      "task_name": "/root/pipeline_audit",
+      "role": "Independent CPU pipeline and architecture reproduction"
+    },
+    {
+      "task_name": "/root/native_packaging_audit",
+      "role": "Independent native/package installation and peer review of progress gate"
+    }
+  ],
+  "actual_distinct_worker_count": 3,
+  "newly_accepted_assignments": [],
+  "canonical_state_modified": false,
+  "historical_dispatch_records_preserved": true,
+  "limits": "Worker launches are observed session actions, not proof of all historical executions; external/session billing and resource usage remain unmeasured."
+}

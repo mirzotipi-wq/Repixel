@@ -1,0 +1,1161 @@
+{
+  "schema_version": 1,
+  "kind": "independent_milestone50_acceptance_integrity_audit",
+  "reviewer": "/root/acceptance_audit",
+  "execution_kind": "independent_agent",
+  "reviewed_at_utc": "2026-12-02T10:16:15.374421+00:00",
+  "source_commit": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
+  "source_tree": "bc3b6928322441ebce35fa4543764f60038d00d7",
+  "status": "passed",
+  "decision": "Canonical evidence supports exactly 50/100 accepted assignments A001-A050. No acceptance-integrity blocker was found. The independently verified count is separate from runtime quality, model promotion, and the still-unapproved Wave5-to-Wave6 transition.",
+  "scope": "Read-only audit of state, registry, accepted reports/reviews, preserved histories, archived contexts and Wave5 handoff; standard-library governance tests; addition and focused testing of a current-public-progress consistency gate.",
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "distribution": "Debian GNU/Linux 13 (trixie)",
+    "gpu_runtime_probed": false
+  },
+  "source_bindings": [
+    {
+      "path": ".agents/state/project_state.json",
+      "sha256": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6",
+      "bytes": 6216465
+    },
+    {
+      "path": ".agents/config/agent_registry.yaml",
+      "sha256": "534fe51ce8a64dda3cc1995926b0742df56e745457331f1d8d825f6f792dbb81",
+      "bytes": 166348
+    },
+    {
+      "path": ".agents/orchestration/orchestrator.py",
+      "sha256": "f87ea72b2d210149f0037018fb0312019e1dd37dc8deb03874fb8c2a0961f12a",
+      "bytes": 36513
+    },
+    {
+      "path": ".agents/orchestration/state_store.py",
+      "sha256": "b11e85e43cafc6f6f70a0aa506d6ee897b7ab105110682a01b3fa4c56c2cfbca",
+      "bytes": 9247
+    },
+    {
+      "path": ".agents/orchestration/wave_manager.py",
+      "sha256": "a47d684e19c5bf07e8894af4174f96aa20f4cb84563d5bd64d2f88fbee52b832",
+      "bytes": 17233
+    },
+    {
+      "path": ".agents/orchestration/context_builder.py",
+      "sha256": "608177878d3801850b9760209acc6300c23738a349bcf43ba0b69f87ea19b31a",
+      "bytes": 9452
+    },
+    {
+      "path": "scripts/validate_repository.py",
+      "sha256": "223d3625dc1185afb3c754379ad9046f9b81788a40b4fdb3ae86bf65b19de022",
+      "bytes": 7695
+    },
+    {
+      "path": ".agents/reports/handoffs/wave_05_context.json",
+      "sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+      "bytes": 19638
+    },
+    {
+      "path": ".agents/reports/handoffs/wave_05_context_validation.json",
+      "sha256": "e4bc14237d494941656ee61c2c1bb428485bfa6848368d4e04c8abdd272cbeb3",
+      "bytes": 4593
+    },
+    {
+      "path": ".agents/config/session_d483_continuation.json",
+      "sha256": "97da2fbf0c4929106053d6d63836b76b816e5aae0f1c5887bbb0de6ce3c7f491",
+      "bytes": 1953
+    },
+    {
+      "path": ".agents/reports/audits/session_d483_continuation_final_review.json",
+      "sha256": "f96afb3cc78a814739440894cc22c95d9bb9a97522192078b3038642f178956b",
+      "bytes": 17345
+    }
+  ],
+  "executed_checks": [
+    {
+      "command": "python3 .agents/orchestration/orchestrator.py status --state-dir .agents/state",
+      "exit_code": 0,
+      "result": "revision126; 50 completed, 50 pending; no running assignments; original clock and resource accounting retained"
+    },
+    {
+      "command": "python3 .agents/orchestration/orchestrator.py audit --state-dir .agents/state",
+      "exit_code": 0,
+      "result": "ok=true; issues=[]"
+    },
+    {
+      "command": "python3 -S scripts/validate_repository.py all",
+      "source_commit": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
+      "exit_code": 0,
+      "result": "passed=true; errors=[]; baseline validator before addition of progress gate"
+    },
+    {
+      "command": "python3 -S -m unittest discover -s .agents/tests -p 'test_*.py' -v",
+      "source_commit": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
+      "exit_code": 0,
+      "tests": 145,
+      "seconds_reported_by_unittest": 8.355,
+      "skips": 0,
+      "result": "OK"
+    },
+    {
+      "command": "python3 -S /workspace/scratch/000da8047883/acceptance_verify.py",
+      "exit_code": 0,
+      "result": "2372 independent integrity checks passed; code retained as verification_program"
+    },
+    {
+      "command": "Read-only wave_manager.build_handoff for waves1-5 using current state",
+      "result": "All five ready_for_review with no blockers; this is readiness, not transition approval"
+    }
+  ],
+  "integrity_verification": {
+    "checks": 2372,
+    "failures": [],
+    "passed": true,
+    "source_state_revision": 126,
+    "source_state_raw_sha256": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6",
+    "source_state_canonical_sha256": "cdd9b776c5ad78be04983b93ed2b517d5afa54c7d469d3c1a084eb62a5fc28d8",
+    "accepted_assignments": 50,
+    "pending_assignments": 50,
+    "preserved_report_snapshots": 51,
+    "explicit_completion_file_bindings": [
+      {
+        "task_id": "A014",
+        "path": "research/attention.md",
+        "sha256": "63dce40ebcb54f6e8bafc79ea68bcc32be6c926f304f65ed2db2cd4f5c572558"
+      },
+      {
+        "task_id": "A014",
+        "path": "research/references/attention.json",
+        "sha256": "56c0609d673e7b6ac62c57a57301a03bda9f1875cf21e4bf9328673935ee9ab9"
+      },
+      {
+        "task_id": "A020",
+        "path": "research/review_findings.json",
+        "sha256": "2ba5511386c2ee2f6959def061b6366e6c6c2ca203000cace1f0b00c842dfdce"
+      },
+      {
+        "task_id": "A020",
+        "path": ".agents/reports/audits/wave_02_research.md",
+        "sha256": "281cf71de64ee750b6ffb7a9e6376b7236298c9b24426e6c3d7805736bd56d95"
+      },
+      {
+        "task_id": "A023",
+        "path": "src/repixel/data/degradation.py",
+        "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+      },
+      {
+        "task_id": "A023",
+        "path": "configs/data/degradation.json",
+        "sha256": "ff82eeb37e374c79ecf7de1005641ae576e0ff975f7d3eaeedf7c6acaaa36bcb"
+      },
+      {
+        "task_id": "A023",
+        "path": "tests/test_degradation.py",
+        "sha256": "7510e41d256b6488f551bd4906f5456c0d2f3645812eb4cee8fd7c5c7cb4907c"
+      },
+      {
+        "task_id": "A025",
+        "path": "src/repixel/data/dataset.py",
+        "sha256": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2"
+      },
+      {
+        "task_id": "A025",
+        "path": "src/repixel/data/augmentation.py",
+        "sha256": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb"
+      },
+      {
+        "task_id": "A025",
+        "path": "tests/test_dataset_loader.py",
+        "sha256": "9673b77c4058c4a7297330cc6946814d38d564c53df48899ba55ebbe0228303e"
+      },
+      {
+        "task_id": "A026",
+        "path": "src/repixel/training/engine.py",
+        "sha256": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b"
+      },
+      {
+        "task_id": "A026",
+        "path": "configs/training/base.json",
+        "sha256": "ec54093723cc1fb065a246451b44ea5f98d73eda5349ec56653bc5864ea9a3f3"
+      },
+      {
+        "task_id": "A026",
+        "path": "tests/test_training_engine.py",
+        "sha256": "782de9e6139012888638af0934c13ea853d61916526efada01971f4a9ed7d9e3"
+      },
+      {
+        "task_id": "A042",
+        "path": "src/repixel/models/experimental/attention.py",
+        "sha256": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48"
+      },
+      {
+        "task_id": "A042",
+        "path": "configs/experiments/attention.json",
+        "sha256": "ca5387fa3782d6d44624c090dd0f6a7fcca3875a13de3a7542fc13c0f35f8697"
+      },
+      {
+        "task_id": "A042",
+        "path": "tests/test_attention_model.py",
+        "sha256": "b50e1ea58e413744a4d024cbb677fe5e1c0b2d4593ab62d8f22d5a7b276cb8dd"
+      },
+      {
+        "task_id": "A043",
+        "path": "src/repixel/models/experimental/window_transformer.py",
+        "sha256": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f"
+      },
+      {
+        "task_id": "A043",
+        "path": "configs/experiments/window_transformer.json",
+        "sha256": "719fd33cfb08e255dda0628b910acc8c6da6ff2223e87fc26f8f2d0a49c9b03b"
+      },
+      {
+        "task_id": "A043",
+        "path": "tests/test_window_transformer.py",
+        "sha256": "e9734e56d1d73731f83674d8b15e6d2ced0d907fc72e094d4383baf6e985c9e8"
+      },
+      {
+        "task_id": "A050",
+        "path": "research/architecture_audit.json",
+        "sha256": "48baa479c6c491a021de53878df35e1468ee26c60b67dbcdfc320e81a0da8d81"
+      },
+      {
+        "task_id": "A050",
+        "path": ".agents/reports/audits/wave_05_architectures.md",
+        "sha256": "816dff5135cce4ae19313ebf89fb79e268d5fd7ba984be136e0de162b40c0f4e"
+      }
+    ],
+    "report_inventory": [
+      {
+        "task_id": "A001",
+        "title": "Persistent campaign CLI and state",
+        "wave": 1,
+        "report_canonical_sha256": "0422aa474a25220a2208b67f6e747a79624420a56361271b99fc69bf426bff41",
+        "report_file_sha256": "760f8bdcd55d4b2598d830ba1e483dbd46c51e564eb18ed581f5683fa783d92e",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A002",
+        "title": "Dependency scheduling, dispatch and budgets",
+        "wave": 1,
+        "report_canonical_sha256": "4536292bc025d49f4ccca1e9d01b4a32e87670f1238c103f0d598fd6dfab48db",
+        "report_file_sha256": "1b97a81936056aea4e98417a8ef54e235d72b5ac0fd5cdb6f42f354455288e9c",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A003",
+        "title": "Registry, focused context and wave handoffs",
+        "wave": 1,
+        "report_canonical_sha256": "e2af58e196809a0cae8f93dd7edd6f63e4036432519e64117e2d91035e62fde0",
+        "report_file_sha256": "858e17c54eab9a8275e07758c618046e469ef943c1c05a4e5b08fe2c81655b78",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A004",
+        "title": "Evidence-based improvement proposals",
+        "wave": 1,
+        "report_canonical_sha256": "0a8ef288c17854cd98e8b3cec2a10ba30826d3ab396d2968c217c1e9d4b1b59b",
+        "report_file_sha256": "bfb8381315f3e2210be42b20f745fd4660d718d019d99d623a4c299ca0de885e",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A005",
+        "title": "Orchestration failure and recovery tests",
+        "wave": 1,
+        "report_canonical_sha256": "8d178802b263511627d4efb87ba759157b28a4791608b99cdb4391d27ed43e69",
+        "report_file_sha256": "6e10ef4627dbe957c3ec3f29a4a03a7c83a8d644f12027bbcb1449811b203e87",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A006",
+        "title": "Ubuntu CI, dependencies and packaging",
+        "wave": 1,
+        "report_canonical_sha256": "bc969897da70a065608b2075b0f3a3da630cf3ede5c917ebbd6debfa64bb3246",
+        "report_file_sha256": "60e1c9932de32eaa7febeee01d200f1e427210dc3ad13e57e72bffaa8c16a690",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A007",
+        "title": "Architecture, objectives and project memory",
+        "wave": 1,
+        "report_canonical_sha256": "9898e2bffe0721d6d3cc1dc7a9568c93c7aa5ac5fbc20221f135f23b9cfa6347",
+        "report_file_sha256": "0f1d3a4746bcb94dfd83d5a00b48a10fa4851785be2eea79d04dbc1dabbc1861",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A008",
+        "title": "Foundation security and licensing audit",
+        "wave": 1,
+        "report_canonical_sha256": "0ff2544d36d9e2c4f87a0a0fb296bdda85337eb87aaaa517008c40a55385aa8e",
+        "report_file_sha256": "44a113362066478de980595247bf3753e071b662bdfa0c683dad38a142ffb781",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A009",
+        "title": "Integrated policy enforcement and bounded local execution",
+        "wave": 1,
+        "report_canonical_sha256": "da4b9e5c7d525fba946eebe9265a2673ac968ef8914c6e1cc471fc099782ea41",
+        "report_file_sha256": "01cd566272471c76a0f9b0fe80a05d8bba1b583d1e0e707ff3a4912e0b1a99c8",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A010",
+        "title": "Wave-one independent acceptance",
+        "wave": 1,
+        "report_canonical_sha256": "c5f040e0e65d81c82670ca6628ddfcc714d10dc9dbde05425405e044373355f0",
+        "report_file_sha256": "4fcad1745b1ca59c098947db03c89cf3f4c1f5cf4d110c6737149add02a6fbba",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A011",
+        "title": "Sampling and spatial reconstruction foundations",
+        "wave": 2,
+        "report_canonical_sha256": "b855d965053f0a14c650425c40d119b55d906562d4a6c25fad0a56015430f054",
+        "report_file_sha256": "bbe07d527157511e533af32ac6a3239a29309476cc1e6f60414576c065515fc4",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A012",
+        "title": "CNN and residual-network specifications",
+        "wave": 2,
+        "report_canonical_sha256": "9999161de9c86771b05e09ddf94b5678289d10dba7f04d129824907a43b7bbdb",
+        "report_file_sha256": "ae26d752fb44e2a8ccb1a7bfc610e9d44fc1bacaa6b7dcd745027d878ebe981d",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A013",
+        "title": "Subpixel convolution and reconstruction operators",
+        "wave": 2,
+        "report_canonical_sha256": "81a9e80fedf75bb8d366ddeecbad9a375b21953d3861be8f50ba3be7c205c701",
+        "report_file_sha256": "d53ca0a3192e4503b652659ad967f7a49e76d1dd8c72e50ae6dc663468bdf7d3",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A014",
+        "title": "Attention and efficient transformer feasibility",
+        "wave": 2,
+        "report_canonical_sha256": "0aa8dedf4b58a62c57d0ffdce6c134f0676e4f4084c6bc8561799f9810e29b57",
+        "report_file_sha256": "d95de3adaeeefbac40cd9ccec7714e118757020927c81bddca0f3aba083f7b3f",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A015",
+        "title": "Motion reprojection and history specifications",
+        "wave": 2,
+        "report_canonical_sha256": "becc1f5b8da2272a87ada80cf6eb4eee569950635abaa99cf7ef31a25069f0ef",
+        "report_file_sha256": "99eedbdb9fab554f9487d2a167de3f87bd70372b07edfb1a995424669eaa64d7",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A016",
+        "title": "Optical flow and anti-aliasing foundations",
+        "wave": 2,
+        "report_canonical_sha256": "e8438a68223f4114d5cc404ab3d0849e3238437c90492a28c2492576a47221e7",
+        "report_file_sha256": "e09fa60f07788ae263a7e23c4096326859146ad9345779b8ddf51970a19f1bf6",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A017",
+        "title": "Depth, exposure and HDR mathematics",
+        "wave": 2,
+        "report_canonical_sha256": "66bc3e9ba62fd3cc18cc69e56e99073767e9307ef3bb432d22e356049fd390a5",
+        "report_file_sha256": "ac0e9297164b5784c95ec731bc7b49c8a984bcac6c579668b1789fa71da63d9f",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A018",
+        "title": "Research and baseline license review",
+        "wave": 2,
+        "report_canonical_sha256": "660efb529be931d6bac74ea2887ff2e5243fe808432a0aee7fabeef779b24663",
+        "report_file_sha256": "f0f3adcb735709a22b7be67f25c5429a45656f49d8b80a49f1f3e899268c8c75",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A019",
+        "title": "Research-to-implementation experiment plan",
+        "wave": 2,
+        "report_canonical_sha256": "1cb9bb669c05b075ffb9b80f937644815c9eba716d06ed7cb072ffa2a8c33ee8",
+        "report_file_sha256": "2ecc34a9b666f520ba0b97d38fed6fe29954710d7b23c013bf46a1982c906c0f",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A020",
+        "title": "Research correctness and reproducibility audit",
+        "wave": 2,
+        "report_canonical_sha256": "23bc43efdd7ea93c31171526d86095f1f45dc4b18fca16833724ab4c7baa1636",
+        "report_file_sha256": "69a72d183a44b0b0e5bf39d03edb6006421bc8e4680187119cca17e5c698b235",
+        "reviewer": "coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A021",
+        "title": "Manifest-driven dataset acquisition",
+        "wave": 3,
+        "report_canonical_sha256": "827a86a1fba5b464ea8340e3e8bb4384255786fe2c286408cabe805bf60f168b",
+        "report_file_sha256": "553e0ef5c4dac9e12a1b9db595dad4b1858b03362304d22dc61f90f46461f274",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A022",
+        "title": "Dataset licensing and split manifests",
+        "wave": 3,
+        "report_canonical_sha256": "d941a0326d1a6e28d18aa993d5e69d8afd3671bdb4a12b7909bc2560a087431d",
+        "report_file_sha256": "0f76003ef8b4d981fffd073f3fe4c8c7a983390e147d3132ad343abfe441afa8",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A023",
+        "title": "Paired images and degradation models",
+        "wave": 3,
+        "report_canonical_sha256": "661a7b2931415054a80de0234a824179612ed1f354c8ccbc1c6e55da3acd7421",
+        "report_file_sha256": "197ce94b1723b74fa0dafb9e492f8dd59a059fdb05e7ee907d0c900c01613e1a",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A024",
+        "title": "Synthetic spatial and motion sequences",
+        "wave": 3,
+        "report_canonical_sha256": "f117f332fffe9ae33353068ff150e1dab0859b7682f85044049dbcb815be4fb3",
+        "report_file_sha256": "79639d59480e9735a9c1e52ef4e1c5419343a94fd94b0b4beb3f2c25f32c8bb2",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A025",
+        "title": "Aligned augmentation and PyTorch loaders",
+        "wave": 3,
+        "report_canonical_sha256": "58f6e58e38a07591717c242cbe395ca478e36cc177d568fe5f1f4937fd8c5fae",
+        "report_file_sha256": "1f83833f7a5912811905879f5d255a314220724cb9ff71e894103792ed14ed5d",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A026",
+        "title": "Training loop and precision modes",
+        "wave": 3,
+        "report_canonical_sha256": "1f304eab969872d7fad03db9e0287dcffc6e4426a738c2ba4c98849e8c6c8c7d",
+        "report_file_sha256": "58dc7826669a1450696a7bf49e339ba7a55f71a66f8374add6b26b23f875f9af",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A027",
+        "title": "Atomic checkpoints and exact resumption",
+        "wave": 3,
+        "report_canonical_sha256": "ce0764af3a55cbaf5c116a822269065fa33afc93b886c4a1ba82283e4a97640b",
+        "report_file_sha256": "1413b176b9b420aa7467d6324e665b1aee157b892a64ed366d9dd6b6165c9994",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A028",
+        "title": "Local experiment evidence and lineage",
+        "wave": 3,
+        "report_canonical_sha256": "ee51d48a351106cf387642a7853a1e38dbf58fbca2a549c95873f3b64dd3179d",
+        "report_file_sha256": "92391e39fa574860d4397aae6febca21b8a8affa2a4f997aedf49eda5201250f",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A029",
+        "title": "Training seeds and memory presets",
+        "wave": 3,
+        "report_canonical_sha256": "3e3aaa2723c5d4daa95956ac1adfd58fc90ecc9d170b753c96a218e88bd5d296",
+        "report_file_sha256": "1afd4c0445ad75f7a396878a6d5176d8411cd8467eecbb70fc64a26e0505d843",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 2,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A030",
+        "title": "Dataset and training acceptance audit",
+        "wave": 3,
+        "report_canonical_sha256": "059a579235d188e2df803cb7646a49daa7138e70883da3fb06cfe9cbc380c82f",
+        "report_file_sha256": "abf41eb2215c1235010040ea47c527930609ab6bb5d32c03533c39cb3d8d5403",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A031",
+        "title": "Lightweight 2x and 4x CNNs",
+        "wave": 4,
+        "report_canonical_sha256": "324bd9a26600236d5eb1ccf877e4f71c2c0895911073da5d5fb4a0be3ae9ee64",
+        "report_file_sha256": "235c53c78fb3f3af0634789bdb875f40e8e1298a16c9dc08ddfcac0b4d6949bc",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A032",
+        "title": "Residual feature extraction model",
+        "wave": 4,
+        "report_canonical_sha256": "ad241308a7c8d0efb74d160f1f9d7351280227d8790a959191c6f0ad5735b44e",
+        "report_file_sha256": "6ee3bbeb7b62d14d75a0f71342f7c3f51562d4b15ce67d33da15ce733fdadf18",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A033",
+        "title": "Pixel shuffle and reconstruction layers",
+        "wave": 4,
+        "report_canonical_sha256": "50dc49908b2c530446c7bcb5dffcf0ea642ac1f311896c35ffb9c2060b35c586",
+        "report_file_sha256": "e54d4282e9438e9029786348765ad0bc187b5dafce25d97e84838673bf459690",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A034",
+        "title": "Bicubic and Lanczos baselines",
+        "wave": 4,
+        "report_canonical_sha256": "9a7dabb01c823e23de903e8350280c63b9440c0f9afd648655fc06bb82a94747",
+        "report_file_sha256": "e6e09fb47e350a2cd74f222758be08db86ec46459ffcb049e5871891995d0084",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A035",
+        "title": "PSNR and SSIM measurement",
+        "wave": 4,
+        "report_canonical_sha256": "3aea2dbfa7a18cb598da6d36bb74fb843d04f2b532121ed595337c5c3df3764c",
+        "report_file_sha256": "4cf5d4047ad98de9334e80f5929f3a43105520ed33706cd7e93ebaaa9744d0a9",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A036",
+        "title": "Optional perceptual metrics",
+        "wave": 4,
+        "report_canonical_sha256": "ba3b06cfdb6ac587def2a7f1ad1cedd2d037001bec4e2f4d97c4282e71016a1b",
+        "report_file_sha256": "ef710a3eca0e7a0f5e7d00fbe6f8cfa1d04bb77d928663e2c040ea4472af60b5",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A037",
+        "title": "Real spatial training recipe",
+        "wave": 4,
+        "report_canonical_sha256": "bc601e27857a48e50c4fd2693884f436fe3f12db2ba02cbd074ae8fe22d0ce33",
+        "report_file_sha256": "df8b4495e68a26f97e2c45eab582ae13d641c0d6edb04cb52ed0d68be46828f5",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A038",
+        "title": "Checkpoint image inference pipeline",
+        "wave": 4,
+        "report_canonical_sha256": "8119a4cabe564ac6121537a05dcbf8c3eb01fb155739724fb8ac65f8ff39d01e",
+        "report_file_sha256": "aef37fc3deba7fd8f5a5959c24c278cce6845ea53a5b1df4c6842b0db6221923",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A039",
+        "title": "Controlled baseline and model evaluation",
+        "wave": 4,
+        "report_canonical_sha256": "9afa9b40ae6cce3f1014e6b29689bf311a15e49f213e3ff7df83221e2ab4a031",
+        "report_file_sha256": "9fdfd75a63bd496e5bc8db11b7724e5bf1058e609a6b6d15d8511df6c21ab613",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A040",
+        "title": "Spatial pipeline acceptance",
+        "wave": 4,
+        "report_canonical_sha256": "928e7ab9b99caa9f3f2122e0abd23a7344ce39e952161ff8571f4b8c3b0d46c1",
+        "report_file_sha256": "2f49efe5b9d0c799c832a5407c451dc3d0a798a3ae4de752d374dc77b92152d7",
+        "reviewer": "root-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A041",
+        "title": "Residual dense SR candidate",
+        "wave": 5,
+        "report_canonical_sha256": "f08b9b40615910cbf2d0381d099503da6c830af232137dd4a6c0969e064e142b",
+        "report_file_sha256": "d61e7b521e809f30074d38daf36be1c24d5b7900afb530f52b4d373684029b86",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A042",
+        "title": "Lightweight attention candidate",
+        "wave": 5,
+        "report_canonical_sha256": "145b61902ad507604f4ad85f33d3112283bb89fbb80892977566ed6975347983",
+        "report_file_sha256": "d7405cbaa6d378d8d5026e94eb923ac8ab4ae620b144ea8290c4f7e3a6939884",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A043",
+        "title": "Windowed transformer candidate",
+        "wave": 5,
+        "report_canonical_sha256": "723050b679055105557f50a7067636eacf17580aa09cfa71ce8d36ac8f1f1579",
+        "report_file_sha256": "fed8f3a4e3b95f38b85c1c70188b97deb2c393342088efe9ef39742360bab476",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A044",
+        "title": "Multiscale feature fusion",
+        "wave": 5,
+        "report_canonical_sha256": "8b5061991b9da7f1028fd49a0104fb08d1f31e2b7b0d3f116aebe8ca4ee844e4",
+        "report_file_sha256": "31f334749a0ab627740e298f81d757ed94d41d3a94d726ad0bd34b3becca6eef",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A045",
+        "title": "Perceptual loss ablations",
+        "wave": 5,
+        "report_canonical_sha256": "84935b7b08a2e202cc80ae46066d69198561998be0aa4c5d51a5f79dde5c24c7",
+        "report_file_sha256": "636f691f52ec799d3ab6ee8fdcf694cbc9c94c9304adefc1174263a7ba6e701d",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A046",
+        "title": "Edge-aware objectives and evaluation",
+        "wave": 5,
+        "report_canonical_sha256": "069d1843526b4dba7fcabd7dc06ec91cd6abaac259177129a29f87795ac35471",
+        "report_file_sha256": "317c9ef5878cdb771a15087681242ee11015208a0c75dee88ee170112b57c705",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A047",
+        "title": "Artifact detection and mitigation",
+        "wave": 5,
+        "report_canonical_sha256": "b91e829eb7daf88043ec462d7b1822adaa7398a27e838e41c9baf76486791c59",
+        "report_file_sha256": "6679844197c4cecb37b9d87c291269da609a51e317073d71b9ed44edebc81cfa",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A048",
+        "title": "Bounded architecture search",
+        "wave": 5,
+        "report_canonical_sha256": "71e77d48882fde05d6abd2c3d81d0bc0f05046569a6936d78226a4a76ab12ba5",
+        "report_file_sha256": "d75025841b05a438122234093d31049a13f0220b677b1885da247928559fa014",
+        "reviewer": "root-coordinator-20261202",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A049",
+        "title": "Architecture comparison and promotion",
+        "wave": 5,
+        "report_canonical_sha256": "cbf7751bde8dda764a689c687c26426865e141303b025a421b8a556970b5aa81",
+        "report_file_sha256": "66d4342c82729aa376a8cd2c0876b77258f19344f5af5943cbc6320ca91bd030",
+        "reviewer": "review06-comparison-d483",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      },
+      {
+        "task_id": "A050",
+        "title": "Advanced architecture evidence audit",
+        "wave": 5,
+        "report_canonical_sha256": "1cf2ff189a5267a9344f0ef4965d79f9362be77de737d644162661a0c82bcf03",
+        "report_file_sha256": "53ce8bbd091db9a0bc359c69cf77d8c140d2b945c98052bbe0a6b4a1f9e3fd73",
+        "reviewer": "root-d483-coordinator",
+        "preserved_snapshots": 1,
+        "accepted_attempts": 1
+      }
+    ],
+    "context_inventory": [
+      {
+        "task_id": "A011",
+        "path": ".agents/reports/contexts/A011.json",
+        "sha256": "97064fc4038e0e236b0a40e358a3909487c271ef02f882ac0211690c56a7e673",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 7008
+      },
+      {
+        "task_id": "A012",
+        "path": ".agents/reports/contexts/A012.json",
+        "sha256": "36d93c2b2e46d0eb073005147ffdd352fa05fc63e52c6666618879eede9984a0",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 7005
+      },
+      {
+        "task_id": "A013",
+        "path": ".agents/reports/contexts/A013.json",
+        "sha256": "1447372382788734b421177ac058902bca6df1678c5d5ccbc5ae035d9864dd8c",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 7005
+      },
+      {
+        "task_id": "A014",
+        "path": ".agents/reports/contexts/A014.json",
+        "sha256": "48e18eebf0eef6434fad9c4882cd27c1cc20ef87a0e369b237640235aa6e4c34",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 6994
+      },
+      {
+        "task_id": "A015",
+        "path": ".agents/reports/contexts/A015.json",
+        "sha256": "53f9d806b618fa121f890f7d2b81d2176f3fd9357a2369334dc23c0ed4761194",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 7005
+      },
+      {
+        "task_id": "A016",
+        "path": ".agents/reports/contexts/A016.json",
+        "sha256": "f755402c44f8ba9294de3ed8d26dc506138ea4a89942c9370b9cb515ec6e1bc2",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 6999
+      },
+      {
+        "task_id": "A017",
+        "path": ".agents/reports/contexts/A017.json",
+        "sha256": "d1b749cdd6719802bfdf51448acb668df289c4ae817b706c60a270cf4f4630cc",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 6993
+      },
+      {
+        "task_id": "A018",
+        "path": ".agents/reports/contexts/A018.json",
+        "sha256": "ba17afe2d3e6d333a19cfde14a60fc7cfe9828342b004582f18bceee40699cc2",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 6995
+      },
+      {
+        "task_id": "A019",
+        "path": ".agents/reports/contexts/A019.json",
+        "sha256": "079ff41d904e7fe512156009fb35f242ac93bbf7e7b166fc1cc0fe02092f1c41",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 7015
+      },
+      {
+        "task_id": "A020",
+        "path": ".agents/reports/contexts/A020.json",
+        "sha256": "41e60d1c6a36d2a61981a87b322f400e8658a4aed554652361ac2fe8b95e9e6f",
+        "prior_handoff_sha256": "6b1d127965d129f906862eb4d0fa588c8487106b06ee826ad3fb4a75e6fcfc23",
+        "estimated_tokens": 7023
+      },
+      {
+        "task_id": "A021",
+        "path": ".agents/reports/contexts/A021.json",
+        "sha256": "b009d26b099aca3f813351320869210b891c42f35f199173c9b9c6a8e6f0c85a",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7605
+      },
+      {
+        "task_id": "A022",
+        "path": ".agents/reports/contexts/A022.json",
+        "sha256": "b673aa4c9b18585348468dd88aa3a5587c57b9552fea8d2571313788fb42b956",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7597
+      },
+      {
+        "task_id": "A023",
+        "path": ".agents/reports/contexts/A023.json",
+        "sha256": "fa73e6dd1e562dcb4144114d3c6f4e4f310918698ecfc2612db4cae4803edfe1",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7597
+      },
+      {
+        "task_id": "A024",
+        "path": ".agents/reports/contexts/A024.json",
+        "sha256": "75ef624b144c4ffbc47ba53f493b4aea8760ec46a60f7255183dbe74eae02a46",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7610
+      },
+      {
+        "task_id": "A025",
+        "path": ".agents/reports/contexts/A025.json",
+        "sha256": "d44b26d75299bc5f2d01974f98caf1b99fc46b2559052a2897f2d68072d7f1fe",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7606
+      },
+      {
+        "task_id": "A026",
+        "path": ".agents/reports/contexts/A026.json",
+        "sha256": "0bf71d5f3eb5b4b1f46d5f0c948c80d9763ba07bc1028f4f16e5127913cd1772",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7604
+      },
+      {
+        "task_id": "A027",
+        "path": ".agents/reports/contexts/A027.json",
+        "sha256": "a25754efac238f7c8e80494fd2abca70ea1006a00eec01272b9eb2427d11aa0e",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7601
+      },
+      {
+        "task_id": "A028",
+        "path": ".agents/reports/contexts/A028.json",
+        "sha256": "3492ac1880f9d3d85aa6054d716d806922c3ff68784abda3ddadb4766531ee4b",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7600
+      },
+      {
+        "task_id": "A029",
+        "path": ".agents/reports/contexts/A029.json",
+        "sha256": "d2015067c51ca3dd9efd85dc1bd0f7793245ce6d5a2d5976e4fb192b7cfa2654",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7630
+      },
+      {
+        "task_id": "A030",
+        "path": ".agents/reports/contexts/A030.json",
+        "sha256": "f25c444a08394336d961fa8d2db57082e8521eba1bf38f733cc90c587ad5e3cd",
+        "prior_handoff_sha256": "61116dc3b53894056778fce8d26409e0ef2b021e394a5d0eaf097e81097c7a2f",
+        "estimated_tokens": 7618
+      },
+      {
+        "task_id": "A031",
+        "path": ".agents/reports/contexts/A031.json",
+        "sha256": "f1a689c9b6ec9c2c96ff17cb61e8d9f4b2fc2bac0efe4006c6e95ccdfb2b2fbc",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7840
+      },
+      {
+        "task_id": "A032",
+        "path": ".agents/reports/contexts/A032.json",
+        "sha256": "a27a0ce25c06ee84174ba4c2d9b5d085c5145584df223e77845b3dce3c7858bd",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7836
+      },
+      {
+        "task_id": "A033",
+        "path": ".agents/reports/contexts/A033.json",
+        "sha256": "8a4b3fcf724955c7f3f001c49dba374da351ab509358a1f94e17135fc0a3fd42",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7831
+      },
+      {
+        "task_id": "A034",
+        "path": ".agents/reports/contexts/A034.json",
+        "sha256": "26ecc655ec01a61ecdd466fe4a9aebfc97594a10042361b4e37efb47dc95da76",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7832
+      },
+      {
+        "task_id": "A035",
+        "path": ".agents/reports/contexts/A035.json",
+        "sha256": "a6914faf1af0f881c7cadb6c268d3bf7c3727b0e5797dc0b4d28f7b6a55e5456",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7840
+      },
+      {
+        "task_id": "A036",
+        "path": ".agents/reports/contexts/A036.json",
+        "sha256": "3490e127eb5322b25a61a2e31827629f410a5c1992d788c28338df56f4ecafd1",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7849
+      },
+      {
+        "task_id": "A037",
+        "path": ".agents/reports/contexts/A037.json",
+        "sha256": "020094c48b339e13ba3f1c281facf59f33a938f67302b68cd36e9f3856504280",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7841
+      },
+      {
+        "task_id": "A038",
+        "path": ".agents/reports/contexts/A038.json",
+        "sha256": "69431c2f1344a1bb8e8c8d6806a30ace52004b78fa19ad5bf30ae7695b5d0760",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7850
+      },
+      {
+        "task_id": "A039",
+        "path": ".agents/reports/contexts/A039.json",
+        "sha256": "b5abd1ce765b1ce5acda0c9fd00072708dc019fd3688c1156da61825a0fe1ce4",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7865
+      },
+      {
+        "task_id": "A040",
+        "path": ".agents/reports/contexts/A040.json",
+        "sha256": "674c7f3c214a86ef3a901e6bc3d276612c08592e9295a9ec1cd145d21f17d203",
+        "prior_handoff_sha256": "aa356c85370efcf0c450c898e4acc7435d075cc37aba20c0ab258d9227d74d58",
+        "estimated_tokens": 7848
+      },
+      {
+        "task_id": "A041",
+        "path": ".agents/reports/contexts/A041.json",
+        "sha256": "aa59e75cc0f02b4f22ea437cf332961c9943ca50c365d3a0cee6c9d994a6081e",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7424
+      },
+      {
+        "task_id": "A042",
+        "path": ".agents/reports/contexts/A042.json",
+        "sha256": "9a260926ab3a7c9692b9636d395406f542373c991e47f57907b6cc6d0e839eb6",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7420
+      },
+      {
+        "task_id": "A043",
+        "path": ".agents/reports/contexts/A043.json",
+        "sha256": "bedd48d23577b51a69ce5a379af76b2ce6a9768f656a202d8f0aa2bdbfb2f888",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7432
+      },
+      {
+        "task_id": "A044",
+        "path": ".agents/reports/contexts/A044.json",
+        "sha256": "a3ada1e4d71f21efc425d4aa376f56ddaedc9e047e5d31d7eb303c6c85f726de",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7416
+      },
+      {
+        "task_id": "A045",
+        "path": ".agents/reports/contexts/A045.json",
+        "sha256": "87e454a086cc8b4cb1cbc2ff3c024a9d49b13cc181b390f0bac4ae30bc51532a",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7423
+      },
+      {
+        "task_id": "A046",
+        "path": ".agents/reports/contexts/A046.json",
+        "sha256": "a03bd2be34c39293d5d46f5657017e33a986c8b8048a80c532bc3c0d1ceae939",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7424
+      },
+      {
+        "task_id": "A047",
+        "path": ".agents/reports/contexts/A047.json",
+        "sha256": "cf27d9db7233bbfb98b33e6d895bb62e5f033c978717f60bb033f052e30c853f",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7425
+      },
+      {
+        "task_id": "A048",
+        "path": ".agents/reports/contexts/A048.json",
+        "sha256": "2ad95983cb3754ec5359a0f883ccb181d4b9849d410591d6200451a4c6ba7221",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7421
+      },
+      {
+        "task_id": "A049",
+        "path": ".agents/reports/contexts/A049.json",
+        "sha256": "1b7fb20983cc3e49d0750ee7860d66df6aeefae79731a0b9224aaa082dfdf013",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7453
+      },
+      {
+        "task_id": "A050",
+        "path": ".agents/reports/contexts/A050.json",
+        "sha256": "285dcc18de637c62036dd3eba631d59149cd174c630f45d052833026e9da380d",
+        "prior_handoff_sha256": "025ddea0f0cc3cd99e00238c02440f9e04a313c81b59e822e352a1e4bf029704",
+        "estimated_tokens": 7446
+      },
+      {
+        "task_id": "A051",
+        "path": ".agents/reports/contexts/A051.json",
+        "sha256": "22ffb9b2a6ac88dd7a972bf3da5b5385ab665a2bcbb7286d816a6963b9abddd6",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6622
+      },
+      {
+        "task_id": "A052",
+        "path": ".agents/reports/contexts/A052.json",
+        "sha256": "4c550a0a06ddfe303529a5146c255e334d1b23cc4916dff269b2f89450dfb965",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6608
+      },
+      {
+        "task_id": "A053",
+        "path": ".agents/reports/contexts/A053.json",
+        "sha256": "e8e841178a371754228ef34f4a80b36d5ed9e1cea3f5ad2db0025c1442fc6d18",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6624
+      },
+      {
+        "task_id": "A054",
+        "path": ".agents/reports/contexts/A054.json",
+        "sha256": "7684192aee46b421643dbbf730ff6a74594980316865ec0474f3436e2958672a",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6606
+      },
+      {
+        "task_id": "A055",
+        "path": ".agents/reports/contexts/A055.json",
+        "sha256": "dfc07594ebf00994013a1090cc2f3247433a99125a65ff9f895107fc30f7accb",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6607
+      },
+      {
+        "task_id": "A056",
+        "path": ".agents/reports/contexts/A056.json",
+        "sha256": "2a8928b46fe95c5f2a9a418ced0cac17581b0c80399f1dc12101c3c11deabfd4",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6622
+      },
+      {
+        "task_id": "A057",
+        "path": ".agents/reports/contexts/A057.json",
+        "sha256": "b4dcaf1577036e4b3a99c09c19dc9f1164f2a4ecb290a9df6512a33c20237de2",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6625
+      },
+      {
+        "task_id": "A058",
+        "path": ".agents/reports/contexts/A058.json",
+        "sha256": "4354cd652b9d1ebe859a8f11b5a82a822adcaa4f88126864966eda1574ade043",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6622
+      },
+      {
+        "task_id": "A059",
+        "path": ".agents/reports/contexts/A059.json",
+        "sha256": "ed9cf6d5845ba4cb0f5c678d482f4c48e197425dcd5399c88bec837e1c9badeb",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6632
+      },
+      {
+        "task_id": "A060",
+        "path": ".agents/reports/contexts/A060.json",
+        "sha256": "d24de3126942e1eb7daaaadeafd75b75a538c869b478097c44ea5a1459ac95a4",
+        "prior_handoff_sha256": "ac904d46509e9df8d0e875bdfcb642502581deb37a6a5ba05221d048e7096a18",
+        "estimated_tokens": 6641
+      }
+    ],
+    "existing_claimed_source_and_artifact_count": 304,
+    "wave5_transition_approved": false
+  },
+  "verification_program": "import hashlib\nimport json\nfrom pathlib import Path\n\nroot = Path.cwd()\nchecks = 0\nfailures = []\n\ndef check(condition, name):\n    global checks\n    checks += 1\n    if not condition:\n        failures.append(name)\n\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\n\ndef digest(obj):\n    return sha(json.dumps(obj, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode())\n\ndef read(path):\n    return json.loads((root / path).read_text())\n\ndef identity(value):\n    v = value.upper().removeprefix('A')\n    return str(int(v)) if v.isdecimal() else value.upper()\n\nstate_path = '.agents/state/project_state.json'\nstate_raw = (root / state_path).read_bytes()\ns = json.loads(state_raw)\nregistry = read('.agents/config/agent_registry.yaml')\ndefinitions = {t['id']: t for t in registry['tasks']}\ncheck(len(s['tasks']) == 100, '100 definitions')\ncheck([k for k, t in s['tasks'].items() if t['status'] == 'completed'] == [f'A{i:03}' for i in range(1, 51)], 'exact accepted range')\ncheck(s['revision'] == 126, 'expected revision126')\ncheck(s['registry_current_sha256'] == digest(registry), 'current registry fingerprint')\nreport_inventory = []\ncompletion_inventory = []\nsnapshots = 0\nsource_files = set()\nfor key, task in s['tasks'].items():\n    for field in ('id', 'agent_id', 'wave', 'title', 'objective', 'dependencies', 'scope', 'acceptance_criteria'):\n        check(task[field] == definitions[key][field], f'{key} definition {field}')\n    if task['status'] != 'completed':\n        check(task['status'] == 'pending' and task['attempts'] == [] and task['reports'] == [] and task['report'] is None and task['review'] is None, f'{key} unexecuted')\n        continue\n    report = task['report']\n    report_path = f'.agents/reports/agents/{task[\"agent_id\"]}.json'\n    report_hash = digest(report)\n    check(read(report_path) == report, f'{key} disk report equals canonical')\n    check(report['status'] == 'completed' and report['execution_kind'] == 'independent_agent', f'{key} explicit report status')\n    check(identity(report['agent_id']) == identity(task['agent_id']), f'{key} author identity')\n    check(bool(report['completion_evidence']) and bool(report['tests_executed']) and bool(report['test_results']), f'{key} evidence present')\n    review = task['review']\n    check(review['status'] == 'approved' and review['report_sha256'] == report_hash, f'{key} review binding')\n    check(identity(review['reviewer']) != identity(task['agent_id']), f'{key} distinct reviewer identifier')\n    check(review.get('tests_passed') is not False and bool(review['evidence']), f'{key} reviewer evidence')\n    check(all(s['tasks'][d]['status'] == 'completed' for d in task['dependencies']), f'{key} dependencies accepted')\n    check(any(x['sha256'] == report_hash for x in task['reports']), f'{key} current snapshot retained')\n    for snapshot in task['reports']:\n        snapshots += 1\n        check(snapshot['sha256'] == digest(snapshot['report']), f'{key} preserved snapshot {snapshots}')\n    check(any(a['status'] == 'accepted' and report_hash in a['reports'] for a in task['attempts']), f'{key} accepted attempt')\n    check(any(r['report_sha256'] == report_hash and r['status'] == 'approved' for a in task['attempts'] for r in a['reviews']), f'{key} preserved approval')\n    for item in report['completion_evidence']:\n        if isinstance(item, dict) and 'path' in item and 'sha256' in item:\n            p = root / item['path']\n            check(p.is_file() and sha(p.read_bytes()) == item['sha256'], f'{key} completion file {item[\"path\"]}')\n            completion_inventory.append({'task_id': key, 'path': item['path'], 'sha256': item['sha256']})\n    for p in report['files_created'] + report['files_modified']:\n        if isinstance(p, str) and (root / p).is_file():\n            source_files.add(p)\n    report_inventory.append({'task_id': key, 'title': task['title'], 'wave': task['wave'], 'report_canonical_sha256': report_hash, 'report_file_sha256': sha((root / report_path).read_bytes()), 'reviewer': review['reviewer'], 'preserved_snapshots': len(task['reports']), 'accepted_attempts': sum(a['status'] == 'accepted' for a in task['attempts'])})\n\ncontext_inventory = []\nfor i in range(11, 61):\n    key = f'A{i:03}'\n    p = f'.agents/reports/contexts/{key}.json'\n    raw = (root / p).read_bytes()\n    c = json.loads(raw)\n    check(c['task']['id'] == key, f'{key} context assignment')\n    for field, value in c['task'].items():\n        check(value == definitions[key][field], f'{key} context metadata {field}')\n    b = c['budget']\n    compact = json.dumps(c, ensure_ascii=False, separators=(',', ':')).encode()\n    check(len(compact) == b['serialized_bytes'], f'{key} context byte accounting')\n    check(b['serialized_bytes'] <= b['max_bytes'] and b['estimated_tokens'] <= b['max_estimated_tokens'], f'{key} context budget')\n    handoff = c['prior_handoff']\n    check(sha(handoff['content'].encode()) == handoff['sha256'], f'{key} embedded handoff hash')\n    check(sha((root / handoff['path']).read_bytes()) == handoff['sha256'], f'{key} archived handoff hash')\n    check(len(handoff['content'].encode()) == handoff['included_bytes'], f'{key} embedded handoff bytes')\n    check(json.loads(handoff['content'])['wave'] == c['task']['wave'] - 1, f'{key} immediately preceding wave')\n    for f in c['files']:\n        check(sha(f['content'].encode()) == f['sha256'], f'{key} embedded file {f[\"path\"]}')\n        check(len(f['content'].encode()) == f['included_bytes'], f'{key} embedded file bytes {f[\"path\"]}')\n    context_inventory.append({'task_id': key, 'path': p, 'sha256': sha(raw), 'prior_handoff_sha256': handoff['sha256'], 'estimated_tokens': b['estimated_tokens']})\n\nwave5 = read('.agents/reports/handoffs/wave_05_context.json')\ncheck(wave5['status'] == 'ready_for_review' and wave5['blockers'] == [] and wave5['ready_for_completion'] is True, 'wave05 ready')\ncheck((root / '.agents/reports/handoffs/wave_05_state.json').read_bytes() == state_raw, 'wave05 snapshot equals canonical')\nfor binding in wave5['source_bindings']:\n    raw = (root / binding['path']).read_bytes()\n    check(sha(raw) == binding['sha256'] and len(raw) == binding['bytes'], f'wave05 binding {binding[\"path\"]}')\nfor t in wave5['tasks']:\n    check(t['report_sha256'] == digest(s['tasks'][t['id']]['report']), f'wave05 task hash {t[\"id\"]}')\nvalidation = read('.agents/reports/handoffs/wave_05_context_validation.json')\nfor row in validation['contexts']:\n    raw = (root / row['path']).read_bytes()\n    check(sha(raw) == row['sha256'] and len(raw) == row['bytes'], f'wave05 ready context {row[\"task_id\"]}')\ncheck(not (root / '.agents/reports/waves/05_audit.json').exists(), 'wave05 transition remains explicitly unapproved')\nfor w in range(1,5):\n    review = read(f'.agents/reports/waves/{w:02}_audit.json')\n    tr = review.get('transition_review', review)\n    check(tr['status'] == 'approved', f'wave{w:02} transition approved')\nfor f in ('task_registry', 'agent_status', 'wave_status'):\n    view = read(f'.agents/state/{f}.json')\n    check(view['source_state_revision'] == s['revision'] and view['source_state_sha256'] == digest(s), f'{f} derived view source')\nfor m in s['policy_migrations']:\n    check(digest(m['previous_policy']) == m['previous_policy_sha256'], f'{m[\"migration_id\"]} previous policy hash')\n    check(digest(m['new_policy']) == m['new_policy_sha256'], f'{m[\"migration_id\"]} new policy hash')\n    check(m['clock_and_accounting_preserved'] is True, f'{m[\"migration_id\"]} clock declaration')\n    check(m['review']['status'] == 'approved', f'{m[\"migration_id\"]} independently reviewed')\nlast_migration = s['policy_migrations'][-1]\ncheck(s['resource_policy'] == last_migration['new_policy'], 'active policy matches last reviewed migration')\nreview = read('.agents/reports/audits/session_d483_continuation_final_review.json')\ncheck(sha((root / '.agents/config/session_d483_continuation.json').read_bytes()) == review['proposal_sha256'] == last_migration['proposal_sha256'], 'exact policy proposal binding')\ncheck(sha((root / 'scripts/migrate_continuation_policy.py').read_bytes()) == review['implementation_sha256'] == last_migration['implementation_sha256'], 'exact policy implementation binding')\ncheck(s['resource_policy']['max_campaign_api_cost_usd'] == 0 and s['resource_policy']['max_campaign_gpu_seconds'] == 0 and s['resource_policy']['max_campaign_gpu_cost_usd'] == 0, 'zero paid API and GPU allowances')\ncheck((root / state_path).read_bytes() == state_raw, 'read-only canonical audit')\nresult = {\n    'checks': checks, 'failures': failures, 'passed': not failures,\n    'source_state_revision': s['revision'], 'source_state_raw_sha256': sha(state_raw),\n    'source_state_canonical_sha256': digest(s), 'accepted_assignments': len(report_inventory),\n    'pending_assignments': 50, 'preserved_report_snapshots': snapshots,\n    'explicit_completion_file_bindings': completion_inventory,\n    'report_inventory': report_inventory, 'context_inventory': context_inventory,\n    'existing_claimed_source_and_artifact_count': len(source_files),\n    'wave5_transition_approved': False,\n}\nprint(json.dumps(result, indent=2, ensure_ascii=False))\nraise SystemExit(bool(failures))\n",
+  "verification_program_sha256": "57dd63645a0d6e8477fd8e556e36999240a35d6843614c2c65e8a7347d41c464",
+  "verification_reproduction": "Run the retained verification_program with Python3 -S from a checkout of source_commit. It reads existing files and prints JSON without changing campaign state.",
+  "progress_gate_change": {
+    "purpose": "The original README reports48 while canonical evidence accepts50. CI now rejects stale current headlines instead of allowing contradictory completion counts.",
+    "files": [
+      {
+        "path": "scripts/validate_repository.py",
+        "sha256": "b5e0b6d832053465a57c97d7182e9abf765e116da43ae8f2f263fe0753f01042",
+        "bytes": 10117
+      },
+      {
+        "path": "tests/test_repository_validation.py",
+        "sha256": "e0b0152bff7e295fdd5ac43e64fa8b07c275ec1148c308fdaa553a881f5315f9",
+        "bytes": 7409
+      }
+    ],
+    "behavior": "Adds a progress section to the standard-library validator and to all. Requires matching current headlines in README.md, PROJECT_STATUS.md, HANDOFF.md and NEXT_WAVE.md after authoritative state/registry/evidence validation. Does not change state, policy, accepted reports, or counts.",
+    "test_result": {
+      "command": [
+        "python3",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_repository_validation.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.316116092999891,
+      "output": "test_approved_label_cannot_replace_report_bound_review (test_repository_validation.ProgressGateTests.test_approved_label_cannot_replace_report_bound_review) ... ok\ntest_current_counts_pass_without_mutating_canonical_evidence (test_repository_validation.ProgressGateTests.test_current_counts_pass_without_mutating_canonical_evidence) ... ok\ntest_forged_report_or_missing_snapshot_fails_even_with_matching_count (test_repository_validation.ProgressGateTests.test_forged_report_or_missing_snapshot_fails_even_with_matching_count) ... ok\ntest_missing_malformed_and_duplicate_key_state_fail_closed (test_repository_validation.ProgressGateTests.test_missing_malformed_and_duplicate_key_state_fail_closed) ... ok\ntest_missing_malformed_duplicate_and_wrong_total_are_rejected (test_repository_validation.ProgressGateTests.test_missing_malformed_duplicate_and_wrong_total_are_rejected) ... ok\ntest_registry_state_identity_and_count_must_agree (test_repository_validation.ProgressGateTests.test_registry_state_identity_and_count_must_agree) ... ok\ntest_stale_count_in_each_public_document_is_rejected (test_repository_validation.ProgressGateTests.test_stale_count_in_each_public_document_is_rejected) ... ok\ntest_zero_accepted_campaign_is_supported (test_repository_validation.ProgressGateTests.test_zero_accepted_campaign_is_supported) ... ok\ntest_missing_evidence_fails_closed (test_repository_validation.RepositoryGateTests.test_missing_evidence_fails_closed) ... ok\ntest_unpinned_runner_and_recursive_trigger_are_rejected (test_repository_validation.RepositoryGateTests.test_unpinned_runner_and_recursive_trigger_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 7.211s\n\nOK\n"
+    },
+    "tests": 10,
+    "new_progress_tests": 8,
+    "lint": {
+      "command": "/workspace/scratch/000da8047883/Repixel/.venv/bin/python -m ruff check scripts/validate_repository.py tests/test_repository_validation.py",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    "format": {
+      "command": "/workspace/scratch/000da8047883/Repixel/.venv/bin/python -m ruff format --check scripts/validate_repository.py tests/test_repository_validation.py",
+      "exit_code": 0,
+      "result": "2 files already formatted"
+    },
+    "base_document_drift_probe": {
+      "command": "python3 -S scripts/validate_repository.py progress",
+      "exit_code": 1,
+      "expected_errors": [
+        "README.md: progress 48/100 differs from canonical independently accepted 50/100",
+        "NEXT_WAVE.md: requires exactly one line beginning '**N/100 assignments accepted.**'"
+      ],
+      "interpretation": "Expected detection of existing documentation drift, not evidence rejection. Coordinator owns current documentation updates and final integrated verification."
+    }
+  },
+  "observed_document_drift": [
+    "README.md current count remains48 at audited source, while PROJECT_STATUS.md and HANDOFF.md say50.",
+    "NEXT_WAVE.md still describes A049 as active and uses prior resource limits. It needs a current accepted-count headline.",
+    "Historical80-worker dispatch prose describes a prior session and must not be represented as workers launched by this audit."
+  ],
+  "limitations": [
+    "This audit does not rerun every author command or independently prove historical human/agent identities. Reviewer distinctness checks identifiers and retained evidence; original execution attestations remain attestations.",
+    "The2372 integrity assertions are not additional unit tests, optimizer updates or performance measurements.",
+    "A011-A060 are the50 archived context packages checked:40 accepted-assignment contexts plus10 future-wave contexts. Foundation A001-A010 context remains in their reports; this audit invents no missing packages.",
+    "The50 accepted assignments include research, tooling and experimental implementations. No useful-quality trained model, temporal reconstruction, native neural image processing, GPU acceleration or production readiness is established.",
+    "Wave5 transition approval is absent at source_commit; no task was dispatched and no transition was approved here.",
+    "Owned-local ledger zeroes do not measure external session/worker resource use."
+  ],
+  "audit_development_notes": [
+    "The first standalone integrity script attempt failed from the reviewer script incorrectly indexing a dependency as state[id] instead of state.tasks[id]; corrected before the2372-check successful run. No repository implementation or canonical evidence was changed by that failed probe.",
+    "System Python lacks Ruff; the shared pinned project environment supplied successful lint/format checks.",
+    "One historical A002 files_modified item is explanatory recovery prose, not a path. All304 actual existing claimed source/artifact paths were counted without treating that prose as a missing file."
+  ],
+  "canonical_state_unchanged": true
+}

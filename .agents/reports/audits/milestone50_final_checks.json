@@ -1,0 +1,109 @@
+{
+  "source_commit": "c4d57b6596540716793c8f986f3ff86e48c2e7a5",
+  "canonical_state_sha256_before": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6",
+  "source_bindings": {
+    "scripts/validate_repository.py": "b5e0b6d832053465a57c97d7182e9abf765e116da43ae8f2f263fe0753f01042",
+    "tests/test_repository_validation.py": "e0b0152bff7e295fdd5ac43e64fa8b07c275ec1148c308fdaa553a881f5315f9",
+    ".agents/reports/audits/milestone50_pipeline_verify.py": "c8aca7bbcf1828a68d58f76d9e60f3d02ba552893d45289e448c10db005352ac",
+    ".agents/reports/audits/milestone50_pipeline_receipt.json": "dfffb512d84f4d351eb1cc08307e2e6d5b2f4e7b87a2be94353b991f507274c1",
+    "README.md": "a50cb6e54b3f7e65e7785f669ebe99996dbb883741ed2c0955764fd731a89bf5",
+    "PROJECT_STATUS.md": "a15b27686407cf617ac0c68f4da089a34d711b975cd4c9b2019f4184304850d6",
+    "HANDOFF.md": "6448b96dde3c87139f190716d9b28e2defa779958428d6ad00bad22ea30b47d2",
+    "NEXT_WAVE.md": "39581411e90b80aa7d2e15871dc9efd4f6ffc2ac6dad4a6fee120469d00e766b",
+    ".agents/state/capability_matrix.json": "ebd979f3824b7314f49af9a261733148287f2107f3842711e30ba3aa17221f34",
+    "docs/MILESTONE_50.md": "00bf6bd088acd2f6c0dfdfc61f61d60fb3188a9aff2d8be22a0e5d50ffa67efe"
+  },
+  "commands": [
+    {
+      "name": "progress-regressions",
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "tests/test_repository_validation.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.376238960000137,
+      "stdout": "..........                                             [100%]\n10 passed, 18 subtests passed in 7.09s\n",
+      "stderr": ""
+    },
+    {
+      "name": "retained-artifacts",
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        ".agents/reports/audits/milestone50_pipeline_verify.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.240489599999819,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"optimizer_updates_performed\": 0,\n  \"exact_historical_numeric_fields\": 175,\n  \"shared_artifact_verifier\": {\n    \"verified_inputs\": 20,\n    \"verified_outputs\": 56,\n    \"verified_model_states\": 24,\n    \"optimizer_updates_performed\": 0\n  },\n  \"independent_scalar_box_mean_pixels\": 5760,\n  \"independent_metric_images\": 56,\n  \"independent_ssim_channel_values\": 168,\n  \"saved_model_state_replays\": 24,\n  \"byte_exact_neural_output_replays\": 48,\n  \"independent_bilinear_outputs\": 8,\n  \"maximum_mse_absolute_error\": 6.938893903907228e-18,\n  \"maximum_ssim_absolute_error\": 5.1514348342607263e-14,\n  \"maximum_bilinear_absolute_error\": 5.960464477539063e-08,\n  \"promotion\": {\n    \"status\": \"blocked\",\n    \"activated\": false,\n    \"evidence_sha256\": \"474cadcc8c0b878da640777e3f39390aed37faa572642086ce456125b67a4dbc\",\n    \"preserved_selected_configs\": {\n      \"configs/models/spatial_cnn.json\": \"beb3a046e329d702d435960d48683794e8698f80d391891cfd2c76ef2912250f\",\n      \"configs/models/spatial_residual.json\": \"cdfeae7da9a549604667f8858567ba33bfcc6c5de1fc4d620412e6500a8b1bdf\",\n      \"configs/training/spatial.json\": \"5cf40ad5f1276f7edaeecf60d906650575936111b8a1b267fdfc1c681bdb8a9c\"\n    },\n    \"reasons\": [\n      \"Frozen protocol measures original-fixture plumbing only, not representative quality.\",\n      \"Two seeds and two held-out images per scale do not establish statistical superiority.\",\n      \"Five forward timings exclude deployment costs and do not prove real-time performance.\",\n      \"A separately preregistered representative study and independent review are required.\"\n    ]\n  },\n  \"wall_seconds\": 3.8406107150003663\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "repository",
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-S",
+        "scripts/validate_repository.py",
+        "all"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5129724060002445,
+      "stdout": "{\n  \"passed\": true,\n  \"errors\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        ".agents"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.038255282000136503,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "name": "format",
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        ".agents"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.0326082290002887,
+      "stdout": "178 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "name": "diff",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.004900075000023207,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": "Review and regression of supplemental milestone validation, synchronized docs, and preserved pipeline artifacts; no additional training.",
+  "canonical_state_sha256_after": "19863a86e8a31c45e59d69c30a7bba66a7ed96b47da408e6dfc2a174508882d6",
+  "canonical_state_unchanged": true,
+  "passed": true,
+  "working_tree_note": "The synchronized documentation was present as uncommitted reviewed work during these commands; exact bindings identify the checked bytes. The source commit denotes ancestry, not a clean checkout assertion."
+}

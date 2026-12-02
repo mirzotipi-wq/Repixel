@@ -1,5 +1,7 @@
 # Continuation of assignments A021–A100
 
+This document preserves the original twenty-assignment continuation. For the current fifty-assignment checkpoint, use [Project status](../PROJECT_STATUS.md), [Handoff](../HANDOFF.md) and [milestone verification](MILESTONE_50.md). The later independently reviewed renewal increased the total wall/local-command caps to 86,400/28,800 seconds while retaining the original clock and history; its exact review is [here](../.agents/reports/audits/session_d483_continuation_final_review.json). The 43,200/14,400-second values below describe the earlier migration.
+
 The owner requested eighty agents on 2026-12-01 to complete the eighty assignments
 that remained unaccepted after A001–A020. The coordinator is executing that request
 in dependency order with three concurrent workers, the available worker capacity.

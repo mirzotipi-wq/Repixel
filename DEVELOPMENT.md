@@ -21,7 +21,8 @@ For package development, create a local virtual environment from the repository 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[dev]'
+python -m pip install -r requirements/dev.txt
+python -m pip install --no-build-isolation --no-deps -e .
 python -m pytest
 python -m ruff check src tests scripts .agents
 python -m build
@@ -30,6 +31,20 @@ python -m build
 These are setup and validation commands, not a claim that they passed on every checkout. Consult the latest assignment and integration reports for actual outcomes. Network access and an approved package source are needed when dependencies are not already available. If reviewed constraints exist in `requirements/`, apply the appropriate constraints file from that checkout and record the resulting installed versions.
 
 Install `.[train]` only for an implemented training task and `.[export]` only for implemented export work. The optional groups in [pyproject.toml](pyproject.toml) are dependency declarations. They do not provide a training CLI, a model checkpoint, or an ONNX export recipe at the foundation baseline.
+
+## Current milestone verification
+
+The [50-assignment milestone](docs/MILESTONE_50.md) records actual end-to-end CPU and native/package results with exact source and environment boundaries. For the implemented neural workflow, install the pinned CPU-only profile explicitly:
+
+```bash
+python -m pip install -r requirements/torch-support.txt
+python -m pip install --no-deps -r requirements/torch-cpu.txt
+python -m pip check
+```
+
+The [README example](README.md#run-the-complete-cpu-example) runs data generation, training, checkpoint-backed inference and metric evaluation. Training, inference and benchmark wrappers require the checkout; the wheel distributes the reusable `repixel` modules.
+
+`python -S scripts/validate_repository.py all` includes the read-only `progress` gate. It validates canonical acceptance evidence and requires matching current headlines in README, PROJECT_STATUS, HANDOFF and NEXT_WAVE. Update all four when an independently approved assignment changes the count; do not edit the state to satisfy a document. Accepted snapshots and historical receipts remain unchanged.
 
 ## Disposable CLI walkthrough
 

@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "kind": "independent_milestone50_native_and_packaging_verification",
+  "reviewer": "/root/native_packaging_audit",
+  "execution_kind": "independent_agent",
+  "created_at_utc": "2026-12-02T10:12:59.013259+00:00",
+  "source_commit": "c660d06c9a0e08ad46d1e0e28620d0a4a8fcddf7",
+  "source_tree": "bc3b6928322441ebce35fa4543764f60038d00d7",
+  "status": "passed",
+  "implementation_changes": [],
+  "campaign_state_changes": [],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "os_release": {
+      "NAME": "Debian GNU/Linux",
+      "ID": "debian",
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "VERSION": "13 (trixie)",
+      "VERSION_CODENAME": "trixie",
+      "DEBIAN_VERSION_FULL": "13.7",
+      "HOME_URL": "https://www.debian.org/",
+      "SUPPORT_URL": "https://www.debian.org/support",
+      "BUG_REPORT_URL": "https://bugs.debian.org/"
+    },
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "python_executable": "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+    "packages": {
+      "numpy": "2.3.5",
+      "Pillow": "13.0.0",
+      "torch": "2.15.0+cpu",
+      "build": "1.6.1",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0",
+      "pytest": "9.2.0",
+      "cmake": "4.5.1"
+    }
+  },
+  "source_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "9cf92aa7d79102ab142301bd0caf20ebda03c04f71993cb185ffb5c1aa7217aa"
+    },
+    {
+      "path": "runtime/src/image_buffer.cpp",
+      "sha256": "c67ca42f1d82a5f9aca150051a00b6011c461b2e8bc0d2b74a0ea1e3d825a855"
+    },
+    {
+      "path": "runtime/cmake/RePixelConfig.cmake.in",
+      "sha256": "c7ab8297db4b1f3c029b6dfeedd19518df3cebc1bfaea8f6b6d46908189730ea"
+    },
+    {
+      "path": "sdk/include/repixel/repixel.h",
+      "sha256": "3343b811732586424559291c3a145547ebbb50ae9be092ac9ddf1178bf8353d7"
+    },
+    {
+      "path": "tests/native/test_image_buffer.cpp",
+      "sha256": "94566f3f70620ae60ace38f4fc2290476f0783c503563fd79d2b969253906f3a"
+    },
+    {
+      "path": "tests/native/test_c_api.c",
+      "sha256": "7cbf2634d6a2f16bf44058bd522008713a83c483dc7daf8ccb1f67572bca61a8"
+    },
+    {
+      "path": "tests/test_packaging.py",
+      "sha256": "0139e483b550f02d97e113a9d9031573b38c9f7138679cfe0b45cbba2ec3428b"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "0aabb40ddd27ae54ca26a328205471c02e677f09e03d9c49240572853d0a2c82"
+    },
+    {
+      "path": "requirements/base.txt",
+      "sha256": "a91dec31e2256dad763ae3e13b3eae3548cfb06335073f8d7a95991fd5ccd5c9"
+    },
+    {
+      "path": "requirements/build.txt",
+      "sha256": "af5b8484c5a09f33bf868c934e555b616deae26e441808a9677d21d951cfbe70"
+    },
+    {
+      "path": "requirements/dev.txt",
+      "sha256": "fca957469f85e1227dbf6808c248fb7b50a3782d9803d661aecee1a8c81b1b9f"
+    },
+    {
+      "path": "requirements/torch-support.txt",
+      "sha256": "48a8245ecc149920397656eff886e8fdb44c57df54a2dda8b36196cd9129a961"
+    },
+    {
+      "path": "requirements/torch-cpu.txt",
+      "sha256": "31a8a2867e7090d08cdd79a64b12a044994b13578d2565dabffa29879010408d"
+    },
+    {
+      "path": "src/repixel/__init__.py",
+      "sha256": "e5b7d71295064f00305a8909a647981d160c1dfe2500c711fc0d70649c2cae6e"
+    },
+    {
+      "path": "src/repixel/baselines.py",
+      "sha256": "3bcdb2b24a379fb52f18dca7941b31aee798273f3598155b7c7bcc874ca85a3d"
+    },
+    {
+      "path": "src/repixel/data/acquisition.py",
+      "sha256": "791cf1545d60a277aae754ce399ad74cf2dd89b1b3478adb6fb071c64fc03c4a"
+    },
+    {
+      "path": "src/repixel/data/augmentation.py",
+      "sha256": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb"
+    },
+    {
+      "path": "src/repixel/data/dataset.py",
+      "sha256": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2"
+    },
+    {
+      "path": "src/repixel/data/degradation.py",
+      "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+    },
+    {
+      "path": "src/repixel/data/manifests.py",
+      "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf"
+    },
+    {
+      "path": "src/repixel/data/synthetic.py",
+      "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988"
+    },
+    {
+      "path": "src/repixel/evaluation/artifacts.py",
+      "sha256": "486e69811ae737349722ff7b9f73c4ef86cf3c5a1724902799065406299aaf07"
+    },
+    {
+      "path": "src/repixel/evaluation/perceptual.py",
+      "sha256": "d206324d6c6ab00c7d3ec2dddf165d929531f08a6e5d7733241baa34bf5c0e69"
+    },
+    {
+      "path": "src/repixel/evaluation/spatial_metrics.py",
+      "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d"
+    },
+    {
+      "path": "src/repixel/inference/spatial.py",
+      "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251"
+    },
+    {
+      "path": "src/repixel/models/experimental/attention.py",
+      "sha256": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48"
+    },
+    {
+      "path": "src/repixel/models/experimental/multiscale.py",
+      "sha256": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a"
+    },
+    {
+      "path": "src/repixel/models/experimental/residual_dense.py",
+      "sha256": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266"
+    },
+    {
+      "path": "src/repixel/models/experimental/window_transformer.py",
+      "sha256": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f"
+    },
+    {
+      "path": "src/repixel/models/spatial/cnn.py",
+      "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e"
+    },
+    {
+      "path": "src/repixel/models/spatial/residual.py",
+      "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950"
+    },
+    {
+      "path": "src/repixel/models/spatial/upsampling.py",
+      "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+    },
+    {
+      "path": "src/repixel/training/checkpoint.py",
+      "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4"
+    },
+    {
+      "path": "src/repixel/training/engine.py",
+      "sha256": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b"
+    },
+    {
+      "path": "src/repixel/training/losses/edge.py",
+      "sha256": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87"
+    },
+    {
+      "path": "src/repixel/training/losses/perceptual.py",
+      "sha256": "bc8c60d7ca733d47cae7442b03ef92552f5f67d6f985dbc995c9c20bef0337a2"
+    },
+    {
+      "path": "src/repixel/training/reproducibility.py",
+      "sha256": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316"
+    },
+    {
+      "path": "src/repixel/training/tracking.py",
+      "sha256": "0d6e111586329f8bc1b2b4a9b08e66d281581383240f293e1f7710ae558c33f6"
+    }
+  ],
+  "summary": {
+    "native_configure_build_install": "passed",
+    "ctest_tests_passed": 2,
+    "native_cpp_contract_checks": 41,
+    "relocated_installed_consumers_passed": [
+      "C",
+      "CXX"
+    ],
+    "python_distribution_build": "sdist built, wheel built from sdist",
+    "byte_identical_wheel_modules": 25,
+    "isolated_installed_module_imports": 25,
+    "installed_core_functional_cases": 10,
+    "native_neural_inference": false,
+    "native_vulkan_compute": false,
+    "model_training_updates_in_installed_probe": 0,
+    "package_tests": {
+      "command": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "tests/test_packaging.py"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "tests_passed": 5,
+      "subtests_passed": 6,
+      "elapsed_seconds_reported_by_pytest": 1.43,
+      "evidence_kind": "observed tool transcript; captured before retained subprocess command logging",
+      "observed_summary": "5 passed, 6 subtests passed in 1.43s"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 0.17344785900013449,
+      "log_sha256": "0e1252fcb133da83852d9a963c3867fab16060b7320c8e88d75107423eab1b82",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 85,
+        "byte_count": 90
+      }
+    },
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0038710459998583246,
+      "log_sha256": "5f6798e87440f1e8b88bf6822c33bebe434f83374640a7f8ba967902ee1ea098",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 209,
+        "byte_count": 232
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "-S",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+        "-B",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6851108010000644,
+      "log_sha256": "37a3ce1f0b8c5ed766c4a9426e658152596b0cc452b32df96c8921d5df502938",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 716,
+        "byte_count": 688
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "--build",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6002214910004113,
+      "log_sha256": "136b716015321fe5bcfdb53f514ab319cf66501fd4f0a4bfca1620d19139005d",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 1603,
+        "byte_count": 547
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/ctest",
+        "--test-dir",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native",
+        "--output-on-failure",
+        "-V"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11421840599996358,
+      "log_sha256": "80c650f42ed6577666b0b0513c226fcb1396e881d158fcd26a55e13e20f9d587",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 2362,
+        "byte_count": 1468
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "--install",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/native",
+        "--prefix",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/install"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11657430900004329,
+      "log_sha256": "e67367ee2f532dfc235fdcb2cef7e08529b7a3cab12793a4f29349cca1c54220",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 4121,
+        "byte_count": 1152
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "-S",
+        "/workspace/scratch/000da8047883/native-packaging-validation/c",
+        "-B",
+        "/workspace/scratch/000da8047883/native-packaging-validation/c/build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_PREFIX_PATH=/workspace/scratch/000da8047883/native-packaging-validation/relocated-prefix"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/native-packaging-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2897520680003254,
+      "log_sha256": "5ba5c06493fc4fe2d48336fb4d0771fb5c59665d43f4b917d202b58c4465e6b3",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 5624,
+        "byte_count": 404
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "--build",
+        "/workspace/scratch/000da8047883/native-packaging-validation/c/build",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/native-packaging-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.20005957300008959,
+      "log_sha256": "3dd5dbc8b11fc7c55f81d2d51d30c11571cd8806740f15b779ce2a82eb83745a",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 6202,
+        "byte_count": 124
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/native-packaging-validation/c/build/consumer"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/native-packaging-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0010243299998364819,
+      "log_sha256": "e117bde62264089bf36d821bd7e6144340b9ae5b0ee5747e0d0e5632fd947640",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 6420,
+        "byte_count": 73
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "-S",
+        "/workspace/scratch/000da8047883/native-packaging-validation/cpp",
+        "-B",
+        "/workspace/scratch/000da8047883/native-packaging-validation/cpp/build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_PREFIX_PATH=/workspace/scratch/000da8047883/native-packaging-validation/relocated-prefix"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/native-packaging-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.32069719599985547,
+      "log_sha256": "9a0375c5c420561945445256b144c19fef52ffd62e24fa85c7853cb5b6c5c42a",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 6848,
+        "byte_count": 419
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/cmake",
+        "--build",
+        "/workspace/scratch/000da8047883/native-packaging-validation/cpp/build",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/native-packaging-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.24731792499960648,
+      "log_sha256": "e9715ed574f44058d8eec26a7896afe6d61aa9014ea461183493cf192d323696",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 7443,
+        "byte_count": 130
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/native-packaging-validation/cpp/build/consumer"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/native-packaging-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0014479589999609743,
+      "log_sha256": "e117bde62264089bf36d821bd7e6144340b9ae5b0ee5747e0d0e5632fd947640",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 7669,
+        "byte_count": 73
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-m",
+        "build",
+        "--no-isolation",
+        "--outdir",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/dist"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 1.1808364930002426,
+      "log_sha256": "71ebe2a82e76c9f5edce297b5515d502211fb1d0ea797ff2100ff63e9a8870b9",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 7955,
+        "byte_count": 14979
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--no-compile",
+        "--target",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/installed",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/dist/repixel-0.1.0.dev0-py3-none-any.whl"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/worktrees/milestone50-native",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3393831439998394,
+      "log_sha256": "5584c11172a2ff910ed7c57d4a3bd60f266f9d69af66f313faa9114e0ff17f43",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 23316,
+        "byte_count": 160
+      }
+    },
+    {
+      "argv": [
+        "/workspace/scratch/000da8047883/Repixel/.venv/bin/python",
+        "-I",
+        "/workspace/scratch/000da8047883/native-packaging-validation/wheel_probe.py",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/installed",
+        "/workspace/scratch/000da8047883/worktrees/milestone50-native/build/milestone50-native/wheel_modules.json"
+      ],
+      "cwd": "/workspace/scratch/000da8047883/native-packaging-validation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5448492919999808,
+      "log_sha256": "21301842b722cfef6bf821b935299b4ade469950366ba98b3fa58f5d66c3c5c1",
+      "probe_source": "import hashlib\nimport importlib\nimport json\nfrom pathlib import Path\nimport sys\n\ntarget = Path(sys.argv[1]).resolve()\nmodules = json.loads(Path(sys.argv[2]).read_text())\nsys.path.insert(0, str(target))\nloaded = []\nfor entry in modules:\n    parts = Path(entry[\"path\"]).with_suffix(\"\").parts\n    name = \".\".join(parts[:-1] if parts[-1] == \"__init__\" else parts)\n    module = importlib.import_module(name)\n    path = Path(module.__file__).resolve()\n    assert path.is_relative_to(target), (name, str(path))\n    assert hashlib.sha256(path.read_bytes()).hexdigest() == entry[\"sha256\"]\n    loaded.append(name)\n\nimport numpy as np\nimport torch\nfrom repixel.baselines import upscale\nfrom repixel.data.degradation import make_pair\nfrom repixel.data.synthetic import generate_spatial\nfrom repixel.evaluation.spatial_metrics import evaluate_spatial, SDR_CONTRACT\n\ntorch.set_num_threads(1)\nhr, metadata = generate_spatial({\"family\": \"constant\", \"height\": 20, \"width\": 24, \"seed\": 37, \"split\": \"test\", \"parameters\": {\"color\": [0.25, 0.5, 0.75]}})\nrecords = []\nfor scale in (2, 4):\n    lr, expected, degradation = make_pair(hr, scale=scale, source_id=metadata[\"source_id\"], seed=37)\n    for mode in (\"bilinear\", \"bicubic\", \"lanczos3\"):\n        prediction = upscale(lr, scale=scale, mode=mode)\n        assert np.array_equal(prediction, expected)\n        measurement = evaluate_spatial(expected, prediction, reference_contract=SDR_CONTRACT, prediction_contract=SDR_CONTRACT)\n        assert measurement[\"metrics\"][\"psnr\"][\"status\"] == \"infinite\"\n        assert measurement[\"metrics\"][\"ssim\"][\"value\"] == 1.0\n        records.append({\"scale\": scale, \"kind\": mode, \"shape\": list(prediction.shape), \"mse\": 0.0})\n    for name in (\"cnn\", \"residual\"):\n        module = importlib.import_module(\"repixel.models.spatial.\" + name)\n        model = module.build_model(module.default_config(scale)).eval()\n        with torch.inference_mode():\n            prediction = model(torch.from_numpy(lr).unsqueeze(0)).squeeze(0).numpy()\n        assert np.array_equal(prediction, expected)\n        records.append({\"scale\": scale, \"kind\": name, \"shape\": list(prediction.shape), \"mse\": 0.0})\nprint(json.dumps({\"modules_imported_from_installed_wheel\": loaded, \"case_count\": len(records), \"cases\": records, \"numpy\": np.__version__, \"torch\": torch.__version__, \"torch_cuda_build\": torch.version.cuda, \"training_updates\": 0, \"claim\": \"installed core package data, baseline, metric and zero-head model plumbing only\"}, indent=2))\n",
+      "probe_source_sha256": "055bcacc3f73ae12b206bf4cc8623dde385d2f8d94cc2f4db2d2d2e12c964c7a",
+      "retained_log": {
+        "path": ".agents/reports/audits/milestone50_native_packaging.log",
+        "start_byte": 23841,
+        "byte_count": 2508
+      }
+    }
+  ],
+  "retained_log": {
+    "path": ".agents/reports/audits/milestone50_native_packaging.log",
+    "sha256": "71256a425aeb1170c20d2316f7d920a7e05e609406f9346b2da29e41bbe0dc0a",
+    "bytes": 26350
+  },
+  "wheel_modules": [
+    {
+      "path": "repixel/__init__.py",
+      "sha256": "e5b7d71295064f00305a8909a647981d160c1dfe2500c711fc0d70649c2cae6e"
+    },
+    {
+      "path": "repixel/baselines.py",
+      "sha256": "3bcdb2b24a379fb52f18dca7941b31aee798273f3598155b7c7bcc874ca85a3d"
+    },
+    {
+      "path": "repixel/data/acquisition.py",
+      "sha256": "791cf1545d60a277aae754ce399ad74cf2dd89b1b3478adb6fb071c64fc03c4a"
+    },
+    {
+      "path": "repixel/data/augmentation.py",
+      "sha256": "0039954d369a1937a4fe80fd4c537c57355efba487bcd9b8a7291ce517ecd5bb"
+    },
+    {
+      "path": "repixel/data/dataset.py",
+      "sha256": "e2483ef82638db5e456aa1ef76d8920261a9f0fa7df2e0e6689fb258fd711fe2"
+    },
+    {
+      "path": "repixel/data/degradation.py",
+      "sha256": "4a33657b32e3887fd9167c25125cee716c13a4c97b144d8bbfb2649c55b4f650"
+    },
+    {
+      "path": "repixel/data/manifests.py",
+      "sha256": "03a6837f9bc30ef11a3f3d25575e6a0b7a008d031f8048b378308e1881a4bfaf"
+    },
+    {
+      "path": "repixel/data/synthetic.py",
+      "sha256": "468413a3ed25f0575eabfe693e95fcdeb119454f6b7d0acf0a8c702a77cfa988"
+    },
+    {
+      "path": "repixel/evaluation/artifacts.py",
+      "sha256": "486e69811ae737349722ff7b9f73c4ef86cf3c5a1724902799065406299aaf07"
+    },
+    {
+      "path": "repixel/evaluation/perceptual.py",
+      "sha256": "d206324d6c6ab00c7d3ec2dddf165d929531f08a6e5d7733241baa34bf5c0e69"
+    },
+    {
+      "path": "repixel/evaluation/spatial_metrics.py",
+      "sha256": "b764d22566e5f26c56eb49899fa8907d6834f0a11bf3a535eea43f1af2245f5d"
+    },
+    {
+      "path": "repixel/inference/spatial.py",
+      "sha256": "2e75e9036cee4a7b0d7896808773a521ebb083e193371f1d06b5e75e5f28f251"
+    },
+    {
+      "path": "repixel/models/experimental/attention.py",
+      "sha256": "cb18637af7e9729c8c40392a80e007c08f3f3da61f3044e7f0b78adb06384c48"
+    },
+    {
+      "path": "repixel/models/experimental/multiscale.py",
+      "sha256": "9b7e8017cb94d53cfb06f41adafaebea3ea7e066e458a5265799f46e06d7154a"
+    },
+    {
+      "path": "repixel/models/experimental/residual_dense.py",
+      "sha256": "c04b7763dfa25d0ca14443cf7ae56151f8a743869df1ae711b1309bc8231a266"
+    },
+    {
+      "path": "repixel/models/experimental/window_transformer.py",
+      "sha256": "a2fc811ee6f88da5fa2324eb2abb12133624a5efae167e7000d3859f415bbe3f"
+    },
+    {
+      "path": "repixel/models/spatial/cnn.py",
+      "sha256": "cd9c027f2d99cc159458f883b09f3515994ab00c32a157f4442346b9c66a8f2e"
+    },
+    {
+      "path": "repixel/models/spatial/residual.py",
+      "sha256": "7b776f9f2dc534e6d1ff28f3ccc8526ddb0add6ed93de2b9d4c69254a84bb950"
+    },
+    {
+      "path": "repixel/models/spatial/upsampling.py",
+      "sha256": "9dd149b640353664fdc4ba25bcbb9cc0dd2274bbc0243b823da1a544aa9330a1"
+    },
+    {
+      "path": "repixel/training/checkpoint.py",
+      "sha256": "f1b5c9b734bb3db46459c0ae0d12ef3e1adba6c2d317ffc49b62a42911cca0b4"
+    },
+    {
+      "path": "repixel/training/engine.py",
+      "sha256": "ce8f207fc6c0e73acdbfb992dc35e5016e11e39d3316700e4983e842fef0dc8b"
+    },
+    {
+      "path": "repixel/training/losses/edge.py",
+      "sha256": "4b53808de6029bd8891bf8b67ee16faa4d8e0ae2e6f70ab0209f8e20edfa9e87"
+    },
+    {
+      "path": "repixel/training/losses/perceptual.py",
+      "sha256": "bc8c60d7ca733d47cae7442b03ef92552f5f67d6f985dbc995c9c20bef0337a2"
+    },
+    {
+      "path": "repixel/training/reproducibility.py",
+      "sha256": "5cf45a7c7c38e2e8e56c40f91b880ef76c8226167c592e50f1ed2d97a70ab316"
+    },
+    {
+      "path": "repixel/training/tracking.py",
+      "sha256": "0d6e111586329f8bc1b2b4a9b08e66d281581383240f293e1f7710ae558c33f6"
+    }
+  ],
+  "wheel_probe_result": {
+    "modules_imported_from_installed_wheel": [
+      "repixel",
+      "repixel.baselines",
+      "repixel.data.acquisition",
+      "repixel.data.augmentation",
+      "repixel.data.dataset",
+      "repixel.data.degradation",
+      "repixel.data.manifests",
+      "repixel.data.synthetic",
+      "repixel.evaluation.artifacts",
+      "repixel.evaluation.perceptual",
+      "repixel.evaluation.spatial_metrics",
+      "repixel.inference.spatial",
+      "repixel.models.experimental.attention",
+      "repixel.models.experimental.multiscale",
+      "repixel.models.experimental.residual_dense",
+      "repixel.models.experimental.window_transformer",
+      "repixel.models.spatial.cnn",
+      "repixel.models.spatial.residual",
+      "repixel.models.spatial.upsampling",
+      "repixel.training.checkpoint",
+      "repixel.training.engine",
+      "repixel.training.losses.edge",
+      "repixel.training.losses.perceptual",
+      "repixel.training.reproducibility",
+      "repixel.training.tracking"
+    ],
+    "case_count": 10,
+    "cases": [
+      {
+        "scale": 2,
+        "kind": "bilinear",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 2,
+        "kind": "bicubic",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 2,
+        "kind": "lanczos3",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 2,
+        "kind": "cnn",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 2,
+        "kind": "residual",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 4,
+        "kind": "bilinear",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 4,
+        "kind": "bicubic",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 4,
+        "kind": "lanczos3",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 4,
+        "kind": "cnn",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      },
+      {
+        "scale": 4,
+        "kind": "residual",
+        "shape": [
+          3,
+          20,
+          24
+        ],
+        "mse": 0.0
+      }
+    ],
+    "numpy": "2.3.5",
+    "torch": "2.15.0+cpu",
+    "torch_cuda_build": null,
+    "training_updates": 0,
+    "claim": "installed core package data, baseline, metric and zero-head model plumbing only"
+  },
+  "generated_distribution_hashes": [
+    {
+      "name": "repixel-0.1.0.dev0-py3-none-any.whl",
+      "sha256": "95f7e39792aa6ae598357d2beff7f18e511b45104ac9f03804c7cb7835e77332",
+      "bytes": 127727,
+      "retained_in_git": false
+    },
+    {
+      "name": "repixel-0.1.0.dev0.tar.gz",
+      "sha256": "2e5a6cc67ce099784cfecdb6b891a4effa1e5b075d04f668d4a486386c0a94c8",
+      "bytes": 266259,
+      "retained_in_git": false
+    }
+  ],
+  "consumer_sources": {
+    "main_c": "#include <repixel/repixel.h>\n#include <stdio.h>\nint main(void) {\n const repixel_capabilities cap=repixel_get_capabilities();\n const repixel_image_layout layout={3,3,3,REPIXEL_COMPONENT_UINT8,16};\n repixel_buffer_requirements r={0,0,0}; unsigned char pixels[41]={0};\n if(cap.abi_version!=1 || !cap.cpu_buffer_validation || cap.neural_inference || cap.vulkan_compute) return 1;\n if(repixel_compute_buffer_requirements(&layout,&r)!=REPIXEL_STATUS_OK || r.row_bytes!=9 || r.row_stride_bytes!=16 || r.minimum_capacity_bytes!=41) return 2;\n if(repixel_validate_image_buffer(&layout,pixels,41)!=REPIXEL_STATUS_OK) return 3;\n if(repixel_validate_image_buffer(&layout,pixels,40)!=REPIXEL_STATUS_INSUFFICIENT_CAPACITY) return 4;\n printf(\"RePixel %s installed consumer passed; capacity=%zu; neural=%u; vulkan=%u\\n\",repixel_get_version(),r.minimum_capacity_bytes,cap.neural_inference,cap.vulkan_compute);\n return 0;\n}\n",
+    "cmake_c": "cmake_minimum_required(VERSION 3.24)\nproject(InstalledConsumer LANGUAGES C)\nfind_package(RePixel 0.1 CONFIG REQUIRED)\nadd_executable(consumer main.c)\ntarget_link_libraries(consumer PRIVATE RePixel::runtime)\n",
+    "cmake_cpp": "cmake_minimum_required(VERSION 3.24)\nproject(InstalledConsumer LANGUAGES CXX)\nfind_package(RePixel 0.1 CONFIG REQUIRED)\nadd_executable(consumer main.cpp)\ntarget_link_libraries(consumer PRIVATE RePixel::runtime)\n",
+    "main_cpp_identical_to_c": true
+  },
+  "findings": [
+    "No defect found in the tested native build/install/consumer boundary.",
+    "All 25 reusable Python modules were packaged byte-identically and imported from the installed target under an isolated interpreter outside the checkout.",
+    "The installed core generated a 20x24 constant RGB fixture, degraded it at 2x and 4x, reconstructed it with three baselines and both initialized selected models, and measured exact reconstruction for all 10 cases.",
+    "The wheel intentionally contains reusable core modules. Training/inference repository CLI wrappers and research protocol files are checkout workflows; this check does not claim those wrappers are distributed in the wheel."
+  ],
+  "limitations": [
+    "Executed on Debian 13 with GCC 14.2 and CMake 4.5.1, not a fresh Ubuntu 24.04 machine. Hosted CI is separate evidence.",
+    "The native library validates memory layouts and does not process pixels, run neural inference or dispatch shaders.",
+    "The installed-wheel probe used the task virtual environment dependencies, a fresh no-dependency target installation and Python isolated mode; it was not an operating-system container or a complete dependency reinstall.",
+    "Constant-image initialized-model smoke verifies installation/plumbing only. It performs zero optimizer updates and provides no useful reconstruction quality or GPU performance evidence.",
+    "Generated wheels, install trees and binaries remain disposable task-local artifacts; hashes and command logs are retained.",
+    "No accepted campaign reports, policies, counters or selected model identities were changed."
+  ],
+  "reproduction": "Build from the bound source with requirements/dev.txt and optional CPU Torch profiles. Run the retained argv steps after replacing task-local roots. consumer_sources and commands[-1].probe_source retain complete out-of-tree fixture source; wheel_modules supplies exact module manifest. No network is used by build/install/probe steps."
+}
